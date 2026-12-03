@@ -146,7 +146,7 @@ def _point(doc: Any, ref: str, pose: Any, *, where: str, scope: Any = None) -> P
     or ``path@<name>``, a bone or landmark of its rig (a figurine's ``eye``), as
     the solve's one resolver reads it (:func:`an.stage.solve.locate_point`, given
     ``scope``)."""
-    from an.stage.hold import _local_box
+    from an.stage.solve import local_box as _local_box
     from an.stage.solve import NodePoint, _apply, _numbers, locate_point
 
     name, _, at = ref.partition("@")
