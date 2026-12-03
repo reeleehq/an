@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="alternate" type="text/markdown" href="shadow.html.md">
+<link rel="describedby" href="../../../llms.txt" type="text/markdown">
+    <title>an.stage.shadow &#8212; an</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/epythet.css?v=c64280fc" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/an/stage/shadow';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.439" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">an</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../ai-agents.html">
+    For AI agents
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/thorwhalen/an" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../ai-agents.html">
+    For AI agents
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/thorwhalen/an" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../stage.html" class="nav-link">an.stage</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">an.stage.shadow</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for an.stage.shadow</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2).</span>
+
+<span class="sd">A member that says ``shadow: contact`` (its entity's ``overrides.shadow``, or</span>
+<span class="sd">``metadata.shadow`` in its store document, next to ``shaded_side`` and</span>
+<span class="sd">``contacts``; the entity's own wins) gets, for each of its supports (a</span>
+<span class="sd">declared ``support`` joint, or the stance it is taken to have on the shot's</span>
+<span class="sd">floor, :func:`an.stage.support.supports_at`), one flattened ellipse on the</span>
+<span class="sd">surface spanning its contacts, painted just under it (and under what rides</span>
+<span class="sd">just behind it; in a world that reorders it by depth, its shadow rides its</span>
+<span class="sd">paint keys, :func:`shadow_paint_keys`). It is a compile-pass product (a</span>
+<span class="sd">synthetic node ``&lt;entity&gt;__shadow``, like the stage's ``__band`` containers),</span>
+<span class="sd">never authored:</span>
+
+<span class="sd">- **where**: the foot of the normal from its held contacts (those within the</span>
+<span class="sd">  support tolerance of the surface) onto the surface, the midpoint of the</span>
+<span class="sd">  outermost two when there are several, and the ellipse spans them; with none</span>
+<span class="sd">  held, under the lowest contact. Along the surface, never below or above it:</span>
+<span class="sd">  a member that rises leaves its shadow on the floor.</span>
+<span class="sd">- **tilt**: the surface's direction (a shadow on a tilted crate lies along it;</span>
+<span class="sd">  the world's floor under a rolled camera, :data:`an.base.GROUND_OVERRIDE`).</span>
+<span class="sd">- **the light**: offset along the surface away from the scene's light</span>
+<span class="sd">  (``meta.light``, catalogue D1), by its lean along the surface</span>
+<span class="sd">  (:func:`light_lean`); straight under the contact with no light.</span>
+<span class="sd">- **presence**: full while the support is joined and its lowest contact within</span>
+<span class="sd">  the support tolerance (or sunk: the ``support`` check reports that); fading</span>
+<span class="sd">  and shrinking as the member rises beyond it, gone</span>
+<span class="sd">  :data:`CONTACT_SHADOW_FADE` of its height above; gone while the support is</span>
+<span class="sd">  unjoined, while the member is not seen, and times the member's own alpha.</span>
+<span class="sd">- **size**: fractions of the member's height and width as the shot opens,</span>
+<span class="sd">  scaled by its node's scale since (a member the world brings nearer grows,</span>
+<span class="sd">  and so does its shadow).</span>
+
+<span class="sd">Every size is a named fraction (:data:`CONTACT_SHADOW_WIDTH`, ...). A shot</span>
+<span class="sd">where no member asks for a shadow is not touched (byte-identical), and a</span>
+<span class="sd">shadow that does not move is a static node with no channel.</span>
+
+<span class="sd">``shadow: cast`` (a skewed silhouette along the light) is not built: it is</span>
+<span class="sd">refused by name (:class:`CastShadowNotBuiltError`).</span>
+
+<span class="sd">&gt;&gt;&gt; light_lean((-1.0, -1.0))  # from the upper left: cast to the right</span>
+<span class="sd">0.7071067811865475</span>
+<span class="sd">&gt;&gt;&gt; light_lean((0.0, -1.0)), light_lean((1.0, 0.0), elevation=60.0)</span>
+<span class="sd">(0.0, -0.5000000000000001)</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">an.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHADOW_OVERRIDE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.compile</span><span class="w"> </span><span class="kn">import</span> <span class="n">CutoutCompileError</span><span class="p">,</span> <span class="n">CutoutCompileWarning</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"SHADOW_KEY"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW"</span><span class="p">,</span>
+    <span class="s2">"CAST_SHADOW"</span><span class="p">,</span>
+    <span class="s2">"NO_SHADOW"</span><span class="p">,</span>
+    <span class="s2">"SHADOW_INFIX"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_WIDTH"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_SPREAD"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_MARGIN"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_FLATTEN"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_OPACITY"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_OFFSET"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_FADE"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_SHRINK"</span><span class="p">,</span>
+    <span class="s2">"CONTACT_SHADOW_COLOR"</span><span class="p">,</span>
+    <span class="s2">"ShadowError"</span><span class="p">,</span>
+    <span class="s2">"CastShadowNotBuiltError"</span><span class="p">,</span>
+    <span class="s2">"ShadowPose"</span><span class="p">,</span>
+    <span class="s2">"shadow_of"</span><span class="p">,</span>
+    <span class="s2">"light_lean"</span><span class="p">,</span>
+    <span class="s2">"contact_shadow_pose"</span><span class="p">,</span>
+    <span class="s2">"shadow_node_name"</span><span class="p">,</span>
+    <span class="s2">"shadow_owner"</span><span class="p">,</span>
+    <span class="s2">"shadow_paint_keys"</span><span class="p">,</span>
+    <span class="s2">"contact_shadow_pass"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1">#: The declaration's key: the entity's ``overrides`` (a core override key,</span>
+<span class="c1">#: :data:`an.base.SHADOW_OVERRIDE`) or its store document's ``metadata``.</span>
+<span class="n">SHADOW_KEY</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">SHADOW_OVERRIDE</span>
+<span class="c1">#: A flattened ellipse per support, spanning its contacts (built).</span>
+<span class="n">CONTACT_SHADOW</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"contact"</span>
+<span class="c1">#: A skewed silhouette along the light (catalogue D2's second form; not built).</span>
+<span class="n">CAST_SHADOW</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cast"</span>
+<span class="c1">#: No shadow: an entity's override that switches off its art's.</span>
+<span class="n">NO_SHADOW</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span>
+<span class="n">SHADOW_KINDS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">CONTACT_SHADOW</span><span class="p">,</span> <span class="n">CAST_SHADOW</span><span class="p">,</span> <span class="n">NO_SHADOW</span><span class="p">)</span>
+<span class="c1">#: Where ``shadow: cast`` is tracked.</span>
+<span class="n">CAST_SHADOW_FOLLOW_UP</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"https://github.com/reeleehq/an/issues/519"</span>
+<span class="c1">#: The synthetic node's name after the entity id (``__`` is reserved for the</span>
+<span class="c1">#: stage's own nodes, so no authored id can take it); a member with several</span>
+<span class="c1">#: supports gets ``&lt;id&gt;__shadow_&lt;k&gt;`` for the second on.</span>
+<span class="n">SHADOW_INFIX</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"__shadow"</span>
+<span class="c1">#: The clip id prefix of a moving shadow's channels.</span>
+<span class="n">SHADOW_CLIP_PREFIX</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"__shadow__"</span>
+
+<span class="c1">#: The ellipse's least width, as a fraction of the member's height ...</span>
+<span class="n">CONTACT_SHADOW_WIDTH</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span>
+<span class="c1">#: ... or of its drawn width as the shot opens, whichever is wider: just wider</span>
+<span class="c1">#: than what stands on it, so it shows on both sides of a box or a cup.</span>
+<span class="n">CONTACT_SHADOW_SPREAD</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.1</span>
+<span class="c1">#: What the ellipse adds to the span of its held contacts (both feet), as a</span>
+<span class="c1">#: fraction of the member's height: it reaches past the outermost.</span>
+<span class="n">CONTACT_SHADOW_MARGIN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span>
+<span class="c1">#: The ellipse's height as a fraction of its least width: a floor seen at a glance.</span>
+<span class="n">CONTACT_SHADOW_FLATTEN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span class="c1">#: Its alpha at full strength (a black ellipse: the floor shows through it).</span>
+<span class="n">CONTACT_SHADOW_OPACITY</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.35</span>
+<span class="c1">#: How far it is cast along the surface, away from the light, per unit of the</span>
+<span class="c1">#: light's lean along it (:func:`light_lean`), as a fraction of the member's height.</span>
+<span class="n">CONTACT_SHADOW_OFFSET</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span>
+<span class="c1">#: How far above the support tolerance (a fraction of the member's height) the</span>
+<span class="c1">#: shadow has faded to nothing: a hop keeps a fading one, a float loses it.</span>
+<span class="n">CONTACT_SHADOW_FADE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span>
+<span class="c1">#: How much it shrinks by the time it has faded (a fraction of its size).</span>
+<span class="n">CONTACT_SHADOW_SHRINK</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="c1">#: Its colour.</span>
+<span class="n">CONTACT_SHADOW_COLOR</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#000000"</span>
+<span class="c1">#: How closely a moving shadow's kept keys reproduce every frame's value</span>
+<span class="c1">#: (:func:`an.stage.solve.compact_keys`): px for ``x``/``y``, radians, ratios.</span>
+<span class="n">SHADOW_KEY_TOLERANCES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"x"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+    <span class="s2">"rotation"</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>
+    <span class="s2">"scale_x"</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>
+    <span class="s2">"scale_y"</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>
+    <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="c1">#: The channels a shadow is keyed on, in the order they are emitted.</span>
+<span class="n">SHADOW_CHANNELS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">SHADOW_KEY_TOLERANCES</span><span class="p">)</span>
+<span class="c1">#: Values are rounded to this before keying, so a document is stable to the bit.</span>
+<span class="n">_QUANTUM</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span>
+<span class="c1">#: A lean below this is none (float noise of a light straight above).</span>
+<span class="n">_NO_LEAN</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span>
+
+
+<div class="viewcode-block" id="ShadowError">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.ShadowError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShadowError</span><span class="p">(</span><span class="n">CutoutCompileError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A ``shadow`` declaration the stage cannot draw."""</span></div>
+
+
+
+<div class="viewcode-block" id="CastShadowNotBuiltError">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.CastShadowNotBuiltError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CastShadowNotBuiltError</span><span class="p">(</span><span class="n">ShadowError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""``shadow: cast`` (a skewed silhouette along the light, catalogue D2) is not built yet."""</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_field</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="shadow_of">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.shadow_of">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shadow_of</span><span class="p">(</span><span class="n">entity</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">desc</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The shadow ``entity`` asks for: its ``overrides.shadow``, else its store</span>
+<span class="sd">    document's (``desc``) ``metadata.shadow``; ``None`` for none (``none``,</span>
+<span class="sd">    ``false`` or unset). ``cast`` and an unknown value are refused by name.</span>
+
+<span class="sd">    &gt;&gt;&gt; from types import SimpleNamespace as NS</span>
+<span class="sd">    &gt;&gt;&gt; shadow_of(NS(id="cup", overrides={"shadow": "contact"}))</span>
+<span class="sd">    'contact'</span>
+<span class="sd">    &gt;&gt;&gt; shadow_of(NS(id="cup", overrides={"shadow": "none"}), {"metadata": {"shadow": "contact"}}) is None</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; shadow_of(NS(id="cup", overrides=None), {"metadata": {"shadow": "contact"}})</span>
+<span class="sd">    'contact'</span>
+<span class="sd">    &gt;&gt;&gt; shadow_of(NS(id="cup", overrides={"shadow": "cast"}))</span>
+<span class="sd">    Traceback (most recent call last):</span>
+<span class="sd">    ...</span>
+<span class="sd">    an.stage.shadow.CastShadowNotBuiltError: ...</span>
+<span class="sd">    """</span>
+    <span class="n">overrides</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="s2">"overrides"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">SHADOW_KEY</span> <span class="ow">in</span> <span class="n">overrides</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">overrides</span><span class="p">[</span><span class="n">SHADOW_KEY</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">meta</span> <span class="o">=</span> <span class="n">_field</span><span class="p">(</span><span class="n">desc</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">)</span> <span class="k">if</span> <span class="n">desc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SHADOW_KEY</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">==</span> <span class="n">NO_SHADOW</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="n">CAST_SHADOW</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">CastShadowNotBuiltError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span><span class="w"> </span><span class="s1">'id'</span><span class="p">,</span><span class="w"> </span><span class="n">entity</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> asks for `shadow: cast` (a skewed "</span>
+            <span class="s2">"silhouette along the light, catalogue D2), which is not built yet: "</span>
+            <span class="sa">f</span><span class="s2">"only `shadow: </span><span class="si">{</span><span class="n">CONTACT_SHADOW</span><span class="si">}</span><span class="s2">` is (one ellipse per support, spanning "</span>
+            <span class="sa">f</span><span class="s2">"its contacts, offset from the light). Say `shadow: </span><span class="si">{</span><span class="n">CONTACT_SHADOW</span><span class="si">}</span><span class="s2">`, or follow the cast "</span>
+            <span class="sa">f</span><span class="s2">"shadow's follow-up at </span><span class="si">{</span><span class="n">CAST_SHADOW_FOLLOW_UP</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">CONTACT_SHADOW</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ShadowError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span><span class="w"> </span><span class="s1">'id'</span><span class="p">,</span><span class="w"> </span><span class="n">entity</span><span class="p">)</span><span class="si">!r}</span><span class="s2"> asks for `shadow: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">`; a "</span>
+            <span class="sa">f</span><span class="s2">"shadow is one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">SHADOW_KINDS</span><span class="p">)</span><span class="si">}</span><span class="s2"> (`</span><span class="si">{</span><span class="n">CAST_SHADOW</span><span class="si">}</span><span class="s2">` is not built yet)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">CONTACT_SHADOW</span></div>
+
+
+
+<div class="viewcode-block" id="light_lean">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.light_lean">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">light_lean</span><span class="p">(</span>
+    <span class="n">light</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">along</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How far a shadow falls along a surface of unit direction ``along``,</span>
+<span class="sd">    away from a light that comes FROM ``light`` on screen (x right, y down;</span>
+<span class="sd">    :attr:`an.ir.schema.SceneLight.vector`), per unit of the offset: the</span>
+<span class="sd">    component of the direction away from the light along the surface, or,</span>
+<span class="sd">    when the light's ``elevation`` (degrees above the ground) is said, its</span>
+<span class="sd">    cosine on that side. ``0`` with no light or one straight above.</span>
+
+<span class="sd">    &gt;&gt;&gt; light_lean((1.0, -1.0))  # from the upper right: cast to the left</span>
+<span class="sd">    -0.7071067811865475</span>
+<span class="sd">    &gt;&gt;&gt; light_lean((-1.0, -1.0), elevation=90.0) &lt; 1e-12, light_lean(None)</span>
+<span class="sd">    (True, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(light_lean((-1.0, 0.0), along=(0.0, -1.0)), 12)  # a wall's surface</span>
+<span class="sd">    0.0</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">light</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">light</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">light</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">norm</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">norm</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">lean</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">lx</span> <span class="o">*</span> <span class="n">along</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">ly</span> <span class="o">*</span> <span class="n">along</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">norm</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lean</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">_NO_LEAN</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">elevation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">copysign</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">elevation</span><span class="p">))),</span> <span class="n">lean</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lean</span> <span class="o">+</span> <span class="mf">0.0</span></div>
+
+
+
+<div class="viewcode-block" id="ShadowPose">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.ShadowPose">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShadowPose</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A contact shadow at one instant, on the stage: its centre, its tilt</span>
+<span class="sd">    (radians), its width (px, before ``shrink``), its alpha, and how much it</span>
+<span class="sd">    has shrunk as its member rose (1: not at all)."""</span>
+
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">shrink</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span></div>
+
+
+
+<div class="viewcode-block" id="contact_shadow_pose">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.contact_shadow_pose">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">contact_shadow_pose</span><span class="p">(</span>
+    <span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">light</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">least</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_WIDTH</span><span class="p">,</span>
+    <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_MARGIN</span><span class="p">,</span>
+    <span class="n">offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_OFFSET</span><span class="p">,</span>
+    <span class="n">fade</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_FADE</span><span class="p">,</span>
+    <span class="n">shrink</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_SHRINK</span><span class="p">,</span>
+    <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTACT_SHADOW_OPACITY</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ShadowPose</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The contact shadow of one :class:`an.stage.support.SupportState`, its</span>
+<span class="sd">    member ``height`` px tall now; ``None`` when it measured no contact (off a</span>
+<span class="sd">    bounded surface's ends). ``tolerance`` defaults to the support's</span>
+<span class="sd">    (:func:`an.stage.support.support_tolerance` of ``height``), ``least`` (the</span>
+<span class="sd">    narrowest the ellipse is, px) to ``width`` of ``height``.</span>
+
+<span class="sd">    &gt;&gt;&gt; from an.stage.support import ContactState, SupportState</span>
+<span class="sd">    &gt;&gt;&gt; floor = ((0.0, 100.0), (1.0, 0.0))</span>
+<span class="sd">    &gt;&gt;&gt; def at(*feet, joined=True):</span>
+<span class="sd">    ...     cs = tuple(ContactState(f"c{i}", "cup", p, 100.0 - p[1]) for i, p in enumerate(feet))</span>
+<span class="sd">    ...     return SupportState("cup", None, "", 0, 0.0, floor, "ground", cs, joined, 50.0, "metadata")</span>
+<span class="sd">    &gt;&gt;&gt; p = contact_shadow_pose(at((10.0, 100.0)), height=50.0)</span>
+<span class="sd">    &gt;&gt;&gt; (p.x, p.y, p.width, p.alpha, p.shrink)</span>
+<span class="sd">    (10.0, 100.0, 20.0, 0.35, 1.0)</span>
+<span class="sd">    &gt;&gt;&gt; contact_shadow_pose(at((10.0, 100.0)), height=50.0, light=(-1.0, 0.0)).x  # cast right</span>
+<span class="sd">    17.5</span>
+<span class="sd">    &gt;&gt;&gt; contact_shadow_pose(at((0.0, 100.0), (40.0, 100.0)), height=50.0).width  # both feet</span>
+<span class="sd">    47.5</span>
+<span class="sd">    &gt;&gt;&gt; contact_shadow_pose(at((10.0, 100.0), joined=False), height=50.0).alpha</span>
+<span class="sd">    0.0</span>
+<span class="sd">    &gt;&gt;&gt; contact_shadow_pose(at((10.0, 90.0)), height=50.0).alpha  # risen 10 px: faded</span>
+<span class="sd">    0.0</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.support</span><span class="w"> </span><span class="kn">import</span> <span class="n">support_tolerance</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="o">.</span><span class="n">contacts</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">tol</span> <span class="o">=</span> <span class="n">support_tolerance</span><span class="p">(</span><span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">tolerance</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">tolerance</span>
+    <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ay</span><span class="p">),</span> <span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">)</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">surface</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">contacts</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">above</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">]</span>
+    <span class="n">use</span> <span class="o">=</span> <span class="n">held</span> <span class="ow">or</span> <span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">contacts</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">above</span><span class="p">)]</span>
+    <span class="n">feet</span> <span class="o">=</span> <span class="p">[(</span><span class="n">c</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">ax</span><span class="p">)</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">+</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">ay</span><span class="p">)</span> <span class="o">*</span> <span class="n">uy</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">use</span><span class="p">]</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">feet</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">feet</span><span class="p">)</span>
+    <span class="n">lean</span> <span class="o">=</span> <span class="n">light_lean</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="n">elevation</span><span class="p">,</span> <span class="n">along</span><span class="o">=</span><span class="p">(</span><span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">))</span>
+    <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span> <span class="o">+</span> <span class="n">lean</span> <span class="o">*</span> <span class="n">offset</span> <span class="o">*</span> <span class="n">height</span>
+    <span class="n">rise</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">above</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">contacts</span><span class="p">)</span> <span class="o">-</span> <span class="n">tol</span><span class="p">)</span>
+    <span class="n">gone</span> <span class="o">=</span> <span class="n">fade</span> <span class="o">*</span> <span class="n">height</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">gone</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">rise</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">rise</span> <span class="o">/</span> <span class="n">gone</span><span class="p">)</span> <span class="k">if</span> <span class="n">gone</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ShadowPose</span><span class="p">(</span>
+        <span class="n">x</span><span class="o">=</span><span class="n">ax</span> <span class="o">+</span> <span class="n">mid</span> <span class="o">*</span> <span class="n">ux</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">y</span><span class="o">=</span><span class="n">ay</span> <span class="o">+</span> <span class="n">mid</span> <span class="o">*</span> <span class="n">uy</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">uy</span><span class="p">,</span> <span class="n">ux</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">width</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">+</span> <span class="n">margin</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">*</span> <span class="n">height</span> <span class="k">if</span> <span class="n">least</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">least</span>
+        <span class="p">),</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="p">(</span><span class="n">opacity</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">joined</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">shrink</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">shrink</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="shadow_node_name">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.shadow_node_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shadow_node_name</span><span class="p">(</span><span class="n">entity</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The synthetic node of ``entity``'s ``k``-th support's shadow.</span>
+
+<span class="sd">    &gt;&gt;&gt; shadow_node_name("cup"), shadow_node_name("cup", 1)</span>
+<span class="sd">    ('cup__shadow', 'cup__shadow_1')</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="si">}{</span><span class="n">SHADOW_INFIX</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">k</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># -----------------------------------------------------------------------------</span>
+<span class="c1"># The compile pass</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_asked</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``{entity id: shadow}`` for every entity of the shot that asks for one."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.support</span><span class="w"> </span><span class="kn">import</span> <span class="n">_descriptor_of</span>
+
+    <span class="n">vocab_descs</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">vocab</span><span class="p">,</span> <span class="s2">"descriptors"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">:</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">SHADOW_KEY</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">overrides</span> <span class="ow">or</span> <span class="p">{}):</span>
+            <span class="n">desc</span> <span class="o">=</span> <span class="n">vocab_descs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_descriptor_of</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">shadow_of</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">desc</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">kind</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_least</span><span class="p">(</span><span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">breadth</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The narrowest a member's shadow is (px): :data:`CONTACT_SHADOW_WIDTH` of</span>
+<span class="sd">    its ``height`` or :data:`CONTACT_SHADOW_SPREAD` of its ``breadth``.</span>
+
+<span class="sd">    &gt;&gt;&gt; _least(100.0, 20.0), _least(30.0, 30.0)</span>
+<span class="sd">    (40.0, 33.0)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">CONTACT_SHADOW_WIDTH</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="n">CONTACT_SHADOW_SPREAD</span> <span class="o">*</span> <span class="n">breadth</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_opening_widths</span><span class="p">(</span>
+    <span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">entities</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">timeline</span><span class="p">:</span> <span class="n">Any</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Each entity's drawn width as the shot opens (px, stage): the span in</span>
+<span class="sd">    ``x`` of its drawn nodes' boxes, as the support's height is in ``y``."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.solve</span><span class="w"> </span><span class="kn">import</span> <span class="n">_apply</span><span class="p">,</span> <span class="n">local_box</span><span class="p">,</span> <span class="n">world_matrices</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.timing.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_timeline</span>
+
+    <span class="n">pose</span> <span class="o">=</span> <span class="n">evaluate_timeline</span><span class="p">(</span><span class="n">timeline</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">drawn</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">p</span>
+            <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">==</span> <span class="n">eid</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">eid</span> <span class="o">+</span> <span class="s2">"/"</span><span class="p">))</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">visual</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">]</span>
+        <span class="n">world</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">drawn</span><span class="p">,</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+        <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">_apply</span><span class="p">(</span><span class="n">world</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">top</span> <span class="o">+</span> <span class="n">dy</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">drawn</span>
+            <span class="k">for</span> <span class="n">left</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">(</span><span class="n">local_box</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">p</span><span class="p">]),)</span>
+            <span class="k">for</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="p">]</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span> <span class="k">if</span> <span class="n">xs</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scale</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A world matrix's uniform scale (the root of its determinant's size)."""</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">m</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_filled</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">fallback</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``values`` with each ``None`` replaced by the nearest value before it,</span>
+<span class="sd">    else after it (a hidden shadow holds where it was, so it never sweeps).</span>
+
+<span class="sd">    &gt;&gt;&gt; _filled([None, 1, None, 2, None], 0)</span>
+<span class="sd">    [1, 1, 1, 2, 2]</span>
+<span class="sd">    """</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span> <span class="n">fallback</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">first</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="n">v</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">last</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">last</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Shadow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One shadow node the pass places: its ``name``, its channels' value at</span>
+<span class="sd">    every frame of the grid (``values``), and its ellipse's ``width`` and</span>
+<span class="sd">    ``height`` (px) at full size."""</span>
+
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<div class="viewcode-block" id="contact_shadow_pass">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.contact_shadow_pass">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">contact_shadow_pass</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``contact_shadows`` compile pass (catalogue D2): a shadow node under</span>
+<span class="sd">    each supported member that asks for one, one per support (spanning its</span>
+<span class="sd">    contacts), keyed every frame of the shot's grid where it moves. A no-op</span>
+<span class="sd">    (byte-identical) when no member asks."""</span>
+    <span class="n">asked</span> <span class="o">=</span> <span class="n">_asked</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">asked</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.compile</span><span class="w"> </span><span class="kn">import</span> <span class="n">_assemble_document</span><span class="p">,</span> <span class="n">_rebuild_vocabulary</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.solve</span><span class="w"> </span><span class="kn">import</span> <span class="n">frame_times</span>
+
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">_assemble_document</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"#000000"</span><span class="p">)</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="n">frame_times</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">step_hz</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">step_hz</span><span class="p">)</span>
+    <span class="n">series</span> <span class="o">=</span> <span class="n">_support_series</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">asked</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="n">doc</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">series</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">shadows</span> <span class="o">=</span> <span class="n">_shadow_values</span><span class="p">(</span>
+        <span class="n">series</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="s2">"light"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">doc</span><span class="o">=</span><span class="n">doc</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">shadows</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">_place</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">shadows</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">)</span>
+    <span class="n">_rebuild_vocabulary</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_support_series</span><span class="p">(</span>
+    <span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">asked</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""``{(entity, support): {frame: SupportState}}`` for every member in</span>
+<span class="sd">    ``asked``, over the grid ``times``; a member nothing supports is said, by</span>
+<span class="sd">    name, to draw none."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.support</span><span class="w"> </span><span class="kn">import</span> <span class="n">supports_at</span>
+
+    <span class="n">shot</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">shot</span>
+    <span class="n">states</span><span class="p">,</span> <span class="n">_problems</span> <span class="o">=</span> <span class="n">supports_at</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">shot</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">rest_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">series</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">entity</span> <span class="ow">in</span> <span class="n">asked</span><span class="p">:</span>
+            <span class="n">series</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">s</span><span class="o">.</span><span class="n">entity</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">where</span><span class="p">),</span> <span class="p">{})[</span><span class="n">s</span><span class="o">.</span><span class="n">frame</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span>
+    <span class="n">supported</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">series</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">asked</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">eid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supported</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"shot </span><span class="si">{</span><span class="n">shot</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">eid</span><span class="si">!r}</span><span class="s2"> asks for a contact shadow (`shadow: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">CONTACT_SHADOW</span><span class="si">}</span><span class="s2">`) but nothing supports it, so none is drawn: "</span>
+                <span class="s2">"declare a `support` joint, or a floor it stands on (`solve: "</span>
+                <span class="s2">"{ground: y}`, a world's `ground`)."</span><span class="p">,</span>
+                <span class="n">CutoutCompileWarning</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">series</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_member_frames</span><span class="p">(</span>
+    <span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">entities</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">timeline</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""``{entity: [(alpha, growth)]}`` at each of ``times``: its alpha, and its</span>
+<span class="sd">    node's scale relative to the shot's opening (a member the world brings</span>
+<span class="sd">    nearer grows, and so does its shadow)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.solve</span><span class="w"> </span><span class="kn">import</span> <span class="n">world_matrices</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">entity_alpha</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.timing.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_timeline</span>
+
+    <span class="n">opening</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">:</span>
+        <span class="n">pose</span> <span class="o">=</span> <span class="n">evaluate_timeline</span><span class="p">(</span><span class="n">timeline</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+        <span class="n">world</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">alpha</span> <span class="o">=</span> <span class="n">entity_alpha</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">pose</span><span class="p">,</span> <span class="n">eid</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+                <span class="n">alpha</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="n">_scale</span><span class="p">(</span><span class="n">world</span><span class="p">[</span><span class="n">eid</span><span class="p">])</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">opening</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">alpha</span><span class="p">,</span> <span class="n">scale</span> <span class="o">/</span> <span class="n">first</span> <span class="k">if</span> <span class="n">first</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shadow_values</span><span class="p">(</span>
+    <span class="n">series</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+    <span class="n">light</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Shadow</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""``{entity: [shadow]}``: each support's shadow (``series``, from</span>
+<span class="sd">    :func:`_support_series`) under ``light`` (a :class:`an.ir.schema.SceneLight`,</span>
+<span class="sd">    or ``None``), its channels' values at every frame of ``times``; a shadow</span>
+<span class="sd">    never seen at any frame is left out."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.solve</span><span class="w"> </span><span class="kn">import</span> <span class="n">node_index</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">timeline_from_scene</span>
+
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">timeline_from_scene</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">light</span><span class="o">.</span><span class="n">vector</span> <span class="k">if</span> <span class="n">light</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">elevation</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="s2">"elevation"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">entities</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">series</span><span class="p">})</span>
+    <span class="n">breadth</span> <span class="o">=</span> <span class="n">_opening_widths</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">timeline</span><span class="p">)</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">_member_frames</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">timeline</span><span class="p">,</span> <span class="n">times</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Shadow</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">_where</span><span class="p">),</span> <span class="n">by_frame</span> <span class="ow">in</span> <span class="n">series</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">poses</span> <span class="o">=</span> <span class="n">_series_poses</span><span class="p">(</span>
+            <span class="n">by_frame</span><span class="p">,</span>
+            <span class="n">frames</span><span class="p">[</span><span class="n">eid</span><span class="p">],</span>
+            <span class="n">breadth</span><span class="o">=</span><span class="n">breadth</span><span class="p">[</span><span class="n">eid</span><span class="p">],</span>
+            <span class="n">light</span><span class="o">=</span><span class="n">vector</span><span class="p">,</span>
+            <span class="n">elevation</span><span class="o">=</span><span class="n">elevation</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">alpha</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">poses</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">by_frame</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="n">mine</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">mine</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">_shadow_track</span><span class="p">(</span>
+                <span class="n">eid</span><span class="p">,</span>
+                <span class="n">shadow_node_name</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">mine</span><span class="p">)),</span>
+                <span class="n">poses</span><span class="p">,</span>
+                <span class="n">thick</span><span class="o">=</span><span class="n">CONTACT_SHADOW_FLATTEN</span> <span class="o">*</span> <span class="n">_least</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">breadth</span><span class="p">[</span><span class="n">eid</span><span class="p">]),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_series_poses</span><span class="p">(</span>
+    <span class="n">by_frame</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">frames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">breadth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">light</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ShadowPose</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""One support's shadow at each frame (``None`` where it measured nothing</span>
+<span class="sd">    or its member is not seen), times the member's own alpha."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSEEN_ALPHA</span>
+
+    <span class="n">poses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ShadowPose</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">grown</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">frames</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">by_frame</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">alpha</span> <span class="o">&lt;=</span> <span class="n">UNSEEN_ALPHA</span><span class="p">:</span>
+            <span class="n">poses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">contact_shadow_pose</span><span class="p">(</span>
+            <span class="n">s</span><span class="p">,</span>
+            <span class="n">height</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">height</span> <span class="o">*</span> <span class="n">grown</span><span class="p">,</span>
+            <span class="n">least</span><span class="o">=</span><span class="n">_least</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">breadth</span><span class="p">)</span> <span class="o">*</span> <span class="n">grown</span><span class="p">,</span>
+            <span class="n">light</span><span class="o">=</span><span class="n">light</span><span class="p">,</span>
+            <span class="n">elevation</span><span class="o">=</span><span class="n">elevation</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">alpha</span><span class="p">))</span>
+        <span class="n">poses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">poses</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shadow_track</span><span class="p">(</span>
+    <span class="n">member</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">poses</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ShadowPose</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">thick</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Shadow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The shadow node ``name`` of ``member`` from its ``poses``: an ellipse as</span>
+<span class="sd">    wide as its widest pose, each frame's width and shrink a scale of it; a</span>
+<span class="sd">    frame with no pose holds the nearest one's place, at alpha 0."""</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">width</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">poses</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="p">{</span>
+            <span class="s2">"x"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
+            <span class="s2">"y"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">,</span>
+            <span class="s2">"rotation"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">rotation</span><span class="p">,</span>
+            <span class="s2">"scale_x"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="n">base</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">shrink</span><span class="p">,</span>
+            <span class="s2">"scale_y"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">shrink</span><span class="p">,</span>
+            <span class="s2">"alpha"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">poses</span>
+    <span class="p">]</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">_filled</span><span class="p">(</span><span class="n">shown</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">prop</span><span class="p">:</span> <span class="p">[</span><span class="n">_q</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">prop</span><span class="p">])</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">held</span><span class="p">]</span> <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">SHADOW_CHANNELS</span><span class="p">}</span>
+    <span class="n">values</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_q</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">])</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shown</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">_Shadow</span><span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">thick</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_q</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span> <span class="o">/</span> <span class="n">_QUANTUM</span><span class="p">)</span> <span class="o">*</span> <span class="n">_QUANTUM</span> <span class="o">+</span> <span class="mf">0.0</span>
+
+
+<span class="c1"># -----------------------------------------------------------------------------</span>
+<span class="c1"># Placing the nodes, and their paint keys</span>
+<span class="c1"># -----------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="shadow_owner">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.shadow_owner">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shadow_owner</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``(entity, k)`` of the shadow node ``name`` (:func:`shadow_node_name`),</span>
+<span class="sd">    ``None`` for any other node.</span>
+
+<span class="sd">    &gt;&gt;&gt; shadow_owner("cup__shadow"), shadow_owner("cup__shadow_2"), shadow_owner("cup")</span>
+<span class="sd">    (('cup', 0), ('cup', 2), None)</span>
+<span class="sd">    &gt;&gt;&gt; shadow_owner("cup__shadow_x"), shadow_owner("__shadow")</span>
+<span class="sd">    (None, None)</span>
+<span class="sd">    """</span>
+    <span class="n">head</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">tail</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="n">SHADOW_INFIX</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sep</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">head</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tail</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">head</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">tail</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">if</span> <span class="n">tail</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"_"</span> <span class="ow">and</span> <span class="n">k</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="shadow_paint_keys">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.shadow.html#an.stage.shadow.shadow_paint_keys">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shadow_paint_keys</span><span class="p">(</span>
+    <span class="n">names</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">keys</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">list</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""The paint keys (:data:`an.base.PAINT_KEYS_OVERRIDE`) of the shadow nodes</span>
+<span class="sd">    among ``names``, the children of one container, whose member has keys in</span>
+<span class="sd">    ``keys``: each rides its member just behind it at every time</span>
+<span class="sd">    (:func:`an.base.rider_key`, :data:`an.base.RIDER_BEHIND`), behind the</span>
+<span class="sd">    member's other riders on that side too (their ``n`` is never negative), as</span>
+<span class="sd">    :func:`_place` builds it, so a world that reorders its member by depth</span>
+<span class="sd">    moves its shadow with it (an#634).</span>
+
+<span class="sd">    &gt;&gt;&gt; keys = {"a": [(0.0, [1, 5, 0]), (1.0, [1, 3, 0])], "b": [(0.0, [1, 4, 0])]}</span>
+<span class="sd">    &gt;&gt;&gt; shadow_paint_keys(["a__shadow", "a", "b__shadow_1", "b"], keys)["a__shadow"]</span>
+<span class="sd">    [(0.0, [1, 5, 0, -1, -1]), (1.0, [1, 3, 0, -1, -1])]</span>
+<span class="sd">    &gt;&gt;&gt; shadow_paint_keys(["c__shadow", "c"], keys)</span>
+<span class="sd">    {}</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RIDER_BEHIND</span><span class="p">,</span> <span class="n">rider_key</span>
+
+    <span class="n">owned</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">owner</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">owner</span> <span class="o">:=</span> <span class="n">shadow_owner</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">owner</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">keys</span>
+    <span class="p">}</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">eid</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">owned</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">rider_key</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">RIDER_BEHIND</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">k</span> <span class="o">-</span> <span class="n">count</span><span class="p">[</span><span class="n">eid</span><span class="p">]))</span>
+            <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="ow">in</span> <span class="n">owned</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_behind_riders</span><span class="p">(</span><span class="n">entities</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""``{host: {rider}}``: the entities drawn just behind their host, by the</span>
+<span class="sd">    world's mark (:data:`an.base.BESIDE_HOST_OVERRIDE`) or their paint keys."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">BESIDE_HOST_OVERRIDE</span><span class="p">,</span>
+        <span class="n">PAINT_KEYS_OVERRIDE</span><span class="p">,</span>
+        <span class="n">RIDER_BEHIND</span><span class="p">,</span>
+        <span class="n">RIDER_SUFFIX_LEN</span><span class="p">,</span>
+        <span class="n">paint_key_items</span><span class="p">,</span>
+        <span class="n">rider_host_key</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">opening</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">paint_key_items</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">overrides</span><span class="p">[</span><span class="n">PAINT_KEYS_OVERRIDE</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entities</span>
+        <span class="k">if</span> <span class="n">PAINT_KEYS_OVERRIDE</span> <span class="ow">in</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">overrides</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="p">}</span>
+    <span class="n">by_key</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">eid</span> <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">opening</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">mark</span> <span class="o">=</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">overrides</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">BESIDE_HOST_OVERRIDE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">mark</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="n">mark</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"side"</span><span class="p">)</span> <span class="o">==</span> <span class="n">RIDER_BEHIND</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">mark</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"host"</span><span class="p">),</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">opening</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+        <span class="n">host</span> <span class="o">=</span> <span class="n">by_key</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rider_host_key</span><span class="p">(</span><span class="n">key</span><span class="p">))</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">host</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key</span><span class="p">[</span><span class="o">-</span><span class="n">RIDER_SUFFIX_LEN</span><span class="p">]</span> <span class="o">==</span> <span class="n">RIDER_BEHIND</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_place</span><span class="p">(</span>
+    <span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">shadows</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">_Shadow</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Insert each member's shadow nodes in the container that holds it, just</span>
+<span class="sd">    behind it and behind what rides just behind it (painted under them, over</span>
+<span class="sd">    what is behind them), with their opening values as their rest transform,</span>
+<span class="sd">    and key each channel that moves."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage</span><span class="w"> </span><span class="kn">import</span> <span class="n">tree</span> <span class="k">as</span> <span class="n">stage_tree</span>
+
+    <span class="n">riders</span> <span class="o">=</span> <span class="n">_behind_riders</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">container</span> <span class="ow">in</span> <span class="n">stage_tree</span><span class="o">.</span><span class="n">entity_containers</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">scene_root</span><span class="p">):</span>
+        <span class="n">kids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">container</span><span class="o">.</span><span class="n">children</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">kid</span> <span class="ow">in</span> <span class="n">kids</span><span class="p">:</span>
+            <span class="n">mine</span> <span class="o">=</span> <span class="n">shadows</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">())</span>
+            <span class="k">if</span> <span class="n">mine</span><span class="p">:</span>
+                <span class="n">at</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+                <span class="n">behind</span> <span class="o">=</span> <span class="n">riders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+                <span class="k">while</span> <span class="n">at</span> <span class="ow">and</span> <span class="n">out</span><span class="p">[</span><span class="n">at</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">behind</span><span class="p">:</span>
+                    <span class="n">at</span> <span class="o">-=</span> <span class="mi">1</span>
+                <span class="n">out</span><span class="p">[</span><span class="n">at</span><span class="p">:</span><span class="n">at</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_shadow_node</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">mine</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">mine</span><span class="p">:</span>
+                    <span class="n">_add_shadow_clip</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">)</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kids</span><span class="p">):</span>
+            <span class="n">container</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shadow_node</span><span class="p">(</span><span class="n">shadow</span><span class="p">:</span> <span class="n">_Shadow</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ellipse node of ``shadow``, at its opening values."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.serialize</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodeJSON</span><span class="p">,</span> <span class="n">TransformJSON</span><span class="p">,</span> <span class="n">VisualJSON</span>
+
+    <span class="k">return</span> <span class="n">NodeJSON</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">shadow</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">transform</span><span class="o">=</span><span class="n">TransformJSON</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">vs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">vs</span> <span class="ow">in</span> <span class="n">shadow</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()}),</span>
+        <span class="n">visual</span><span class="o">=</span><span class="n">VisualJSON</span><span class="p">(</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"ellipse"</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">_q</span><span class="p">(</span><span class="n">shadow</span><span class="o">.</span><span class="n">width</span><span class="p">),</span>
+            <span class="n">height</span><span class="o">=</span><span class="n">_q</span><span class="p">(</span><span class="n">shadow</span><span class="o">.</span><span class="n">height</span><span class="p">),</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">CONTACT_SHADOW_COLOR</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_shadow_channels</span><span class="p">(</span>
+    <span class="n">shadow</span><span class="p">:</span> <span class="n">_Shadow</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">stepped</span><span class="p">:</span> <span class="nb">bool</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""A channel for each of ``shadow``'s properties that moves, its keys the</span>
+<span class="sd">    fewest that reproduce every frame (:func:`an.stage.solve.compact_keys`)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.serialize</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChannelJSON</span><span class="p">,</span> <span class="n">KeyframeJSON</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.solve</span><span class="w"> </span><span class="kn">import</span> <span class="n">compact_keys</span>
+
+    <span class="n">easing</span> <span class="o">=</span> <span class="s2">"step"</span> <span class="k">if</span> <span class="n">stepped</span> <span class="k">else</span> <span class="s2">"linear"</span>
+    <span class="n">channels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">SHADOW_CHANNELS</span><span class="p">:</span>
+        <span class="n">vs</span> <span class="o">=</span> <span class="n">shadow</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span>
+        <span class="n">tolerance</span> <span class="o">=</span> <span class="n">SHADOW_KEY_TOLERANCES</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">vs</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">vs</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerance</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">compact_keys</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">vs</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">stepped</span><span class="o">=</span><span class="n">stepped</span><span class="p">)</span>
+        <span class="n">channels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ChannelJSON</span><span class="p">(</span>
+                <span class="n">target</span><span class="o">=</span><span class="n">shadow</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="nb">property</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span>
+                <span class="n">keyframes</span><span class="o">=</span><span class="p">[</span>
+                    <span class="n">KeyframeJSON</span><span class="p">(</span>
+                        <span class="n">time</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">9</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">vs</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">easing</span><span class="o">=</span><span class="n">easing</span>
+                    <span class="p">)</span>
+                    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">kept</span>
+                <span class="p">],</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">channels</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_shadow_clip</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="n">_Shadow</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``shadow``'s moving channels as a clip of their own on the shot's</span>
+<span class="sd">    timeline (none for a shadow that does not move)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.compile</span><span class="w"> </span><span class="kn">import</span> <span class="n">_fresh_clip_id</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.serialize</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnimationClipJSON</span><span class="p">,</span> <span class="n">PlacedClipJSON</span><span class="p">,</span> <span class="n">TrackJSON</span>
+
+    <span class="n">channels</span> <span class="o">=</span> <span class="n">_shadow_channels</span><span class="p">(</span><span class="n">shadow</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">stepped</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">step_hz</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">channels</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">duration</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">duration</span><span class="p">))</span>
+    <span class="n">clip</span> <span class="o">=</span> <span class="n">_fresh_clip_id</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SHADOW_CLIP_PREFIX</span><span class="si">}{</span><span class="n">shadow</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">animations</span><span class="p">)</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">animations</span><span class="p">[</span><span class="n">clip</span><span class="p">]</span> <span class="o">=</span> <span class="n">AnimationClipJSON</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">clip</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="n">channels</span>
+    <span class="p">)</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">tracks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">TrackJSON</span><span class="p">(</span>
+            <span class="n">target_root</span><span class="o">=</span><span class="n">shadow</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">clips</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">PlacedClipJSON</span><span class="p">(</span><span class="n">animation_id</span><span class="o">=</span><span class="n">clip</span><span class="p">,</span> <span class="n">start_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span>
+            <span class="p">],</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

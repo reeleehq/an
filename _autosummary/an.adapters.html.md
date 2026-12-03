@@ -86,7 +86,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Remotion-based renderer (skeleton).
 
-### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, frame_samples=None, capture=None, extra=dict())
+### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, light=None, frame_samples=None, capture=None, extra=dict())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -143,6 +143,17 @@ record of when each frame was taken come from one object.
 A `RenderContext` field for `supersample`’s reason: it changes how frames
 are CAPTURED, not what the scene is, so it must not move the compiled
 document. Its length must equal the render’s frame count.
+
+#### light *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)*
+
+which way a contact
+shadow is cast. It reaches the compiled document only through a shadow,
+so `None` (no light: a shadow straight under its contact) and any light
+leave a shot with no shadow byte-identical, and the document it does
+change is what the shot cache digests.
+
+* **Type:**
+  The scene’s `meta.light` (an#519, catalogue D2)
 
 #### pix_fmt *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 

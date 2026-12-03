@@ -31,7 +31,8 @@ fraction of a second so the CLI is snappy.
 | [`SWAY_OVERRIDE`](#an.base.SWAY_OVERRIDE)                      | The core's mark on an entity the world leans with its frame's acceleration (an#504): its `rotation` channel is that lean, which the hold layer takes out of the angle an item it carries comes to rest at (an#659).                                                                                                                                                                                                                                                                                                                                                                  |
 | [`GROUND_OVERRIDE`](#an.base.GROUND_OVERRIDE)                    | The core's record, on each positioned member of a world that declares a `ground` (an#519), of the floor under it as the camera projects it: `{"at": [x, y], "along": [dx, dy], "scale": s}` (the floor point under its placement point, the floor line's unit direction, and the stage px per world unit there), or `{"keys": [[t, x, y, dx, dy, s, lateral], ...]}` for a member the camera sees move (`lateral`: where that floor point is along the floor, in world units in the frame the member stands in, from where it stood as the shot opens: what skate is measured from). |
 | [`UNSEEN_ALPHA`](#an.base.UNSEEN_ALPHA)                       | At or under this alpha an entity is not seen (a stream slot between its passes, a fade's end): it cannot jump or swap sides at a cut (an#516), nor overlap or be drawn through anything at an instant (an#632), nor be held to its supports or skate at one (an#519).                                                                                                                                                                                                                                                                                                                |
-| [`CORE_OVERRIDE_KEYS`](#an.base.CORE_OVERRIDE_KEYS)                 | what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [`SHADOW_OVERRIDE`](#an.base.SHADOW_OVERRIDE)                    | `contact` (an ellipse where it meets its support) or `none`; read by the stage's `contact_shadows` pass ([`an.stage.shadow.SHADOW_KEY`](an.stage.shadow.html.md#an.stage.shadow.SHADOW_KEY)).                                                                                                                                                                                                                                                                                                                                                                    |
+| [`CORE_OVERRIDE_KEYS`](#an.base.CORE_OVERRIDE_KEYS)                 | what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors, the shadow the stage draws under it.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | [`PAINT_AFTER_PROPERTY`](#an.base.PAINT_AFTER_PROPERTY)               | where a node is PAINTED, as the path of the node it paints just after (`""`: where the stage tree puts it).                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [`Z_INDEX_PROPERTY`](#an.base.Z_INDEX_PROPERTY)                   | A node's place among its container's children, switched at its own key (an#634): the stage paints a sorted container's children by it, the static `z_index` of a node made a channel.                                                                                                                                                                                                                                                                                                                                                                                                |
 | [`ORDER_PROPERTIES`](#an.base.ORDER_PROPERTIES)                   | The properties the runtime applies itself, outside `TRANSFORM_PROPERTIES` (which it animates): a node's place in the paint order, each switched at its own key.                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -163,11 +164,11 @@ asset-set name (an#62).
 
 Minimum Scene IR version this code can still read without migration.
 
-### an.base.CORE_OVERRIDE_KEYS *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'attached', 'beside_host', 'fixed', 'free', 'ground', 'held_by', 'held_rotation', 'leans', 'paint_keys', 'plane_factors', 'preserve_volume', 'rigid', 'shaded_side', 'stream'})*
+### an.base.CORE_OVERRIDE_KEYS *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'attached', 'beside_host', 'fixed', 'free', 'ground', 'held_by', 'held_rotation', 'leans', 'paint_keys', 'plane_factors', 'preserve_volume', 'rigid', 'shaded_side', 'shadow', 'stream'})*
 
 what attaches it, the
 stream slot it is, what holds it and at what angle, the world’s plane
-factors. Bookkeeping about the entity, not fields of its asset document, so
+factors, the shadow the stage draws under it. Bookkeeping about the entity, not fields of its asset document, so
 a resolver that validates overrides against its document (a stroked path,
 a text block) leaves them out (an#516). With them, the keys a core check or
 the solve reads off the entity itself (an#801): `rigid` and
@@ -364,6 +365,16 @@ changes, also bump COMPATIBLE_VERSION and add a migration in `ir.migrate`.
 0.3.0 removed `Camera.position` / `.target` / `.focal_length`, which
 described a 3D camera this package never had, and gave `Camera` a `keys`
 list so it can translate (an#109).
+
+### an.base.SHADOW_OVERRIDE *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'shadow'*
+
+`contact`
+(an ellipse where it meets its support) or `none`; read by the stage’s
+`contact_shadows` pass ([`an.stage.shadow.SHADOW_KEY`](an.stage.shadow.html.md#an.stage.shadow.SHADOW_KEY)). Bookkeeping for
+the stage, not a field of the entity’s asset, so a path or a text block may say it.
+
+* **Type:**
+  An entity’s ask for a shadow under it (an#519, catalogue D2)
 
 ### an.base.STREAM_OVERRIDE *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'stream'*
 

@@ -193,6 +193,7 @@
 - [an.stage.runtime](an.stage.runtime.html.md): Cutout JS runtime — see README.md in this directory.
 - [an.stage.runtime_files](an.stage.runtime_files.html.md): Locate the bundled cutout JS runtime files.
 - [an.stage.serialize](an.stage.serialize.html.md): JSON contract between the Python compiler and the (future) JS runtime.
+- [an.stage.shadow](an.stage.shadow.html.md): Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2...
 - [an.stage.snapshot](an.stage.snapshot.html.md): Rasterise art files to PNG in the browser the stage already uses (an#347).
 - [an.stage.solve](an.stage.solve.html.md): The &#96;solve&#96; compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).
 - [an.stage.support](an.stage.support.html.md): Supports: what a body rests on, and how far it is from resting there (an#519, catalogue A1).

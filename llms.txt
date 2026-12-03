@@ -195,6 +195,7 @@
 - [an.stage.runtime](_autosummary/an.stage.runtime.html.md): Cutout JS runtime — see README.md in this directory.
 - [an.stage.runtime_files](_autosummary/an.stage.runtime_files.html.md): Locate the bundled cutout JS runtime files.
 - [an.stage.serialize](_autosummary/an.stage.serialize.html.md): JSON contract between the Python compiler and the (future) JS runtime.
+- [an.stage.shadow](_autosummary/an.stage.shadow.html.md): Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2...
 - [an.stage.snapshot](_autosummary/an.stage.snapshot.html.md): Rasterise art files to PNG in the browser the stage already uses (an#347).
 - [an.stage.solve](_autosummary/an.stage.solve.html.md): The &#96;solve&#96; compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).
 - [an.stage.support](_autosummary/an.stage.support.html.md): Supports: what a body rests on, and how far it is from resting there (an#519, catalogue A1).
@@ -249,7 +250,7 @@
 - [an.verify.vision](_autosummary/an.verify.vision.html.md): VisionLMVerifier — Claude vision looks at sampled frames and reports issues.
 - [an.world_cli](_autosummary/an.world_cli.html.md): &#96;an world …&#96;: the scene’s world from the shell (ADR 0009).
 - [For AI agents](ai-agents.html.md): &#96;an&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-26 18:22 UTC&#42;&#42; from commit &lt;a href="https://github.com/ree...
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-03 16:57 UTC&#42;&#42; from commit &lt;a href="https://github.com/ree...
 
 ## Optional
 

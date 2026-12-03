@@ -181,7 +181,7 @@ Bases: [`CutoutCompileError`](#an.stage.compile.CutoutCompileError)
 
 A genre registered a pass (or a builder) the stage already has, without `replace=True`.
 
-### *class* an.stage.compile.CompileState(shot, mall, fps, width, height, strict_assets=False, step_hz=None, default_easing=None, style_pack=None, expression_provider=None, frame_samples=None, sample_fps=None, textures=dict(), resolutions=list(), overlay_children=list(), fonts=dict(), scene_root=None, vocab=None, animations=dict(), tracks=list(), entity_swaps=list(), extra_actions=list(), no_lip_sync=frozenset({}), poses=None, view_spans=None, blink_phases=dict(), gaze_seeds=dict(), products=dict(), meta_extensions=dict())
+### *class* an.stage.compile.CompileState(shot, mall, fps, width, height, strict_assets=False, step_hz=None, default_easing=None, style_pack=None, expression_provider=None, frame_samples=None, sample_fps=None, light=None, textures=dict(), resolutions=list(), overlay_children=list(), fonts=dict(), scene_root=None, vocab=None, animations=dict(), tracks=list(), entity_swaps=list(), extra_actions=list(), no_lip_sync=frozenset({}), poses=None, view_spans=None, blink_phases=dict(), gaze_seeds=dict(), products=dict(), meta_extensions=dict())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -201,6 +201,13 @@ by the `actions` pass (the cut-out `speech` pass’s pulses, an#248).
 #### frame_samples *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[float](https://docs.python.org/3/builtins/functions.html#float), ...], ...] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 The render’s sample instants per frame (an#626), `None` for a frame each.
+
+#### light *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)* *= None*
+
+where a contact shadow is cast.
+
+* **Type:**
+  The scene’s light (`meta.light`, an#519)
 
 #### no_lip_sync *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)* *= frozenset({})*
 
@@ -311,7 +318,7 @@ The field kinds `runtime.js` implements (its `FIELD_KINDS` table; a test
 pins the two). A declared space using any other kind cannot be drawn by the
 stage, so the compiler refuses it instead of the browser failing mid-render.
 
-### an.stage.compile.STAGE_COMPILE_PASSES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[CompilePass](an.genres.registry.html.md#an.genres.registry.CompilePass), ...]* *= (CompilePass(name='scene', run=<function \_scene_pass>, order=100, compiler='stage', builds=None, description='the scene tree, overlay, grain, vocabulary', replace=False), CompilePass(name='counters', run=<function \_counters_pass>, order=195, compiler='stage', builds=None, description='counter text blocks: \`value\` -> a set of strings (an#342)', replace=False), CompilePass(name='actions', run=<function \_actions_pass>, order=200, compiler='stage', builds=None, description='authored actions -> clips', replace=False), CompilePass(name='solve', run=<function \_solve_pass>, order=525, compiler='stage', builds=None, description='joints kept at every frame: the bodies the joints move (ADR 0008, an#512)', replace=False), CompilePass(name='topple', run=<function \_topple_pass>, order=535, compiler='stage', builds=None, description='rigid bodies falling over about their foot, one knocking the next (an.ir.topple)', replace=False), CompilePass(name='mirror_states', run=<function \_mirror_states_pass>, order=540, compiler='stage', builds=None, description='art drawn mirrored shows its declared mirror drawing (lettering reads, an#819)', replace=False), CompilePass(name='camera_follow', run=<function \_camera_follow_pass>, order=550, compiler='stage', builds=None, description="a following camera's keys, from the compiled motion (an#445)", replace=False), CompilePass(name='camera_dolly', run=<function \_camera_dolly_pass>, order=575, compiler='stage', builds=None, description="a dollying camera's keys, one per frame (an#478)", replace=False), CompilePass(name='camera', run=<function \_camera_pass>, order=600, compiler='stage', builds=None, description='the camera onto the scene root', replace=False), CompilePass(name='parallax', run=<function \_parallax_pass>, order=700, compiler='stage', builds=None, description="planes' parallax", replace=False), CompilePass(name='boil', run=<function \_boil_pass>, order=750, compiler='stage', builds=None, description="a boiling path's drawings (an#443)", replace=False), CompilePass(name='paint_keys', run=<function \_paint_keys_pass>, order=800, compiler='stage', builds=None, description="a world's changing paint order, as z_index keys (an#634)", replace=False), CompilePass(name='checks', run=<function \_checks_pass>, order=900, compiler='stage', builds=None, description='targets, easings, stand-ins', replace=False))*
+### an.stage.compile.STAGE_COMPILE_PASSES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[CompilePass](an.genres.registry.html.md#an.genres.registry.CompilePass), ...]* *= (CompilePass(name='scene', run=<function \_scene_pass>, order=100, compiler='stage', builds=None, description='the scene tree, overlay, grain, vocabulary', replace=False), CompilePass(name='counters', run=<function \_counters_pass>, order=195, compiler='stage', builds=None, description='counter text blocks: \`value\` -> a set of strings (an#342)', replace=False), CompilePass(name='actions', run=<function \_actions_pass>, order=200, compiler='stage', builds=None, description='authored actions -> clips', replace=False), CompilePass(name='solve', run=<function \_solve_pass>, order=525, compiler='stage', builds=None, description='joints kept at every frame: the bodies the joints move (ADR 0008, an#512)', replace=False), CompilePass(name='topple', run=<function \_topple_pass>, order=535, compiler='stage', builds=None, description='rigid bodies falling over about their foot, one knocking the next (an.ir.topple)', replace=False), CompilePass(name='mirror_states', run=<function \_mirror_states_pass>, order=540, compiler='stage', builds=None, description='art drawn mirrored shows its declared mirror drawing (lettering reads, an#819)', replace=False), CompilePass(name='contact_shadows', run=<function \_contact_shadows_pass>, order=545, compiler='stage', builds=None, description='one ellipse per support of a member that asks (an#519, D2)', replace=False), CompilePass(name='camera_follow', run=<function \_camera_follow_pass>, order=550, compiler='stage', builds=None, description="a following camera's keys, from the compiled motion (an#445)", replace=False), CompilePass(name='camera_dolly', run=<function \_camera_dolly_pass>, order=575, compiler='stage', builds=None, description="a dollying camera's keys, one per frame (an#478)", replace=False), CompilePass(name='camera', run=<function \_camera_pass>, order=600, compiler='stage', builds=None, description='the camera onto the scene root', replace=False), CompilePass(name='parallax', run=<function \_parallax_pass>, order=700, compiler='stage', builds=None, description="planes' parallax", replace=False), CompilePass(name='boil', run=<function \_boil_pass>, order=750, compiler='stage', builds=None, description="a boiling path's drawings (an#443)", replace=False), CompilePass(name='paint_keys', run=<function \_paint_keys_pass>, order=800, compiler='stage', builds=None, description="a world's changing paint order, as z_index keys (an#634)", replace=False), CompilePass(name='checks', run=<function \_checks_pass>, order=900, compiler='stage', builds=None, description='targets, easings, stand-ins', replace=False))*
 
 The STAGE’s own compile passes, in order. A genre adds passes between them by
 registering [`an.genres.CompilePass`](an.genres.html.md#an.genres.CompilePass) objects for the `"stage"`
@@ -405,7 +412,7 @@ own boundary contract: every failure out of `compile_shot` is one type.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CameraKey`](an.ir.schema.html.md#an.ir.schema.CameraKey)]
 
-### an.stage.compile.compile_args(shot, , mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None)
+### an.stage.compile.compile_args(shot, , mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None, light=None)
 
 [`compile_shot()`](#an.stage.compile.compile_shot)’s keywords for `shot` from settled values: the
 ONE place they are spelled out (an#713). The render path calls it with its
@@ -453,7 +460,7 @@ The stage’s passes and every registered one, in run order (stable by name).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`CompilePass`](an.genres.registry.html.md#an.genres.registry.CompilePass), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.stage.compile.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None)
+### an.stage.compile.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -471,6 +478,12 @@ grid’s, integral) rounds it: they are counted at it.
 curve of every authored tween that names none (tween > this > the built-in
 `"ease_in_out"`, [`resolved_easing()`](an.ir.schema.html.md#an.ir.schema.TweenAction.resolved_easing)).
 `None` leaves the document byte-identical to before the knob existed.
+
+`light` (an#519, catalogue D2) is the scene’s `meta.light`
+([`an.ir.schema.SceneLight`](an.ir.schema.html.md#an.ir.schema.SceneLight)): which way a contact shadow
+(`shadow: contact`, [`an.stage.shadow`](an.stage.shadow.html.md#module-an.stage.shadow)) is cast. It reaches nothing
+else, so the document of a shot with no shadow is byte-identical with it
+or without it.
 
 `expression_provider` (an#98) is the seam that turns authored
 `expression` leaves and dialogue `[emotion]` sugar into per-axis
@@ -664,7 +677,7 @@ continuity, the bench’s contract).
 
 The render’s own defaults: `fps` (`None` = the scene’s, else
 `DEFAULT_FPS`), `width`/`height` (`None` = the scene’s, else
-`DEFAULT_RESOLUTION`), the scene’s step grid and default easing. The pack
+`DEFAULT_RESOLUTION`), the scene’s step grid, default easing and light. The pack
 is `resolve_pack(meta, mall["styles"])`: by default
 [`style_pack_for()`](#an.stage.compile.style_pack_for), which RAISES on a missing pack (an#33); a caller
 that already holds one passes `lambda *_: pack`.

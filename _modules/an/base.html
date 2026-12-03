@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=be6fa490"></script>
+    <script src="../../_static/documentation_options.js?v=1a172089"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.438" />
+  <meta name="docsearch:version" content="0.1.439" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -990,10 +990,15 @@ window.runMermaid = runMermaid;</script>
 <span class="c1">#: overlap or be drawn through anything at an instant (an#632), nor be held</span>
 <span class="c1">#: to its supports or skate at one (an#519).</span>
 <span class="n">UNSEEN_ALPHA</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span>
+<span class="c1">#: An entity's ask for a shadow under it (an#519, catalogue D2): ``contact``</span>
+<span class="c1">#: (an ellipse where it meets its support) or ``none``; read by the stage's</span>
+<span class="c1">#: ``contact_shadows`` pass (:data:`an.stage.shadow.SHADOW_KEY`). Bookkeeping for</span>
+<span class="c1">#: the stage, not a field of the entity's asset, so a path or a text block may say it.</span>
+<span class="n">SHADOW_OVERRIDE</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"shadow"</span>
 
 <span class="c1">#: Keys the CORE records in an entity's ``overrides``: what attaches it, the</span>
 <span class="c1">#: stream slot it is, what holds it and at what angle, the world's plane</span>
-<span class="c1">#: factors. Bookkeeping about the entity, not fields of its asset document, so</span>
+<span class="c1">#: factors, the shadow the stage draws under it. Bookkeeping about the entity, not fields of its asset document, so</span>
 <span class="c1">#: a resolver that validates overrides against its document (a stroked path,</span>
 <span class="c1">#: a text block) leaves them out (an#516). With them, the keys a core check or</span>
 <span class="c1">#: the solve reads off the entity itself (an#801): ``rigid`` and</span>
@@ -1017,6 +1022,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">BESIDE_HOST_OVERRIDE</span><span class="p">,</span>
         <span class="n">SWAY_OVERRIDE</span><span class="p">,</span>
         <span class="n">GROUND_OVERRIDE</span><span class="p">,</span>
+        <span class="n">SHADOW_OVERRIDE</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
 

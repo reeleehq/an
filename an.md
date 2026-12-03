@@ -1,4 +1,4 @@
-> built 2026-11-26 18:22 UTC from 0a74f8c (main) · an 0.1.438. Details: build_info.json
+> built 2026-12-03 16:57 UTC from 71cc14a (main) · an 0.1.439. Details: build_info.json
 
 # index.html.md
 
@@ -807,7 +807,7 @@ take them; the runtime refuses any other kind.
 The visual’s place among its node’s children when the node sorts them
 (an#403): a part drawn over the chain nested under it.
 
-### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None)
+### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -825,6 +825,12 @@ grid’s, integral) rounds it: they are counted at it.
 curve of every authored tween that names none (tween > this > the built-in
 `"ease_in_out"`, [`resolved_easing()`](_autosummary/an.ir.schema.html.md#an.ir.schema.TweenAction.resolved_easing)).
 `None` leaves the document byte-identical to before the knob existed.
+
+`light` (an#519, catalogue D2) is the scene’s `meta.light`
+([`an.ir.schema.SceneLight`](_autosummary/an.ir.schema.html.md#an.ir.schema.SceneLight)): which way a contact shadow
+(`shadow: contact`, [`an.stage.shadow`](_autosummary/an.stage.shadow.html.md#module-an.stage.shadow)) is cast. It reaches nothing
+else, so the document of a shot with no shadow is byte-identical with it
+or without it.
 
 `expression_provider` (an#98) is the seam that turns authored
 `expression` leaves and dialogue `[emotion]` sugar into per-axis
@@ -1078,7 +1084,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Remotion-based renderer (skeleton).
 
-### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, frame_samples=None, capture=None, extra=dict())
+### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, light=None, frame_samples=None, capture=None, extra=dict())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -1135,6 +1141,17 @@ record of when each frame was taken come from one object.
 A `RenderContext` field for `supersample`’s reason: it changes how frames
 are CAPTURED, not what the scene is, so it must not move the compiled
 document. Its length must equal the render’s frame count.
+
+#### light *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)*
+
+which way a contact
+shadow is cast. It reaches the compiled document only through a shadow,
+so `None` (no light: a shadow straight under its contact) and any light
+leave a shot with no shadow byte-identical, and the document it does
+change is what the shot cache digests.
+
+* **Type:**
+  The scene’s `meta.light` (an#519, catalogue D2)
 
 #### pix_fmt *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
@@ -7636,7 +7653,8 @@ fraction of a second so the CLI is snappy.
 | [`SWAY_OVERRIDE`](_autosummary/an.base.html.md#an.base.SWAY_OVERRIDE)                      | The core's mark on an entity the world leans with its frame's acceleration (an#504): its `rotation` channel is that lean, which the hold layer takes out of the angle an item it carries comes to rest at (an#659).                                                                                                                                                                                                                                                                                                                                                                  |
 | [`GROUND_OVERRIDE`](_autosummary/an.base.html.md#an.base.GROUND_OVERRIDE)                    | The core's record, on each positioned member of a world that declares a `ground` (an#519), of the floor under it as the camera projects it: `{"at": [x, y], "along": [dx, dy], "scale": s}` (the floor point under its placement point, the floor line's unit direction, and the stage px per world unit there), or `{"keys": [[t, x, y, dx, dy, s, lateral], ...]}` for a member the camera sees move (`lateral`: where that floor point is along the floor, in world units in the frame the member stands in, from where it stood as the shot opens: what skate is measured from). |
 | [`UNSEEN_ALPHA`](_autosummary/an.base.html.md#an.base.UNSEEN_ALPHA)                       | At or under this alpha an entity is not seen (a stream slot between its passes, a fade's end): it cannot jump or swap sides at a cut (an#516), nor overlap or be drawn through anything at an instant (an#632), nor be held to its supports or skate at one (an#519).                                                                                                                                                                                                                                                                                                                |
-| [`CORE_OVERRIDE_KEYS`](_autosummary/an.base.html.md#an.base.CORE_OVERRIDE_KEYS)                 | what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [`SHADOW_OVERRIDE`](_autosummary/an.base.html.md#an.base.SHADOW_OVERRIDE)                    | `contact` (an ellipse where it meets its support) or `none`; read by the stage's `contact_shadows` pass ([`an.stage.shadow.SHADOW_KEY`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.SHADOW_KEY)).                                                                                                                                                                                                                                                                                                                                                                    |
+| [`CORE_OVERRIDE_KEYS`](_autosummary/an.base.html.md#an.base.CORE_OVERRIDE_KEYS)                 | what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors, the shadow the stage draws under it.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | [`PAINT_AFTER_PROPERTY`](_autosummary/an.base.html.md#an.base.PAINT_AFTER_PROPERTY)               | where a node is PAINTED, as the path of the node it paints just after (`""`: where the stage tree puts it).                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [`Z_INDEX_PROPERTY`](_autosummary/an.base.html.md#an.base.Z_INDEX_PROPERTY)                   | A node's place among its container's children, switched at its own key (an#634): the stage paints a sorted container's children by it, the static `z_index` of a node made a channel.                                                                                                                                                                                                                                                                                                                                                                                                |
 | [`ORDER_PROPERTIES`](_autosummary/an.base.html.md#an.base.ORDER_PROPERTIES)                   | The properties the runtime applies itself, outside `TRANSFORM_PROPERTIES` (which it animates): a node's place in the paint order, each switched at its own key.                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -7768,11 +7786,11 @@ asset-set name (an#62).
 
 Minimum Scene IR version this code can still read without migration.
 
-### an.base.CORE_OVERRIDE_KEYS *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'attached', 'beside_host', 'fixed', 'free', 'ground', 'held_by', 'held_rotation', 'leans', 'paint_keys', 'plane_factors', 'preserve_volume', 'rigid', 'shaded_side', 'stream'})*
+### an.base.CORE_OVERRIDE_KEYS *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'attached', 'beside_host', 'fixed', 'free', 'ground', 'held_by', 'held_rotation', 'leans', 'paint_keys', 'plane_factors', 'preserve_volume', 'rigid', 'shaded_side', 'shadow', 'stream'})*
 
 what attaches it, the
 stream slot it is, what holds it and at what angle, the world’s plane
-factors. Bookkeeping about the entity, not fields of its asset document, so
+factors, the shadow the stage draws under it. Bookkeeping about the entity, not fields of its asset document, so
 a resolver that validates overrides against its document (a stroked path,
 a text block) leaves them out (an#516). With them, the keys a core check or
 the solve reads off the entity itself (an#801): `rigid` and
@@ -7969,6 +7987,16 @@ changes, also bump COMPATIBLE_VERSION and add a migration in `ir.migrate`.
 0.3.0 removed `Camera.position` / `.target` / `.focal_length`, which
 described a 3D camera this package never had, and gave `Camera` a `keys`
 list so it can translate (an#109).
+
+### an.base.SHADOW_OVERRIDE *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'shadow'*
+
+`contact`
+(an ellipse where it meets its support) or `none`; read by the stage’s
+`contact_shadows` pass ([`an.stage.shadow.SHADOW_KEY`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.SHADOW_KEY)). Bookkeeping for
+the stage, not a field of the entity’s asset, so a path or a text block may say it.
+
+* **Type:**
+  An entity’s ask for a shadow under it (an#519, catalogue D2)
 
 ### an.base.STREAM_OVERRIDE *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'stream'*
 
@@ -8741,7 +8769,7 @@ them. Nothing here imports the stage at module level.
 
 ```pycon
 >>> sorted(CORE_FIXTURES)
-['after_plane', 'floor_stand', 'front_plane', 'path_boil', 'path_draw', 'path_shape', 'path_taper', 'path_wobble', 'rig_chain', 'rig_interleave', 'rig_order', 'rig_origin', 'rig_rest', 'stage_pan', 'text_card', 'text_counter', 'text_halo', 'text_outline', 'text_swap', 'transitions']
+['after_plane', 'contact_shadow', 'floor_stand', 'front_plane', 'path_boil', 'path_draw', 'path_shape', 'path_taper', 'path_wobble', 'rig_chain', 'rig_interleave', 'rig_order', 'rig_origin', 'rig_rest', 'stage_pan', 'text_card', 'text_counter', 'text_halo', 'text_outline', 'text_swap', 'transitions']
 ```
 
 ### Module Attributes
@@ -8789,7 +8817,7 @@ because a timing-sensitive pool is one more thing to explain if the pixels
 ever do differ; `strict_assets=True` because a stand-in asset renders
 happily as a DIFFERENT picture (an#33).
 
-### an.bench.core_corpus.CORE_FIXTURES *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Fixture](_autosummary/an.bench.core_corpus.html.md#an.bench.core_corpus.Fixture)]* *= {'after_plane': Fixture(path='misc/bench/corpus/after_plane', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a prop placed BETWEEN two planes under a pan (an#344): a far sky (depth 0.25), a disc with \`stage.after: set/sky\`, then a wall in two pieces with a window gap and a sill, all at depth 1.0, while the camera pans 60 px. The disc is drawn behind the walls and rides the sky's parallax through its band wrapper: between the goldens the walls move 40 px and the sky and disc 10 px. A regression in the draw order (the disc over the wall), in the wrapper's compensation (the disc sliding against the sky), or in the band containers' addressing moves a golden."), 'floor_stand': Fixture(path='misc/bench/corpus/floor_stand', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a floor at y 80 (\`solve: {ground: 80}\`, an#796): the signpost of \`rig_origin\` stands on its declared \`origin\`, the foot of its base, and a cup naming its \`base\` in \`metadata.contacts\` slides right along the floor (x 20 -> 90). Between the goldens the cup moves and its base stays on the floor line; the post does not move. A regression that lifted or sank a standing entity, or placed either by its box instead of the point it stands on, moves a golden; the \`support\` check passes it clean (tests/test_support.py).'), 'front_plane': Fixture(path='misc/bench/corpus/front_plane', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="an environment cut by \`characters_after\` with an ANIMATED foreground plane (an#343): \`stage\` draws \`sky\` and \`hill\` behind a world text label and \`rail\` in front of it, in its own container with \`scope: stage\`, so the rail is addressed \`stage/rail\` (never \`stage_\_front/rail\`) and its \`y\` tween rises from 60 to 0 over the label. What moves between the goldens is the rail crossing the label: a regression in the runtime's scoped indexing (the channel would name nothing and the load throws), in the cut, or in the draw order moves a golden."), 'path_boil': Fixture(path='misc/bench/corpus/path_boil', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.041666666666666664, 0.08333333333333333), golden_note="two boiling paths (an#443): the wobbled frame of \`path_wobble\` drawn three ways and a dashed, trimmed arrow drawn two ways, both stepping to their next drawing every 1/12 s. Nothing else moves, so the two goldens straddle a step: frame 1 is drawing 0 (the static wobble's bytes), frame 2 is drawing 1; a change to the variant seeds, the step clock or the runtime's draw set moves frame 2 only."), 'path_draw': Fixture(path='misc/bench/corpus/path_draw', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two stroked paths (an#160, an#161), both dashed and both coloured by a StylePack's \`stroke\` role: a marching-ants frame whose \`dash_offset\` runs 0 -> 20 px, and a cubic arrow that draws itself on (\`trim_end\` 0 -> 1) with its head on the moving tip. What moves between the goldens is the ROUTE growing (frame 0 shows none of it) and the frame's dashes sliding 6.7 px along their path; a regression in trim, in the dash phase, in the anchored-at-the-path-start rule that keeps a dash from crawling as the tip advances, or in the pack reaching a path, moves a golden. Butt caps, so a dash's ends are exact rather than rounded past their length."), 'path_shape': Fixture(path='misc/bench/corpus/path_shape', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='closed and filled paths (an#161): a badge drawn whole (fill under a mitred border joined at its first corner, no caps there), and a region as two entities, a border-less fill whose node \`alpha\` fades 0 -> 1 under a closed border that draws itself on (\`trim_end\` 0 -> 1). Frame 0 shows only the badge; a regression in the fill, the closing join, the fill staying untrimmed or a \`width: 0\` path drawing a stroke moves a golden.'), 'path_taper': Fixture(path='misc/bench/corpus/path_taper', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="variable-width paths (an#161), drawn as filled outlines: a wobbled brush stroke swelling from nothing to 1.2x and back to a point, and an arrow widening 0.2x -> 1x along a mitred polyline that draws itself on with its head on the tip. The width is anchored to the WHOLE path, so the arrow's base does not thin as it grows; a regression in the profile, the miter, the anchoring or the fill-instead-of-stroke rule moves a golden."), 'path_wobble': Fixture(path='misc/bench/corpus/path_wobble', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='two hand-drawn paths (an#161): a solid frame wobbling 3 px at a 60 px wavelength, and an arrow wobbling 4 px that draws itself on (\`trim_end\` 0 -> 1). The wobble is compile-time (seeded by the entity id, no trigonometry), so the frame is the same in both goldens and only the route grows; a change to the noise, the seed, the end envelope or the resampling moves both.'), 'rig_chain': Fixture(path='misc/bench/corpus/rig_chain', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a desk-lamp prop with \`nesting: bones\` (an#340): base -> upper arm -> forearm, and a shade NESTED on the forearm's bone (the sword in the hand). The upper arm (rest 30 deg) tweens 0.52 -> -0.3 rad, the forearm (rest -70 deg, relative to the upper arm) -1.22 -> -0.4, the shade 0 -> 0.6: each turns about its joint and carries what hangs from it. A regression that flattened the chain (forearm left behind by the upper arm), inherited a parent's attachment offset, or applied a rest pose twice moves a golden."), 'rig_interleave': Fixture(path='misc/bench/corpus/rig_interleave', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="the rig_chain desk lamp (\`nesting: bones\`, base -> upper arm -> forearm -> shade) with an UNRELATED panel ordered between the upper arm (1) and the forearm (3) (an#430): the panel covers the upper arm's top and the forearm crosses OVER the panel, which no sort of one container's items can give. Painted from the entity's global \`paint_order\`. The same three tweens as rig_chain move the arm between the goldens. A regression that painted the chain together (the panel over both arms, or under both) moves a golden."), 'rig_order': Fixture(path='misc/bench/corpus/rig_order', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a nested chain drawn BEHIND the part it hangs from (an#403): \`rig_chain\`'s desk lamp in \`nesting: bones\` with the whole arm (upper, forearm, shade: draw orders 1-3) behind its base (4). The base's container sorts its own drawing after the arm (\`sortableChildren\`, \`z_index\`), which the stage used to refuse. Between the goldens the arm swings as in \`rig_chain\`; where it passes over the base the base is in front. A regression in the runtime's sort, the compiler's \`z_index\` or the chain refusal moves a golden."), 'rig_origin': Fixture(path='misc/bench/corpus/rig_origin', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two copies of one three-bone signpost rig (base, post, sign) at the same \`stage.at\` height (an#338): \`footed\` declares its \`origin\` at the foot of its base, so its foot stands ON the placement line; \`centred\` declares none, so the middle of its bones' extent lands there and it hangs lower. \`footed\` tweens \`rotation\` 0 -> -0.4 rad, which turns it about the declared origin: between the goldens its sign swings left while its foot does not move, and \`centred\` does not move at all. A regression that ignored \`origin\` (both posts at one height), placed parts about the wrong point, or broke the shared rig builder moves a golden."), 'rig_rest': Fixture(path='misc/bench/corpus/rig_rest', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a tripod prop whose three legs are ONE drawing on three bones with \`rotation_deg\` 22 / 0 / -22 (an#339): the splay is the bones' rest pose, not pixels. The whole tripod tweens \`rotation\` 0 -> 0.3 rad about its declared origin (the centre foot), and the splayed legs ride it: at frame 8 the rig is tilted 0.2 rad with the splay intact. A regression that dropped the rest pose (three parallel legs), applied it twice, or let the entity's rotation replace a leg's instead of composing with it moves a golden."), 'stage_pan': Fixture(path='misc/bench/corpus/stage_pan', prepare=None, expect_visual_kinds=frozenset({'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="three coloured blocks at depths 0.25 / 1.0 / 2.0 under a zoom-free pan (an#111). What moves between the goldens is the SEPARATION: the blocks start aligned and end 10 / 40 / 80 px apart, which is the parallax and nothing else. Frame 8, not the mid-frame: the camera travels 5 px per frame and the far plane moves a quarter of that, so only every fourth frame lands every block on an exact pixel boundary — at any other frame the anti-aliased edge changes the exact-colour mask's SIZE, and a centroid measured against a different shape is not a displacement (the measurement refuses it outright). Zoom is held constant on purpose: the x = 0 probe that cancels it in the JSON half does not reach a centroid, which sits at the plane's own offset."), 'text_card': Fixture(path='misc/bench/corpus/text_card', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text under a camera push-in and roll (an#279, the core corpus): two OVERLAY words fading in one after the other (\`word_1\` starts 0.125 s after \`word_0\`) and a WORLD label on a plane block, while the camera zooms 1.0 -> 1.3 and rolls 0.12 rad. What moves between the goldens: the words' alpha (frame 0 shows neither), the label and block growing and turning with the camera, and the overlay title NOT turning — a regression that put overlay text in the world, broke per-word addressing or the camera's zoom/roll moves a golden. The face is Pillow's embedded Aileron, so the glyphs do not depend on the machine's fonts."), 'text_counter': Fixture(path='misc/bench/corpus/text_counter', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.5), golden_note="a calendar counting 1 to 30 with ONE text block (an#342): a right-aligned \`counter: {format: '{d}', start: 1}\` under one linear \`tween day value -> 30\` over 1 s, lowered at compile to a replacement set of the strings the frames show. Frame 0 shows 1; frame 12's value is exactly 15.5, which nearest-half-even rounding shows as 16 (15 would mean ties away from even, 15/17 a sampling or set-time shift). A regression in the sampling grid, the half-frame set time, the rounding or the right-edge geometry moves a golden."), 'text_halo': Fixture(path='misc/bench/corpus/text_halo', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text with a HALO (an#701, tituli's \`Halo\`): white words over sand, where white alone does not read, with the default halo (a dark glow: the opposite of the ink, dilated, blurred, boosted by its gain), the second word fading in from 0.125 s; and a dark overlay caption in a gold halo (\`color\`, \`spread\`, \`blur\`, \`gain\`, \`opacity\` set). Frame 0 shows the first word with its glow and NO glow where the second word will be (the glow lives in the word's own texture, so its alpha hides both); frame 8 shows both words ringed. A regression in the filter chain (dilation, blur, gain, colour, opacity), its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_outline': Fixture(path='misc/bench/corpus/text_outline', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="OUTLINED text (an#313, OverSimplified's labels): white words with a 4 px near-black outline over a mid-blue plate and a pale stripe, the second word fading in from 0.125 s. Frame 0 shows the first word alone, outline and all, and NO outline where the second word will be (the outline lives in the word's own texture, so its alpha hides both); frame 8 shows both, legible over the blue and the stripe alike. A regression in the outline's width, its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_swap': Fixture(path='misc/bench/corpus/text_swap', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a text block\\'s CONTENT changing within one shot (an#341): one right-aligned \`unit: block\` label whose \`texts\` set is swapped twice, "Day 1" -> "Day 12" at 0.125 s (the entity-level \`set day text d12\`) -> "Day 300" at 0.25 s (the \`day/block_0\` path). What moves between the goldens is the string, growing LEFTWARDS from a fixed right edge: a regression in the swap set, in the per-key geometry anchored on the \`align\` edge, or in the entity-level fan-out moves a golden.'), 'transitions': Fixture(path='misc/bench/corpus/transitions', prepare=None, expect_visual_kinds=frozenset({'rect', 'path'}), golden_frames=(0.08333333333333333, 0.375, 0.625), golden_note="the delivered film's COMPOSED frames (an#279, the core corpus): \`dusk\` fades in from black over 0.25 s, then \`dawn\` dissolves in over 0.25 s (frames 6-11 are the blend; the film is 12 + 12 - 6 = 18 frames). Frame 2 is mid-fade, frame 9 mid-dissolve (both pictures at once), frame 15 \`dawn\` alone with its arrow. A regression in the fade colour, the dissolve weights, the overlap arithmetic or the order of the shots moves a golden. The only fixture measured on the film's frames rather than the shots' — what the delivered mp4 shows (an.bench.capture's film segment).")}*
+### an.bench.core_corpus.CORE_FIXTURES *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Fixture](_autosummary/an.bench.core_corpus.html.md#an.bench.core_corpus.Fixture)]* *= {'after_plane': Fixture(path='misc/bench/corpus/after_plane', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a prop placed BETWEEN two planes under a pan (an#344): a far sky (depth 0.25), a disc with \`stage.after: set/sky\`, then a wall in two pieces with a window gap and a sill, all at depth 1.0, while the camera pans 60 px. The disc is drawn behind the walls and rides the sky's parallax through its band wrapper: between the goldens the walls move 40 px and the sky and disc 10 px. A regression in the draw order (the disc over the wall), in the wrapper's compensation (the disc sliding against the sky), or in the band containers' addressing moves a golden."), 'contact_shadow': Fixture(path='misc/bench/corpus/contact_shadow', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'ellipse'}), golden_frames=(0.0, 0.08333333333333333, 0.3333333333333333), golden_note="contact shadows (an#519 rank 16, catalogue D2): a crate and a ball, each with a declared \`support\` on the floor and \`shadow: contact\` in its art's metadata, under a scene light from the upper left. Each gets a compile-pass ellipse just under it, on the floor at its contact and cast to the RIGHT, away from the light. The crate slides 60 px to the right and its shadow follows it; the ball rises 50 px from 0.05 s and its shadow stays on the floor, shrinking and fading: frame 0 shows both at full strength, frame 2 the ball's half faded and shrunk, frame 8 the crate's 40 px along and the ball's gone. A regression in the anchor (a shadow off the contact or riding up with the ball), the light's side, the fade, the follow, or the paint order (a shadow over its member) moves a golden."), 'floor_stand': Fixture(path='misc/bench/corpus/floor_stand', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a floor at y 80 (\`solve: {ground: 80}\`, an#796): the signpost of \`rig_origin\` stands on its declared \`origin\`, the foot of its base, and a cup naming its \`base\` in \`metadata.contacts\` slides right along the floor (x 20 -> 90). Between the goldens the cup moves and its base stays on the floor line; the post does not move. A regression that lifted or sank a standing entity, or placed either by its box instead of the point it stands on, moves a golden; the \`support\` check passes it clean (tests/test_support.py).'), 'front_plane': Fixture(path='misc/bench/corpus/front_plane', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="an environment cut by \`characters_after\` with an ANIMATED foreground plane (an#343): \`stage\` draws \`sky\` and \`hill\` behind a world text label and \`rail\` in front of it, in its own container with \`scope: stage\`, so the rail is addressed \`stage/rail\` (never \`stage_\_front/rail\`) and its \`y\` tween rises from 60 to 0 over the label. What moves between the goldens is the rail crossing the label: a regression in the runtime's scoped indexing (the channel would name nothing and the load throws), in the cut, or in the draw order moves a golden."), 'path_boil': Fixture(path='misc/bench/corpus/path_boil', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.041666666666666664, 0.08333333333333333), golden_note="two boiling paths (an#443): the wobbled frame of \`path_wobble\` drawn three ways and a dashed, trimmed arrow drawn two ways, both stepping to their next drawing every 1/12 s. Nothing else moves, so the two goldens straddle a step: frame 1 is drawing 0 (the static wobble's bytes), frame 2 is drawing 1; a change to the variant seeds, the step clock or the runtime's draw set moves frame 2 only."), 'path_draw': Fixture(path='misc/bench/corpus/path_draw', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two stroked paths (an#160, an#161), both dashed and both coloured by a StylePack's \`stroke\` role: a marching-ants frame whose \`dash_offset\` runs 0 -> 20 px, and a cubic arrow that draws itself on (\`trim_end\` 0 -> 1) with its head on the moving tip. What moves between the goldens is the ROUTE growing (frame 0 shows none of it) and the frame's dashes sliding 6.7 px along their path; a regression in trim, in the dash phase, in the anchored-at-the-path-start rule that keeps a dash from crawling as the tip advances, or in the pack reaching a path, moves a golden. Butt caps, so a dash's ends are exact rather than rounded past their length."), 'path_shape': Fixture(path='misc/bench/corpus/path_shape', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='closed and filled paths (an#161): a badge drawn whole (fill under a mitred border joined at its first corner, no caps there), and a region as two entities, a border-less fill whose node \`alpha\` fades 0 -> 1 under a closed border that draws itself on (\`trim_end\` 0 -> 1). Frame 0 shows only the badge; a regression in the fill, the closing join, the fill staying untrimmed or a \`width: 0\` path drawing a stroke moves a golden.'), 'path_taper': Fixture(path='misc/bench/corpus/path_taper', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="variable-width paths (an#161), drawn as filled outlines: a wobbled brush stroke swelling from nothing to 1.2x and back to a point, and an arrow widening 0.2x -> 1x along a mitred polyline that draws itself on with its head on the tip. The width is anchored to the WHOLE path, so the arrow's base does not thin as it grows; a regression in the profile, the miter, the anchoring or the fill-instead-of-stroke rule moves a golden."), 'path_wobble': Fixture(path='misc/bench/corpus/path_wobble', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='two hand-drawn paths (an#161): a solid frame wobbling 3 px at a 60 px wavelength, and an arrow wobbling 4 px that draws itself on (\`trim_end\` 0 -> 1). The wobble is compile-time (seeded by the entity id, no trigonometry), so the frame is the same in both goldens and only the route grows; a change to the noise, the seed, the end envelope or the resampling moves both.'), 'rig_chain': Fixture(path='misc/bench/corpus/rig_chain', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a desk-lamp prop with \`nesting: bones\` (an#340): base -> upper arm -> forearm, and a shade NESTED on the forearm's bone (the sword in the hand). The upper arm (rest 30 deg) tweens 0.52 -> -0.3 rad, the forearm (rest -70 deg, relative to the upper arm) -1.22 -> -0.4, the shade 0 -> 0.6: each turns about its joint and carries what hangs from it. A regression that flattened the chain (forearm left behind by the upper arm), inherited a parent's attachment offset, or applied a rest pose twice moves a golden."), 'rig_interleave': Fixture(path='misc/bench/corpus/rig_interleave', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="the rig_chain desk lamp (\`nesting: bones\`, base -> upper arm -> forearm -> shade) with an UNRELATED panel ordered between the upper arm (1) and the forearm (3) (an#430): the panel covers the upper arm's top and the forearm crosses OVER the panel, which no sort of one container's items can give. Painted from the entity's global \`paint_order\`. The same three tweens as rig_chain move the arm between the goldens. A regression that painted the chain together (the panel over both arms, or under both) moves a golden."), 'rig_order': Fixture(path='misc/bench/corpus/rig_order', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a nested chain drawn BEHIND the part it hangs from (an#403): \`rig_chain\`'s desk lamp in \`nesting: bones\` with the whole arm (upper, forearm, shade: draw orders 1-3) behind its base (4). The base's container sorts its own drawing after the arm (\`sortableChildren\`, \`z_index\`), which the stage used to refuse. Between the goldens the arm swings as in \`rig_chain\`; where it passes over the base the base is in front. A regression in the runtime's sort, the compiler's \`z_index\` or the chain refusal moves a golden."), 'rig_origin': Fixture(path='misc/bench/corpus/rig_origin', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two copies of one three-bone signpost rig (base, post, sign) at the same \`stage.at\` height (an#338): \`footed\` declares its \`origin\` at the foot of its base, so its foot stands ON the placement line; \`centred\` declares none, so the middle of its bones' extent lands there and it hangs lower. \`footed\` tweens \`rotation\` 0 -> -0.4 rad, which turns it about the declared origin: between the goldens its sign swings left while its foot does not move, and \`centred\` does not move at all. A regression that ignored \`origin\` (both posts at one height), placed parts about the wrong point, or broke the shared rig builder moves a golden."), 'rig_rest': Fixture(path='misc/bench/corpus/rig_rest', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a tripod prop whose three legs are ONE drawing on three bones with \`rotation_deg\` 22 / 0 / -22 (an#339): the splay is the bones' rest pose, not pixels. The whole tripod tweens \`rotation\` 0 -> 0.3 rad about its declared origin (the centre foot), and the splayed legs ride it: at frame 8 the rig is tilted 0.2 rad with the splay intact. A regression that dropped the rest pose (three parallel legs), applied it twice, or let the entity's rotation replace a leg's instead of composing with it moves a golden."), 'stage_pan': Fixture(path='misc/bench/corpus/stage_pan', prepare=None, expect_visual_kinds=frozenset({'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="three coloured blocks at depths 0.25 / 1.0 / 2.0 under a zoom-free pan (an#111). What moves between the goldens is the SEPARATION: the blocks start aligned and end 10 / 40 / 80 px apart, which is the parallax and nothing else. Frame 8, not the mid-frame: the camera travels 5 px per frame and the far plane moves a quarter of that, so only every fourth frame lands every block on an exact pixel boundary — at any other frame the anti-aliased edge changes the exact-colour mask's SIZE, and a centroid measured against a different shape is not a displacement (the measurement refuses it outright). Zoom is held constant on purpose: the x = 0 probe that cancels it in the JSON half does not reach a centroid, which sits at the plane's own offset."), 'text_card': Fixture(path='misc/bench/corpus/text_card', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text under a camera push-in and roll (an#279, the core corpus): two OVERLAY words fading in one after the other (\`word_1\` starts 0.125 s after \`word_0\`) and a WORLD label on a plane block, while the camera zooms 1.0 -> 1.3 and rolls 0.12 rad. What moves between the goldens: the words' alpha (frame 0 shows neither), the label and block growing and turning with the camera, and the overlay title NOT turning — a regression that put overlay text in the world, broke per-word addressing or the camera's zoom/roll moves a golden. The face is Pillow's embedded Aileron, so the glyphs do not depend on the machine's fonts."), 'text_counter': Fixture(path='misc/bench/corpus/text_counter', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.5), golden_note="a calendar counting 1 to 30 with ONE text block (an#342): a right-aligned \`counter: {format: '{d}', start: 1}\` under one linear \`tween day value -> 30\` over 1 s, lowered at compile to a replacement set of the strings the frames show. Frame 0 shows 1; frame 12's value is exactly 15.5, which nearest-half-even rounding shows as 16 (15 would mean ties away from even, 15/17 a sampling or set-time shift). A regression in the sampling grid, the half-frame set time, the rounding or the right-edge geometry moves a golden."), 'text_halo': Fixture(path='misc/bench/corpus/text_halo', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text with a HALO (an#701, tituli's \`Halo\`): white words over sand, where white alone does not read, with the default halo (a dark glow: the opposite of the ink, dilated, blurred, boosted by its gain), the second word fading in from 0.125 s; and a dark overlay caption in a gold halo (\`color\`, \`spread\`, \`blur\`, \`gain\`, \`opacity\` set). Frame 0 shows the first word with its glow and NO glow where the second word will be (the glow lives in the word's own texture, so its alpha hides both); frame 8 shows both words ringed. A regression in the filter chain (dilation, blur, gain, colour, opacity), its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_outline': Fixture(path='misc/bench/corpus/text_outline', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="OUTLINED text (an#313, OverSimplified's labels): white words with a 4 px near-black outline over a mid-blue plate and a pale stripe, the second word fading in from 0.125 s. Frame 0 shows the first word alone, outline and all, and NO outline where the second word will be (the outline lives in the word's own texture, so its alpha hides both); frame 8 shows both, legible over the blue and the stripe alike. A regression in the outline's width, its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_swap': Fixture(path='misc/bench/corpus/text_swap', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a text block\\'s CONTENT changing within one shot (an#341): one right-aligned \`unit: block\` label whose \`texts\` set is swapped twice, "Day 1" -> "Day 12" at 0.125 s (the entity-level \`set day text d12\`) -> "Day 300" at 0.25 s (the \`day/block_0\` path). What moves between the goldens is the string, growing LEFTWARDS from a fixed right edge: a regression in the swap set, in the per-key geometry anchored on the \`align\` edge, or in the entity-level fan-out moves a golden.'), 'transitions': Fixture(path='misc/bench/corpus/transitions', prepare=None, expect_visual_kinds=frozenset({'rect', 'path'}), golden_frames=(0.08333333333333333, 0.375, 0.625), golden_note="the delivered film's COMPOSED frames (an#279, the core corpus): \`dusk\` fades in from black over 0.25 s, then \`dawn\` dissolves in over 0.25 s (frames 6-11 are the blend; the film is 12 + 12 - 6 = 18 frames). Frame 2 is mid-fade, frame 9 mid-dissolve (both pictures at once), frame 15 \`dawn\` alone with its arrow. A regression in the fade colour, the dissolve weights, the overlap arithmetic or the order of the shots moves a golden. The only fixture measured on the film's frames rather than the shots' — what the delivered mp4 shows (an.bench.capture's film segment).")}*
 
 The core corpus (see the module docstring).
 
@@ -9008,7 +9036,7 @@ Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#Runti
 
 A fixture did not render what it declared.
 
-### an.bench.corpus.DFLT_FIXTURES *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Fixture](_autosummary/an.bench.core_corpus.html.md#an.bench.core_corpus.Fixture)]* *= {'after_plane': Fixture(path='misc/bench/corpus/after_plane', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a prop placed BETWEEN two planes under a pan (an#344): a far sky (depth 0.25), a disc with \`stage.after: set/sky\`, then a wall in two pieces with a window gap and a sill, all at depth 1.0, while the camera pans 60 px. The disc is drawn behind the walls and rides the sky's parallax through its band wrapper: between the goldens the walls move 40 px and the sky and disc 10 px. A regression in the draw order (the disc over the wall), in the wrapper's compensation (the disc sliding against the sky), or in the band containers' addressing moves a golden."), 'floor_stand': Fixture(path='misc/bench/corpus/floor_stand', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a floor at y 80 (\`solve: {ground: 80}\`, an#796): the signpost of \`rig_origin\` stands on its declared \`origin\`, the foot of its base, and a cup naming its \`base\` in \`metadata.contacts\` slides right along the floor (x 20 -> 90). Between the goldens the cup moves and its base stays on the floor line; the post does not move. A regression that lifted or sank a standing entity, or placed either by its box instead of the point it stands on, moves a golden; the \`support\` check passes it clean (tests/test_support.py).'), 'front_plane': Fixture(path='misc/bench/corpus/front_plane', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="an environment cut by \`characters_after\` with an ANIMATED foreground plane (an#343): \`stage\` draws \`sky\` and \`hill\` behind a world text label and \`rail\` in front of it, in its own container with \`scope: stage\`, so the rail is addressed \`stage/rail\` (never \`stage_\_front/rail\`) and its \`y\` tween rises from 60 to 0 over the label. What moves between the goldens is the rail crossing the label: a regression in the runtime's scoped indexing (the channel would name nothing and the load throws), in the cut, or in the draw order moves a golden."), 'path_boil': Fixture(path='misc/bench/corpus/path_boil', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.041666666666666664, 0.08333333333333333), golden_note="two boiling paths (an#443): the wobbled frame of \`path_wobble\` drawn three ways and a dashed, trimmed arrow drawn two ways, both stepping to their next drawing every 1/12 s. Nothing else moves, so the two goldens straddle a step: frame 1 is drawing 0 (the static wobble's bytes), frame 2 is drawing 1; a change to the variant seeds, the step clock or the runtime's draw set moves frame 2 only."), 'path_draw': Fixture(path='misc/bench/corpus/path_draw', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two stroked paths (an#160, an#161), both dashed and both coloured by a StylePack's \`stroke\` role: a marching-ants frame whose \`dash_offset\` runs 0 -> 20 px, and a cubic arrow that draws itself on (\`trim_end\` 0 -> 1) with its head on the moving tip. What moves between the goldens is the ROUTE growing (frame 0 shows none of it) and the frame's dashes sliding 6.7 px along their path; a regression in trim, in the dash phase, in the anchored-at-the-path-start rule that keeps a dash from crawling as the tip advances, or in the pack reaching a path, moves a golden. Butt caps, so a dash's ends are exact rather than rounded past their length."), 'path_shape': Fixture(path='misc/bench/corpus/path_shape', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='closed and filled paths (an#161): a badge drawn whole (fill under a mitred border joined at its first corner, no caps there), and a region as two entities, a border-less fill whose node \`alpha\` fades 0 -> 1 under a closed border that draws itself on (\`trim_end\` 0 -> 1). Frame 0 shows only the badge; a regression in the fill, the closing join, the fill staying untrimmed or a \`width: 0\` path drawing a stroke moves a golden.'), 'path_taper': Fixture(path='misc/bench/corpus/path_taper', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="variable-width paths (an#161), drawn as filled outlines: a wobbled brush stroke swelling from nothing to 1.2x and back to a point, and an arrow widening 0.2x -> 1x along a mitred polyline that draws itself on with its head on the tip. The width is anchored to the WHOLE path, so the arrow's base does not thin as it grows; a regression in the profile, the miter, the anchoring or the fill-instead-of-stroke rule moves a golden."), 'path_wobble': Fixture(path='misc/bench/corpus/path_wobble', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='two hand-drawn paths (an#161): a solid frame wobbling 3 px at a 60 px wavelength, and an arrow wobbling 4 px that draws itself on (\`trim_end\` 0 -> 1). The wobble is compile-time (seeded by the entity id, no trigonometry), so the frame is the same in both goldens and only the route grows; a change to the noise, the seed, the end envelope or the resampling moves both.'), 'prop_swap': Fixture(path='misc/bench/corpus/prop_swap', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.375), golden_note="a two-state prop swapping mid-shot (an#108): a desk lamp whose \`lamp\` asset-set goes \`off\` -> \`on\` at t=0.25. What moves between the goldens is a texture SWAP and nothing else — no transform, no easing, no interpolation — which is why this scene is worth a row the other seven cannot provide: every one of them measures a pose changing continuously, so a regression that broke swap resolution alone (the runtime resolves two swap properties on one node by NAME order, and an#87's failure mode was keeping the PREVIOUS texture in silence) would move no golden anywhere in the corpus. Frame 9 rather than the mid-frame: at 24 fps the swap lands on frame 6, so frame 9 is clear of the boundary in a way that does not depend on how the frame containing t=0.25 rounds."), 'rig_chain': Fixture(path='misc/bench/corpus/rig_chain', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a desk-lamp prop with \`nesting: bones\` (an#340): base -> upper arm -> forearm, and a shade NESTED on the forearm's bone (the sword in the hand). The upper arm (rest 30 deg) tweens 0.52 -> -0.3 rad, the forearm (rest -70 deg, relative to the upper arm) -1.22 -> -0.4, the shade 0 -> 0.6: each turns about its joint and carries what hangs from it. A regression that flattened the chain (forearm left behind by the upper arm), inherited a parent's attachment offset, or applied a rest pose twice moves a golden."), 'rig_interleave': Fixture(path='misc/bench/corpus/rig_interleave', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="the rig_chain desk lamp (\`nesting: bones\`, base -> upper arm -> forearm -> shade) with an UNRELATED panel ordered between the upper arm (1) and the forearm (3) (an#430): the panel covers the upper arm's top and the forearm crosses OVER the panel, which no sort of one container's items can give. Painted from the entity's global \`paint_order\`. The same three tweens as rig_chain move the arm between the goldens. A regression that painted the chain together (the panel over both arms, or under both) moves a golden."), 'rig_order': Fixture(path='misc/bench/corpus/rig_order', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a nested chain drawn BEHIND the part it hangs from (an#403): \`rig_chain\`'s desk lamp in \`nesting: bones\` with the whole arm (upper, forearm, shade: draw orders 1-3) behind its base (4). The base's container sorts its own drawing after the arm (\`sortableChildren\`, \`z_index\`), which the stage used to refuse. Between the goldens the arm swings as in \`rig_chain\`; where it passes over the base the base is in front. A regression in the runtime's sort, the compiler's \`z_index\` or the chain refusal moves a golden."), 'rig_origin': Fixture(path='misc/bench/corpus/rig_origin', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two copies of one three-bone signpost rig (base, post, sign) at the same \`stage.at\` height (an#338): \`footed\` declares its \`origin\` at the foot of its base, so its foot stands ON the placement line; \`centred\` declares none, so the middle of its bones' extent lands there and it hangs lower. \`footed\` tweens \`rotation\` 0 -> -0.4 rad, which turns it about the declared origin: between the goldens its sign swings left while its foot does not move, and \`centred\` does not move at all. A regression that ignored \`origin\` (both posts at one height), placed parts about the wrong point, or broke the shared rig builder moves a golden."), 'rig_rest': Fixture(path='misc/bench/corpus/rig_rest', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a tripod prop whose three legs are ONE drawing on three bones with \`rotation_deg\` 22 / 0 / -22 (an#339): the splay is the bones' rest pose, not pixels. The whole tripod tweens \`rotation\` 0 -> 0.3 rad about its declared origin (the centre foot), and the splayed legs ride it: at frame 8 the rig is tilted 0.2 rad with the splay intact. A regression that dropped the rest pose (three parallel legs), applied it twice, or let the entity's rotation replace a leg's instead of composing with it moves a golden."), 'stage_pan': Fixture(path='misc/bench/corpus/stage_pan', prepare=None, expect_visual_kinds=frozenset({'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="three coloured blocks at depths 0.25 / 1.0 / 2.0 under a zoom-free pan (an#111). What moves between the goldens is the SEPARATION: the blocks start aligned and end 10 / 40 / 80 px apart, which is the parallax and nothing else. Frame 8, not the mid-frame: the camera travels 5 px per frame and the far plane moves a quarter of that, so only every fourth frame lands every block on an exact pixel boundary — at any other frame the anti-aliased edge changes the exact-colour mask's SIZE, and a centroid measured against a different shape is not a displacement (the measurement refuses it outright). Zoom is held constant on purpose: the x = 0 probe that cancels it in the JSON half does not reach a centroid, which sits at the plane's own offset."), 'text_card': Fixture(path='misc/bench/corpus/text_card', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text under a camera push-in and roll (an#279, the core corpus): two OVERLAY words fading in one after the other (\`word_1\` starts 0.125 s after \`word_0\`) and a WORLD label on a plane block, while the camera zooms 1.0 -> 1.3 and rolls 0.12 rad. What moves between the goldens: the words' alpha (frame 0 shows neither), the label and block growing and turning with the camera, and the overlay title NOT turning — a regression that put overlay text in the world, broke per-word addressing or the camera's zoom/roll moves a golden. The face is Pillow's embedded Aileron, so the glyphs do not depend on the machine's fonts."), 'text_counter': Fixture(path='misc/bench/corpus/text_counter', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.5), golden_note="a calendar counting 1 to 30 with ONE text block (an#342): a right-aligned \`counter: {format: '{d}', start: 1}\` under one linear \`tween day value -> 30\` over 1 s, lowered at compile to a replacement set of the strings the frames show. Frame 0 shows 1; frame 12's value is exactly 15.5, which nearest-half-even rounding shows as 16 (15 would mean ties away from even, 15/17 a sampling or set-time shift). A regression in the sampling grid, the half-frame set time, the rounding or the right-edge geometry moves a golden."), 'text_halo': Fixture(path='misc/bench/corpus/text_halo', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text with a HALO (an#701, tituli's \`Halo\`): white words over sand, where white alone does not read, with the default halo (a dark glow: the opposite of the ink, dilated, blurred, boosted by its gain), the second word fading in from 0.125 s; and a dark overlay caption in a gold halo (\`color\`, \`spread\`, \`blur\`, \`gain\`, \`opacity\` set). Frame 0 shows the first word with its glow and NO glow where the second word will be (the glow lives in the word's own texture, so its alpha hides both); frame 8 shows both words ringed. A regression in the filter chain (dilation, blur, gain, colour, opacity), its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_outline': Fixture(path='misc/bench/corpus/text_outline', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="OUTLINED text (an#313, OverSimplified's labels): white words with a 4 px near-black outline over a mid-blue plate and a pale stripe, the second word fading in from 0.125 s. Frame 0 shows the first word alone, outline and all, and NO outline where the second word will be (the outline lives in the word's own texture, so its alpha hides both); frame 8 shows both, legible over the blue and the stripe alike. A regression in the outline's width, its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_swap': Fixture(path='misc/bench/corpus/text_swap', prepare=None, expect_visual_kinds=frozenset({'rect', 'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a text block\\'s CONTENT changing within one shot (an#341): one right-aligned \`unit: block\` label whose \`texts\` set is swapped twice, "Day 1" -> "Day 12" at 0.125 s (the entity-level \`set day text d12\`) -> "Day 300" at 0.25 s (the \`day/block_0\` path). What moves between the goldens is the string, growing LEFTWARDS from a fixed right edge: a regression in the swap set, in the per-key geometry anchored on the \`align\` edge, or in the entity-level fan-out moves a golden.'), 'transitions': Fixture(path='misc/bench/corpus/transitions', prepare=None, expect_visual_kinds=frozenset({'rect', 'path'}), golden_frames=(0.08333333333333333, 0.375, 0.625), golden_note="the delivered film's COMPOSED frames (an#279, the core corpus): \`dusk\` fades in from black over 0.25 s, then \`dawn\` dissolves in over 0.25 s (frames 6-11 are the blend; the film is 12 + 12 - 6 = 18 frames). Frame 2 is mid-fade, frame 9 mid-dissolve (both pictures at once), frame 15 \`dawn\` alone with its arrow. A regression in the fade colour, the dissolve weights, the overlap arithmetic or the order of the shots moves a golden. The only fixture measured on the film's frames rather than the shots' — what the delivered mp4 shows (an.bench.capture's film segment).")}*
+### an.bench.corpus.DFLT_FIXTURES *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Fixture](_autosummary/an.bench.core_corpus.html.md#an.bench.core_corpus.Fixture)]* *= {'after_plane': Fixture(path='misc/bench/corpus/after_plane', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a prop placed BETWEEN two planes under a pan (an#344): a far sky (depth 0.25), a disc with \`stage.after: set/sky\`, then a wall in two pieces with a window gap and a sill, all at depth 1.0, while the camera pans 60 px. The disc is drawn behind the walls and rides the sky's parallax through its band wrapper: between the goldens the walls move 40 px and the sky and disc 10 px. A regression in the draw order (the disc over the wall), in the wrapper's compensation (the disc sliding against the sky), or in the band containers' addressing moves a golden."), 'contact_shadow': Fixture(path='misc/bench/corpus/contact_shadow', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'ellipse'}), golden_frames=(0.0, 0.08333333333333333, 0.3333333333333333), golden_note="contact shadows (an#519 rank 16, catalogue D2): a crate and a ball, each with a declared \`support\` on the floor and \`shadow: contact\` in its art's metadata, under a scene light from the upper left. Each gets a compile-pass ellipse just under it, on the floor at its contact and cast to the RIGHT, away from the light. The crate slides 60 px to the right and its shadow follows it; the ball rises 50 px from 0.05 s and its shadow stays on the floor, shrinking and fading: frame 0 shows both at full strength, frame 2 the ball's half faded and shrunk, frame 8 the crate's 40 px along and the ball's gone. A regression in the anchor (a shadow off the contact or riding up with the ball), the light's side, the fade, the follow, or the paint order (a shadow over its member) moves a golden."), 'floor_stand': Fixture(path='misc/bench/corpus/floor_stand', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a floor at y 80 (\`solve: {ground: 80}\`, an#796): the signpost of \`rig_origin\` stands on its declared \`origin\`, the foot of its base, and a cup naming its \`base\` in \`metadata.contacts\` slides right along the floor (x 20 -> 90). Between the goldens the cup moves and its base stays on the floor line; the post does not move. A regression that lifted or sank a standing entity, or placed either by its box instead of the point it stands on, moves a golden; the \`support\` check passes it clean (tests/test_support.py).'), 'front_plane': Fixture(path='misc/bench/corpus/front_plane', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="an environment cut by \`characters_after\` with an ANIMATED foreground plane (an#343): \`stage\` draws \`sky\` and \`hill\` behind a world text label and \`rail\` in front of it, in its own container with \`scope: stage\`, so the rail is addressed \`stage/rail\` (never \`stage_\_front/rail\`) and its \`y\` tween rises from 60 to 0 over the label. What moves between the goldens is the rail crossing the label: a regression in the runtime's scoped indexing (the channel would name nothing and the load throws), in the cut, or in the draw order moves a golden."), 'path_boil': Fixture(path='misc/bench/corpus/path_boil', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.041666666666666664, 0.08333333333333333), golden_note="two boiling paths (an#443): the wobbled frame of \`path_wobble\` drawn three ways and a dashed, trimmed arrow drawn two ways, both stepping to their next drawing every 1/12 s. Nothing else moves, so the two goldens straddle a step: frame 1 is drawing 0 (the static wobble's bytes), frame 2 is drawing 1; a change to the variant seeds, the step clock or the runtime's draw set moves frame 2 only."), 'path_draw': Fixture(path='misc/bench/corpus/path_draw', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two stroked paths (an#160, an#161), both dashed and both coloured by a StylePack's \`stroke\` role: a marching-ants frame whose \`dash_offset\` runs 0 -> 20 px, and a cubic arrow that draws itself on (\`trim_end\` 0 -> 1) with its head on the moving tip. What moves between the goldens is the ROUTE growing (frame 0 shows none of it) and the frame's dashes sliding 6.7 px along their path; a regression in trim, in the dash phase, in the anchored-at-the-path-start rule that keeps a dash from crawling as the tip advances, or in the pack reaching a path, moves a golden. Butt caps, so a dash's ends are exact rather than rounded past their length."), 'path_shape': Fixture(path='misc/bench/corpus/path_shape', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='closed and filled paths (an#161): a badge drawn whole (fill under a mitred border joined at its first corner, no caps there), and a region as two entities, a border-less fill whose node \`alpha\` fades 0 -> 1 under a closed border that draws itself on (\`trim_end\` 0 -> 1). Frame 0 shows only the badge; a regression in the fill, the closing join, the fill staying untrimmed or a \`width: 0\` path drawing a stroke moves a golden.'), 'path_taper': Fixture(path='misc/bench/corpus/path_taper', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note="variable-width paths (an#161), drawn as filled outlines: a wobbled brush stroke swelling from nothing to 1.2x and back to a point, and an arrow widening 0.2x -> 1x along a mitred polyline that draws itself on with its head on the tip. The width is anchored to the WHOLE path, so the arrow's base does not thin as it grows; a regression in the profile, the miter, the anchoring or the fill-instead-of-stroke rule moves a golden."), 'path_wobble': Fixture(path='misc/bench/corpus/path_wobble', prepare=None, expect_visual_kinds=frozenset({'path'}), golden_frames=(0.0, 0.3333333333333333), golden_note='two hand-drawn paths (an#161): a solid frame wobbling 3 px at a 60 px wavelength, and an arrow wobbling 4 px that draws itself on (\`trim_end\` 0 -> 1). The wobble is compile-time (seeded by the entity id, no trigonometry), so the frame is the same in both goldens and only the route grows; a change to the noise, the seed, the end envelope or the resampling moves both.'), 'prop_swap': Fixture(path='misc/bench/corpus/prop_swap', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.375), golden_note="a two-state prop swapping mid-shot (an#108): a desk lamp whose \`lamp\` asset-set goes \`off\` -> \`on\` at t=0.25. What moves between the goldens is a texture SWAP and nothing else — no transform, no easing, no interpolation — which is why this scene is worth a row the other seven cannot provide: every one of them measures a pose changing continuously, so a regression that broke swap resolution alone (the runtime resolves two swap properties on one node by NAME order, and an#87's failure mode was keeping the PREVIOUS texture in silence) would move no golden anywhere in the corpus. Frame 9 rather than the mid-frame: at 24 fps the swap lands on frame 6, so frame 9 is clear of the boundary in a way that does not depend on how the frame containing t=0.25 rounds."), 'rig_chain': Fixture(path='misc/bench/corpus/rig_chain', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a desk-lamp prop with \`nesting: bones\` (an#340): base -> upper arm -> forearm, and a shade NESTED on the forearm's bone (the sword in the hand). The upper arm (rest 30 deg) tweens 0.52 -> -0.3 rad, the forearm (rest -70 deg, relative to the upper arm) -1.22 -> -0.4, the shade 0 -> 0.6: each turns about its joint and carries what hangs from it. A regression that flattened the chain (forearm left behind by the upper arm), inherited a parent's attachment offset, or applied a rest pose twice moves a golden."), 'rig_interleave': Fixture(path='misc/bench/corpus/rig_interleave', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="the rig_chain desk lamp (\`nesting: bones\`, base -> upper arm -> forearm -> shade) with an UNRELATED panel ordered between the upper arm (1) and the forearm (3) (an#430): the panel covers the upper arm's top and the forearm crosses OVER the panel, which no sort of one container's items can give. Painted from the entity's global \`paint_order\`. The same three tweens as rig_chain move the arm between the goldens. A regression that painted the chain together (the panel over both arms, or under both) moves a golden."), 'rig_order': Fixture(path='misc/bench/corpus/rig_order', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a nested chain drawn BEHIND the part it hangs from (an#403): \`rig_chain\`'s desk lamp in \`nesting: bones\` with the whole arm (upper, forearm, shade: draw orders 1-3) behind its base (4). The base's container sorts its own drawing after the arm (\`sortableChildren\`, \`z_index\`), which the stage used to refuse. Between the goldens the arm swings as in \`rig_chain\`; where it passes over the base the base is in front. A regression in the runtime's sort, the compiler's \`z_index\` or the chain refusal moves a golden."), 'rig_origin': Fixture(path='misc/bench/corpus/rig_origin', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="two copies of one three-bone signpost rig (base, post, sign) at the same \`stage.at\` height (an#338): \`footed\` declares its \`origin\` at the foot of its base, so its foot stands ON the placement line; \`centred\` declares none, so the middle of its bones' extent lands there and it hangs lower. \`footed\` tweens \`rotation\` 0 -> -0.4 rad, which turns it about the declared origin: between the goldens its sign swings left while its foot does not move, and \`centred\` does not move at all. A regression that ignored \`origin\` (both posts at one height), placed parts about the wrong point, or broke the shared rig builder moves a golden."), 'rig_rest': Fixture(path='misc/bench/corpus/rig_rest', prepare=None, expect_visual_kinds=frozenset({'svg_sprite'}), golden_frames=(0.0, 0.3333333333333333), golden_note="a tripod prop whose three legs are ONE drawing on three bones with \`rotation_deg\` 22 / 0 / -22 (an#339): the splay is the bones' rest pose, not pixels. The whole tripod tweens \`rotation\` 0 -> 0.3 rad about its declared origin (the centre foot), and the splayed legs ride it: at frame 8 the rig is tilted 0.2 rad with the splay intact. A regression that dropped the rest pose (three parallel legs), applied it twice, or let the entity's rotation replace a leg's instead of composing with it moves a golden."), 'stage_pan': Fixture(path='misc/bench/corpus/stage_pan', prepare=None, expect_visual_kinds=frozenset({'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="three coloured blocks at depths 0.25 / 1.0 / 2.0 under a zoom-free pan (an#111). What moves between the goldens is the SEPARATION: the blocks start aligned and end 10 / 40 / 80 px apart, which is the parallax and nothing else. Frame 8, not the mid-frame: the camera travels 5 px per frame and the far plane moves a quarter of that, so only every fourth frame lands every block on an exact pixel boundary — at any other frame the anti-aliased edge changes the exact-colour mask's SIZE, and a centroid measured against a different shape is not a displacement (the measurement refuses it outright). Zoom is held constant on purpose: the x = 0 probe that cancels it in the JSON half does not reach a centroid, which sits at the plane's own offset."), 'text_card': Fixture(path='misc/bench/corpus/text_card', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text under a camera push-in and roll (an#279, the core corpus): two OVERLAY words fading in one after the other (\`word_1\` starts 0.125 s after \`word_0\`) and a WORLD label on a plane block, while the camera zooms 1.0 -> 1.3 and rolls 0.12 rad. What moves between the goldens: the words' alpha (frame 0 shows neither), the label and block growing and turning with the camera, and the overlay title NOT turning — a regression that put overlay text in the world, broke per-word addressing or the camera's zoom/roll moves a golden. The face is Pillow's embedded Aileron, so the glyphs do not depend on the machine's fonts."), 'text_counter': Fixture(path='misc/bench/corpus/text_counter', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.5), golden_note="a calendar counting 1 to 30 with ONE text block (an#342): a right-aligned \`counter: {format: '{d}', start: 1}\` under one linear \`tween day value -> 30\` over 1 s, lowered at compile to a replacement set of the strings the frames show. Frame 0 shows 1; frame 12's value is exactly 15.5, which nearest-half-even rounding shows as 16 (15 would mean ties away from even, 15/17 a sampling or set-time shift). A regression in the sampling grid, the half-frame set time, the rounding or the right-edge geometry moves a golden."), 'text_halo': Fixture(path='misc/bench/corpus/text_halo', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="text with a HALO (an#701, tituli's \`Halo\`): white words over sand, where white alone does not read, with the default halo (a dark glow: the opposite of the ink, dilated, blurred, boosted by its gain), the second word fading in from 0.125 s; and a dark overlay caption in a gold halo (\`color\`, \`spread\`, \`blur\`, \`gain\`, \`opacity\` set). Frame 0 shows the first word with its glow and NO glow where the second word will be (the glow lives in the word's own texture, so its alpha hides both); frame 8 shows both words ringed. A regression in the filter chain (dilation, blur, gain, colour, opacity), its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_outline': Fixture(path='misc/bench/corpus/text_outline', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note="OUTLINED text (an#313, OverSimplified's labels): white words with a 4 px near-black outline over a mid-blue plate and a pale stripe, the second word fading in from 0.125 s. Frame 0 shows the first word alone, outline and all, and NO outline where the second word will be (the outline lives in the word's own texture, so its alpha hides both); frame 8 shows both, legible over the blue and the stripe alike. A regression in the outline's width, its order under the fill, the box growth that keeps it unclipped, or per-word alpha moves a golden."), 'text_swap': Fixture(path='misc/bench/corpus/text_swap', prepare=None, expect_visual_kinds=frozenset({'svg_sprite', 'rect'}), golden_frames=(0.0, 0.3333333333333333), golden_note='a text block\\'s CONTENT changing within one shot (an#341): one right-aligned \`unit: block\` label whose \`texts\` set is swapped twice, "Day 1" -> "Day 12" at 0.125 s (the entity-level \`set day text d12\`) -> "Day 300" at 0.25 s (the \`day/block_0\` path). What moves between the goldens is the string, growing LEFTWARDS from a fixed right edge: a regression in the swap set, in the per-key geometry anchored on the \`align\` edge, or in the entity-level fan-out moves a golden.'), 'transitions': Fixture(path='misc/bench/corpus/transitions', prepare=None, expect_visual_kinds=frozenset({'rect', 'path'}), golden_frames=(0.08333333333333333, 0.375, 0.625), golden_note="the delivered film's COMPOSED frames (an#279, the core corpus): \`dusk\` fades in from black over 0.25 s, then \`dawn\` dissolves in over 0.25 s (frames 6-11 are the blend; the film is 12 + 12 - 6 = 18 frames). Frame 2 is mid-fade, frame 9 mid-dissolve (both pictures at once), frame 15 \`dawn\` alone with its arrow. A regression in the fade colour, the dissolve weights, the overlap arithmetic or the order of the shots moves a golden. The only fixture measured on the film's frames rather than the shots' — what the delivered mp4 shows (an.bench.capture's film segment).")}*
 
 The cut-out scenes of the original corpus moved to `cutan` (`cutan.bench.CUTOUT_FIXTURES`, an#225); this
 is the core’s: `prop_swap` and the core corpus (`an.bench.core_corpus`).
@@ -38134,7 +38162,7 @@ Bases: [`CutoutCompileError`](_autosummary/an.stage.compile.html.md#an.stage.com
 
 A genre registered a pass (or a builder) the stage already has, without `replace=True`.
 
-### *class* an.stage.compile.CompileState(shot, mall, fps, width, height, strict_assets=False, step_hz=None, default_easing=None, style_pack=None, expression_provider=None, frame_samples=None, sample_fps=None, textures=dict(), resolutions=list(), overlay_children=list(), fonts=dict(), scene_root=None, vocab=None, animations=dict(), tracks=list(), entity_swaps=list(), extra_actions=list(), no_lip_sync=frozenset({}), poses=None, view_spans=None, blink_phases=dict(), gaze_seeds=dict(), products=dict(), meta_extensions=dict())
+### *class* an.stage.compile.CompileState(shot, mall, fps, width, height, strict_assets=False, step_hz=None, default_easing=None, style_pack=None, expression_provider=None, frame_samples=None, sample_fps=None, light=None, textures=dict(), resolutions=list(), overlay_children=list(), fonts=dict(), scene_root=None, vocab=None, animations=dict(), tracks=list(), entity_swaps=list(), extra_actions=list(), no_lip_sync=frozenset({}), poses=None, view_spans=None, blink_phases=dict(), gaze_seeds=dict(), products=dict(), meta_extensions=dict())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -38154,6 +38182,13 @@ by the `actions` pass (the cut-out `speech` pass’s pulses, an#248).
 #### frame_samples *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[float](https://docs.python.org/3/builtins/functions.html#float), ...], ...] | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 The render’s sample instants per frame (an#626), `None` for a frame each.
+
+#### light *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)* *= None*
+
+where a contact shadow is cast.
+
+* **Type:**
+  The scene’s light (`meta.light`, an#519)
 
 #### no_lip_sync *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)* *= frozenset({})*
 
@@ -38264,7 +38299,7 @@ The field kinds `runtime.js` implements (its `FIELD_KINDS` table; a test
 pins the two). A declared space using any other kind cannot be drawn by the
 stage, so the compiler refuses it instead of the browser failing mid-render.
 
-### an.stage.compile.STAGE_COMPILE_PASSES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[CompilePass](_autosummary/an.genres.registry.html.md#an.genres.registry.CompilePass), ...]* *= (CompilePass(name='scene', run=<function \_scene_pass>, order=100, compiler='stage', builds=None, description='the scene tree, overlay, grain, vocabulary', replace=False), CompilePass(name='counters', run=<function \_counters_pass>, order=195, compiler='stage', builds=None, description='counter text blocks: \`value\` -> a set of strings (an#342)', replace=False), CompilePass(name='actions', run=<function \_actions_pass>, order=200, compiler='stage', builds=None, description='authored actions -> clips', replace=False), CompilePass(name='solve', run=<function \_solve_pass>, order=525, compiler='stage', builds=None, description='joints kept at every frame: the bodies the joints move (ADR 0008, an#512)', replace=False), CompilePass(name='topple', run=<function \_topple_pass>, order=535, compiler='stage', builds=None, description='rigid bodies falling over about their foot, one knocking the next (an.ir.topple)', replace=False), CompilePass(name='mirror_states', run=<function \_mirror_states_pass>, order=540, compiler='stage', builds=None, description='art drawn mirrored shows its declared mirror drawing (lettering reads, an#819)', replace=False), CompilePass(name='camera_follow', run=<function \_camera_follow_pass>, order=550, compiler='stage', builds=None, description="a following camera's keys, from the compiled motion (an#445)", replace=False), CompilePass(name='camera_dolly', run=<function \_camera_dolly_pass>, order=575, compiler='stage', builds=None, description="a dollying camera's keys, one per frame (an#478)", replace=False), CompilePass(name='camera', run=<function \_camera_pass>, order=600, compiler='stage', builds=None, description='the camera onto the scene root', replace=False), CompilePass(name='parallax', run=<function \_parallax_pass>, order=700, compiler='stage', builds=None, description="planes' parallax", replace=False), CompilePass(name='boil', run=<function \_boil_pass>, order=750, compiler='stage', builds=None, description="a boiling path's drawings (an#443)", replace=False), CompilePass(name='paint_keys', run=<function \_paint_keys_pass>, order=800, compiler='stage', builds=None, description="a world's changing paint order, as z_index keys (an#634)", replace=False), CompilePass(name='checks', run=<function \_checks_pass>, order=900, compiler='stage', builds=None, description='targets, easings, stand-ins', replace=False))*
+### an.stage.compile.STAGE_COMPILE_PASSES *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[CompilePass](_autosummary/an.genres.registry.html.md#an.genres.registry.CompilePass), ...]* *= (CompilePass(name='scene', run=<function \_scene_pass>, order=100, compiler='stage', builds=None, description='the scene tree, overlay, grain, vocabulary', replace=False), CompilePass(name='counters', run=<function \_counters_pass>, order=195, compiler='stage', builds=None, description='counter text blocks: \`value\` -> a set of strings (an#342)', replace=False), CompilePass(name='actions', run=<function \_actions_pass>, order=200, compiler='stage', builds=None, description='authored actions -> clips', replace=False), CompilePass(name='solve', run=<function \_solve_pass>, order=525, compiler='stage', builds=None, description='joints kept at every frame: the bodies the joints move (ADR 0008, an#512)', replace=False), CompilePass(name='topple', run=<function \_topple_pass>, order=535, compiler='stage', builds=None, description='rigid bodies falling over about their foot, one knocking the next (an.ir.topple)', replace=False), CompilePass(name='mirror_states', run=<function \_mirror_states_pass>, order=540, compiler='stage', builds=None, description='art drawn mirrored shows its declared mirror drawing (lettering reads, an#819)', replace=False), CompilePass(name='contact_shadows', run=<function \_contact_shadows_pass>, order=545, compiler='stage', builds=None, description='one ellipse per support of a member that asks (an#519, D2)', replace=False), CompilePass(name='camera_follow', run=<function \_camera_follow_pass>, order=550, compiler='stage', builds=None, description="a following camera's keys, from the compiled motion (an#445)", replace=False), CompilePass(name='camera_dolly', run=<function \_camera_dolly_pass>, order=575, compiler='stage', builds=None, description="a dollying camera's keys, one per frame (an#478)", replace=False), CompilePass(name='camera', run=<function \_camera_pass>, order=600, compiler='stage', builds=None, description='the camera onto the scene root', replace=False), CompilePass(name='parallax', run=<function \_parallax_pass>, order=700, compiler='stage', builds=None, description="planes' parallax", replace=False), CompilePass(name='boil', run=<function \_boil_pass>, order=750, compiler='stage', builds=None, description="a boiling path's drawings (an#443)", replace=False), CompilePass(name='paint_keys', run=<function \_paint_keys_pass>, order=800, compiler='stage', builds=None, description="a world's changing paint order, as z_index keys (an#634)", replace=False), CompilePass(name='checks', run=<function \_checks_pass>, order=900, compiler='stage', builds=None, description='targets, easings, stand-ins', replace=False))*
 
 The STAGE’s own compile passes, in order. A genre adds passes between them by
 registering [`an.genres.CompilePass`](_autosummary/an.genres.html.md#an.genres.CompilePass) objects for the `"stage"`
@@ -38358,7 +38393,7 @@ own boundary contract: every failure out of `compile_shot` is one type.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CameraKey`](_autosummary/an.ir.schema.html.md#an.ir.schema.CameraKey)]
 
-### an.stage.compile.compile_args(shot, , mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None)
+### an.stage.compile.compile_args(shot, , mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None, light=None)
 
 [`compile_shot()`](_autosummary/an.stage.compile.html.md#an.stage.compile.compile_shot)’s keywords for `shot` from settled values: the
 ONE place they are spelled out (an#713). The render path calls it with its
@@ -38406,7 +38441,7 @@ The stage’s passes and every registered one, in run order (stable by name).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`CompilePass`](_autosummary/an.genres.registry.html.md#an.genres.registry.CompilePass), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.stage.compile.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None)
+### an.stage.compile.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -38424,6 +38459,12 @@ grid’s, integral) rounds it: they are counted at it.
 curve of every authored tween that names none (tween > this > the built-in
 `"ease_in_out"`, [`resolved_easing()`](_autosummary/an.ir.schema.html.md#an.ir.schema.TweenAction.resolved_easing)).
 `None` leaves the document byte-identical to before the knob existed.
+
+`light` (an#519, catalogue D2) is the scene’s `meta.light`
+([`an.ir.schema.SceneLight`](_autosummary/an.ir.schema.html.md#an.ir.schema.SceneLight)): which way a contact shadow
+(`shadow: contact`, [`an.stage.shadow`](_autosummary/an.stage.shadow.html.md#module-an.stage.shadow)) is cast. It reaches nothing
+else, so the document of a shot with no shadow is byte-identical with it
+or without it.
 
 `expression_provider` (an#98) is the seam that turns authored
 `expression` leaves and dialogue `[emotion]` sugar into per-axis
@@ -38617,7 +38658,7 @@ continuity, the bench’s contract).
 
 The render’s own defaults: `fps` (`None` = the scene’s, else
 `DEFAULT_FPS`), `width`/`height` (`None` = the scene’s, else
-`DEFAULT_RESOLUTION`), the scene’s step grid and default easing. The pack
+`DEFAULT_RESOLUTION`), the scene’s step grid, default easing and light. The pack
 is `resolve_pack(meta, mall["styles"])`: by default
 [`style_pack_for()`](_autosummary/an.stage.compile.html.md#an.stage.compile.style_pack_for), which RAISES on a missing pack (an#33); a caller
 that already holds one passes `lambda *_: pack`.
@@ -39896,6 +39937,7 @@ is not.
 | [`runtime`](_autosummary/an.stage.runtime.html.md#module-an.stage.runtime)               | Cutout JS runtime — see README.md in this directory.                                                                                                      |
 | [`runtime_files`](_autosummary/an.stage.runtime_files.html.md#module-an.stage.runtime_files)   | Locate the bundled cutout JS runtime files.                                                                                                               |
 | [`serialize`](_autosummary/an.stage.serialize.html.md#module-an.stage.serialize)           | JSON contract between the Python compiler and the (future) JS runtime.                                                                                    |
+| [`shadow`](_autosummary/an.stage.shadow.html.md#module-an.stage.shadow)                 | Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2).                                                    |
 | [`snapshot`](_autosummary/an.stage.snapshot.html.md#module-an.stage.snapshot)             | Rasterise art files to PNG in the browser the stage already uses (an#347).                                                                                |
 | [`solve`](_autosummary/an.stage.solve.html.md#module-an.stage.solve)                   | The `solve` compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).                                                                       |
 | [`support`](_autosummary/an.stage.support.html.md#module-an.stage.support)               | Supports: what a body rests on, and how far it is from resting there (an#519, catalogue A1).                                                              |
@@ -43622,6 +43664,327 @@ Dump a scene to a plain-dict representation (no None pruning).
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 
+# _autosummary/an.stage.shadow.html.md
+
+# an.stage.shadow
+
+Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2).
+
+A member that says `shadow: contact` (its entity’s `overrides.shadow`, or
+`metadata.shadow` in its store document, next to `shaded_side` and
+`contacts`; the entity’s own wins) gets, for each of its supports (a
+declared `support` joint, or the stance it is taken to have on the shot’s
+floor, [`an.stage.support.supports_at()`](_autosummary/an.stage.support.html.md#an.stage.support.supports_at)), one flattened ellipse on the
+surface spanning its contacts, painted just under it (and under what rides
+just behind it; in a world that reorders it by depth, its shadow rides its
+paint keys, [`shadow_paint_keys()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_paint_keys)). It is a compile-pass product (a
+synthetic node `<entity>__shadow`, like the stage’s `__band` containers),
+never authored:
+
+- **where**: the foot of the normal from its held contacts (those within the
+  support tolerance of the surface) onto the surface, the midpoint of the
+  outermost two when there are several, and the ellipse spans them; with none
+  held, under the lowest contact. Along the surface, never below or above it:
+  a member that rises leaves its shadow on the floor.
+- **tilt**: the surface’s direction (a shadow on a tilted crate lies along it;
+  the world’s floor under a rolled camera, [`an.base.GROUND_OVERRIDE`](_autosummary/an.base.html.md#an.base.GROUND_OVERRIDE)).
+- **the light**: offset along the surface away from the scene’s light
+  (`meta.light`, catalogue D1), by its lean along the surface
+  ([`light_lean()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.light_lean)); straight under the contact with no light.
+- **presence**: full while the support is joined and its lowest contact within
+  the support tolerance (or sunk: the `support` check reports that); fading
+  and shrinking as the member rises beyond it, gone
+  [`CONTACT_SHADOW_FADE`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_FADE) of its height above; gone while the support is
+  > unjoined, while the member is not seen, and times the member’s own alpha.
+- **size**: fractions of the member’s height and width as the shot opens,
+  scaled by its node’s scale since (a member the world brings nearer grows,
+  and so does its shadow).
+
+Every size is a named fraction ([`CONTACT_SHADOW_WIDTH`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_WIDTH), …). A shot
+where no member asks for a shadow is not touched (byte-identical), and a
+shadow that does not move is a static node with no channel.
+
+`shadow: cast` (a skewed silhouette along the light) is not built: it is
+refused by name ([`CastShadowNotBuiltError`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CastShadowNotBuiltError)).
+
+```pycon
+>>> light_lean((-1.0, -1.0))  # from the upper left: cast to the right
+0.7071067811865475
+>>> light_lean((0.0, -1.0)), light_lean((1.0, 0.0), elevation=60.0)
+(0.0, -0.5000000000000001)
+```
+
+### Module Attributes
+
+| [`SHADOW_KEY`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.SHADOW_KEY)             | the entity's `overrides` (a core override key, [`an.base.SHADOW_OVERRIDE`](_autosummary/an.base.html.md#an.base.SHADOW_OVERRIDE)) or its store document's `metadata`.                    |
+|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`CONTACT_SHADOW`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW)         | A flattened ellipse per support, spanning its contacts (built).                                                                                                                                         |
+| [`CAST_SHADOW`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CAST_SHADOW)            | A skewed silhouette along the light (catalogue D2's second form; not built).                                                                                                                            |
+| [`NO_SHADOW`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.NO_SHADOW)              | an entity's override that switches off its art's.                                                                                                                                                       |
+| [`SHADOW_INFIX`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.SHADOW_INFIX)           | The synthetic node's name after the entity id (`__` is reserved for the stage's own nodes, so no authored id can take it); a member with several supports gets `<id>__shadow_<k>` for the second on.    |
+| [`CONTACT_SHADOW_WIDTH`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_WIDTH)   | The ellipse's least width, as a fraction of the member's height ...                                                                                                                                     |
+| [`CONTACT_SHADOW_SPREAD`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_SPREAD)  | just wider than what stands on it, so it shows on both sides of a box or a cup.                                                                                                                         |
+| [`CONTACT_SHADOW_MARGIN`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_MARGIN)  | What the ellipse adds to the span of its held contacts (both feet), as a fraction of the member's height: it reaches past the outermost.                                                                |
+| [`CONTACT_SHADOW_FLATTEN`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_FLATTEN) | a floor seen at a glance.                                                                                                                                                                               |
+| [`CONTACT_SHADOW_OPACITY`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_OPACITY) | the floor shows through it).                                                                                                                                                                            |
+| [`CONTACT_SHADOW_OFFSET`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_OFFSET)  | How far it is cast along the surface, away from the light, per unit of the light's lean along it ([`light_lean()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.light_lean)), as a fraction of the member's height. |
+| [`CONTACT_SHADOW_FADE`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_FADE)    | How far above the support tolerance (a fraction of the member's height) the shadow has faded to nothing: a hop keeps a fading one, a float loses it.                                                    |
+| [`CONTACT_SHADOW_SHRINK`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_SHRINK)  | How much it shrinks by the time it has faded (a fraction of its size).                                                                                                                                  |
+| [`CONTACT_SHADOW_COLOR`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CONTACT_SHADOW_COLOR)   | Its colour.                                                                                                                                                                                             |
+
+### Functions
+
+| [`shadow_of`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_of)(entity[, desc])                     | The shadow `entity` asks for: its `overrides.shadow`, else its store document's (`desc`) `metadata.shadow`; `None` for none (`none`, `false` or unset).                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`light_lean`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.light_lean)(light, \*[, elevation, along])     | How far a shadow falls along a surface of unit direction `along`, away from a light that comes FROM `light` on screen (x right, y down; [`an.ir.schema.SceneLight.vector`](_autosummary/an.ir.schema.html.md#an.ir.schema.SceneLight.vector)), per unit of the offset: the component of the direction away from the light along the surface, or, when the light's `elevation` (degrees above the ground) is said, its cosine on that side.                                                                                                                                        |
+| [`contact_shadow_pose`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.contact_shadow_pose)(state, \*, height[, ...]) | The contact shadow of one [`an.stage.support.SupportState`](_autosummary/an.stage.support.html.md#an.stage.support.SupportState), its member `height` px tall now; `None` when it measured no contact (off a bounded surface's ends).                                                                                                                                                                                                                                                                                                                                                 |
+| [`shadow_node_name`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_node_name)(entity[, k])                 | The synthetic node of `entity`'s `k`-th support's shadow.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| [`shadow_owner`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_owner)(name)                            | `(entity, k)` of the shadow node `name` ([`shadow_node_name()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_node_name)), `None` for any other node.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| [`shadow_paint_keys`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_paint_keys)(names, keys)                | The paint keys ([`an.base.PAINT_KEYS_OVERRIDE`](_autosummary/an.base.html.md#an.base.PAINT_KEYS_OVERRIDE)) of the shadow nodes among `names`, the children of one container, whose member has keys in `keys`: each rides its member just behind it at every time ([`an.base.rider_key()`](_autosummary/an.base.html.md#an.base.rider_key), `an.base.RIDER_BEHIND`), behind the member's other riders on that side too (their `n` is never negative), as `_place()` builds it, so a world that reorders its member by depth moves its shadow with it (an#634). |
+| [`contact_shadow_pass`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.contact_shadow_pass)(state)                    | The `contact_shadows` compile pass (catalogue D2): a shadow node under each supported member that asks for one, one per support (spanning its contacts), keyed every frame of the shot's grid where it moves.                                                                                                                                                                                                                                                                                                                                                                               |
+
+### Classes
+
+| [`ShadowPose`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.ShadowPose)(x, y, rotation, width, alpha[, ...])   | A contact shadow at one instant, on the stage: its centre, its tilt (radians), its width (px, before `shrink`), its alpha, and how much it has shrunk as its member rose (1: not at all).   |
+|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+### Exceptions
+
+| [`ShadowError`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.ShadowError)             | A `shadow` declaration the stage cannot draw.                                        |
+|--------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| [`CastShadowNotBuiltError`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.CastShadowNotBuiltError) | `shadow: cast` (a skewed silhouette along the light, catalogue D2) is not built yet. |
+
+### an.stage.shadow.CAST_SHADOW *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'cast'*
+
+A skewed silhouette along the light (catalogue D2’s second form; not built).
+
+### an.stage.shadow.CONTACT_SHADOW *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'contact'*
+
+A flattened ellipse per support, spanning its contacts (built).
+
+### an.stage.shadow.CONTACT_SHADOW_COLOR *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= '#000000'*
+
+Its colour.
+
+### an.stage.shadow.CONTACT_SHADOW_FADE *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.15*
+
+How far above the support tolerance (a fraction of the member’s height) the
+shadow has faded to nothing: a hop keeps a fading one, a float loses it.
+
+### an.stage.shadow.CONTACT_SHADOW_FLATTEN *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.2*
+
+a floor seen at a glance.
+
+* **Type:**
+  The ellipse’s height as a fraction of its least width
+
+### an.stage.shadow.CONTACT_SHADOW_MARGIN *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.15*
+
+What the ellipse adds to the span of its held contacts (both feet), as a
+fraction of the member’s height: it reaches past the outermost.
+
+### an.stage.shadow.CONTACT_SHADOW_OFFSET *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.15*
+
+How far it is cast along the surface, away from the light, per unit of the
+light’s lean along it ([`light_lean()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.light_lean)), as a fraction of the member’s height.
+
+### an.stage.shadow.CONTACT_SHADOW_OPACITY *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.35*
+
+the floor shows through it).
+
+* **Type:**
+  Its alpha at full strength (a black ellipse
+
+### an.stage.shadow.CONTACT_SHADOW_SHRINK *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.5*
+
+How much it shrinks by the time it has faded (a fraction of its size).
+
+### an.stage.shadow.CONTACT_SHADOW_SPREAD *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 1.1*
+
+just wider
+than what stands on it, so it shows on both sides of a box or a cup.
+
+* **Type:**
+  … or of its drawn width as the shot opens, whichever is wider
+
+### an.stage.shadow.CONTACT_SHADOW_WIDTH *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.4*
+
+The ellipse’s least width, as a fraction of the member’s height …
+
+### *exception* an.stage.shadow.CastShadowNotBuiltError
+
+Bases: [`ShadowError`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.ShadowError)
+
+`shadow: cast` (a skewed silhouette along the light, catalogue D2) is not built yet.
+
+### an.stage.shadow.NO_SHADOW *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'none'*
+
+an entity’s override that switches off its art’s.
+
+* **Type:**
+  No shadow
+
+### an.stage.shadow.SHADOW_INFIX *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= '_\_shadow'*
+
+The synthetic node’s name after the entity id (`__` is reserved for the
+stage’s own nodes, so no authored id can take it); a member with several
+supports gets `<id>__shadow_<k>` for the second on.
+
+### an.stage.shadow.SHADOW_KEY *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'shadow'*
+
+the entity’s `overrides` (a core override key,
+[`an.base.SHADOW_OVERRIDE`](_autosummary/an.base.html.md#an.base.SHADOW_OVERRIDE)) or its store document’s `metadata`.
+
+* **Type:**
+  The declaration’s key
+
+### *exception* an.stage.shadow.ShadowError
+
+Bases: [`CutoutCompileError`](_autosummary/an.stage.compile.html.md#an.stage.compile.CutoutCompileError)
+
+A `shadow` declaration the stage cannot draw.
+
+### *class* an.stage.shadow.ShadowPose(x, y, rotation, width, alpha, shrink=1.0)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A contact shadow at one instant, on the stage: its centre, its tilt
+(radians), its width (px, before `shrink`), its alpha, and how much it
+has shrunk as its member rose (1: not at all).
+
+### an.stage.shadow.contact_shadow_pass(state)
+
+The `contact_shadows` compile pass (catalogue D2): a shadow node under
+each supported member that asks for one, one per support (spanning its
+contacts), keyed every frame of the shot’s grid where it moves. A no-op
+(byte-identical) when no member asks.
+
+* **Return type:**
+  [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.shadow.contact_shadow_pose(state, , height, light=None, elevation=None, tolerance=None, least=None, width=0.4, margin=0.15, offset=0.15, fade=0.15, shrink=0.5, opacity=0.35)
+
+The contact shadow of one [`an.stage.support.SupportState`](_autosummary/an.stage.support.html.md#an.stage.support.SupportState), its
+member `height` px tall now; `None` when it measured no contact (off a
+bounded surface’s ends). `tolerance` defaults to the support’s
+([`an.stage.support.support_tolerance()`](_autosummary/an.stage.support.html.md#an.stage.support.support_tolerance) of `height`), `least` (the
+narrowest the ellipse is, px) to `width` of `height`.
+
+```pycon
+>>> from an.stage.support import ContactState, SupportState
+>>> floor = ((0.0, 100.0), (1.0, 0.0))
+>>> def at(*feet, joined=True):
+...     cs = tuple(ContactState(f"c{i}", "cup", p, 100.0 - p[1]) for i, p in enumerate(feet))
+...     return SupportState("cup", None, "", 0, 0.0, floor, "ground", cs, joined, 50.0, "metadata")
+>>> p = contact_shadow_pose(at((10.0, 100.0)), height=50.0)
+>>> (p.x, p.y, p.width, p.alpha, p.shrink)
+(10.0, 100.0, 20.0, 0.35, 1.0)
+>>> contact_shadow_pose(at((10.0, 100.0)), height=50.0, light=(-1.0, 0.0)).x  # cast right
+17.5
+>>> contact_shadow_pose(at((0.0, 100.0), (40.0, 100.0)), height=50.0).width  # both feet
+47.5
+>>> contact_shadow_pose(at((10.0, 100.0), joined=False), height=50.0).alpha
+0.0
+>>> contact_shadow_pose(at((10.0, 90.0)), height=50.0).alpha  # risen 10 px: faded
+0.0
+```
+
+* **Return type:**
+  [`ShadowPose`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.ShadowPose) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.shadow.light_lean(light, , elevation=None, along=(1.0, 0.0))
+
+How far a shadow falls along a surface of unit direction `along`,
+away from a light that comes FROM `light` on screen (x right, y down;
+[`an.ir.schema.SceneLight.vector`](_autosummary/an.ir.schema.html.md#an.ir.schema.SceneLight.vector)), per unit of the offset: the
+component of the direction away from the light along the surface, or,
+when the light’s `elevation` (degrees above the ground) is said, its
+cosine on that side. `0` with no light or one straight above.
+
+```pycon
+>>> light_lean((1.0, -1.0))  # from the upper right: cast to the left
+-0.7071067811865475
+>>> light_lean((-1.0, -1.0), elevation=90.0) < 1e-12, light_lean(None)
+(True, 0.0)
+>>> round(light_lean((-1.0, 0.0), along=(0.0, -1.0)), 12)  # a wall's surface
+0.0
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float)
+
+### an.stage.shadow.shadow_node_name(entity, k=0)
+
+The synthetic node of `entity`’s `k`-th support’s shadow.
+
+```pycon
+>>> shadow_node_name("cup"), shadow_node_name("cup", 1)
+('cup__shadow', 'cup__shadow_1')
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+### an.stage.shadow.shadow_of(entity, desc=None)
+
+The shadow `entity` asks for: its `overrides.shadow`, else its store
+document’s (`desc`) `metadata.shadow`; `None` for none (`none`,
+`false` or unset). `cast` and an unknown value are refused by name.
+
+```pycon
+>>> from types import SimpleNamespace as NS
+>>> shadow_of(NS(id="cup", overrides={"shadow": "contact"}))
+'contact'
+>>> shadow_of(NS(id="cup", overrides={"shadow": "none"}), {"metadata": {"shadow": "contact"}}) is None
+True
+>>> shadow_of(NS(id="cup", overrides=None), {"metadata": {"shadow": "contact"}})
+'contact'
+>>> shadow_of(NS(id="cup", overrides={"shadow": "cast"}))
+Traceback (most recent call last):
+...
+an.stage.shadow.CastShadowNotBuiltError: ...
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.shadow.shadow_owner(name)
+
+`(entity, k)` of the shadow node `name` ([`shadow_node_name()`](_autosummary/an.stage.shadow.html.md#an.stage.shadow.shadow_node_name)),
+`None` for any other node.
+
+```pycon
+>>> shadow_owner("cup__shadow"), shadow_owner("cup__shadow_2"), shadow_owner("cup")
+(('cup', 0), ('cup', 2), None)
+>>> shadow_owner("cup__shadow_x"), shadow_owner("__shadow")
+(None, None)
+```
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.shadow.shadow_paint_keys(names, keys)
+
+The paint keys ([`an.base.PAINT_KEYS_OVERRIDE`](_autosummary/an.base.html.md#an.base.PAINT_KEYS_OVERRIDE)) of the shadow nodes
+among `names`, the children of one container, whose member has keys in
+`keys`: each rides its member just behind it at every time
+([`an.base.rider_key()`](_autosummary/an.base.html.md#an.base.rider_key), `an.base.RIDER_BEHIND`), behind the
+member’s other riders on that side too (their `n` is never negative), as
+`_place()` builds it, so a world that reorders its member by depth
+moves its shadow with it (an#634).
+
+```pycon
+>>> keys = {"a": [(0.0, [1, 5, 0]), (1.0, [1, 3, 0])], "b": [(0.0, [1, 4, 0])]}
+>>> shadow_paint_keys(["a__shadow", "a", "b__shadow_1", "b"], keys)["a__shadow"]
+[(0.0, [1, 5, 0, -1, -1]), (1.0, [1, 3, 0, -1, -1])]
+>>> shadow_paint_keys(["c__shadow", "c"], keys)
+{}
+```
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)]]]
+
+
 # _autosummary/an.stage.snapshot.html.md
 
 # an.stage.snapshot
@@ -43719,6 +44082,9 @@ True
 | [`joint_residuals`](_autosummary/an.stage.solve.html.md#an.stage.solve.joint_residuals)(doc, shot, mall, \*[, times])      | How far each joined joint of `shot` is from holding in `doc`, at every frame: `(puppet, times, gaps[k][j], range_excess[k][j])` (px; and radians past a hinge's range, 0 inside it).                          |
 | [`shot_declares_solve`](_autosummary/an.stage.solve.html.md#an.stage.solve.shot_declares_solve)(shot[, mall])                  | Whether `shot` declares anything the solve acts on (the pass's gate).                                                                                                                                         |
 | [`solve_knobs`](_autosummary/an.stage.solve.html.md#an.stage.solve.solve_knobs)(shot)                                  | The solve's render knobs for the shot-cache key: the solver's version, the shot's mode and effort as declared, and a digest of its declarations.                                                              |
+| [`node_index`](_autosummary/an.stage.solve.html.md#an.stage.solve.node_index)(doc)                                    | `{path: node}` for every node of a compiled document's scene tree.                                                                                                                                            |
+| [`local_box`](_autosummary/an.stage.solve.html.md#an.stage.solve.local_box)(node)                                    | The extent a node's body has: its drawing, or a `DFLT_BODY_EXTENT` square about its pivot when it draws nothing, or a speck.                                                                                  |
+| [`world_matrices`](_autosummary/an.stage.solve.html.md#an.stage.solve.world_matrices)(doc, paths, pose, nodes)            | `{path: stage transform}` for `paths` and every ancestor, under `pose`.                                                                                                                                       |
 
 ### Classes
 
@@ -43877,6 +44243,26 @@ radians past a hinge’s range, 0 inside it). An unjoined joint reads 0.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Puppet`](_autosummary/an.stage.solve.html.md#an.stage.solve.Puppet), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]]]
 
+### an.stage.solve.local_box(node)
+
+The extent a node’s body has: its drawing, or a `DFLT_BODY_EXTENT`
+square about its pivot when it draws nothing, or a speck.
+
+A drawing under `SPECK_EXTENT` on both sides (a one-pixel “empty” key
+of a swap set, the transparent-part workaround) is not an extent: as a body
+it would be a speck with its pivot many widths away, whose rotation the
+solver cannot hold, and the part would drift off its joint. A small drawing
+(a bead, a button) keeps its own box.
+
+```pycon
+>>> from an.stage.serialize import NodeJSON, VisualJSON
+>>> local_box(NodeJSON(name="speck", visual=VisualJSON(width=1, height=1, anchor_y=68)))
+(-5.0, -5.0, 10.0, 10.0)
+```
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
+
 ### an.stage.solve.locate_point(ref, scope, , side)
 
 A body reference as the point it names: a [`NodePoint`](_autosummary/an.stage.solve.html.md#an.stage.solve.NodePoint), a world
@@ -43902,6 +44288,13 @@ a landmark ([`an.genres.EntityKind.landmarks`](_autosummary/an.genres.html.md#an
 
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
+
+### an.stage.solve.node_index(doc)
+
+`{path: node}` for every node of a compiled document’s scene tree.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 ### an.stage.solve.shot_declares_solve(shot, mall=None)
 
@@ -43953,6 +44346,13 @@ hold layer’s).
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+### an.stage.solve.world_matrices(doc, paths, pose, nodes)
+
+`{path: stage transform}` for `paths` and every ancestor, under `pose`.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
 
 # _autosummary/an.stage.support.html.md
@@ -53084,7 +53484,7 @@ scene: the scene file to read, inside the project (default scene.md; for example
 
 # About this build
 
-This documentation was built on **2026-11-26 18:22 UTC** from commit <a href="https://github.com/reeleehq/an/commit/0a74f8c62f9cd2126312b609a26694dc841daa2a"><code>0a74f8c</code></a> on branch <code>main</code>, for **an 0.1.438** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-03 16:57 UTC** from commit <a href="https://github.com/reeleehq/an/commit/71cc14a1e3c6003be5175ccff7217775fff4dd7c"><code>71cc14a</code></a> on branch <code>main</code>, for **an 0.1.439** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -53093,9 +53493,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                    |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/reeleehq/an/commit/0a74f8c62f9cd2126312b609a26694dc841daa2a"><code>0a74f8c62f9cd2126312b609a26694dc841daa2a</code></a> |
+| Commit              | <a href="https://github.com/reeleehq/an/commit/71cc14a1e3c6003be5175ccff7217775fff4dd7c"><code>71cc14a1e3c6003be5175ccff7217775fff4dd7c</code></a> |
 | Branch              | <code>main</code>                                                                                                                                  |
-| Tags at this commit | <code>0.1.438</code>                                                                                                                               |
+| Tags at this commit | <code>0.1.439</code>                                                                                                                               |
 | Working tree        | clean                                                                                                                                              |
 | Remote              | <code>https://github.com/reeleehq/an</code>                                                                                                        |
 
@@ -53104,9 +53504,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>reeleehq/an</code>                                                                   |
-| Run          | <a href="https://github.com/reeleehq/an/actions/runs/45874028455">45874028455</a>          |
+| Run          | <a href="https://github.com/reeleehq/an/actions/runs/47154796599">47154796599</a>          |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>da2528bfae07d3014060ff549c7b40dc8f7b4f24</code> (in the history of the built commit) |
+| Event commit | <code>0bda7aecd81628446505a1d0e60ac4b3003435c6</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53131,13 +53531,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/an/0.1.438/">0.1.438</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/an/0.1.439/">0.1.439</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout 0a74f8c62f9cd2126312b609a26694dc841daa2a
+git checkout 71cc14a1e3c6003be5175ccff7217775fff4dd7c
 pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

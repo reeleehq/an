@@ -25,6 +25,9 @@ an.stage.solve
       joint_residuals
       shot_declares_solve
       solve_knobs
+      node_index
+      local_box
+      world_matrices
    
    .. rubric:: Classes
 

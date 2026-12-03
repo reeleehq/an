@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=be6fa490"></script>
+    <script src="../_static/documentation_options.js?v=1a172089"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.438" />
+  <meta name="docsearch:version" content="0.1.439" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -519,6 +519,7 @@
 <li class="toctree-l3"><a class="reference internal" href="an.stage.runtime.html">an.stage.runtime</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.runtime_files.html">an.stage.runtime_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.serialize.html">an.stage.serialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="an.stage.shadow.html">an.stage.shadow</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.snapshot.html">an.stage.snapshot</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">an.stage.solve</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.support.html">an.stage.support</a></li>
@@ -737,6 +738,15 @@ joint checks read (<a class="reference internal" href="an.verify.joints.html#mod
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.solve.solve_knobs" title="an.stage.solve.solve_knobs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_knobs</span></code></a>(shot)</p></td>
 <td><p>The solve's render knobs for the shot-cache key: the solver's version, the shot's mode and effort as declared, and a digest of its declarations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.solve.node_index" title="an.stage.solve.node_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">node_index</span></code></a>(doc)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{path:</span> <span class="pre">node}</span></code> for every node of a compiled document's scene tree.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.solve.local_box" title="an.stage.solve.local_box"><code class="xref py py-obj docutils literal notranslate"><span class="pre">local_box</span></code></a>(node)</p></td>
+<td><p>The extent a node's body has: its drawing, or a <code class="xref py py-data docutils literal notranslate"><span class="pre">DFLT_BODY_EXTENT</span></code> square about its pivot when it draws nothing, or a speck.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.solve.world_matrices" title="an.stage.solve.world_matrices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">world_matrices</span></code></a>(doc, paths, pose, nodes)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{path:</span> <span class="pre">stage</span> <span class="pre">transform}</span></code> for <code class="docutils literal notranslate"><span class="pre">paths</span></code> and every ancestor, under <code class="docutils literal notranslate"><span class="pre">pose</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -969,6 +979,28 @@ radians past a hinge’s range, 0 inside it). An unjoined joint reads 0.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="an.stage.solve.local_box">
+<span class="sig-prename descclassname"><span class="pre">an.stage.solve.</span></span><span class="sig-name descname"><span class="pre">local_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/solve.html#local_box"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.solve.local_box" title="Link to this definition">#</a></dt>
+<dd><p>The extent a node’s body has: its drawing, or a <code class="xref py py-data docutils literal notranslate"><span class="pre">DFLT_BODY_EXTENT</span></code>
+square about its pivot when it draws nothing, or a speck.</p>
+<p>A drawing under <code class="xref py py-data docutils literal notranslate"><span class="pre">SPECK_EXTENT</span></code> on both sides (a one-pixel “empty” key
+of a swap set, the transparent-part workaround) is not an extent: as a body
+it would be a speck with its pivot many widths away, whose rotation the
+solver cannot hold, and the part would drift off its joint. A small drawing
+(a bead, a button) keeps its own box.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.serialize</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodeJSON</span><span class="p">,</span> <span class="n">VisualJSON</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">local_box</span><span class="p">(</span><span class="n">NodeJSON</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"speck"</span><span class="p">,</span> <span class="n">visual</span><span class="o">=</span><span class="n">VisualJSON</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">anchor_y</span><span class="o">=</span><span class="mi">68</span><span class="p">)))</span>
+<span class="go">(-5.0, -5.0, 10.0, 10.0)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="an.stage.solve.locate_point">
 <span class="sig-prename descclassname"><span class="pre">an.stage.solve.</span></span><span class="sig-name descname"><span class="pre">locate_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/solve.html#locate_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.solve.locate_point" title="Link to this definition">#</a></dt>
 <dd><p>A body reference as the point it names: a <a class="reference internal" href="#an.stage.solve.NodePoint" title="an.stage.solve.NodePoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">NodePoint</span></code></a>, a world
@@ -992,6 +1024,17 @@ a landmark (<a class="reference internal" href="an.genres.html#an.genres.EntityK
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.solve.node_index">
+<span class="sig-prename descclassname"><span class="pre">an.stage.solve.</span></span><span class="sig-name descname"><span class="pre">node_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/solve.html#node_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.solve.node_index" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">{path:</span> <span class="pre">node}</span></code> for every node of a compiled document’s scene tree.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1056,6 +1099,17 @@ hold layer’s).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.solve.world_matrices">
+<span class="sig-prename descclassname"><span class="pre">an.stage.solve.</span></span><span class="sig-name descname"><span class="pre">world_matrices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pose</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/solve.html#world_matrices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.solve.world_matrices" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">{path:</span> <span class="pre">stage</span> <span class="pre">transform}</span></code> for <code class="docutils literal notranslate"><span class="pre">paths</span></code> and every ancestor, under <code class="docutils literal notranslate"><span class="pre">pose</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]]</span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1135,11 +1189,14 @@ hold layer’s).</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.contact_point"><code class="docutils literal notranslate"><span class="pre">contact_point()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.declarations"><code class="docutils literal notranslate"><span class="pre">declarations()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.joint_residuals"><code class="docutils literal notranslate"><span class="pre">joint_residuals()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.local_box"><code class="docutils literal notranslate"><span class="pre">local_box()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.locate_point"><code class="docutils literal notranslate"><span class="pre">locate_point()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.node_index"><code class="docutils literal notranslate"><span class="pre">node_index()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.shot_declares_solve"><code class="docutils literal notranslate"><span class="pre">shot_declares_solve()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.solve_knobs"><code class="docutils literal notranslate"><span class="pre">solve_knobs()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.solve_pass"><code class="docutils literal notranslate"><span class="pre">solve_pass()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.solve_report"><code class="docutils literal notranslate"><span class="pre">solve_report()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.solve.world_matrices"><code class="docutils literal notranslate"><span class="pre">world_matrices()</span></code></a></li>
 </ul>
   </nav></div>
 

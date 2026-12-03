@@ -67,6 +67,9 @@ True
 | [`joint_residuals`](#an.stage.solve.joint_residuals)(doc, shot, mall, \*[, times])      | How far each joined joint of `shot` is from holding in `doc`, at every frame: `(puppet, times, gaps[k][j], range_excess[k][j])` (px; and radians past a hinge's range, 0 inside it).                          |
 | [`shot_declares_solve`](#an.stage.solve.shot_declares_solve)(shot[, mall])                  | Whether `shot` declares anything the solve acts on (the pass's gate).                                                                                                                                         |
 | [`solve_knobs`](#an.stage.solve.solve_knobs)(shot)                                  | The solve's render knobs for the shot-cache key: the solver's version, the shot's mode and effort as declared, and a digest of its declarations.                                                              |
+| [`node_index`](#an.stage.solve.node_index)(doc)                                    | `{path: node}` for every node of a compiled document's scene tree.                                                                                                                                            |
+| [`local_box`](#an.stage.solve.local_box)(node)                                    | The extent a node's body has: its drawing, or a `DFLT_BODY_EXTENT` square about its pivot when it draws nothing, or a speck.                                                                                  |
+| [`world_matrices`](#an.stage.solve.world_matrices)(doc, paths, pose, nodes)            | `{path: stage transform}` for `paths` and every ancestor, under `pose`.                                                                                                                                       |
 
 ### Classes
 
@@ -225,6 +228,26 @@ radians past a hinge’s range, 0 inside it). An unjoined joint reads 0.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Puppet`](#an.stage.solve.Puppet), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]]]
 
+### an.stage.solve.local_box(node)
+
+The extent a node’s body has: its drawing, or a `DFLT_BODY_EXTENT`
+square about its pivot when it draws nothing, or a speck.
+
+A drawing under `SPECK_EXTENT` on both sides (a one-pixel “empty” key
+of a swap set, the transparent-part workaround) is not an extent: as a body
+it would be a speck with its pivot many widths away, whose rotation the
+solver cannot hold, and the part would drift off its joint. A small drawing
+(a bead, a button) keeps its own box.
+
+```pycon
+>>> from an.stage.serialize import NodeJSON, VisualJSON
+>>> local_box(NodeJSON(name="speck", visual=VisualJSON(width=1, height=1, anchor_y=68)))
+(-5.0, -5.0, 10.0, 10.0)
+```
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
+
 ### an.stage.solve.locate_point(ref, scope, , side)
 
 A body reference as the point it names: a [`NodePoint`](#an.stage.solve.NodePoint), a world
@@ -250,6 +273,13 @@ a landmark ([`an.genres.EntityKind.landmarks`](an.genres.html.md#an.genres.Entit
 
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
+
+### an.stage.solve.node_index(doc)
+
+`{path: node}` for every node of a compiled document’s scene tree.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 ### an.stage.solve.shot_declares_solve(shot, mall=None)
 
@@ -301,3 +331,10 @@ hold layer’s).
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+### an.stage.solve.world_matrices(doc, paths, pose, nodes)
+
+`{path: stage transform}` for `paths` and every ancestor, under `pose`.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]

@@ -1,0 +1,50 @@
+an.stage.shadow
+===============
+
+.. automodule:: an.stage.shadow
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      SHADOW_KEY
+      CONTACT_SHADOW
+      CAST_SHADOW
+      NO_SHADOW
+      SHADOW_INFIX
+      CONTACT_SHADOW_WIDTH
+      CONTACT_SHADOW_SPREAD
+      CONTACT_SHADOW_MARGIN
+      CONTACT_SHADOW_FLATTEN
+      CONTACT_SHADOW_OPACITY
+      CONTACT_SHADOW_OFFSET
+      CONTACT_SHADOW_FADE
+      CONTACT_SHADOW_SHRINK
+      CONTACT_SHADOW_COLOR
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      shadow_of
+      light_lean
+      contact_shadow_pose
+      shadow_node_name
+      shadow_owner
+      shadow_paint_keys
+      contact_shadow_pass
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ShadowPose
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      ShadowError
+      CastShadowNotBuiltError
+   

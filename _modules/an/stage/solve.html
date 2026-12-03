@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=be6fa490"></script>
+    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.438" />
+  <meta name="docsearch:version" content="0.1.439" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -791,6 +791,9 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"joint_residuals"</span><span class="p">,</span>
     <span class="s2">"shot_declares_solve"</span><span class="p">,</span>
     <span class="s2">"solve_knobs"</span><span class="p">,</span>
+    <span class="s2">"node_index"</span><span class="p">,</span>
+    <span class="s2">"local_box"</span><span class="p">,</span>
+    <span class="s2">"world_matrices"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="c1">#: Where the pass runs: after ``face`` (500), before ``camera_follow`` (550).</span>
@@ -1578,10 +1581,14 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<div class="viewcode-block" id="node_index">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.solve.html#an.stage.solve.node_index">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``{path: node}`` for every node of a compiled document's scene tree."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">walk_children</span>
 
-    <span class="k">return</span> <span class="p">{</span><span class="n">path</span><span class="p">:</span> <span class="n">node</span> <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">walk_children</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">scene</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">path</span><span class="p">:</span> <span class="n">node</span> <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">walk_children</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">scene</span><span class="p">)}</span></div>
+
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_parent_path</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1592,7 +1599,9 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">head</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<div class="viewcode-block" id="local_box">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.solve.html#an.stage.solve.local_box">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The extent a node's body has: its drawing, or a :data:`DFLT_BODY_EXTENT`</span>
 <span class="sd">    square about its pivot when it draws nothing, or a speck.</span>
 
@@ -1603,7 +1612,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    (a bead, a button) keeps its own box.</span>
 
 <span class="sd">    &gt;&gt;&gt; from an.stage.serialize import NodeJSON, VisualJSON</span>
-<span class="sd">    &gt;&gt;&gt; _local_box(NodeJSON(name="speck", visual=VisualJSON(width=1, height=1, anchor_y=68)))</span>
+<span class="sd">    &gt;&gt;&gt; local_box(NodeJSON(name="speck", visual=VisualJSON(width=1, height=1, anchor_y=68)))</span>
 <span class="sd">    (-5.0, -5.0, 10.0, 10.0)</span>
 <span class="sd">    """</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">visual</span>
@@ -1619,10 +1628,17 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">w</span> <span class="o">&gt;=</span> <span class="n">SPECK_EXTENT</span> <span class="ow">or</span> <span class="n">h</span> <span class="o">&gt;=</span> <span class="n">SPECK_EXTENT</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">anchor_x</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">anchor_y</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">DFLT_BODY_EXTENT</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">pivot_x</span> <span class="o">-</span> <span class="n">e</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">pivot_y</span> <span class="o">-</span> <span class="n">e</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">pivot_x</span> <span class="o">-</span> <span class="n">e</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">pivot_y</span> <span class="o">-</span> <span class="n">e</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span></div>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_world_matrices</span><span class="p">(</span>
+
+<span class="c1">#: The name ``cutan``'s tests import (:func:`local_box` before it was public).</span>
+<span class="n">_local_box</span> <span class="o">=</span> <span class="n">local_box</span>
+
+
+<div class="viewcode-block" id="world_matrices">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.solve.html#an.stage.solve.world_matrices">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">world_matrices</span><span class="p">(</span>
     <span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">pose</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Affine</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""``{path: stage transform}`` for ``paths`` and every ancestor, under ``pose``."""</span>
@@ -1643,7 +1659,14 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
         <span class="n">world</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">out</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="c1">#: The names the verify, hold and mirror-state code import (these were private before</span>
+<span class="c1">#: shadows needed them).</span>
+<span class="n">_node_index</span> <span class="o">=</span> <span class="n">node_index</span>
+<span class="n">_world_matrices</span> <span class="o">=</span> <span class="n">world_matrices</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_rig_of</span><span class="p">(</span>
@@ -1692,7 +1715,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    :class:`UnknownBodyError` naming every reference it cannot resolve."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.kinematics</span><span class="w"> </span><span class="kn">import</span> <span class="n">WORLD</span><span class="p">,</span> <span class="n">Distance</span><span class="p">,</span> <span class="n">Hinge</span><span class="p">,</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">Point</span><span class="p">,</span> <span class="n">Slide</span><span class="p">,</span> <span class="n">Contact</span><span class="p">,</span> <span class="n">Weld</span>
 
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">_node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
     <span class="n">entities</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">}</span>
     <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">decl</span><span class="o">.</span><span class="n">problems</span><span class="p">)</span>
     <span class="n">rigs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -1765,7 +1788,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">rig</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">rig</span><span class="o">.</span><span class="n">bodies</span><span class="p">:</span>
             <span class="n">path</span> <span class="o">=</span> <span class="n">eid</span>
             <span class="n">bodies</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">BodyInfo</span><span class="p">(</span>
-                <span class="n">path</span><span class="p">,</span> <span class="n">eid</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">_local_box</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span> <span class="kc">True</span>
+                <span class="n">path</span><span class="p">,</span> <span class="n">eid</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">local_box</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span> <span class="kc">True</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="n">fixed</span> <span class="ow">or</span> <span class="n">free</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="n">held</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -1779,7 +1802,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">eid</span><span class="p">,</span>
                 <span class="n">parent</span><span class="p">,</span>
                 <span class="kc">None</span><span class="p">,</span>
-                <span class="n">_local_box</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span>
+                <span class="n">local_box</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span>
                 <span class="n">_pivot</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]),</span>
                 <span class="n">is_root</span><span class="p">,</span>
             <span class="p">)</span>
@@ -1803,7 +1826,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bodies</span><span class="p">)}</span>
     <span class="n">bodies</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">bodies</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">bodies</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="p">(</span><span class="n">depth</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">index</span><span class="p">[</span><span class="n">p</span><span class="p">]))}</span>
 
-    <span class="n">rest</span> <span class="o">=</span> <span class="n">_world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">bodies</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">bodies</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bodies</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
         <span class="n">_theta</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">sx</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">sy</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">mirrored</span> <span class="o">=</span> <span class="n">_decompose</span><span class="p">(</span><span class="n">rest</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">path</span><span class="p">])</span>
         <span class="n">b</span><span class="o">.</span><span class="n">flip_x</span> <span class="o">=</span> <span class="n">nodes</span><span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">path</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">scale_x</span> <span class="o">&lt;</span> <span class="mi">0</span>
@@ -1824,7 +1847,7 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_node_rest</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Affine</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">rest_cache</span><span class="p">:</span>
-            <span class="n">rest_cache</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">_world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)[</span><span class="n">path</span><span class="p">]</span>
+            <span class="n">rest_cache</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="n">path</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)[</span><span class="n">path</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">rest_cache</span><span class="p">[</span><span class="n">path</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">anchor_world</span><span class="p">(</span><span class="n">eid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bone</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -2172,7 +2195,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    &gt;&gt;&gt; contact_point(leg, None), contact_point(leg, (0.5, 0.5))</span>
 <span class="sd">    ((0.0, 100.0), (0.0, 50.0))</span>
 <span class="sd">    """</span>
-    <span class="n">box</span> <span class="o">=</span> <span class="n">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="n">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">point</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">end_effector</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">inset</span><span class="o">=</span><span class="n">CONTACT_INSET</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">box</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">box</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span></div>
@@ -2342,20 +2365,20 @@ window.runMermaid = runMermaid;</script>
             <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">contact_point</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">fraction</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">fraction</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># a landmark at the part's far end: a hand</span>
             <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span>
-                <span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">end_effector</span><span class="p">(</span><span class="n">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span> <span class="n">end</span><span class="o">=</span><span class="kc">True</span>
+                <span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">end_effector</span><span class="p">(</span><span class="n">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span> <span class="n">end</span><span class="o">=</span><span class="kc">True</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">contact_point</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">fraction</span><span class="p">))</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">at</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"hand"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span>
-                <span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">end_effector</span><span class="p">(</span><span class="n">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span> <span class="n">end</span><span class="o">=</span><span class="kc">True</span>
+                <span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">end_effector</span><span class="p">(</span><span class="n">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span> <span class="n">end</span><span class="o">=</span><span class="kc">True</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"socket"</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">_pivot</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">_centre</span><span class="p">(</span><span class="n">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">_centre</span><span class="p">(</span><span class="n">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)))</span>
     <span class="n">xy</span> <span class="o">=</span> <span class="n">_numbers</span><span class="p">(</span><span class="n">at</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">xy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">left</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">_local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">left</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">local_box</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">NodePoint</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">xy</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">top</span> <span class="o">+</span> <span class="n">xy</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span><span class="p">))</span>
     <span class="n">world</span> <span class="o">=</span> <span class="n">_anchor_rest</span><span class="p">(</span><span class="n">eid</span><span class="p">,</span> <span class="n">at</span><span class="p">,</span> <span class="n">rig</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">scope</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">world</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2652,7 +2675,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">transform_of</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">_node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
     <span class="n">timeline</span> <span class="o">=</span> <span class="n">timeline_from_scene</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
     <span class="n">order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">puppet</span><span class="o">.</span><span class="n">bodies</span><span class="p">)</span>
     <span class="n">dt</span> <span class="o">=</span> <span class="p">(</span>
@@ -2675,7 +2698,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">run</span><span class="o">.</span><span class="n">blends</span> <span class="o">=</span> <span class="n">blending</span><span class="o">.</span><span class="n">started</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
         <span class="n">pose</span> <span class="o">=</span> <span class="n">evaluate_timeline</span><span class="p">(</span><span class="n">timeline</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
-        <span class="n">world</span> <span class="o">=</span> <span class="n">_world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">order</span><span class="p">,</span> <span class="o">*</span><span class="n">extra_paths</span><span class="p">],</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+        <span class="n">world</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">order</span><span class="p">,</span> <span class="o">*</span><span class="n">extra_paths</span><span class="p">],</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
         <span class="n">run</span><span class="o">.</span><span class="n">evaluated</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">world</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">extra_paths</span><span class="p">:</span>
             <span class="n">extra</span> <span class="o">=</span> <span class="p">{}</span>
@@ -3412,7 +3435,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">jid</span><span class="p">:</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">on</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">on</span> <span class="ow">in</span> <span class="n">evs</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">jid</span><span class="p">,</span> <span class="n">evs</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="p">}</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">_node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">node_index</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
     <span class="n">timeline</span> <span class="o">=</span> <span class="n">timeline_from_scene</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">times</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">times</span> <span class="o">=</span> <span class="n">frame_times</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">step_hz</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">step_hz</span><span class="p">)</span>
@@ -3420,7 +3443,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">excess</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">:</span>
         <span class="n">pose</span> <span class="o">=</span> <span class="n">evaluate_timeline</span><span class="p">(</span><span class="n">timeline</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
-        <span class="n">world</span> <span class="o">=</span> <span class="n">_world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">puppet</span><span class="o">.</span><span class="n">bodies</span><span class="p">),</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+        <span class="n">world</span> <span class="o">=</span> <span class="n">world_matrices</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">puppet</span><span class="o">.</span><span class="n">bodies</span><span class="p">),</span> <span class="n">pose</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
         <span class="n">bodies</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">flips</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">puppet</span><span class="o">.</span><span class="n">bodies</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

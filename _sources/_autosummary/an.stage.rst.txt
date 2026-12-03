@@ -45,6 +45,7 @@ an.stage
    runtime
    runtime_files
    serialize
+   shadow
    snapshot
    solve
    support

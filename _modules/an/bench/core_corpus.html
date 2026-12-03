@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=be6fa490"></script>
+    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.438" />
+  <meta name="docsearch:version" content="0.1.439" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -752,6 +752,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">floor_stand a floor (``solve.ground``) with a rig standing on its ``origin`` and a</span>
 <span class="sd">           cup naming its ``base`` contact, sliding along it: the one corpus shot</span>
 <span class="sd">           the ``support`` check's inferred path runs on (an#796), clean</span>
+<span class="sd">contact_shadow contact shadows (an#519, D2): a sliding crate's and a hopping</span>
+<span class="sd">           ball's, cast away from the scene's light, fading as the ball rises</span>
 <span class="sd">========== ===================================================================</span>
 
 <span class="sd">They live beside the cut-out corpus in ``misc/bench/corpus/`` and run in the</span>
@@ -771,7 +773,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">them. Nothing here imports the stage at module level.</span>
 
 <span class="sd">&gt;&gt;&gt; sorted(CORE_FIXTURES)</span>
-<span class="sd">['after_plane', 'floor_stand', 'front_plane', 'path_boil', 'path_draw', 'path_shape', 'path_taper', 'path_wobble', 'rig_chain', 'rig_interleave', 'rig_order', 'rig_origin', 'rig_rest', 'stage_pan', 'text_card', 'text_counter', 'text_halo', 'text_outline', 'text_swap', 'transitions']</span>
+<span class="sd">['after_plane', 'contact_shadow', 'floor_stand', 'front_plane', 'path_boil', 'path_draw', 'path_shape', 'path_taper', 'path_wobble', 'rig_chain', 'rig_interleave', 'rig_order', 'rig_origin', 'rig_rest', 'stage_pan', 'text_card', 'text_counter', 'text_halo', 'text_outline', 'text_swap', 'transitions']</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -1136,6 +1138,26 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"`paint_order`. The same three tweens as rig_chain move the arm "</span>
             <span class="s2">"between the goldens. A regression that painted the chain together "</span>
             <span class="s2">"(the panel over both arms, or under both) moves a golden."</span>
+        <span class="p">),</span>
+    <span class="p">),</span>
+    <span class="s2">"contact_shadow"</span><span class="p">:</span> <span class="n">Fixture</span><span class="p">(</span>
+        <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">CORPUS_DIRNAME</span><span class="si">}</span><span class="s2">/contact_shadow"</span><span class="p">,</span>
+        <span class="n">expect_visual_kinds</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="s2">"svg_sprite"</span><span class="p">,</span> <span class="s2">"ellipse"</span><span class="p">}),</span>
+        <span class="n">golden_frames</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">8</span> <span class="o">/</span> <span class="mi">24</span><span class="p">),</span>
+        <span class="n">golden_note</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"contact shadows (an#519 rank 16, catalogue D2): a crate and a ball, "</span>
+            <span class="s2">"each with a declared `support` on the floor and `shadow: contact` in "</span>
+            <span class="s2">"its art's metadata, under a scene light from the upper left. Each "</span>
+            <span class="s2">"gets a compile-pass ellipse just under it, on the floor at its "</span>
+            <span class="s2">"contact and cast to the RIGHT, away from the light. The crate "</span>
+            <span class="s2">"slides 60 px to the right and its shadow follows it; the ball "</span>
+            <span class="s2">"rises 50 px from 0.05 s and its shadow stays on the floor, "</span>
+            <span class="s2">"shrinking and fading: frame 0 shows both at full strength, frame 2 "</span>
+            <span class="s2">"the ball's half faded and shrunk, frame 8 the crate's 40 px along "</span>
+            <span class="s2">"and the ball's gone. A regression in the anchor (a shadow off the "</span>
+            <span class="s2">"contact or riding up with the ball), the light's side, the fade, "</span>
+            <span class="s2">"the follow, or the paint order (a shadow over its member) moves a "</span>
+            <span class="s2">"golden."</span>
         <span class="p">),</span>
     <span class="p">),</span>
     <span class="s2">"rig_chain"</span><span class="p">:</span> <span class="n">Fixture</span><span class="p">(</span>

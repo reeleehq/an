@@ -364,7 +364,7 @@ take them; the runtime refuses any other kind.
 The visual’s place among its node’s children when the node sorts them
 (an#403): a part drawn over the chain nested under it.
 
-### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None)
+### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -382,6 +382,12 @@ grid’s, integral) rounds it: they are counted at it.
 curve of every authored tween that names none (tween > this > the built-in
 `"ease_in_out"`, [`resolved_easing()`](an.ir.schema.html.md#an.ir.schema.TweenAction.resolved_easing)).
 `None` leaves the document byte-identical to before the knob existed.
+
+`light` (an#519, catalogue D2) is the scene’s `meta.light`
+([`an.ir.schema.SceneLight`](an.ir.schema.html.md#an.ir.schema.SceneLight)): which way a contact shadow
+(`shadow: contact`, [`an.stage.shadow`](an.stage.shadow.html.md#module-an.stage.shadow)) is cast. It reaches nothing
+else, so the document of a shot with no shadow is byte-identical with it
+or without it.
 
 `expression_provider` (an#98) is the seam that turns authored
 `expression` leaves and dialogue `[emotion]` sugar into per-axis

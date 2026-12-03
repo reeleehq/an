@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=be6fa490"></script>
+    <script src="../_static/documentation_options.js?v=1a172089"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.438" />
+  <meta name="docsearch:version" content="0.1.439" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -519,6 +519,7 @@
 <li class="toctree-l3"><a class="reference internal" href="an.stage.runtime.html">an.stage.runtime</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.runtime_files.html">an.stage.runtime_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.serialize.html">an.stage.serialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="an.stage.shadow.html">an.stage.shadow</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.snapshot.html">an.stage.snapshot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.solve.html">an.stage.solve</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.support.html">an.stage.support</a></li>
@@ -711,55 +712,58 @@ fraction of a second so the CLI is snappy.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.base.UNSEEN_ALPHA" title="an.base.UNSEEN_ALPHA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UNSEEN_ALPHA</span></code></a></p></td>
 <td><p>At or under this alpha an entity is not seen (a stream slot between its passes, a fade's end): it cannot jump or swap sides at a cut (an#516), nor overlap or be drawn through anything at an instant (an#632), nor be held to its supports or skate at one (an#519).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.CORE_OVERRIDE_KEYS" title="an.base.CORE_OVERRIDE_KEYS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CORE_OVERRIDE_KEYS</span></code></a></p></td>
-<td><p>what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.SHADOW_OVERRIDE" title="an.base.SHADOW_OVERRIDE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SHADOW_OVERRIDE</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contact</span></code> (an ellipse where it meets its support) or <code class="docutils literal notranslate"><span class="pre">none</span></code>; read by the stage's <code class="docutils literal notranslate"><span class="pre">contact_shadows</span></code> pass (<a class="reference internal" href="an.stage.shadow.html#an.stage.shadow.SHADOW_KEY" title="an.stage.shadow.SHADOW_KEY"><code class="xref py py-data docutils literal notranslate"><span class="pre">an.stage.shadow.SHADOW_KEY</span></code></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.PAINT_AFTER_PROPERTY" title="an.base.PAINT_AFTER_PROPERTY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PAINT_AFTER_PROPERTY</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.CORE_OVERRIDE_KEYS" title="an.base.CORE_OVERRIDE_KEYS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CORE_OVERRIDE_KEYS</span></code></a></p></td>
+<td><p>what attaches it, the stream slot it is, what holds it and at what angle, the world's plane factors, the shadow the stage draws under it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.PAINT_AFTER_PROPERTY" title="an.base.PAINT_AFTER_PROPERTY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PAINT_AFTER_PROPERTY</span></code></a></p></td>
 <td><p>where a node is PAINTED, as the path of the node it paints just after (<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>: where the stage tree puts it).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.Z_INDEX_PROPERTY" title="an.base.Z_INDEX_PROPERTY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Z_INDEX_PROPERTY</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.Z_INDEX_PROPERTY" title="an.base.Z_INDEX_PROPERTY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Z_INDEX_PROPERTY</span></code></a></p></td>
 <td><p>A node's place among its container's children, switched at its own key (an#634): the stage paints a sorted container's children by it, the static <code class="docutils literal notranslate"><span class="pre">z_index</span></code> of a node made a channel.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.ORDER_PROPERTIES" title="an.base.ORDER_PROPERTIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ORDER_PROPERTIES</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.ORDER_PROPERTIES" title="an.base.ORDER_PROPERTIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ORDER_PROPERTIES</span></code></a></p></td>
 <td><p>The properties the runtime applies itself, outside <code class="xref py py-data docutils literal notranslate"><span class="pre">TRANSFORM_PROPERTIES</span></code> (which it animates): a node's place in the paint order, each switched at its own key.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS" title="an.base.SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS" title="an.base.SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/</span></code> would read as a path segment and <code class="docutils literal notranslate"><span class="pre">::</span></code> is the runtime's pose-key separator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.AUTHORABLE_PROPERTIES" title="an.base.AUTHORABLE_PROPERTIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AUTHORABLE_PROPERTIES</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.AUTHORABLE_PROPERTIES" title="an.base.AUTHORABLE_PROPERTIES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AUTHORABLE_PROPERTIES</span></code></a></p></td>
 <td><p>a compiled transform channel, or the authored colour spelling the compiler expands.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.PathStr" title="an.base.PathStr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PathStr</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.PathStr" title="an.base.PathStr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PathStr</span></code></a></p></td>
 <td><p>Slash-delimited node path, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;charlie/head/mouth&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.Seconds" title="an.base.Seconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Seconds</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.Seconds" title="an.base.Seconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Seconds</span></code></a></p></td>
 <td><p>Time in seconds.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.EasingSpec" title="an.base.EasingSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EasingSpec</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.EasingSpec" title="an.base.EasingSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EasingSpec</span></code></a></p></td>
 <td><p>Either an easing preset name or a 4-tuple cubic-Bézier control [cx1,cy1,cx2,cy2].</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.RendererName" title="an.base.RendererName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RendererName</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.RendererName" title="an.base.RendererName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RendererName</span></code></a></p></td>
 <td><p>Which renderer draws a shot.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.SUPPORTED_RENDERERS" title="an.base.SUPPORTED_RENDERERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SUPPORTED_RENDERERS</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.SUPPORTED_RENDERERS" title="an.base.SUPPORTED_RENDERERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SUPPORTED_RENDERERS</span></code></a></p></td>
 <td><p>The same vocabulary as <a class="reference internal" href="#an.base.RendererName" title="an.base.RendererName"><code class="xref py py-data docutils literal notranslate"><span class="pre">RendererName</span></code></a>, as a runtime tuple — DERIVED from it, because a hand-typed second copy is a second SSOT that drifts on the day a renderer is added and nothing fails.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.TRANSITION_KINDS" title="an.base.TRANSITION_KINDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRANSITION_KINDS</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.TRANSITION_KINDS" title="an.base.TRANSITION_KINDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRANSITION_KINDS</span></code></a></p></td>
 <td><p>The transition kinds a shot may be entered by.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.WIPE_DIRECTIONS" title="an.base.WIPE_DIRECTIONS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WIPE_DIRECTIONS</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.WIPE_DIRECTIONS" title="an.base.WIPE_DIRECTIONS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WIPE_DIRECTIONS</span></code></a></p></td>
 <td><p>The ways a <code class="docutils literal notranslate"><span class="pre">wipe</span></code>'s edge can travel across the frame (an#390).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.DEFAULT_TRANSITION_DURATION" title="an.base.DEFAULT_TRANSITION_DURATION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_TRANSITION_DURATION</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.DEFAULT_TRANSITION_DURATION" title="an.base.DEFAULT_TRANSITION_DURATION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_TRANSITION_DURATION</span></code></a></p></td>
 <td><p>half a second is a conventional editor's default, short enough not to eat a line of dialogue and long enough to read as deliberate.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.DEFAULT_TRANSITION_COLOR" title="an.base.DEFAULT_TRANSITION_COLOR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_TRANSITION_COLOR</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.DEFAULT_TRANSITION_COLOR" title="an.base.DEFAULT_TRANSITION_COLOR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_TRANSITION_COLOR</span></code></a></p></td>
 <td><p>The colour a <code class="docutils literal notranslate"><span class="pre">fade</span></code> passes through when it names none.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.base.FILM_AUDIO_SAMPLE_RATE" title="an.base.FILM_AUDIO_SAMPLE_RATE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FILM_AUDIO_SAMPLE_RATE</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.FILM_AUDIO_SAMPLE_RATE" title="an.base.FILM_AUDIO_SAMPLE_RATE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FILM_AUDIO_SAMPLE_RATE</span></code></a></p></td>
 <td><p>The film mix's sample rate and channel count.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.base.DEFAULT_DUCK_DB" title="an.base.DEFAULT_DUCK_DB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_DUCK_DB</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.base.DEFAULT_DUCK_DB" title="an.base.DEFAULT_DUCK_DB"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_DUCK_DB</span></code></a></p></td>
 <td><p>how far a ducked cue drops under dialogue, and how fast it gets there and comes back.</p></td>
 </tr>
 </tbody>
@@ -893,10 +897,10 @@ asset-set name (an#62).</p>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="an.base.CORE_OVERRIDE_KEYS">
-<span class="sig-prename descclassname"><span class="pre">an.base.</span></span><span class="sig-name descname"><span class="pre">CORE_OVERRIDE_KEYS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><span class="pre">frozenset</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'attached',</span> <span class="pre">'beside_host',</span> <span class="pre">'fixed',</span> <span class="pre">'free',</span> <span class="pre">'ground',</span> <span class="pre">'held_by',</span> <span class="pre">'held_rotation',</span> <span class="pre">'leans',</span> <span class="pre">'paint_keys',</span> <span class="pre">'plane_factors',</span> <span class="pre">'preserve_volume',</span> <span class="pre">'rigid',</span> <span class="pre">'shaded_side',</span> <span class="pre">'stream'})</span></span><a class="headerlink" href="#an.base.CORE_OVERRIDE_KEYS" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">an.base.</span></span><span class="sig-name descname"><span class="pre">CORE_OVERRIDE_KEYS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><span class="pre">frozenset</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'attached',</span> <span class="pre">'beside_host',</span> <span class="pre">'fixed',</span> <span class="pre">'free',</span> <span class="pre">'ground',</span> <span class="pre">'held_by',</span> <span class="pre">'held_rotation',</span> <span class="pre">'leans',</span> <span class="pre">'paint_keys',</span> <span class="pre">'plane_factors',</span> <span class="pre">'preserve_volume',</span> <span class="pre">'rigid',</span> <span class="pre">'shaded_side',</span> <span class="pre">'shadow',</span> <span class="pre">'stream'})</span></span><a class="headerlink" href="#an.base.CORE_OVERRIDE_KEYS" title="Link to this definition">#</a></dt>
 <dd><p>what attaches it, the
 stream slot it is, what holds it and at what angle, the world’s plane
-factors. Bookkeeping about the entity, not fields of its asset document, so
+factors, the shadow the stage draws under it. Bookkeeping about the entity, not fields of its asset document, so
 a resolver that validates overrides against its document (a stroked path,
 a text block) leaves them out (an#516). With them, the keys a core check or
 the solve reads off the entity itself (an#801): <code class="docutils literal notranslate"><span class="pre">rigid</span></code> and
@@ -1135,6 +1139,20 @@ changes, also bump COMPATIBLE_VERSION and add a migration in <code class="code d
 0.3.0 removed <code class="code docutils literal notranslate"><span class="pre">Camera.position</span></code> / <code class="code docutils literal notranslate"><span class="pre">.target</span></code> / <code class="code docutils literal notranslate"><span class="pre">.focal_length</span></code>, which
 described a 3D camera this package never had, and gave <code class="code docutils literal notranslate"><span class="pre">Camera</span></code> a <code class="code docutils literal notranslate"><span class="pre">keys</span></code>
 list so it can translate (an#109).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="an.base.SHADOW_OVERRIDE">
+<span class="sig-prename descclassname"><span class="pre">an.base.</span></span><span class="sig-name descname"><span class="pre">SHADOW_OVERRIDE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'shadow'</span></span><a class="headerlink" href="#an.base.SHADOW_OVERRIDE" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">contact</span></code>
+(an ellipse where it meets its support) or <code class="docutils literal notranslate"><span class="pre">none</span></code>; read by the stage’s
+<code class="docutils literal notranslate"><span class="pre">contact_shadows</span></code> pass (<a class="reference internal" href="an.stage.shadow.html#an.stage.shadow.SHADOW_KEY" title="an.stage.shadow.SHADOW_KEY"><code class="xref py py-data docutils literal notranslate"><span class="pre">an.stage.shadow.SHADOW_KEY</span></code></a>). Bookkeeping for
+the stage, not a field of the entity’s asset, so a path or a text block may say it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An entity’s ask for a shadow under it (an#519, catalogue D2)</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py data">
@@ -1402,6 +1420,7 @@ plus <code class="docutils literal notranslate"><span class="pre">[side,</span> 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.RIDER_IN_FRONT"><code class="docutils literal notranslate"><span class="pre">RIDER_IN_FRONT</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.RendererName"><code class="docutils literal notranslate"><span class="pre">RendererName</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">SCHEMA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.SHADOW_OVERRIDE"><code class="docutils literal notranslate"><span class="pre">SHADOW_OVERRIDE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.STREAM_OVERRIDE"><code class="docutils literal notranslate"><span class="pre">STREAM_OVERRIDE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.SUPPORTED_RENDERERS"><code class="docutils literal notranslate"><span class="pre">SUPPORTED_RENDERERS</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.base.SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS"><code class="docutils literal notranslate"><span class="pre">SWAP_SET_NAME_FORBIDDEN_SUBSTRINGS</span></code></a></li>
