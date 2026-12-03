@@ -916,11 +916,11 @@ def world_matrices(
     return out
 
 
-
 #: The names the verify, hold and mirror-state code import (these were private before
 #: shadows needed them).
 _node_index = node_index
 _world_matrices = world_matrices
+
 
 def _rig_of(
     entity: Any, mall: Mapping[str, Any], nodes: Mapping[str, Any], vocab: Any = None
