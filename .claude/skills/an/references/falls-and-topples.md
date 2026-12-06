@@ -60,6 +60,15 @@ It lands on the floor it stands on (its own foot line, so a camera standing fart
 
 Read `meta.extensions.topple` in the compiled shot (`topples`: pivot, final angle, what it carried; `events`: `topple`, `hit` (on whom), `land`, `pin`, `bounce`, `rest`), and time sounds by them: `{sound: crash, at: {when: cam, event: land}}`, `{sound: clink, at: {when: nap, event: pin}}`.
 
+Actions can be timed by an event too, so a state change lands on the frame of a physical one and follows it when the chain changes (`knock` retimed, a body moved): `at:` on a `set` or a `release`, `start:` on a `tween`, each `{when: <item>, event: <name>, [nth], [offset]}`:
+
+```yaml
+- {kind: set, target: han/head, property: eye, value: gouged, at: {when: nap, event: pin}}
+- {kind: tween, target: han/head, property: x, to: 4, duration: 0.3, start: {when: nap, event: pin, offset: 0.1}}
+```
+
+Only a top-level action can be timed this way. The shot is compiled without those actions to read the events, so an anchored action cannot cause the event it waits for: a `release` of the item whose `land` it names is refused, as is an event that never happens (`an validate` says which: the `action_event` check).
+
 **A trip** is the character's performance, authored: a walk that ends at the leg, a short `tween` of its `rotation` forward and back (or a stumble preset), and the topple of what it caught started at that instant with a `push`.
 
 ## Not built yet

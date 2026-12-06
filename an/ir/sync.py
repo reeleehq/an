@@ -46,6 +46,7 @@ from fnmatch import fnmatchcase
 from dataclasses import dataclass
 import warnings
 from pathlib import Path
+from collections.abc import Mapping
 from typing import Any, Literal
 
 import yaml
@@ -614,16 +615,79 @@ def _extract_actions_block(text: str) -> list:
         if registered is None:
             raise SceneMarkdownError(_unknown_md_kind_message(i, kind))
         start = item.pop("start", None) if registered.md_start else None
+        # `at:` / `start:` as a mapping times the action by an event (an#814).
+        at_anchor = item.get("at") if isinstance(item.get("at"), Mapping) else None
+        if at_anchor is not None:
+            item = {**item, "at": 0.0}
+        start_anchor = start if isinstance(start, Mapping) else None
         if registered.read_md is not None:
             action = registered.read_md(item, index=i)
         else:
             # A kind with no short form (a composite, a genre leaf without md
             # hooks) is written verbatim; it reads back through the schema.
             action = _validate_action(item, index=i)
-        if start is not None and float(start) > 0:
+        if at_anchor is not None:
+            action = _with_anchor(action, at_anchor, index=i, key="at")
+        if start_anchor is not None:
+            from an.ir.schema import DelayAction, TweenAction
+
+            if not isinstance(action, TweenAction):
+                raise SceneMarkdownError(
+                    f"actions[{i}] is a `{kind}` with an event `start:`; only a `tween`'s start "
+                    "can be timed by an event (a `set` or `release` says `at:`) (an#814)"
+                )
+
+            action = _compose.sequence(
+                DelayAction(duration=0.0, anchor=_read_anchor(start_anchor, index=i, key="start")),
+                action,
+            )
+        elif start is not None and float(start) > 0:
             action = _compose.sequence(_compose.delay(float(start)), action)
         out.append(action)
     return out
+
+
+def _read_anchor(spec: Mapping[str, Any], *, index: int, key: str) -> Any:
+    """``at:`` / ``start:`` written as ``{when, event, [nth], [offset]}`` (an#814)."""
+    from an.ir.schema import CueAnchor
+
+    try:
+        anchor = CueAnchor.model_validate(dict(spec))
+    except ValidationError as e:
+        raise SceneMarkdownError(f"actions[{index}].{key} is not an event anchor: {e}") from e
+    if anchor.shot is not None:
+        raise SceneMarkdownError(
+            f"actions[{index}].{key}: `shot:` places a sound cue in `meta.sounds`; an "
+            "action waits for an event of its own shot"
+        )
+    if anchor.event is None:
+        raise SceneMarkdownError(
+            f"actions[{index}].{key}: an action is timed by a hold or topple "
+            "event, `{when: <item>, event: <name>}`; `reaches` and `changes` "
+            "anchors time a sound cue"
+        )
+    return anchor
+
+
+def _with_anchor(action: Any, spec: Mapping[str, Any], *, index: int, key: str) -> Any:
+    """``action`` timed by the event ``spec`` names; a kind with no ``anchor`` refuses."""
+    if "anchor" not in type(action).model_fields:
+        raise SceneMarkdownError(
+            f"actions[{index}] is a `{getattr(action, 'kind', '?')}`, which is not timed "
+            "by an event: only `set`, `release` and a `start` can be (an#814)"
+        )
+    return action.model_copy(update={"anchor": _read_anchor(spec, index=index, key=key)})
+
+
+def anchor_md(anchor: Any) -> dict[str, Any]:
+    """An event anchor as ``scene.md`` spells it: ``{when, event, [nth], [offset]}``.
+
+    >>> from an.ir.schema import CueAnchor
+    >>> anchor_md(CueAnchor(when="nap", event="pin", offset=0.1))
+    {'when': 'nap', 'event': 'pin', 'offset': 0.1}
+    """
+    data = anchor.model_dump()
+    return {k: v for k, v in data.items() if v is not None and not (k == "offset" and v == 0.0)}
 
 
 def _validate_action(item: dict[str, Any], *, index: int) -> Any:
@@ -738,7 +802,9 @@ def _write_set_md(leaf: Any) -> dict[str, Any]:
         "property": leaf.property,
         "value": leaf.value,
     }
-    if leaf.at:
+    if leaf.anchor is not None:
+        entry["at"] = anchor_md(leaf.anchor)
+    elif leaf.at:
         entry["at"] = leaf.at
     return entry
 
@@ -1205,7 +1271,10 @@ def _actions_to_yaml_list(actions: list) -> list[dict]:
             and len(action.children) == 2
             and isinstance(action.children[0], DelayAction)
         ):
-            start = action.children[0].duration
+            first = action.children[0]
+            start = (
+                anchor_md(first.anchor) if first.anchor is not None else first.duration
+            )
             leaf = action.children[1]
         if type(leaf) is ExtensionAction:
             leaf = leaf.resolved()

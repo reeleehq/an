@@ -77,6 +77,8 @@ The core's constraints:
   :data:`CAUSE_TOLERANCE`) and sits within the audio-visual sync window
   (warning). :func:`av_offset_fault` is the pure function under it. Dialogue and
   lip-sync consistency are not built.
+- ``action_event``: an action timed by a hold or topple event (``at: {when: nap,
+  event: pin}``, an#814) names one the shot has and does not feed back into it.
 - ``cue_event``: a shot sound cue timed by a hold event (``at: {when: musket,
   event: land}``) names an event the compiled shot has, and one timed by an
   authored change (``at: {when: book/body, changes: state, to: page_l}``,
@@ -122,6 +124,7 @@ __all__ = [
     "gravity_of",
     "CAUSALITY",
     "CUE_EVENT",
+    "ACTION_EVENT",
     "av_offset_fault",
     "airborne_faults",
     "Move",
@@ -2042,6 +2045,34 @@ CUE_EVENT = Constraint(
 )
 
 
+def check_action_event(ctx: Any) -> None:
+    """The core's ``action_event`` check: an action timed by a hold or topple
+    event (``at: {when: nap, event: pin}``, an#814) names one the shot has, and
+    does not feed back into it; it says when."""
+    from an.action_anchors import EXTENSION_KEY, ActionAnchorError, has_action_anchors
+
+    if not has_action_anchors(ctx.shot):
+        return
+    doc, error = compile_outcome(ctx)
+    if isinstance(error, ActionAnchorError):
+        ctx.report.add("error", f"{ctx.path}/actions", str(error))
+        return
+    extensions = getattr(getattr(doc, "meta", None), "extensions", None) or {}
+    for entry in extensions.get(EXTENSION_KEY) or []:
+        ctx.report.add(
+            "info",
+            f"{ctx.path}/{entry['at']}",
+            f"happens at {entry['seconds']:.2f} s ({entry['anchor']})",
+        )
+
+
+ACTION_EVENT = Constraint(
+    "action_event",
+    check_action_event,
+    description="an action timed by a hold or topple event (`at: {when: item, event: pin}`) names one the shot has and does not feed back into it",
+)
+
+
 # -----------------------------------------------------------------------------
 # light (catalogue D1, an#519 rank 7): one light per scene; shading agrees
 # -----------------------------------------------------------------------------
@@ -2419,6 +2450,7 @@ CONSTRAINTS: tuple[Constraint, ...] = (
     GRAVITY,
     CAUSALITY,
     CUE_EVENT,
+    ACTION_EVENT,
     LIGHT,
     LETTERING,
 )

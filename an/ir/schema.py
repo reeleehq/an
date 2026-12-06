@@ -1636,6 +1636,15 @@ class World(_IRModel):
 # -----------------------------------------------------------------------------
 
 
+def _as_anchor(v: Any) -> Any:
+    """An action's ``anchor`` as a :class:`CueAnchor` (an#814): a mapping is read,
+    an anchor is kept, ``None`` stays. The field is annotated ``Any`` because
+    :class:`CueAnchor` is defined after the action union it would sit in."""
+    if v is None or isinstance(v, CueAnchor):
+        return v
+    return CueAnchor.model_validate(v)
+
+
 class _ActionBase(_IRModel):
     """Common fields for all action variants."""
 
@@ -1651,6 +1660,20 @@ class SetAction(_ActionBase):
     property: str
     value: Any
     at: Seconds = 0.0
+    #: Time the action by a hold or topple event instead of ``at`` (an#814):
+    #: ``at: {when: nap, event: pin}`` in ``scene.md``. Resolved by the compiler
+    #: (:mod:`an.action_anchors`) and never written back as seconds; ``at`` is
+    #: ignored while it is set. ``None`` (omitted from JSON): ``at`` it is.
+    anchor: Any = None
+
+    @field_validator("anchor")
+    @classmethod
+    def _anchor_reads(cls, v: Any) -> Any:
+        return _as_anchor(v)
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_anchor(self, handler):
+        return _omit_none(handler(self), "anchor")
 
 
 class TweenAction(_ActionBase):
@@ -1805,6 +1828,19 @@ class DelayAction(_ActionBase):
 
     kind: Literal["delay"] = "delay"
     duration: Seconds
+    #: ``start: {when: nap, event: pin}`` on a tween in ``scene.md`` (an#814):
+    #: the delay is the event's time, resolved by the compiler. See
+    #: :attr:`SetAction.anchor`.
+    anchor: Any = None
+
+    @field_validator("anchor")
+    @classmethod
+    def _anchor_reads(cls, v: Any) -> Any:
+        return _as_anchor(v)
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_anchor(self, handler):
+        return _omit_none(handler(self), "anchor")
 
 
 class LoopAction(_ActionBase):

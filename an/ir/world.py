@@ -2002,6 +2002,14 @@ def _split_frame_actions(
 
     if not any(kind_of_target(a) for top in shot.actions for a in iter_actions(top)):
         return _Split(list(shot.actions), {}, {})
+    from an.action_anchors import is_anchored
+
+    for top in shot.actions:
+        if is_anchored(top) and any(kind_of_target(a) for a in iter_actions(top)):
+            raise WorldError(
+                f"shot {shot.id!r}: an action on a world member's or a frame's channel "
+                "cannot be timed by an event (`at: {when, event}`); give it seconds"
+            )
     events: dict[tuple[str, str, str], list[TrackEvent]] = {}
     reframes: dict[str, list[tuple[float, Any]]] = {}
     for f in flatten(parallel(*shot.actions)):

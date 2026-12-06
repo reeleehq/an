@@ -2627,6 +2627,7 @@ def _opened(shot: Any, entity_id: str, *, fps: float) -> set[str]:
         if (
             not isinstance(action, (SetAction, TweenAction))
             or action.target != entity_id
+            or getattr(action, "anchor", None) is not None  # timed by an event (an#814)
         ):
             continue
         when = (

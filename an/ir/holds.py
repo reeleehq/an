@@ -49,11 +49,11 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from an.base import Seconds
 from an.genres.registry import CORE_OWNER, ActionKind, action_kind, register_action_kind
-from an.ir.schema import ExtensionAction
+from an.ir.schema import CueAnchor, ExtensionAction
 
 __all__ = [
     "GraspAction",
@@ -195,6 +195,16 @@ class ReleaseAction(ExtensionAction):
     kind: Literal["release"] = "release"
     item: str
     at: Seconds = 0.0
+    #: Let go when a hold or topple event happens instead of at ``at`` (an#814),
+    #: as :attr:`an.ir.schema.SetAction.anchor`.
+    anchor: CueAnchor | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_anchor(self, handler):
+        data = handler(self)
+        if isinstance(data, dict) and data.get("anchor") is None:
+            data.pop("anchor", None)
+        return data
     onto: str | None = None
     arc: float = Field(default=DFLT_TOSS_ARC, ge=0, allow_inf_nan=False)
     rotation: float | None = Field(default=None, allow_inf_nan=False)
@@ -457,6 +467,11 @@ def _write_md(action: Any) -> dict[str, Any]:
     for key, default in _DEFAULTS.items():
         if key in entry and entry[key] == default:
             entry.pop(key)
+    if getattr(action, "anchor", None) is not None:  # `at: {when, event}` (an#814)
+        from an.ir.sync import anchor_md
+
+        entry.pop("anchor", None)
+        entry["at"] = anchor_md(action.anchor)
     return entry
 
 
