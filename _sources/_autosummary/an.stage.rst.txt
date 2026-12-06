@@ -48,6 +48,7 @@ an.stage
    shadow
    snapshot
    solve
+   stand_in
    support
    surface
    surface_line

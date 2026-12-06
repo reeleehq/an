@@ -1,0 +1,29 @@
+an.stage.stand\_in
+==================
+
+.. automodule:: an.stage.stand_in
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      Box
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      apply_stand_ins
+      entity_path
+      factor
+      split_target
+      subtree_box
+      target_problem
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      StandInError
+   

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=20eb3ebc"></script>
+    <script src="../../../_static/documentation_options.js?v=1713b4d6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.445" />
+  <meta name="docsearch:version" content="0.1.446" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1080,13 +1080,34 @@ window.runMermaid = runMermaid;</script>
     <span class="c1">#: ``characters_after`` cuts. A plane's parallax carries an entity placed</span>
     <span class="c1">#: after it; an entity placed after an entity rides the default depth.</span>
     <span class="n">after</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: A prop that stands in for a part of another entity keeps that part's size</span>
+    <span class="c1">#: (an#810): ``"&lt;entity&gt;/&lt;part&gt;"``, e.g. ``"nv/face"``, the node path of the part</span>
+    <span class="c1">#: in the same shot (a head prop on a pillow, a hat that falls off, a mask taken</span>
+    <span class="c1">#: off a face). The compiler solves the prop's scale so the box its art spans</span>
+    <span class="c1">#: equals the part's box on screen, at the entity's current ``scale`` (both read</span>
+    <span class="c1">#: from the compiled shot, in the same camera view); an explicit ``scale`` then</span>
+    <span class="c1">#: MULTIPLIES that (``scale: 1.1`` = 10% larger than the part). So the stand-in</span>
+    <span class="c1">#: follows its part whenever the entity's ``scale`` changes, with no probe and</span>
+    <span class="c1">#: no hand-computed number. The scale is a static placement: a ``scale`` the</span>
+    <span class="c1">#: shot sets or tweens on the prop REPLACES it, as it does ``stage.scale``, and</span>
+    <span class="c1">#: whatever is built from the prop's scale before the solve (a member attached</span>
+    <span class="c1">#: to it) keeps the unsolved one. The part's box is axis-aligned: a part tilted</span>
+    <span class="c1">#: at the start measures its bounding box, so size from an upright pose. In a</span>
+    <span class="c1">#: world-framed shot the world's perspective scale is NOT applied to the</span>
+    <span class="c1">#: stand-in (its part already carries it). `an validate` flags an</span>
+    <span class="c1">#: entity or part the shot does not have. (`an world show` prints the box of</span>
+    <span class="c1">#: the placement as written, before this is solved.)</span>
+    <span class="n">stands_in_for</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@model_serializer</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"wrap"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_omit_unset_after</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handler</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""``after: null`` is never written: every stored scene stays as it was."""</span>
+<span class="w">        </span><span class="sd">"""``after: null`` and ``stands_in_for: null`` are never written: every stored</span>
+<span class="sd">        scene stays as it was."""</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">handler</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">after</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"after"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"after"</span><span class="p">,</span> <span class="s2">"stands_in_for"</span><span class="p">):</span>
+                <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">data</span></div>
 
 

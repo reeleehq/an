@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=20eb3ebc"></script>
+    <script src="../../../_static/documentation_options.js?v=1713b4d6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.445" />
+  <meta name="docsearch:version" content="0.1.446" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -4106,7 +4106,9 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">note</span><span class="p">,</span> <span class="n">projection</span><span class="p">,</span> <span class="n">members</span><span class="p">[</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">],</span> <span class="n">stage</span><span class="o">.</span><span class="n">at</span><span class="p">,</span> <span class="n">eff_scale</span><span class="p">,</span>
                     <span class="n">box</span><span class="o">=</span><span class="n">extents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">),</span> <span class="n">at3</span><span class="o">=</span><span class="n">member_at</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
                 <span class="p">)</span>  <span class="c1"># fmt: skip</span>
-            <span class="k">if</span> <span class="n">eff_scale</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stage</span><span class="o">.</span><span class="n">scale</span><span class="p">):</span>
+            <span class="c1"># A stand-in (an#810) keeps its author's multiplier: its size is solved at</span>
+            <span class="c1"># compile from its part's, which already carries the world's perspective.</span>
+            <span class="k">if</span> <span class="n">eff_scale</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stage</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span><span class="p">:</span>
                 <span class="n">entity</span> <span class="o">=</span> <span class="n">entity</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span>
                     <span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"stage"</span><span class="p">:</span> <span class="n">stage</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="n">eff_scale</span><span class="p">})}</span>
                 <span class="p">)</span>
@@ -4122,8 +4124,13 @@ window.runMermaid = runMermaid;</script>
                 <span class="p">)</span>
             <span class="n">new_stage</span> <span class="o">=</span> <span class="n">StagePlacement</span><span class="p">(</span>
                 <span class="n">at</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">at</span><span class="p">,</span>
-                <span class="n">scale</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span>
+                <span class="n">scale</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">stage</span><span class="o">.</span><span class="n">scale</span>
+                    <span class="k">if</span> <span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span>
+                    <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">scale</span>
+                <span class="p">),</span>
                 <span class="n">after</span><span class="o">=</span><span class="n">stage</span><span class="o">.</span><span class="n">after</span> <span class="k">if</span> <span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">members</span><span class="p">[</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">after</span><span class="p">,</span>
+                <span class="n">stands_in_for</span><span class="o">=</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span> <span class="k">if</span> <span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">ordered</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">(</span>

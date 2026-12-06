@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=20eb3ebc"></script>
+    <script src="../_static/documentation_options.js?v=1713b4d6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.445" />
+  <meta name="docsearch:version" content="0.1.446" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -523,6 +523,7 @@
 <li class="toctree-l3"><a class="reference internal" href="an.stage.shadow.html">an.stage.shadow</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.snapshot.html">an.stage.snapshot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.solve.html">an.stage.solve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="an.stage.stand_in.html">an.stage.stand_in</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.support.html">an.stage.support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.surface.html">an.stage.surface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.stage.surface_line.html">an.stage.surface_line</a></li>
@@ -900,7 +901,7 @@ refuse by name. The union is never rebuilt at registration.</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.SoundCue" title="an.ir.schema.SoundCue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SoundCue</span></code></a>(*, sound[, at, until, cause, ...])</p></td>
 <td><p>One sound placed on the timeline: an SFX hit, an ambience, a music bed.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.StagePlacement" title="an.ir.schema.StagePlacement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StagePlacement</span></code></a>(*[, at, scale, after])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.StagePlacement" title="an.ir.schema.StagePlacement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StagePlacement</span></code></a>(*[, at, scale, after, ...])</p></td>
 <td><p>Where an entity stands on the stage, and how big it is.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.Stream" title="an.ir.schema.Stream"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Stream</span></code></a>(*, id, ref[, kind, store, height, ...])</p></td>
@@ -2657,7 +2658,7 @@ fixed <code class="docutils literal notranslate"><span class="pre">duration</spa
 
 <dl class="py class">
 <dt class="sig sig-object py" id="an.ir.schema.StagePlacement">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">StagePlacement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#StagePlacement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.StagePlacement" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">StagePlacement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stands_in_for</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#StagePlacement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.StagePlacement" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_IRModel</span></code></p>
 <p>Where an entity stands on the stage, and how big it is.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">StagePlacement</span><span class="p">(</span><span class="n">at</span><span class="o">=</span><span class="p">(</span><span class="mf">120.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">40.0</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">at</span>
@@ -2743,6 +2744,28 @@ the <code class="docutils literal notranslate"><span class="pre">view_box</span>
 345 px tall at <code class="docutils literal notranslate"><span class="pre">scale</span></code> 1 whatever the <code class="docutils literal notranslate"><span class="pre">view_box</span></code> units, and its width
 follows its aspect ratio (an#808). <code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">world</span> <span class="pre">show</span></code> prints each entity’s
 resulting box in px.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="an.ir.schema.StagePlacement.stands_in_for">
+<span class="sig-name descname"><span class="pre">stands_in_for</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#an.ir.schema.StagePlacement.stands_in_for" title="Link to this definition">#</a></dt>
+<dd><p>A prop that stands in for a part of another entity keeps that part’s size
+(an#810): <code class="docutils literal notranslate"><span class="pre">&quot;&lt;entity&gt;/&lt;part&gt;&quot;</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;nv/face&quot;</span></code>, the node path of the part
+in the same shot (a head prop on a pillow, a hat that falls off, a mask taken
+off a face). The compiler solves the prop’s scale so the box its art spans
+equals the part’s box on screen, at the entity’s current <code class="docutils literal notranslate"><span class="pre">scale</span></code> (both read
+from the compiled shot, in the same camera view); an explicit <code class="docutils literal notranslate"><span class="pre">scale</span></code> then
+MULTIPLIES that (<code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">1.1</span></code> = 10% larger than the part). So the stand-in
+follows its part whenever the entity’s <code class="docutils literal notranslate"><span class="pre">scale</span></code> changes, with no probe and
+no hand-computed number. The scale is a static placement: a <code class="docutils literal notranslate"><span class="pre">scale</span></code> the
+shot sets or tweens on the prop REPLACES it, as it does <code class="docutils literal notranslate"><span class="pre">stage.scale</span></code>, and
+whatever is built from the prop’s scale before the solve (a member attached
+to it) keeps the unsolved one. The part’s box is axis-aligned: a part tilted
+at the start measures its bounding box, so size from an upright pose. In a
+world-framed shot the world’s perspective scale is NOT applied to the
+stand-in (its part already carries it). <code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">validate</span></code> flags an
+entity or part the shot does not have. (<code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">world</span> <span class="pre">show</span></code> prints the box of
+the placement as written, before this is solved.)</p>
 </dd></dl>
 
 </dd></dl>
@@ -3619,6 +3642,7 @@ without loading them (<a class="reference internal" href="an.genres.html#an.genr
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.StagePlacement.at"><code class="docutils literal notranslate"><span class="pre">StagePlacement.at</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.StagePlacement.model_config"><code class="docutils literal notranslate"><span class="pre">StagePlacement.model_config</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.StagePlacement.scale"><code class="docutils literal notranslate"><span class="pre">StagePlacement.scale</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.StagePlacement.stands_in_for"><code class="docutils literal notranslate"><span class="pre">StagePlacement.stands_in_for</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Stream"><code class="docutils literal notranslate"><span class="pre">Stream</span></code></a><ul class="nav section-nav flex-column">

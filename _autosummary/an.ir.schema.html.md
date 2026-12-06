@@ -115,7 +115,7 @@ True
 | [`Shot`](#an.ir.schema.Shot)(\*, id[, renderer, duration, camera, ...])    | A single rendered unit.                                                                                                                                                                                                                                                                  |
 | [`SolveSettings`](#an.ir.schema.SolveSettings)(\*[, mode, gravity, ...])            | How a shot's joints are solved: a per-shot override of the style pack's `gravity` and `damping`, and the solve's mode and effort (ADR 0008 decision 4).                                                                                                                                  |
 | [`SoundCue`](#an.ir.schema.SoundCue)(\*, sound[, at, until, cause, ...])       | One sound placed on the timeline: an SFX hit, an ambience, a music bed.                                                                                                                                                                                                                  |
-| [`StagePlacement`](#an.ir.schema.StagePlacement)(\*[, at, scale, after])             | Where an entity stands on the stage, and how big it is.                                                                                                                                                                                                                                  |
+| [`StagePlacement`](#an.ir.schema.StagePlacement)(\*[, at, scale, after, ...])        | Where an entity stands on the stage, and how big it is.                                                                                                                                                                                                                                  |
 | [`Stream`](#an.ir.schema.Stream)(\*, id, ref[, kind, store, height, ...])    | A row of one prop along a travel's direction (ADR 0009 decision 4).                                                                                                                                                                                                                      |
 | [`Transition`](#an.ir.schema.Transition)(\*[, kind, duration, color, ...])       | How a shot is ENTERED — from the previous shot, or (for the first shot) from nothing.                                                                                                                                                                                                    |
 | [`Travel`](#an.ir.schema.Travel)(\*[, direction, speed, near, far, ...])     | The viewpoints moving through the world in film time (ADR 0009 decision 4).                                                                                                                                                                                                              |
@@ -1476,7 +1476,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 Ends the cue at another cue’s start ([`CueUntil`](#an.ir.schema.CueUntil)), instead of a
 fixed `duration`.
 
-### *class* an.ir.schema.StagePlacement(, at=None, scale=1.0, after=None, \*\*extra_data)
+### *class* an.ir.schema.StagePlacement(, at=None, scale=1.0, after=None, stands_in_for=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1561,6 +1561,26 @@ the `view_box` HEIGHT to `SCENE_PX_PER_VIEW_BOX` (345) scene pixels
 345 px tall at `scale` 1 whatever the `view_box` units, and its width
 follows its aspect ratio (an#808). `an world show` prints each entity’s
 resulting box in px.
+
+#### stands_in_for *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+A prop that stands in for a part of another entity keeps that part’s size
+(an#810): `"<entity>/<part>"`, e.g. `"nv/face"`, the node path of the part
+in the same shot (a head prop on a pillow, a hat that falls off, a mask taken
+off a face). The compiler solves the prop’s scale so the box its art spans
+equals the part’s box on screen, at the entity’s current `scale` (both read
+from the compiled shot, in the same camera view); an explicit `scale` then
+MULTIPLIES that (`scale: 1.1` = 10% larger than the part). So the stand-in
+follows its part whenever the entity’s `scale` changes, with no probe and
+no hand-computed number. The scale is a static placement: a `scale` the
+shot sets or tweens on the prop REPLACES it, as it does `stage.scale`, and
+whatever is built from the prop’s scale before the solve (a member attached
+to it) keeps the unsolved one. The part’s box is axis-aligned: a part tilted
+at the start measures its bounding box, so size from an upright pose. In a
+world-framed shot the world’s perspective scale is NOT applied to the
+stand-in (its part already carries it). `an validate` flags an
+entity or part the shot does not have. (`an world show` prints the box of
+the placement as written, before this is solved.)
 
 ### *class* an.ir.schema.Stream(, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
 

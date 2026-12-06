@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=20eb3ebc"></script>
+    <script src="../../../_static/documentation_options.js?v=1713b4d6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.445" />
+  <meta name="docsearch:version" content="0.1.446" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2006,6 +2006,22 @@ window.runMermaid = runMermaid;</script>
     <span class="n">mirror_states_pass</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_stand_ins_pass</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">CompileState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``stage.stands_in_for`` (an#810): a prop takes the size of a part of another</span>
+<span class="sd">    entity, read from the document the scene pass just built. A no-op, and no</span>
+<span class="sd">    assembly, for a shot where none asks (so every other document is byte-identical)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.stand_in</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandInError</span><span class="p">,</span> <span class="n">apply_stand_ins</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="n">e</span><span class="o">.</span><span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span>
+    <span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">apply_stand_ins</span><span class="p">(</span><span class="n">_assemble_document</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"#000000"</span><span class="p">),</span> <span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">StandInError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">CutoutCompileError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shot </span><span class="si">{</span><span class="n">state</span><span class="o">.</span><span class="n">shot</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_contact_shadows_pass</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">CompileState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Contact shadows (an#519, catalogue D2): an ellipse under each supported</span>
 <span class="sd">    member that asks for one (``shadow: contact``), after every pass that moves</span>
@@ -2552,6 +2568,12 @@ window.runMermaid = runMermaid;</script>
         <span class="n">_scene_pass</span><span class="p">,</span>
         <span class="n">order</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"the scene tree, overlay, grain, vocabulary"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">CompilePass</span><span class="p">(</span>
+        <span class="s2">"stand_ins"</span><span class="p">,</span>
+        <span class="n">_stand_ins_pass</span><span class="p">,</span>
+        <span class="n">order</span><span class="o">=</span><span class="mi">105</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"a prop that stands in for a part of another entity takes its size (an#810)"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="n">CompilePass</span><span class="p">(</span>
         <span class="s2">"counters"</span><span class="p">,</span>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=20eb3ebc"></script>
+    <script src="../../../_static/documentation_options.js?v=1713b4d6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.445" />
+  <meta name="docsearch:version" content="0.1.446" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2769,6 +2769,53 @@ window.runMermaid = runMermaid;</script>
             <span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_core_stands_in_for</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``stage.stands_in_for`` (an#810) names an entity the shot has and a part of</span>
+<span class="sd">    it that draws, the one statement the compiler's stand-in pass makes: compiling</span>
+<span class="sd">    this shot raises otherwise."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.stand_in</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">entity_path</span><span class="p">,</span>
+        <span class="n">split_target</span><span class="p">,</span>
+        <span class="n">subtree_box</span><span class="p">,</span>
+        <span class="n">target_problem</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.verify.constraints</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_outcome</span>
+
+    <span class="n">shot</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">shot</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">report</span>
+    <span class="n">asks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">asks</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">asks</span><span class="p">:</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">entity</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="n">target_problem</span><span class="p">(</span><span class="n">shot</span><span class="p">,</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">spec</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">doc</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">compile_outcome</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">doc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">owner</span><span class="p">,</span> <span class="n">part</span> <span class="o">=</span> <span class="n">split_target</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+                <span class="n">owner_path</span> <span class="o">=</span> <span class="n">entity_path</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">owner</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">owner_path</span> <span class="ow">is</span> <span class="kc">None</span>
+                    <span class="ow">or</span> <span class="n">subtree_box</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">owner_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+                <span class="p">):</span>
+                    <span class="n">problem</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"entity </span><span class="si">{</span><span class="n">owner</span><span class="si">!r}</span><span class="s2"> has no drawn part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2"> in this shot."</span>
+                    <span class="p">)</span>
+            <span class="k">elif</span> <span class="n">error</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: `stands_in_for"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+                <span class="n">problem</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span>
+                    <span class="n">error</span>
+                <span class="p">)</span>  <span class="c1"># the stand-in pass refused it: say so at the field</span>
+        <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"error"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/entities/</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">/stage/stands_in_for"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2"> Compiling this shot raises."</span><span class="p">,</span>
+            <span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_core_action_targets</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">resolution</span>
     <span class="n">_check_action_targets</span><span class="p">(</span>
@@ -3823,6 +3870,12 @@ window.runMermaid = runMermaid;</script>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"trim_targets"</span><span class="p">,</span> <span class="n">_core_trim_targets</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">70</span><span class="p">),</span>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"text_blocks"</span><span class="p">,</span> <span class="n">_core_text_blocks</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">80</span><span class="p">),</span>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"stage_after"</span><span class="p">,</span> <span class="n">_core_stage_after</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">85</span><span class="p">),</span>
+        <span class="n">SemanticCheck</span><span class="p">(</span>
+            <span class="s2">"stands_in_for"</span><span class="p">,</span>
+            <span class="n">_core_stands_in_for</span><span class="p">,</span>
+            <span class="n">order</span><span class="o">=</span><span class="mi">86</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"a stand-in's `stage.stands_in_for` names an entity of the shot and a part of it that draws"</span><span class="p">,</span>
+        <span class="p">),</span>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"action_targets"</span><span class="p">,</span> <span class="n">_core_action_targets</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">90</span><span class="p">),</span>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"field_kinds"</span><span class="p">,</span> <span class="n">_core_field_kinds</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">95</span><span class="p">),</span>
         <span class="n">SemanticCheck</span><span class="p">(</span><span class="s2">"entity_refs"</span><span class="p">,</span> <span class="n">_core_entity_refs</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>

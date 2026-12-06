@@ -197,6 +197,7 @@
 - [an.stage.shadow](an.stage.shadow.html.md): Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2...
 - [an.stage.snapshot](an.stage.snapshot.html.md): Rasterise art files to PNG in the browser the stage already uses (an#347).
 - [an.stage.solve](an.stage.solve.html.md): The &#96;solve&#96; compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).
+- [an.stage.stand_in](an.stage.stand_in.html.md): A prop that stands in for a part of another entity keeps that part’s size (an#810).
 - [an.stage.support](an.stage.support.html.md): Supports: what a body rests on, and how far it is from resting there (an#519, catalogue A1).
 - [an.stage.surface](an.stage.surface.html.md): Surface treatments, compiled (an#163 gap 5): outline, paper-gap shadow, glow, grain.
 - [an.stage.surface_line](an.stage.surface_line.html.md): Surface lines: what a thing stands on, as a line on the stage (an#519).
