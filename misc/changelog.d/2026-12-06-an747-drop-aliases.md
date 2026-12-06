@@ -1,1 +1,0 @@
-- The private aliases of the an#730 names (`an.motion._tweens`, `an.ir.validate._rig_document`, `an.stage.rig._asset_file`, …) are removed; `text_block_ids(ctx)` is a pure getter that never reports (an#747).
