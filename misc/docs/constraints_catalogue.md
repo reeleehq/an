@@ -327,7 +327,7 @@ Tolerances below are named, never literal: `SUPPORT_TOLERANCE`, `SKATE_TOLERANCE
 
 **Subsumes.** Nothing as a check; `cutan.compile.gaze` (saccades) and the dialogue `direction` field are what it reads and adds to.
 
-**Status.** Missing (filed to cutan by ADR 0007).
+**Status.** Partial. In cutan's eyeline lint (`cutan.verify.eyeline`, an#519 rank 12): the speaker faces the one listener, a shot/reverse-shot pair faces opposite ways, and a character that declares `overrides: {looks_at: <entity>}` faces the side of the frame its target is on (warned only when wrong at both the start and the end of the shot; a turn during the shot is the fix). Missing: the pupil offset against the target's side, a look off screen matched by the target's side in the next shot, and the derivation that sets gaze and facing from the target's position.
 
 #### C6. Match on action and phase continuity
 
@@ -394,7 +394,7 @@ Ranked by (a) how often the error class reached a viewer in the two plot-car rou
 | 9 | the 30-degree rule over viewpoints | C4 | no (scene space) | viewpoints | `an` | small |  |
 | 10 | held items as welds with pick-up and release, checked through motion (closes cutan#98's shape for props) | A4 | `held` | `screen_position` | `an` (weld), `cutan` (hands) | medium |  |
 | 11 | rigidity and volume under squash | A5 | `deformable` | evaluated scales, bone rests | `an` | small |  |
-| 12 | eyeline and look-at | C5 | `looks_at` | face nodes | `cutan` | medium |  |
+| 12 | eyeline and look-at | C5 | `looks_at` | face nodes | `cutan` | medium | lint built (cutan#235): `looks_at` facing; pupils and the cross-cut off-screen look remain |
 | 13 | smoothness, arcs, anticipation and overlap as measured style targets | B2, B5 | style targets | evaluated trajectories | `cutan` (targets), `an` (measure) | medium |  |
 | 14 | gravity: hover, ballistic, hang | B4 | `gravity`, `airborne` | evaluated trajectories | `an` | medium |  |
 | 15 | ground-plane perspective on hand overrides | A6 | no (scene space) | contacts, horizon | `an` | small |  |
