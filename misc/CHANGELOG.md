@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-06
+- **`an world show` prints each entity's px box** (an#808): a rig is built at 345 scene px per `view_box` height whatever its art units, so `stage.scale` is a fraction of that, not of the `view_box`; `world_report(..., mall=...)` now carries `size_px` and the CLI prints `box WxHpx`; the rule is documented on `StagePlacement.scale`.
 - The private aliases of the an#730 names (`an.motion._tweens`, `an.ir.validate._rig_document`, `an.stage.rig._asset_file`, …) are removed; `text_block_ids(ctx)` is a pure getter that never reports (an#747).
 - `an voices rescore|reroll` exit 1 when a matched line could not be released (its voice declares no takes, or a rescore finds its takes gone), not only when no line matches; `retake_report` returns structured per-line results (an#576).
 - `set`, `release` and a tween's `start` can be timed by a hold or topple event, `at: {when: nap, event: pin, offset: 0.1}`, resolved at compile and checked by `an validate` (`action_event`); an action cannot wait on an event it causes (an#814).

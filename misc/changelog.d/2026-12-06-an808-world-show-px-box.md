@@ -1,1 +1,0 @@
-- **`an world show` prints each entity's px box** (an#808): a rig is built at 345 scene px per `view_box` height whatever its art units, so `stage.scale` is a fraction of that, not of the `view_box`; `world_report(..., mall=...)` now carries `size_px` and the CLI prints `box WxHpx`; the rule is documented on `StagePlacement.scale`.
