@@ -96,15 +96,14 @@ def factor(part: tuple[float, float], prop: tuple[float, float]) -> float:
 
 
 def entity_path(doc: Any, entity_id: str) -> str | None:
-    """The node path of entity ``entity_id`` in ``doc`` (its id, or under a stage container)."""
+    """The node path of entity ``entity_id``'s root in ``doc``: its id, since the
+    runtime indexes an entity by its id as the first path segment (the stage's
+    synthetic containers are indexed through, an#344), or ``None`` when it draws
+    nothing. Matched whole, never as the end of another path: an entity called
+    ``head`` is not another entity's ``head`` part."""
     from an.stage.tree import walk_document
 
-    found = None
-    for path, _node in walk_document(doc):
-        if path == entity_id or path.endswith("/" + entity_id):
-            found = path
-            break
-    return found
+    return next((p for p, _node in walk_document(doc) if p == entity_id), None)
 
 
 def apply_stand_ins(doc: Any, shot: Any) -> None:

@@ -358,7 +358,12 @@ class StagePlacement(_IRModel):
     #: MULTIPLIES that (``scale: 1.1`` = 10% larger than the part). So the stand-in
     #: follows its part whenever the entity's ``scale`` changes, with no probe and
     #: no hand-computed number. The scale is a static placement: a ``scale`` the
-    #: shot animates on the prop is applied on top of it. `an validate` flags an
+    #: shot sets or tweens on the prop REPLACES it, as it does ``stage.scale``, and
+    #: whatever is built from the prop's scale before the solve (a member attached
+    #: to it) keeps the unsolved one. The part's box is axis-aligned: a part tilted
+    #: at the start measures its bounding box, so size from an upright pose. In a
+    #: world-framed shot the world's perspective scale is NOT applied to the
+    #: stand-in (its part already carries it). `an validate` flags an
     #: entity or part the shot does not have. (`an world show` prints the box of
     #: the placement as written, before this is solved.)
     stands_in_for: str | None = None

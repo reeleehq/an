@@ -3323,7 +3323,9 @@ def _lower_shot(
                     note, projection, members[entity.id], stage.at, eff_scale,
                     box=extents.get(entity.id), at3=member_at.get(entity.id),
                 )  # fmt: skip
-            if eff_scale != float(stage.scale):
+            # A stand-in (an#810) keeps its author's multiplier: its size is solved at
+            # compile from its part's, which already carries the world's perspective.
+            if eff_scale != float(stage.scale) and not stage.stands_in_for:
                 entity = entity.model_copy(
                     update={"stage": stage.model_copy(update={"scale": eff_scale})}
                 )
@@ -3339,7 +3341,9 @@ def _lower_shot(
                 )
             new_stage = StagePlacement(
                 at=p.at,
-                scale=p.scale,
+                scale=(
+                    stage.scale if stage is not None and stage.stands_in_for else p.scale
+                ),
                 after=stage.after if stage is not None else members[entity.id].after,
                 stands_in_for=stage.stands_in_for if stage is not None else None,
             )

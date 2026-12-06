@@ -132,10 +132,15 @@ def test_an_explicit_scale_multiplies_the_part_size(tmp_path):
     assert badge == pytest.approx((shade[0] * 1.1, shade[1] * 1.1), abs=PX)
 
 
-def test_a_shot_without_stands_in_for_is_untouched(tmp_path):
-    plain = compile_shot(_shot(stands_in_for=None), mall=_mall(tmp_path))
-    again = compile_shot(_shot(stands_in_for=None), mall=_mall(tmp_path / "again"))
-    assert plain.model_dump() == again.model_dump()
+def test_a_shot_without_stands_in_for_is_untouched(tmp_path, monkeypatch):
+    """The pass is a no-op, not an identity solve: nothing is assembled or measured."""
+    from an.stage import stand_in
+
+    def boom(*a, **k):
+        raise AssertionError("the stand-in solver ran for a shot that asks for none")
+
+    monkeypatch.setattr(stand_in, "apply_stand_ins", boom)
+    compile_shot(_shot(stands_in_for=None), mall=_mall(tmp_path))
     assert "stands_in_for" not in StagePlacement(at=(1.0, 2.0)).model_dump()
     assert StagePlacement(stands_in_for="a/b").model_dump()["stands_in_for"] == "a/b"
 
@@ -181,3 +186,22 @@ def test_validate_flags_an_unknown_entity_or_part(tmp_path, spec):
 
 def test_validate_passes_a_real_stand_in(tmp_path):
     assert _issues(tmp_path, SPEC) == []
+
+
+def test_a_stand_in_named_like_a_part_of_its_owner_resizes_itself_not_the_part(
+    tmp_path,
+):
+    """An entity called ``shade`` standing in for ``lamp/.../shade``: the node found for
+    the stand-in is its own root, never the owner's part of the same name."""
+    mall = _mall(tmp_path)
+    shot = _shot(0.5)
+    shot.entities[1] = shot.entities[1].model_copy(update={"id": "shade"})
+    doc = compile_shot(shot, mall=mall)
+    part = subtree_box(doc, PART)
+    own = subtree_box(doc, "shade")
+    assert (own[2] - own[0], own[3] - own[1]) == pytest.approx(
+        (part[2] - part[0], part[3] - part[1]), abs=PX
+    )
+    assert part[2] - part[0] == pytest.approx(
+        90 * 345 / 400 * 0.5, abs=PX
+    )  # the part untouched
