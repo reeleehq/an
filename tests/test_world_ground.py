@@ -590,3 +590,28 @@ def test_a_long_travel_in_depth_keys_the_floor_to_the_travels_tolerance(tmp_path
         assert world_ground_at(floor, t).at[1] == pytest.approx(
             FOCAL / depth, abs=DFLT_TRAVEL_TOLERANCE_PX
         )
+
+
+def test_world_report_prints_each_entitys_px_box_from_its_art_and_scale(tmp_path):
+    """an#808: a rig is built at SCENE_PX_PER_VIEW_BOX px per view_box height, so
+    ``scale`` is a fraction of that; `world_report` says the resulting box."""
+    from an.stage.rig import SCENE_PX_PER_VIEW_BOX
+    from an.stage.world import native_box
+
+    members = [_member("box", "crate", (1.0, G, 8.0))]
+    project, scene = _world(tmp_path, members)
+    lowered = _lowered(project, scene)
+    res = scene.meta.resolution
+    kw = {"mall": project.mall, "width": int(res.width), "height": int(res.height)}
+    [row] = world_report(lowered, **kw)
+    sizes = {e["id"]: e["size_px"] for e in row["entities"]}
+    ref = next(e for e in lowered.scene.timeline[0].entities if e.id == "box")
+    x0, y0, x1, y1 = native_box(
+        ref.model_copy(update={"overrides": {}}), project.mall, width=kw["width"], height=kw["height"]
+    )
+    scale = ref.stage.scale
+    assert sizes["box"] == pytest.approx([(x1 - x0) * scale, (y1 - y0) * scale], abs=0.1)
+    # a prop's own size is tied to SCENE_PX_PER_VIEW_BOX, not to its view_box units
+    assert 0 < sizes["box"][1] <= SCENE_PX_PER_VIEW_BOX * max(scale, 1.0) * 1.01
+    # without a mall nothing is measured and the report is as before
+    assert "size_px" not in world_report(lowered)[0]["entities"][0]
