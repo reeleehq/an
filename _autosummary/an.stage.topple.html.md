@@ -23,6 +23,18 @@ hand holds. For each `topple` action, in the order they start:
    `__topple__<entity>` clip after the solve’s (the last clip of a track
    wins its channels).
 
+**A shove** (`slide:`, an#807; a knocked body only): before it tips, the knock slides
+the body along its floor at `shove` times the knocker’s speed along the floor where
+they touched, slowing at `slide` x gravity ([`slide_distance()`](#an.stage.topple.slide_distance)), so a body that
+really stood a few px short of a target is brought to it by one friction number rather
+than by moving the scene; the tip then starts from where it stopped (the report’s
+`slide_px`, a `slide` event at the contact).
+
+**A rest** (`rests_on:`, an#807): the fall stops where a point of the body reaches
+the top edge of another body that stays put (its ink where the topple starts), not the
+floor behind it ([`support_height()`](#an.stage.topple.support_height)), or where its underside meets one of that
+body’s upper corners ([`hull_bottom()`](#an.stage.topple.hull_bottom)); its `land` event then says `on:` the support.
+
 The report, `meta.extensions.topple`, lists each topple and its `events`
 (`topple`, `hit`, `land`, `pin`, `bounce`, `rest`), which a sound
 cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](an.sound_anchors.html.md#module-an.sound_anchors)).
@@ -35,8 +47,11 @@ cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](an.sou
 
 ### Functions
 
-| [`topple_pass`](#an.stage.topple.topple_pass)(state)   | The `topple` compile pass (order [`TOPPLE_ORDER`](#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.   |
-|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| [`hull_bottom`](#an.stage.topple.hull_bottom)(x, hull)           | The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None` when `x` is outside it: the underside a support's corner would meet.                      |
+|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`slide_distance`](#an.stage.topple.slide_distance)(v0, mu, g)      | `(distance, time)` a body shoved along its floor at `v0` px/s slides before friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over `|v0| / (mu g)` s. |
+| [`support_height`](#an.stage.topple.support_height)(x, hull, floor) | The `y` (stage, down positive) of the surface a falling point at `x` lands on: the top edge of the convex `hull` where `x` is over it, else `floor`.                   |
+| [`topple_pass`](#an.stage.topple.topple_pass)(state)             | The `topple` compile pass (order [`TOPPLE_ORDER`](#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.                                  |
 
 ### Exceptions
 
@@ -59,6 +74,50 @@ after `solve` (525), before the camera follows (550).
 Bases: [`CutoutCompileError`](an.stage.compile.html.md#an.stage.compile.CutoutCompileError)
 
 A topple that cannot happen as written: the message says why and what to change.
+
+### an.stage.topple.hull_bottom(x, hull)
+
+The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None`
+when `x` is outside it: the underside a support’s corner would meet.
+
+```pycon
+>>> hull_bottom(1.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)]), hull_bottom(5.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)])
+(4.0, None)
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.topple.slide_distance(v0, mu, g)
+
+`(distance, time)` a body shoved along its floor at `v0` px/s slides before
+friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over
+`|v0| / (mu g)` s. The distance is signed like `v0`.
+
+```pycon
+>>> d, t = slide_distance(200.0, 0.5, 1000.0)
+>>> round(d, 1), round(t, 2)
+(40.0, 0.4)
+>>> slide_distance(-200.0, 0.5, 1000.0)[0]
+-40.0
+```
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
+
+### an.stage.topple.support_height(x, hull, floor)
+
+The `y` (stage, down positive) of the surface a falling point at `x` lands on:
+the top edge of the convex `hull` where `x` is over it, else `floor`.
+
+```pycon
+>>> sq = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]  # a block 50 high on a floor at 150
+>>> support_height(25.0, sq, 150.0), support_height(80.0, sq, 150.0)
+(100.0, 150.0)
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
 ### an.stage.topple.topple_pass(state)
 

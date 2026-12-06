@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b36b30cf"></script>
+    <script src="../../../_static/documentation_options.js?v=5b71930d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.447" />
+  <meta name="docsearch:version" content="0.1.448" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -743,7 +743,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.genres.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORE_OWNER</span><span class="p">,</span> <span class="n">ActionKind</span><span class="p">,</span> <span class="n">action_kind</span><span class="p">,</span> <span class="n">register_action_kind</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtensionAction</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DFLT_PUSH"</span><span class="p">,</span> <span class="s2">"DFLT_KNOCK"</span><span class="p">,</span> <span class="s2">"ToppleAction"</span><span class="p">,</span> <span class="s2">"topple"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DFLT_PUSH"</span><span class="p">,</span> <span class="s2">"DFLT_KNOCK"</span><span class="p">,</span> <span class="s2">"DFLT_SHOVE"</span><span class="p">,</span> <span class="s2">"ToppleAction"</span><span class="p">,</span> <span class="s2">"topple"</span><span class="p">]</span>
 
 <span class="c1">#: The angular velocity a topple starts with when nothing knocks it (rad/s):</span>
 <span class="c1">#: a nudge, enough to start a balanced body falling.</span>
@@ -751,6 +751,9 @@ window.runMermaid = runMermaid;</script>
 <span class="c1">#: The share of the knocking body's speed at the contact a knocked body starts</span>
 <span class="c1">#: turning with (its tip speed over its height).</span>
 <span class="n">DFLT_KNOCK</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="c1">#: The share of the knocker's speed along the floor a body is shoved with when it</span>
+<span class="c1">#: has a ``slide`` (the tip's turn rate is the knock's, unchanged: the shove is extra; ignored without ``slide``).</span>
+<span class="n">DFLT_SHOVE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ToppleAction</span><span class="p">(</span><span class="n">ExtensionAction</span><span class="p">):</span>
@@ -781,6 +784,23 @@ window.runMermaid = runMermaid;</script>
     <span class="n">bounce</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">allow_inf_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="c1">#: The share of the knocker's speed it starts with (``after`` only).</span>
     <span class="n">knock</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">DFLT_KNOCK</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">allow_inf_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1">#: The friction coefficient of the floor under the body (an#807; ``after`` only):</span>
+    <span class="c1">#: when a knock shoves it, it first SLIDES along its floor, at ``shove`` times</span>
+    <span class="c1">#: the knocker's speed along the floor where they touched, slowing at ``slide``</span>
+    <span class="c1">#: times gravity until it stops (``v**2 / (2 * slide * g)`` px), and only then</span>
+    <span class="c1">#: tips. Unset: no shove (it tips where it stands). The compiled report says how</span>
+    <span class="c1">#: far it slid (``slide_px``), so a chain that must land on a target from where</span>
+    <span class="c1">#: the body really stood is tuned by this one number.</span>
+    <span class="n">slide</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">allow_inf_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1">#: The share of the knocker's speed along the floor it is shoved with (``slide`` only).</span>
+    <span class="n">shove</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">DFLT_SHOVE</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">allow_inf_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1">#: A body of the shot that stays put (not itself a topple) the falling body comes</span>
+    <span class="c1">#: to rest ON, rather than falling through to the floor behind it (an#807): a</span>
+    <span class="c1">#: camera lying across a figurine, an item let go onto a table. The support is</span>
+    <span class="c1">#: its drawn ink where this topple starts; the fall stops where a point of the</span>
+    <span class="c1">#: falling body reaches the support's top edge (or the floor, where there is none</span>
+    <span class="c1">#: under it). A body that topples itself is not a support yet (it is a later slice).</span>
+    <span class="n">rests_on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="topple">
@@ -810,6 +830,7 @@ window.runMermaid = runMermaid;</script>
         <span class="p">(</span><span class="s2">"toward"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"push"</span><span class="p">,</span> <span class="n">DFLT_PUSH</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"knock"</span><span class="p">,</span> <span class="n">DFLT_KNOCK</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"shove"</span><span class="p">,</span> <span class="n">DFLT_SHOVE</span><span class="p">),</span>
     <span class="p">):</span>
         <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">==</span> <span class="n">default</span><span class="p">:</span>
             <span class="n">entry</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>

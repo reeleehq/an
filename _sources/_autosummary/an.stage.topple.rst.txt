@@ -15,6 +15,9 @@ an.stage.topple
 
    .. autosummary::
    
+      hull_bottom
+      slide_distance
+      support_height
       topple_pass
    
    .. rubric:: Exceptions

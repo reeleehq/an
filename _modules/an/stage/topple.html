@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b36b30cf"></script>
+    <script src="../../../_static/documentation_options.js?v=5b71930d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.447" />
+  <meta name="docsearch:version" content="0.1.448" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -738,6 +738,18 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">   ``__topple__&lt;entity&gt;`` clip after the solve's (the last clip of a track</span>
 <span class="sd">   wins its channels).</span>
 
+<span class="sd">**A shove** (``slide:``, an#807; a knocked body only): before it tips, the knock slides</span>
+<span class="sd">the body along its floor at ``shove`` times the knocker's speed along the floor where</span>
+<span class="sd">they touched, slowing at ``slide`` x gravity (:func:`slide_distance`), so a body that</span>
+<span class="sd">really stood a few px short of a target is brought to it by one friction number rather</span>
+<span class="sd">than by moving the scene; the tip then starts from where it stopped (the report's</span>
+<span class="sd">``slide_px``, a ``slide`` event at the contact).</span>
+
+<span class="sd">**A rest** (``rests_on:``, an#807): the fall stops where a point of the body reaches</span>
+<span class="sd">the top edge of another body that stays put (its ink where the topple starts), not the</span>
+<span class="sd">floor behind it (:func:`support_height`), or where its underside meets one of that</span>
+<span class="sd">body's upper corners (:func:`hull_bottom`); its ``land`` event then says ``on:`` the support.</span>
+
 <span class="sd">The report, ``meta.extensions.topple``, lists each topple and its ``events``</span>
 <span class="sd">(``topple``, ``hit``, ``land``, ``pin``, ``bounce``, ``rest``), which a sound</span>
 <span class="sd">cue can be timed by (``at: {when: cam, event: land}``, :mod:`an.sound_anchors`).</span>
@@ -751,7 +763,15 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.compile</span><span class="w"> </span><span class="kn">import</span> <span class="n">CutoutCompileError</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TOPPLE_EXTENSION"</span><span class="p">,</span> <span class="s2">"TOPPLE_ORDER"</span><span class="p">,</span> <span class="s2">"ToppleError"</span><span class="p">,</span> <span class="s2">"topple_pass"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"TOPPLE_EXTENSION"</span><span class="p">,</span>
+    <span class="s2">"TOPPLE_ORDER"</span><span class="p">,</span>
+    <span class="s2">"ToppleError"</span><span class="p">,</span>
+    <span class="s2">"hull_bottom"</span><span class="p">,</span>
+    <span class="s2">"slide_distance"</span><span class="p">,</span>
+    <span class="s2">"support_height"</span><span class="p">,</span>
+    <span class="s2">"topple_pass"</span><span class="p">,</span>
+<span class="p">]</span>
 
 <span class="c1">#: Where the pass runs: after ``solve`` (525), before the camera follows (550).</span>
 <span class="n">TOPPLE_ORDER</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">535</span>
@@ -930,6 +950,69 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">out</span>
 
 
+<div class="viewcode-block" id="slide_distance">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.topple.html#an.stage.topple.slide_distance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">slide_distance</span><span class="p">(</span><span class="n">v0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``(distance, time)`` a body shoved along its floor at ``v0`` px/s slides before</span>
+<span class="sd">    friction ``mu`` (times gravity ``g``) stops it: ``v0**2 / (2 mu g)`` px, over</span>
+<span class="sd">    ``|v0| / (mu g)`` s. The distance is signed like ``v0``.</span>
+
+<span class="sd">    &gt;&gt;&gt; d, t = slide_distance(200.0, 0.5, 1000.0)</span>
+<span class="sd">    &gt;&gt;&gt; round(d, 1), round(t, 2)</span>
+<span class="sd">    (40.0, 0.4)</span>
+<span class="sd">    &gt;&gt;&gt; slide_distance(-200.0, 0.5, 1000.0)[0]</span>
+<span class="sd">    -40.0</span>
+<span class="sd">    """</span>
+    <span class="n">decel</span> <span class="o">=</span> <span class="n">mu</span> <span class="o">*</span> <span class="n">g</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">copysign</span><span class="p">(</span><span class="n">v0</span> <span class="o">*</span> <span class="n">v0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">decel</span><span class="p">),</span> <span class="n">v0</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v0</span><span class="p">)</span> <span class="o">/</span> <span class="n">decel</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="support_height">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.topple.html#an.stage.topple.support_height">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">support_height</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hull</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">],</span> <span class="n">floor</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``y`` (stage, down positive) of the surface a falling point at ``x`` lands on:</span>
+<span class="sd">    the top edge of the convex ``hull`` where ``x`` is over it, else ``floor``.</span>
+
+<span class="sd">    &gt;&gt;&gt; sq = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]  # a block 50 high on a floor at 150</span>
+<span class="sd">    &gt;&gt;&gt; support_height(25.0, sq, 150.0), support_height(80.0, sq, 150.0)</span>
+<span class="sd">    (100.0, 150.0)</span>
+<span class="sd">    """</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">hull</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">hull</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">hull</span><span class="p">[</span><span class="mi">0</span><span class="p">]]):</span>
+        <span class="k">if</span> <span class="n">x0</span> <span class="o">==</span> <span class="n">x1</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">)</span> <span class="k">if</span> <span class="n">x0</span> <span class="o">&lt;</span> <span class="n">x1</span> <span class="k">else</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span>
+            <span class="n">top</span> <span class="o">=</span> <span class="n">y</span> <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">floor</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">floor</span><span class="p">,</span> <span class="n">top</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="hull_bottom">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.topple.html#an.stage.topple.hull_bottom">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hull_bottom</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">hull</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The lowest ``y`` (stage, down positive) of the convex ``hull`` at ``x``, or ``None``</span>
+<span class="sd">    when ``x`` is outside it: the underside a support's corner would meet.</span>
+
+<span class="sd">    &gt;&gt;&gt; hull_bottom(1.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)]), hull_bottom(5.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)])</span>
+<span class="sd">    (4.0, None)</span>
+<span class="sd">    """</span>
+    <span class="n">low</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">hull</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">hull</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">hull</span><span class="p">[</span><span class="mi">0</span><span class="p">]]):</span>
+        <span class="k">if</span> <span class="n">x0</span> <span class="o">==</span> <span class="n">x1</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">)</span> <span class="k">if</span> <span class="n">x0</span> <span class="o">&lt;</span> <span class="n">x1</span> <span class="k">else</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">y0</span> <span class="o">+</span> <span class="p">(</span><span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span>
+            <span class="n">low</span> <span class="o">=</span> <span class="n">y</span> <span class="k">if</span> <span class="n">low</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">low</span></div>
+
+
+
 <div class="viewcode-block" id="topple_pass">
 <a class="viewcode-back" href="../../../_autosummary/an.stage.topple.html#an.stage.topple.topple_pass">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">topple_pass</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -973,6 +1056,16 @@ window.runMermaid = runMermaid;</script>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> topples more than once: give each topple an `id:`"</span>
             <span class="p">)</span>
     <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">_t</span><span class="p">,</span> <span class="n">where</span> <span class="ow">in</span> <span class="n">topples</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">slide</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">after</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: `slide` needs `after`: the shove comes from the knocker's "</span>
+                <span class="sa">f</span><span class="s2">"speed, and </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> is not knocked"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span> <span class="ow">in</span> <span class="n">bodies</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: `rests_on: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="si">}</span><span class="s2">` is a body that topples itself; a "</span>
+                <span class="s2">"support has to stay put (resting on a body that falls is a later slice)"</span>
+            <span class="p">)</span>
         <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">after</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">after</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">named</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: `after: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">after</span><span class="si">}</span><span class="s2">` names no topple of this shot (their ids: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
@@ -1019,18 +1112,26 @@ window.runMermaid = runMermaid;</script>
                         <span class="sa">f</span><span class="s2">"move </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> into its path, or start it with `start:` and a `push`"</span>
                     <span class="p">)</span>
                 <span class="n">t_start</span><span class="p">,</span> <span class="n">omega</span> <span class="o">=</span> <span class="n">hit</span><span class="p">[</span><span class="s2">"at"</span><span class="p">],</span> <span class="n">a</span><span class="o">.</span><span class="n">knock</span> <span class="o">*</span> <span class="n">hit</span><span class="p">[</span><span class="s2">"speed"</span><span class="p">]</span>
+                <span class="n">shove</span> <span class="o">=</span> <span class="n">hit</span><span class="p">[</span><span class="s2">"along"</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">omega</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">push</span>
+                <span class="n">omega</span><span class="p">,</span> <span class="n">shove</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">push</span><span class="p">,</span> <span class="mf">0.0</span>
             <span class="n">sign</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">toward</span> <span class="o">==</span> <span class="s2">"right"</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
             <span class="n">omega</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">omega</span><span class="p">)</span>
-            <span class="n">p0</span> <span class="o">=</span> <span class="n">pose</span><span class="p">(</span><span class="n">t_start</span><span class="p">)</span>
-            <span class="n">items</span> <span class="o">=</span> <span class="n">carried</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="n">t_start</span><span class="p">)</span>
+            <span class="n">t_hit</span> <span class="o">=</span> <span class="n">t_start</span>  <span class="c1"># the knock; the tip starts after any slide</span>
+            <span class="n">slid</span><span class="p">,</span> <span class="n">slide_s</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">slide_distance</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shove</span> <span class="o">*</span> <span class="n">shove</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">slide</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">slide</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">t_start</span> <span class="o">=</span> <span class="n">t_hit</span> <span class="o">+</span> <span class="n">slide_s</span>
+            <span class="n">p0</span> <span class="o">=</span> <span class="n">pose</span><span class="p">(</span><span class="n">t_hit</span><span class="p">)</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="n">carried</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="n">t_hit</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
-                <span class="n">later</span> <span class="o">=</span> <span class="p">[</span><span class="n">at</span> <span class="k">for</span> <span class="n">at</span><span class="p">,</span> <span class="n">_h</span> <span class="ow">in</span> <span class="n">holders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="p">())</span> <span class="k">if</span> <span class="n">at</span> <span class="o">&gt;</span> <span class="n">t_start</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">]</span>
+                <span class="n">later</span> <span class="o">=</span> <span class="p">[</span><span class="n">at</span> <span class="k">for</span> <span class="n">at</span><span class="p">,</span> <span class="n">_h</span> <span class="ow">in</span> <span class="n">holders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="p">())</span> <span class="k">if</span> <span class="n">at</span> <span class="o">&gt;</span> <span class="n">t_hit</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">later</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
                         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2"> is held by </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> when it topples at "</span>
-                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t_start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, and its holder changes again at </span><span class="si">{</span><span class="n">later</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t_hit</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s, and its holder changes again at </span><span class="si">{</span><span class="n">later</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s: "</span>
                         <span class="s2">"the hold layer does not see the topple yet, so an item a toppled "</span>
                         <span class="s2">"body holds stays with it to the end of the shot (move the later "</span>
                         <span class="s2">"gesture before the topple, or into the next shot)"</span>
@@ -1040,6 +1141,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">pts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_ink</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">p0</span><span class="p">))</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">pts</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> draws nothing to topple"</span><span class="p">)</span>
+            <span class="n">pts</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x</span> <span class="o">+</span> <span class="n">slid</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">pts</span><span class="p">]</span>  <span class="c1"># where the shove left it</span>
             <span class="n">hull</span> <span class="o">=</span> <span class="n">_hull</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
             <span class="n">com</span> <span class="o">=</span> <span class="n">_centroid</span><span class="p">(</span><span class="n">hull</span><span class="p">)</span>
             <span class="n">low</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">hull</span><span class="p">)</span>
@@ -1069,6 +1171,31 @@ window.runMermaid = runMermaid;</script>
                     <span class="p">)</span>
             <span class="c1"># The points that can come down onto the floor: not the feet it stands on.</span>
             <span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">hull</span> <span class="k">if</span> <span class="n">floor</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">FOOT_BAND_PX</span><span class="p">]</span>
+            <span class="n">support</span><span class="p">,</span> <span class="n">corners</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">_nodes_under</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]):</span>
+                    <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: `rests_on: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="si">}</span><span class="s2">` names no entity of the shot"</span>
+                    <span class="p">)</span>
+                <span class="n">rest_pts</span> <span class="o">=</span> <span class="n">_ink</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">rest_pts</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: `rests_on: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="si">}</span><span class="s2">` draws nothing to rest on"</span>
+                    <span class="p">)</span>
+                <span class="n">support</span> <span class="o">=</span> <span class="n">_hull</span><span class="p">(</span><span class="n">rest_pts</span><span class="p">)</span>
+                <span class="c1"># The support's own upper corners: what a body falling ACROSS it meets</span>
+                <span class="c1"># with its underside, between the body's corners.</span>
+                <span class="n">corners</span> <span class="o">=</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">support</span> <span class="k">if</span> <span class="n">floor</span> <span class="o">-</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">FOOT_BAND_PX</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+                    <span class="n">support_height</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">support</span><span class="p">,</span> <span class="n">floor</span><span class="p">)</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">others</span>
+                <span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+                    <span class="p">(</span><span class="n">b</span> <span class="o">:=</span> <span class="n">hull_bottom</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hull</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+                    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">corners</span>
+                <span class="p">):</span>
+                    <span class="k">raise</span> <span class="n">ToppleError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">!r}</span><span class="s2"> already overlaps </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="si">!r}</span><span class="s2">: stand "</span>
+                        <span class="s2">"them apart, or drop `rests_on`"</span>
+                    <span class="p">)</span>
             <span class="n">pin</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">until</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">point</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1077,6 +1204,7 @@ window.runMermaid = runMermaid;</script>
                     <span class="p">)</span>
                 <span class="n">scope</span> <span class="o">=</span> <span class="n">_scope</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">shot</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">)</span>
                 <span class="n">q</span> <span class="o">=</span> <span class="n">_point</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">point</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">where</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">scope</span><span class="p">)</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">slid</span><span class="p">,</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># a point of the body moves with it</span>
                 <span class="n">target</span> <span class="o">=</span> <span class="n">_point</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">until</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">where</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">scope</span><span class="p">)</span>
                 <span class="n">r_q</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="n">r_t</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">target</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -1110,13 +1238,27 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">pin</span> <span class="o">=</span> <span class="p">(</span><span class="n">want</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
 
             <span class="k">def</span><span class="w"> </span><span class="nf">floor_gap</span><span class="p">(</span>
-                <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">others</span><span class="o">=</span><span class="n">others</span><span class="p">,</span> <span class="n">pivot</span><span class="o">=</span><span class="n">pivot</span><span class="p">,</span> <span class="n">floor</span><span class="o">=</span><span class="n">floor</span>
+                <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                <span class="n">others</span><span class="o">=</span><span class="n">others</span><span class="p">,</span>
+                <span class="n">pivot</span><span class="o">=</span><span class="n">pivot</span><span class="p">,</span>
+                <span class="n">floor</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span>
+                <span class="n">support</span><span class="o">=</span><span class="n">support</span><span class="p">,</span>
+                <span class="n">corners</span><span class="o">=</span><span class="n">corners</span><span class="p">,</span>
+                <span class="n">hull</span><span class="o">=</span><span class="n">hull</span><span class="p">,</span>
             <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-                <span class="k">return</span> <span class="p">(</span>
-                    <span class="nb">min</span><span class="p">(</span><span class="n">floor</span> <span class="o">-</span> <span class="n">_rot_about</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pivot</span><span class="p">,</span> <span class="n">angle</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">others</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">others</span>
-                    <span class="k">else</span> <span class="mf">1.0</span>
-                <span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">others</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="mf">1.0</span>
+                <span class="n">moved</span> <span class="o">=</span> <span class="p">[</span><span class="n">_rot_about</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pivot</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">others</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">support</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">floor</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">moved</span><span class="p">)</span>
+                <span class="n">gap</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">support_height</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">support</span><span class="p">,</span> <span class="n">floor</span><span class="p">)</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">moved</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">corners</span><span class="p">:</span>
+                    <span class="n">turned</span> <span class="o">=</span> <span class="p">[</span><span class="n">_rot_about</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pivot</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">hull</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">corners</span><span class="p">:</span>
+                        <span class="n">b</span> <span class="o">=</span> <span class="n">hull_bottom</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">turned</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">gap</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">gap</span>
 
             <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pin</span><span class="o">=</span><span class="n">pin</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
                 <span class="n">gap</span> <span class="o">=</span> <span class="n">floor_gap</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
@@ -1132,8 +1274,19 @@ window.runMermaid = runMermaid;</script>
             <span class="n">end_angle</span> <span class="o">=</span> <span class="n">fall</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="n">fall</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>
             <span class="n">pinned</span> <span class="o">=</span> <span class="n">pin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">end_angle</span> <span class="o">-</span> <span class="n">pin</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-3</span>
             <span class="n">kind</span> <span class="o">=</span> <span class="s2">"pin"</span> <span class="k">if</span> <span class="n">pinned</span> <span class="k">else</span> <span class="s2">"land"</span>
+            <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">slide</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"event"</span><span class="p">:</span> <span class="s2">"slide"</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="s2">"at"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">t_hit</span><span class="p">,</span> <span class="mi">4</span><span class="p">)})</span>
             <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"event"</span><span class="p">:</span> <span class="s2">"topple"</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="s2">"at"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">t_start</span><span class="p">,</span> <span class="mi">4</span><span class="p">)})</span>
-            <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"event"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="s2">"at"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">end_t</span><span class="p">,</span> <span class="mi">4</span><span class="p">)})</span>
+            <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"event"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span>
+                    <span class="s2">"item"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span>
+                    <span class="s2">"at"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">end_t</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+                    <span class="o">**</span><span class="p">(</span>
+                        <span class="p">{</span><span class="s2">"on"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="p">}</span> <span class="k">if</span> <span class="n">support</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pinned</span> <span class="k">else</span> <span class="p">{}</span>
+                    <span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
             <span class="n">bounces</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">pinned</span> <span class="ow">and</span> <span class="n">fall</span><span class="o">.</span><span class="n">stopped</span><span class="p">:</span>
                 <span class="n">e</span> <span class="o">=</span> <span class="n">DFLT_BOUNCE</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">bounce</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">a</span><span class="o">.</span><span class="n">bounce</span>
@@ -1171,6 +1324,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">hits</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
             <span class="n">near</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
             <span class="n">victims</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">body</span> <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">_t</span><span class="p">,</span> <span class="n">_w</span> <span class="ow">in</span> <span class="n">topples</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">after</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">id</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)]</span>
+            <span class="n">sign_k</span> <span class="o">=</span> <span class="n">sign</span>  <span class="c1"># the side this body falls toward, for the shove it gives</span>
             <span class="k">if</span> <span class="n">victims</span><span class="p">:</span>
                 <span class="n">steps</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">fall</span><span class="o">.</span><span class="n">duration</span> <span class="o">*</span> <span class="n">CONTACT_HZ</span><span class="p">))</span>
                 <span class="k">for</span> <span class="n">body</span> <span class="ow">in</span> <span class="n">victims</span><span class="p">:</span>
@@ -1198,7 +1352,12 @@ window.runMermaid = runMermaid;</script>
                             <span class="n">height</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
                                 <span class="mf">1.0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">other</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">other</span><span class="p">)</span>
                             <span class="p">)</span>
-                            <span class="n">hits</span><span class="p">[</span><span class="n">body</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"at"</span><span class="p">:</span> <span class="n">t_start</span> <span class="o">+</span> <span class="n">u</span><span class="p">,</span> <span class="s2">"speed"</span><span class="p">:</span> <span class="n">speed</span> <span class="o">/</span> <span class="n">height</span><span class="p">}</span>
+                            <span class="n">hits</span><span class="p">[</span><span class="n">body</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                                <span class="s2">"at"</span><span class="p">:</span> <span class="n">t_start</span> <span class="o">+</span> <span class="n">u</span><span class="p">,</span>
+                                <span class="s2">"speed"</span><span class="p">:</span> <span class="n">speed</span> <span class="o">/</span> <span class="n">height</span><span class="p">,</span>
+                                <span class="c1"># px/s along the floor, signed (+: to the right)</span>
+                                <span class="s2">"along"</span><span class="p">:</span> <span class="n">sign_k</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">w_now</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                            <span class="p">}</span>
                             <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                                 <span class="p">{</span>
                                     <span class="s2">"event"</span><span class="p">:</span> <span class="s2">"hit"</span><span class="p">,</span>
@@ -1234,8 +1393,12 @@ window.runMermaid = runMermaid;</script>
                 <span class="p">)</span>
                 <span class="n">prev_rot</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="c1"># A key at its start (the pose it has then), then one per frame.</span>
-                <span class="k">for</span> <span class="n">tk</span> <span class="ow">in</span> <span class="p">[</span><span class="n">t_start</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">t_start</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)]:</span>
+                <span class="k">for</span> <span class="n">tk</span> <span class="ow">in</span> <span class="p">[</span><span class="n">t_hit</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">t_hit</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)]:</span>
                     <span class="n">ang</span> <span class="o">=</span> <span class="n">angle_at</span><span class="p">(</span><span class="n">tk</span><span class="p">)</span>
+                    <span class="c1"># The shove: the body slides ``slid`` px along the floor, slowing evenly</span>
+                    <span class="c1"># to rest at ``t_start`` (constant friction: x = slid * (2u - u**2)).</span>
+                    <span class="n">u</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">tk</span> <span class="o">-</span> <span class="n">t_hit</span><span class="p">)</span> <span class="o">/</span> <span class="n">slide_s</span><span class="p">)</span> <span class="k">if</span> <span class="n">slide_s</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span>
+                    <span class="n">shift</span> <span class="o">=</span> <span class="n">slid</span> <span class="o">*</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">u</span> <span class="o">-</span> <span class="n">u</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span>
                     <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">ang</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ang</span><span class="p">)</span>
                     <span class="n">d</span> <span class="o">=</span> <span class="p">(</span>
                         <span class="n">c</span><span class="p">,</span>
@@ -1245,7 +1408,13 @@ window.runMermaid = runMermaid;</script>
                         <span class="n">pivot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span> <span class="o">*</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
                         <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">s</span> <span class="o">*</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span> <span class="o">*</span> <span class="n">pivot</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
                     <span class="p">)</span>
-                    <span class="n">world</span> <span class="o">=</span> <span class="n">_compose</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">_affine</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">pose</span><span class="p">(</span><span class="n">tk</span><span class="p">)))</span>
+                    <span class="n">world</span> <span class="o">=</span> <span class="n">_compose</span><span class="p">(</span>
+                        <span class="n">d</span><span class="p">,</span>
+                        <span class="n">_compose</span><span class="p">(</span>
+                            <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                            <span class="n">_affine</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">pose</span><span class="p">(</span><span class="n">tk</span><span class="p">)),</span>
+                        <span class="p">),</span>
+                    <span class="p">)</span>
                     <span class="n">par</span> <span class="o">=</span> <span class="p">(</span>
                         <span class="n">_affine</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">pose</span><span class="p">(</span><span class="n">tk</span><span class="p">))</span>
                         <span class="k">if</span> <span class="n">parent</span>
@@ -1265,7 +1434,7 @@ window.runMermaid = runMermaid;</script>
                         <span class="p">(</span><span class="s2">"scale_x"</span><span class="p">,</span> <span class="o">-</span><span class="n">sx</span> <span class="k">if</span> <span class="n">mirrored</span> <span class="k">else</span> <span class="n">sx</span><span class="p">),</span>
                         <span class="p">(</span><span class="s2">"scale_y"</span><span class="p">,</span> <span class="n">sy</span><span class="p">),</span>
                     <span class="p">):</span>
-                        <span class="n">values</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tk</span> <span class="o">-</span> <span class="n">t_start</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+                        <span class="n">values</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tk</span> <span class="o">-</span> <span class="n">t_hit</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
                 <span class="k">for</span> <span class="n">prop</span><span class="p">,</span> <span class="n">keys</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                     <span class="k">if</span> <span class="n">keys</span><span class="p">:</span>
                         <span class="n">channels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
@@ -1280,13 +1449,13 @@ window.runMermaid = runMermaid;</script>
                         <span class="p">)</span>
             <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">TOPPLE_CLIP_PREFIX</span><span class="si">}{</span><span class="n">a</span><span class="o">.</span><span class="n">id</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span>
             <span class="c1"># Placed from its start: before it, the body and what it carries move as they did.</span>
-            <span class="n">duration</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span> <span class="o">-</span> <span class="n">t_start</span><span class="p">)</span>
+            <span class="n">duration</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span> <span class="o">-</span> <span class="n">t_hit</span><span class="p">)</span>
             <span class="n">state</span><span class="o">.</span><span class="n">animations</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">AnimationClipJSON</span><span class="p">(</span>
                 <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="n">channels</span>
             <span class="p">)</span>
             <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">p</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="o">*</span><span class="n">items</span><span class="p">]}):</span>
                 <span class="n">placed</span> <span class="o">=</span> <span class="n">PlacedClipJSON</span><span class="p">(</span>
-                    <span class="n">animation_id</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">start_time</span><span class="o">=</span><span class="n">t_start</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span>
+                    <span class="n">animation_id</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">start_time</span><span class="o">=</span><span class="n">t_hit</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span>
                 <span class="p">)</span>
                 <span class="n">track</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
                     <span class="p">(</span><span class="n">tr</span> <span class="k">for</span> <span class="n">tr</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">tracks</span> <span class="k">if</span> <span class="n">tr</span><span class="o">.</span><span class="n">target_root</span> <span class="o">==</span> <span class="n">root</span><span class="p">),</span> <span class="kc">None</span>
@@ -1305,6 +1474,8 @@ window.runMermaid = runMermaid;</script>
                     <span class="s2">"ends"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span>
                     <span class="s2">"carries"</span><span class="p">:</span> <span class="n">items</span><span class="p">,</span>
                     <span class="o">**</span><span class="p">({</span><span class="s2">"after"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">after</span><span class="p">}</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">after</span> <span class="k">else</span> <span class="p">{}),</span>
+                    <span class="o">**</span><span class="p">({</span><span class="s2">"slide_px"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">slid</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">slide</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}),</span>
+                    <span class="o">**</span><span class="p">({</span><span class="s2">"rests_on"</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span><span class="p">}</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">rests_on</span> <span class="k">else</span> <span class="p">{}),</span>
                 <span class="p">}</span>
             <span class="p">)</span>
             <span class="n">pending</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>

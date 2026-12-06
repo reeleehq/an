@@ -1,4 +1,4 @@
-> built 2026-12-06 19:17 UTC from 2f0dc08 (main) · an 0.1.447. Details: build_info.json
+> built 2026-12-06 19:30 UTC from ab557d2 (main) · an 0.1.448. Details: build_info.json
 
 # index.html.md
 
@@ -21094,7 +21094,7 @@ them, and [`an.sound_anchors`](_autosummary/an.sound_anchors.html.md#module-an.s
 
 Names that stand for several events.
 
-### an.ir.events.EVENTS *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'bounce': 'a bounce or a rock comes back down', 'grasp': "a hand takes the item (a swap's take included)", 'hit': 'a falling body first touches another (the report names it: \`on\`)', 'land': 'it first touches its floor (a dropped item, a toppled body)', 'pin': "a toppled body's point reaches its target and stays", 'place': "the item arrives where it is put (a swap's give included)", 'release': 'the item is let go', 'rest': 'it stops moving', 'topple': 'a body starts to fall over'}*
+### an.ir.events.EVENTS *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'bounce': 'a bounce or a rock comes back down', 'grasp': "a hand takes the item (a swap's take included)", 'hit': 'a falling body first touches another (the report names it: \`on\`)', 'land': 'it first touches its floor, or the body it rests on (a dropped item, a toppled body)', 'pin': "a toppled body's point reaches its target and stays", 'place': "the item arrives where it is put (a swap's give included)", 'release': 'the item is let go', 'rest': 'it stops moving', 'slide': "a knocked body is shoved along its floor (the report's \`slide_px\`)", 'topple': 'a body starts to fall over'}*
 
 Each event an item or a body can have, and what it means.
 
@@ -46779,6 +46779,18 @@ hand holds. For each `topple` action, in the order they start:
    `__topple__<entity>` clip after the solve’s (the last clip of a track
    wins its channels).
 
+**A shove** (`slide:`, an#807; a knocked body only): before it tips, the knock slides
+the body along its floor at `shove` times the knocker’s speed along the floor where
+they touched, slowing at `slide` x gravity ([`slide_distance()`](_autosummary/an.stage.topple.html.md#an.stage.topple.slide_distance)), so a body that
+really stood a few px short of a target is brought to it by one friction number rather
+than by moving the scene; the tip then starts from where it stopped (the report’s
+`slide_px`, a `slide` event at the contact).
+
+**A rest** (`rests_on:`, an#807): the fall stops where a point of the body reaches
+the top edge of another body that stays put (its ink where the topple starts), not the
+floor behind it ([`support_height()`](_autosummary/an.stage.topple.html.md#an.stage.topple.support_height)), or where its underside meets one of that
+body’s upper corners ([`hull_bottom()`](_autosummary/an.stage.topple.html.md#an.stage.topple.hull_bottom)); its `land` event then says `on:` the support.
+
 The report, `meta.extensions.topple`, lists each topple and its `events`
 (`topple`, `hit`, `land`, `pin`, `bounce`, `rest`), which a sound
 cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](_autosummary/an.sound_anchors.html.md#module-an.sound_anchors)).
@@ -46791,8 +46803,11 @@ cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](_autos
 
 ### Functions
 
-| [`topple_pass`](_autosummary/an.stage.topple.html.md#an.stage.topple.topple_pass)(state)   | The `topple` compile pass (order [`TOPPLE_ORDER`](_autosummary/an.stage.topple.html.md#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.   |
-|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| [`hull_bottom`](_autosummary/an.stage.topple.html.md#an.stage.topple.hull_bottom)(x, hull)           | The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None` when `x` is outside it: the underside a support's corner would meet.                      |
+|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`slide_distance`](_autosummary/an.stage.topple.html.md#an.stage.topple.slide_distance)(v0, mu, g)      | `(distance, time)` a body shoved along its floor at `v0` px/s slides before friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over `|v0| / (mu g)` s. |
+| [`support_height`](_autosummary/an.stage.topple.html.md#an.stage.topple.support_height)(x, hull, floor) | The `y` (stage, down positive) of the surface a falling point at `x` lands on: the top edge of the convex `hull` where `x` is over it, else `floor`.                   |
+| [`topple_pass`](_autosummary/an.stage.topple.html.md#an.stage.topple.topple_pass)(state)             | The `topple` compile pass (order [`TOPPLE_ORDER`](_autosummary/an.stage.topple.html.md#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.                                  |
 
 ### Exceptions
 
@@ -46815,6 +46830,50 @@ after `solve` (525), before the camera follows (550).
 Bases: [`CutoutCompileError`](_autosummary/an.stage.compile.html.md#an.stage.compile.CutoutCompileError)
 
 A topple that cannot happen as written: the message says why and what to change.
+
+### an.stage.topple.hull_bottom(x, hull)
+
+The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None`
+when `x` is outside it: the underside a support’s corner would meet.
+
+```pycon
+>>> hull_bottom(1.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)]), hull_bottom(5.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)])
+(4.0, None)
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.topple.slide_distance(v0, mu, g)
+
+`(distance, time)` a body shoved along its floor at `v0` px/s slides before
+friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over
+`|v0| / (mu g)` s. The distance is signed like `v0`.
+
+```pycon
+>>> d, t = slide_distance(200.0, 0.5, 1000.0)
+>>> round(d, 1), round(t, 2)
+(40.0, 0.4)
+>>> slide_distance(-200.0, 0.5, 1000.0)[0]
+-40.0
+```
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
+
+### an.stage.topple.support_height(x, hull, floor)
+
+The `y` (stage, down positive) of the surface a falling point at `x` lands on:
+the top edge of the convex `hull` where `x` is over it, else `floor`.
+
+```pycon
+>>> sq = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]  # a block 50 high on a floor at 150
+>>> support_height(25.0, sq, 150.0), support_height(80.0, sq, 150.0)
+(100.0, 150.0)
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
 ### an.stage.topple.topple_pass(state)
 
@@ -53948,20 +54007,18 @@ scene: the scene file to read, inside the project (default scene.md; for example
 
 # About this build
 
-This documentation was built on **2026-12-06 19:17 UTC** from commit <a href="https://github.com/reeleehq/an/commit/2f0dc08c6c83c27e30a6b035b4497b5462e2773e"><code>2f0dc08</code></a> on branch <code>main</code>, for **an 0.1.447** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 19:30 UTC** from commit <a href="https://github.com/reeleehq/an/commit/ab557d2c00d0fecc61d9a347b5e265d67eace488"><code>ab557d2</code></a> on branch <code>main</code>, for **an 0.1.448** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.447) is ahead of the latest release on PyPI (0.1.446): these docs describe unreleased code.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                    |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/reeleehq/an/commit/2f0dc08c6c83c27e30a6b035b4497b5462e2773e"><code>2f0dc08c6c83c27e30a6b035b4497b5462e2773e</code></a> |
+| Commit              | <a href="https://github.com/reeleehq/an/commit/ab557d2c00d0fecc61d9a347b5e265d67eace488"><code>ab557d2c00d0fecc61d9a347b5e265d67eace488</code></a> |
 | Branch              | <code>main</code>                                                                                                                                  |
-| Tags at this commit | <code>0.1.447</code>                                                                                                                               |
+| Tags at this commit | <code>0.1.448</code>                                                                                                                               |
 | Working tree        | clean                                                                                                                                              |
 | Remote              | <code>https://github.com/reeleehq/an</code>                                                                                                        |
 
@@ -53970,9 +54027,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>reeleehq/an</code>                                                                   |
-| Run          | <a href="https://github.com/reeleehq/an/actions/runs/47689229833">47689229833</a>          |
+| Run          | <a href="https://github.com/reeleehq/an/actions/runs/47690601508">47690601508</a>          |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>a5dae08ac44a0895246ee2d58c95de0eeeda3d3f</code> (in the history of the built commit) |
+| Event commit | <code>c4c1e1feff2156b4d2ae5fd59a4fd8795de1f6d9</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53997,13 +54054,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/an/0.1.446/">0.1.446</a>, older than the documented version (0.1.447).
+Latest release: <a href="https://pypi.org/project/an/0.1.448/">0.1.448</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout 2f0dc08c6c83c27e30a6b035b4497b5462e2773e
+git checkout ab557d2c00d0fecc61d9a347b5e265d67eace488
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

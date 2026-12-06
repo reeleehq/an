@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b36b30cf"></script>
+    <script src="../_static/documentation_options.js?v=5b71930d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.447" />
+  <meta name="docsearch:version" content="0.1.448" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -675,6 +675,16 @@ items it holds are turned about the pivot by the fall’s angle, written as a
 <code class="docutils literal notranslate"><span class="pre">__topple__&lt;entity&gt;</span></code> clip after the solve’s (the last clip of a track
 wins its channels).</p></li>
 </ol>
+<p><strong>A shove</strong> (<code class="docutils literal notranslate"><span class="pre">slide:</span></code>, an#807; a knocked body only): before it tips, the knock slides
+the body along its floor at <code class="docutils literal notranslate"><span class="pre">shove</span></code> times the knocker’s speed along the floor where
+they touched, slowing at <code class="docutils literal notranslate"><span class="pre">slide</span></code> x gravity (<a class="reference internal" href="#an.stage.topple.slide_distance" title="an.stage.topple.slide_distance"><code class="xref py py-func docutils literal notranslate"><span class="pre">slide_distance()</span></code></a>), so a body that
+really stood a few px short of a target is brought to it by one friction number rather
+than by moving the scene; the tip then starts from where it stopped (the report’s
+<code class="docutils literal notranslate"><span class="pre">slide_px</span></code>, a <code class="docutils literal notranslate"><span class="pre">slide</span></code> event at the contact).</p>
+<p><strong>A rest</strong> (<code class="docutils literal notranslate"><span class="pre">rests_on:</span></code>, an#807): the fall stops where a point of the body reaches
+the top edge of another body that stays put (its ink where the topple starts), not the
+floor behind it (<a class="reference internal" href="#an.stage.topple.support_height" title="an.stage.topple.support_height"><code class="xref py py-func docutils literal notranslate"><span class="pre">support_height()</span></code></a>), or where its underside meets one of that
+body’s upper corners (<a class="reference internal" href="#an.stage.topple.hull_bottom" title="an.stage.topple.hull_bottom"><code class="xref py py-func docutils literal notranslate"><span class="pre">hull_bottom()</span></code></a>); its <code class="docutils literal notranslate"><span class="pre">land</span></code> event then says <code class="docutils literal notranslate"><span class="pre">on:</span></code> the support.</p>
 <p>The report, <code class="docutils literal notranslate"><span class="pre">meta.extensions.topple</span></code>, lists each topple and its <code class="docutils literal notranslate"><span class="pre">events</span></code>
 (<code class="docutils literal notranslate"><span class="pre">topple</span></code>, <code class="docutils literal notranslate"><span class="pre">hit</span></code>, <code class="docutils literal notranslate"><span class="pre">land</span></code>, <code class="docutils literal notranslate"><span class="pre">pin</span></code>, <code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">rest</span></code>), which a sound
 cue can be timed by (<code class="docutils literal notranslate"><span class="pre">at:</span> <span class="pre">{when:</span> <span class="pre">cam,</span> <span class="pre">event:</span> <span class="pre">land}</span></code>, <a class="reference internal" href="an.sound_anchors.html#module-an.sound_anchors" title="an.sound_anchors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">an.sound_anchors</span></code></a>).</p>
@@ -693,7 +703,16 @@ cue can be timed by (<code class="docutils literal notranslate"><span class="pre
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.topple.topple_pass" title="an.stage.topple.topple_pass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">topple_pass</span></code></a>(state)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.topple.hull_bottom" title="an.stage.topple.hull_bottom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hull_bottom</span></code></a>(x, hull)</p></td>
+<td><p>The lowest <code class="docutils literal notranslate"><span class="pre">y</span></code> (stage, down positive) of the convex <code class="docutils literal notranslate"><span class="pre">hull</span></code> at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="docutils literal notranslate"><span class="pre">x</span></code> is outside it: the underside a support's corner would meet.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.topple.slide_distance" title="an.stage.topple.slide_distance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slide_distance</span></code></a>(v0, mu, g)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(distance,</span> <span class="pre">time)</span></code> a body shoved along its floor at <code class="docutils literal notranslate"><span class="pre">v0</span></code> px/s slides before friction <code class="docutils literal notranslate"><span class="pre">mu</span></code> (times gravity <code class="docutils literal notranslate"><span class="pre">g</span></code>) stops it: <code class="docutils literal notranslate"><span class="pre">v0**2</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">mu</span> <span class="pre">g)</span></code> px, over <code class="docutils literal notranslate"><span class="pre">|v0|</span> <span class="pre">/</span> <span class="pre">(mu</span> <span class="pre">g)</span></code> s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.topple.support_height" title="an.stage.topple.support_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">support_height</span></code></a>(x, hull, floor)</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">y</span></code> (stage, down positive) of the surface a falling point at <code class="docutils literal notranslate"><span class="pre">x</span></code> lands on: the top edge of the convex <code class="docutils literal notranslate"><span class="pre">hull</span></code> where <code class="docutils literal notranslate"><span class="pre">x</span></code> is over it, else <code class="docutils literal notranslate"><span class="pre">floor</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.topple.topple_pass" title="an.stage.topple.topple_pass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">topple_pass</span></code></a>(state)</p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">topple</span></code> compile pass (order <a class="reference internal" href="#an.stage.topple.TOPPLE_ORDER" title="an.stage.topple.TOPPLE_ORDER"><code class="xref py py-data docutils literal notranslate"><span class="pre">TOPPLE_ORDER</span></code></a>); a no-op for a shot with no <code class="docutils literal notranslate"><span class="pre">topple</span></code>.</p></td>
 </tr>
 </tbody>
@@ -730,6 +749,59 @@ cue can be timed by (<code class="docutils literal notranslate"><span class="pre
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">ToppleError</span></span><a class="reference internal" href="../_modules/an/stage/topple.html#ToppleError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.ToppleError" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="an.stage.compile.html#an.stage.compile.CutoutCompileError" title="an.stage.compile.CutoutCompileError"><code class="xref py py-class docutils literal notranslate"><span class="pre">CutoutCompileError</span></code></a></p>
 <p>A topple that cannot happen as written: the message says why and what to change.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.topple.hull_bottom">
+<span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">hull_bottom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hull</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#hull_bottom"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.hull_bottom" title="Link to this definition">#</a></dt>
+<dd><p>The lowest <code class="docutils literal notranslate"><span class="pre">y</span></code> (stage, down positive) of the convex <code class="docutils literal notranslate"><span class="pre">hull</span></code> at <code class="docutils literal notranslate"><span class="pre">x</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>
+when <code class="docutils literal notranslate"><span class="pre">x</span></code> is outside it: the underside a support’s corner would meet.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hull_bottom</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)]),</span> <span class="n">hull_bottom</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)])</span>
+<span class="go">(4.0, None)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.topple.slide_distance">
+<span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">slide_distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#slide_distance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.slide_distance" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(distance,</span> <span class="pre">time)</span></code> a body shoved along its floor at <code class="docutils literal notranslate"><span class="pre">v0</span></code> px/s slides before
+friction <code class="docutils literal notranslate"><span class="pre">mu</span></code> (times gravity <code class="docutils literal notranslate"><span class="pre">g</span></code>) stops it: <code class="docutils literal notranslate"><span class="pre">v0**2</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">mu</span> <span class="pre">g)</span></code> px, over
+<code class="docutils literal notranslate"><span class="pre">|v0|</span> <span class="pre">/</span> <span class="pre">(mu</span> <span class="pre">g)</span></code> s. The distance is signed like <code class="docutils literal notranslate"><span class="pre">v0</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">slide_distance</span><span class="p">(</span><span class="mf">200.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(40.0, 0.4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">slide_distance</span><span class="p">(</span><span class="o">-</span><span class="mf">200.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">-40.0</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.topple.support_height">
+<span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">support_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hull</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#support_height"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.support_height" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">y</span></code> (stage, down positive) of the surface a falling point at <code class="docutils literal notranslate"><span class="pre">x</span></code> lands on:
+the top edge of the convex <code class="docutils literal notranslate"><span class="pre">hull</span></code> where <code class="docutils literal notranslate"><span class="pre">x</span></code> is over it, else <code class="docutils literal notranslate"><span class="pre">floor</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sq</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">)]</span>  <span class="c1"># a block 50 high on a floor at 150</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">support_height</span><span class="p">(</span><span class="mf">25.0</span><span class="p">,</span> <span class="n">sq</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">),</span> <span class="n">support_height</span><span class="p">(</span><span class="mf">80.0</span><span class="p">,</span> <span class="n">sq</span><span class="p">,</span> <span class="mf">150.0</span><span class="p">)</span>
+<span class="go">(100.0, 150.0)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -795,6 +867,9 @@ cue can be timed by (<code class="docutils literal notranslate"><span class="pre
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.TOPPLE_EXTENSION"><code class="docutils literal notranslate"><span class="pre">TOPPLE_EXTENSION</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.TOPPLE_ORDER"><code class="docutils literal notranslate"><span class="pre">TOPPLE_ORDER</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.ToppleError"><code class="docutils literal notranslate"><span class="pre">ToppleError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.hull_bottom"><code class="docutils literal notranslate"><span class="pre">hull_bottom()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.slide_distance"><code class="docutils literal notranslate"><span class="pre">slide_distance()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.support_height"><code class="docutils literal notranslate"><span class="pre">support_height()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.topple.topple_pass"><code class="docutils literal notranslate"><span class="pre">topple_pass()</span></code></a></li>
 </ul>
   </nav></div>

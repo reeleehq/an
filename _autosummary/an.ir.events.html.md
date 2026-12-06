@@ -27,7 +27,7 @@ them, and [`an.sound_anchors`](an.sound_anchors.html.md#module-an.sound_anchors)
 
 Names that stand for several events.
 
-### an.ir.events.EVENTS *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'bounce': 'a bounce or a rock comes back down', 'grasp': "a hand takes the item (a swap's take included)", 'hit': 'a falling body first touches another (the report names it: \`on\`)', 'land': 'it first touches its floor (a dropped item, a toppled body)', 'pin': "a toppled body's point reaches its target and stays", 'place': "the item arrives where it is put (a swap's give included)", 'release': 'the item is let go', 'rest': 'it stops moving', 'topple': 'a body starts to fall over'}*
+### an.ir.events.EVENTS *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'bounce': 'a bounce or a rock comes back down', 'grasp': "a hand takes the item (a swap's take included)", 'hit': 'a falling body first touches another (the report names it: \`on\`)', 'land': 'it first touches its floor, or the body it rests on (a dropped item, a toppled body)', 'pin': "a toppled body's point reaches its target and stays", 'place': "the item arrives where it is put (a swap's give included)", 'release': 'the item is let go', 'rest': 'it stops moving', 'slide': "a knocked body is shoved along its floor (the report's \`slide_px\`)", 'topple': 'a body starts to fall over'}*
 
 Each event an item or a body can have, and what it means.
 
