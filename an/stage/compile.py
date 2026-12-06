@@ -979,9 +979,7 @@ def compile_shot(
     if has_action_anchors(shot):
         # Actions timed by an event (an#814): compiled without them, then with
         # the seconds the events happened at, then checked not to have moved.
-        return compile_with_anchors(
-            shot, lambda s: compile_shot(s, **kwargs), fps=fps
-        )
+        return compile_with_anchors(shot, lambda s: compile_shot(s, **kwargs), fps=fps)
     from an.stage import STAGE_RENDERER_NAMES, draws_on_stage
 
     if not draws_on_stage(shot):

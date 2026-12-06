@@ -205,6 +205,7 @@ class ReleaseAction(ExtensionAction):
         if isinstance(data, dict) and data.get("anchor") is None:
             data.pop("anchor", None)
         return data
+
     onto: str | None = None
     arc: float = Field(default=DFLT_TOSS_ARC, ge=0, allow_inf_nan=False)
     rotation: float | None = Field(default=None, allow_inf_nan=False)

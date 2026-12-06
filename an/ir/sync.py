@@ -638,7 +638,10 @@ def _extract_actions_block(text: str) -> list:
                 )
 
             action = _compose.sequence(
-                DelayAction(duration=0.0, anchor=_read_anchor(start_anchor, index=i, key="start")),
+                DelayAction(
+                    duration=0.0,
+                    anchor=_read_anchor(start_anchor, index=i, key="start"),
+                ),
                 action,
             )
         elif start is not None and float(start) > 0:
@@ -654,7 +657,9 @@ def _read_anchor(spec: Mapping[str, Any], *, index: int, key: str) -> Any:
     try:
         anchor = CueAnchor.model_validate(dict(spec))
     except ValidationError as e:
-        raise SceneMarkdownError(f"actions[{index}].{key} is not an event anchor: {e}") from e
+        raise SceneMarkdownError(
+            f"actions[{index}].{key} is not an event anchor: {e}"
+        ) from e
     if anchor.shot is not None:
         raise SceneMarkdownError(
             f"actions[{index}].{key}: `shot:` places a sound cue in `meta.sounds`; an "
@@ -676,7 +681,9 @@ def _with_anchor(action: Any, spec: Mapping[str, Any], *, index: int, key: str) 
             f"actions[{index}] is a `{getattr(action, 'kind', '?')}`, which is not timed "
             "by an event: only `set`, `release` and a `start` can be (an#814)"
         )
-    return action.model_copy(update={"anchor": _read_anchor(spec, index=index, key=key)})
+    return action.model_copy(
+        update={"anchor": _read_anchor(spec, index=index, key=key)}
+    )
 
 
 def anchor_md(anchor: Any) -> dict[str, Any]:
@@ -687,7 +694,11 @@ def anchor_md(anchor: Any) -> dict[str, Any]:
     {'when': 'nap', 'event': 'pin', 'offset': 0.1}
     """
     data = anchor.model_dump()
-    return {k: v for k, v in data.items() if v is not None and not (k == "offset" and v == 0.0)}
+    return {
+        k: v
+        for k, v in data.items()
+        if v is not None and not (k == "offset" and v == 0.0)
+    }
 
 
 def _validate_action(item: dict[str, Any], *, index: int) -> Any:
