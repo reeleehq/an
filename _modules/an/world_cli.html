@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=8493baa5"></script>
+    <script src="../../_static/documentation_options.js?v=20eb3ebc"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.444" />
+  <meta name="docsearch:version" content="0.1.445" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -756,7 +756,13 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="n">frames</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_show_frames</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">shot</span><span class="o">=</span><span class="n">shot</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">json</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="n">world_report</span><span class="p">(</span><span class="n">lower_scene</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">scene</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">mall</span><span class="p">))</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">resolution</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">world_report</span><span class="p">(</span>
+            <span class="n">lower_scene</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">scene</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">mall</span><span class="p">),</span>
+            <span class="n">mall</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">width</span><span class="p">),</span>
+            <span class="n">height</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">height</span><span class="p">),</span>
+        <span class="p">)</span>
     <span class="k">except</span> <span class="n">WorldError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the scene's world cannot be lowered: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="k">if</span> <span class="n">shot</span><span class="p">:</span>
@@ -791,7 +797,14 @@ window.runMermaid = runMermaid;</script>
                 <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"floor"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                 <span class="k">else</span> <span class="s2">""</span>
             <span class="p">)</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="n">e</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;24</span><span class="si">}{</span><span class="n">at</span><span class="si">}{</span><span class="n">scale</span><span class="si">}{</span><span class="n">after</span><span class="si">}{</span><span class="n">floor</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">" box </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'size_px'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'size_px'</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">px"</span>
+                <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"size_px"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="s2">""</span>
+            <span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="n">e</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;24</span><span class="si">}{</span><span class="n">at</span><span class="si">}{</span><span class="n">scale</span><span class="si">}{</span><span class="n">size</span><span class="si">}{</span><span class="n">after</span><span class="si">}{</span><span class="n">floor</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  actions: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'actions'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">row</span><span class="p">[</span><span class="s2">"notes"</span><span class="p">]:</span>
             <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">n</span><span class="p">[</span><span class="s1">'severity'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">n</span><span class="p">[</span><span class="s1">'entity'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n</span><span class="p">[</span><span class="s1">'message'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>

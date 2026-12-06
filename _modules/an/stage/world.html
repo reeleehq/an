@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=8493baa5"></script>
+    <script src="../../../_static/documentation_options.js?v=20eb3ebc"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.444" />
+  <meta name="docsearch:version" content="0.1.445" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1240,12 +1240,54 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">row</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_size_px</span><span class="p">(</span>
+    <span class="n">e</span><span class="p">:</span> <span class="n">AssetRef</span><span class="p">,</span> <span class="n">mall</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``[width, height]`` in scene pixels the entity's art spans on stage:</span>
+<span class="sd">    its native box times its ``stage.scale``; ``None`` when it cannot be measured."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">GROUND_OVERRIDE</span><span class="p">,</span> <span class="n">STREAM_OVERRIDE</span>
+
+    <span class="c1"># The lowering's own records (the floor, the stream) are not authoring fields:</span>
+    <span class="c1"># measure the art alone, as `native_box` does for a member.</span>
+    <span class="n">overrides</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">k</span><span class="p">:</span> <span class="n">v</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">overrides</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">GROUND_OVERRIDE</span><span class="p">,</span> <span class="n">STREAM_OVERRIDE</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">native_box</span><span class="p">(</span>
+            <span class="n">e</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"overrides"</span><span class="p">:</span> <span class="n">overrides</span><span class="p">}),</span>
+            <span class="n">mall</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — a measurement that cannot be made is just absent</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">scale</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">round</span><span class="p">((</span><span class="n">box</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">box</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+
+
 <div class="viewcode-block" id="world_report">
 <a class="viewcode-back" href="../../../_autosummary/an.stage.world.html#an.stage.world.world_report">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">world_report</span><span class="p">(</span><span class="n">lowered</span><span class="p">:</span> <span class="n">Lowered</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">world_report</span><span class="p">(</span>
+    <span class="n">lowered</span><span class="p">:</span> <span class="n">Lowered</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">mall</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1920</span><span class="p">,</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1080</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""What `an world show` prints: per framed shot, its entities as the</span>
 <span class="sd">    compiler sees them (id, kind, at, scale, after, and the floor the world's</span>
-<span class="sd">    ``ground`` puts under it) and the lowering's notes."""</span>
+<span class="sd">    ``ground`` puts under it) and the lowering's notes.</span>
+
+<span class="sd">    With a ``mall``, each entity also carries ``size_px``: the box its art spans</span>
+<span class="sd">    on stage in scene pixels at its ``scale``. A rig is built at</span>
+<span class="sd">    ``SCENE_PX_PER_VIEW_BOX`` (345) scene pixels per ``view_box`` height whatever</span>
+<span class="sd">    the art's own units, so ``scale`` is a fraction of that, not of the</span>
+<span class="sd">    ``view_box``; this is the number to write a placement from (an#808).</span>
+<span class="sd">    """</span>
     <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">shot</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lowered</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">timeline</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">shot</span><span class="o">.</span><span class="n">viewpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1266,6 +1308,11 @@ window.runMermaid = runMermaid;</script>
                         <span class="s2">"scale"</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">scale</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
                         <span class="s2">"after"</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">after</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">stage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
                         <span class="o">**</span><span class="n">_floor_row</span><span class="p">(</span><span class="n">shot</span><span class="p">,</span> <span class="n">e</span><span class="p">),</span>
+                        <span class="o">**</span><span class="p">(</span>
+                            <span class="p">{</span><span class="s2">"size_px"</span><span class="p">:</span> <span class="n">_size_px</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">mall</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">)}</span>
+                            <span class="k">if</span> <span class="n">mall</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="k">else</span> <span class="p">{}</span>
+                        <span class="p">),</span>
                     <span class="p">}</span>
                     <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">shot</span><span class="o">.</span><span class="n">entities</span>
                 <span class="p">],</span>

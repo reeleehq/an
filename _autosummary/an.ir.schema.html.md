@@ -1554,7 +1554,13 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 #### scale *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
-Uniform scale multiplier on the built rig. `1.0` = the rig’s own size.
+Uniform scale multiplier on the built rig. `1.0` = the rig’s own size,
+and a rig’s own size is NOT its `view_box` in pixels: the builder maps
+the `view_box` HEIGHT to `SCENE_PX_PER_VIEW_BOX` (345) scene pixels
+(`an.stage.rig`), so a prop whose art fills its `view_box` is about
+345 px tall at `scale` 1 whatever the `view_box` units, and its width
+follows its aspect ratio (an#808). `an world show` prints each entity’s
+resulting box in px.
 
 ### *class* an.ir.schema.Stream(, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
 

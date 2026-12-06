@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=8493baa5"></script>
+    <script src="../_static/documentation_options.js?v=20eb3ebc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.444" />
+  <meta name="docsearch:version" content="0.1.445" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -2736,7 +2736,13 @@ does not refuse <code class="code docutils literal notranslate"><span class="pre
 <dl class="py attribute">
 <dt class="sig sig-object py" id="an.ir.schema.StagePlacement.scale">
 <span class="sig-name descname"><span class="pre">scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#an.ir.schema.StagePlacement.scale" title="Link to this definition">#</a></dt>
-<dd><p>Uniform scale multiplier on the built rig. <code class="docutils literal notranslate"><span class="pre">1.0</span></code> = the rig’s own size.</p>
+<dd><p>Uniform scale multiplier on the built rig. <code class="docutils literal notranslate"><span class="pre">1.0</span></code> = the rig’s own size,
+and a rig’s own size is NOT its <code class="docutils literal notranslate"><span class="pre">view_box</span></code> in pixels: the builder maps
+the <code class="docutils literal notranslate"><span class="pre">view_box</span></code> HEIGHT to <code class="docutils literal notranslate"><span class="pre">SCENE_PX_PER_VIEW_BOX</span></code> (345) scene pixels
+(<code class="docutils literal notranslate"><span class="pre">an.stage.rig</span></code>), so a prop whose art fills its <code class="docutils literal notranslate"><span class="pre">view_box</span></code> is about
+345 px tall at <code class="docutils literal notranslate"><span class="pre">scale</span></code> 1 whatever the <code class="docutils literal notranslate"><span class="pre">view_box</span></code> units, and its width
+follows its aspect ratio (an#808). <code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">world</span> <span class="pre">show</span></code> prints each entity’s
+resulting box in px.</p>
 </dd></dl>
 
 </dd></dl>
