@@ -2094,7 +2094,3 @@ def _swap_key_geometry(
                 "y": dy,
             }
     return out
-
-
-#: The private spellings genre packages imported before they were public (API level < 16); removed by an#747.
-_asset_file = asset_file

@@ -143,10 +143,9 @@ def test_api_level_13_names_are_public_and_their_old_spellings_are_gone():
         assert not hasattr(module, old), (module.__name__, old)
 
 
-def test_api_level_16_names_are_public_and_the_old_ones_still_resolve():
-    """an#730: the private helpers cutan imported are public at API level 16;
-    the private spellings stay as aliases (removed by an#747), so a cutan
-    built before the switch still runs against this `an`."""
+def test_api_level_16_names_are_public_and_the_private_aliases_are_gone():
+    """an#730 made the private helpers cutan imported public at API level 16; an#747
+    removed their private spellings once cutan's floor passed it."""
     from an import motion
     from an.ir import validate
     from an.stage import rig
@@ -161,5 +160,34 @@ def test_api_level_16_names_are_public_and_the_old_ones_still_resolve():
     }  # fmt: skip
     for module, names in renamed.items():
         for old, new in names.items():
-            assert getattr(module, old) is getattr(module, new), (module.__name__, old)
+            assert callable(getattr(module, new)), (module.__name__, new)
+            assert not hasattr(module, old), (module.__name__, old)
     assert set(renamed[motion].values()) <= set(motion.__all__)
+
+
+def test_text_block_ids_reads_the_ids_without_reporting():
+    """an#747: `text_block_ids` is a pure getter (it used to run the text-block check on
+    its first call); the check itself reports, once, whoever read the ids first."""
+    from an.ir.schema import AssetRef, SceneIR, Shot
+    from an.ir.validate import (
+        ValidationContext,
+        ValidationReport,
+        _core_text_blocks,
+        text_block_ids,
+    )
+
+    block = {"kind": "TextDescriptor", "name": "t", "text": "hi", "unit": "block"}
+    shot = Shot(
+        id="s",
+        entities=[
+            AssetRef(kind="prop", id="title", store="props", ref="t"),
+            AssetRef(kind="prop", id="title", store="props", ref="t"),
+        ],
+    )
+    scene = SceneIR(timeline=[shot])
+    ctx = ValidationContext(scene=scene, report=ValidationReport(), stores={"props": {"t": block}})
+    ctx.shot, ctx.index = shot, 0
+    assert text_block_ids(ctx) == {"title"}
+    assert ctx.report.findings == []  # reading the ids reported nothing
+    _core_text_blocks(ctx)
+    assert any("share the id 'title'" in f.description for f in ctx.report.findings)
