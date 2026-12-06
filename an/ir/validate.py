@@ -1946,7 +1946,9 @@ def text_block_ids(ctx: ValidationContext) -> set[str]:
     entity-reference checks skip: a pure getter (an#747), computed once per shot
     and never reporting. The text-block check itself is the core check that
     reports what a block would refuse (:func:`_core_text_blocks`)."""
-    return ctx.cached(("text ids", ctx.index), lambda: _scan_text_blocks(ctx, ValidationReport()))
+    return ctx.cached(
+        ("text ids", ctx.index), lambda: _scan_text_blocks(ctx, ValidationReport())
+    )
 
 
 def _core_text_blocks(ctx: ValidationContext) -> None:
@@ -3484,4 +3486,3 @@ def _sound_duration_problem(sounds: Mapping[str, Any], key: str) -> str | None:
 
 
 _register_core_checks()
-
