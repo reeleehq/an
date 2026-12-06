@@ -42,7 +42,7 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from an.ir.assets import AssetSource, LicenseClass, license_class
+from an.ir.assets import AssetSource, LicenseClass, license_class, restrictions_of
 
 __all__ = [
     "LICENSE_CLASS_ORDER",
@@ -88,6 +88,10 @@ class Rights:
 
     license_class: LicenseClass
     reasons: list[str] = field(default_factory=list)
+    #: What the sources rolled up restrict beyond their class (a provider's revenue
+    #: cap, an AI-disclosure duty, a structured ``restrictions`` record): the distinct
+    #: lines of all of them, whatever the winning class (an#744).
+    restrictions: list[str] = field(default_factory=list)
 
     @property
     def publishable(self) -> bool:
@@ -101,16 +105,23 @@ class Rights:
 
     def to_dict(self) -> dict[str, Any]:
         """The ``rights`` block of a version document."""
-        return {
+        out: dict[str, Any] = {
             "license_class": self.license_class,
             "publishable": self.publishable,
             "reasons": list(self.reasons),
         }
+        if self.restrictions:  # absent when none: a version stored before reads the same
+            out["restrictions"] = list(self.restrictions)
+        return out
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Rights":
         """Read a version's ``rights`` block back."""
-        return cls(d.get("license_class", "unknown"), list(d.get("reasons") or []))
+        return cls(
+            d.get("license_class", "unknown"),
+            list(d.get("reasons") or []),
+            list(d.get("restrictions") or []),
+        )
 
 
 def most_restrictive(classes: Iterable[str]) -> LicenseClass:
@@ -139,15 +150,21 @@ def roll_up(
 
     >>> roll_up([("asset", None)]).to_dict()
     {'license_class': 'unknown', 'publishable': False, 'reasons': ['asset: no source recorded (unknown)']}
+    >>> r = roll_up([("asset", AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))])
+    >>> r.restrictions[0][:21], roll_up([], inherited=[("v", r)]).restrictions == r.restrictions
+    ('ElevenLabs free plan:', True)
     """
     contributions: list[tuple[str, str]] = []
+    restrictions: list[str] = []
     for label, source in sources:
         if source is None:
             contributions.append(("unknown", f"{label}: no source recorded (unknown)"))
         else:
             cls = license_class(source)
             contributions.append((cls, _reason(label, source, cls)))
+            restrictions += restrictions_of(source)
     for label, rights in inherited:
+        restrictions += rights.restrictions
         contributions.append(
             (
                 rights.license_class,
@@ -156,7 +173,7 @@ def roll_up(
         )
     winner = most_restrictive(c for c, _ in contributions)
     reasons = [r for c, r in contributions if c == winner and winner != "free"]
-    return Rights(winner, reasons)
+    return Rights(winner, reasons, list(dict.fromkeys(restrictions)))
 
 
 def descriptor_source(

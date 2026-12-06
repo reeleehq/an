@@ -2082,7 +2082,9 @@ def effective_rights(
     relicense = version.get(RELICENSE_FIELD)
     if relicense:
         return Rights(
-            rights.license_class, [*rights.reasons, _relicense_note(relicense)]
+            rights.license_class,
+            [*rights.reasons, _relicense_note(relicense)],
+            rights.restrictions,
         )
     notes = [
         _relabel_note(relabel)
@@ -2093,14 +2095,19 @@ def effective_rights(
         if relabel
     ]
     if notes:
-        return Rights(rights.license_class, [*rights.reasons, *notes])
+        return Rights(
+            rights.license_class, [*rights.reasons, *notes], rights.restrictions
+        )
     return rights
 
 
 def _stricter(a: Rights, b: Rights) -> Rights:
     """The more restrictive of two rights; on a tie, ``b`` (the recomputed one)."""
     order = LICENSE_CLASS_ORDER.index
-    return a if order(a.license_class) < order(b.license_class) else b
+    winner = a if order(a.license_class) < order(b.license_class) else b
+    # Restrictions are not a class: the recomputed side reads today's wording and
+    # every source; the stored side may predate the field or an older wording.
+    return replace(winner, restrictions=list(b.restrictions))
 
 
 def _label_version(
@@ -3168,6 +3175,8 @@ class Hit:
     missing: list[str] = field(default_factory=list)
     remedies: dict[str, str] = field(default_factory=dict)
     federated: bool = False
+    #: What the version's rights restrict beyond their class (an#744).
+    restrictions: list[str] = field(default_factory=list)
 
     @property
     def ref(self) -> str:
@@ -3190,6 +3199,7 @@ class Hit:
             "license_class": self.license_class,
             "missing": list(self.missing),
             "remedies": dict(self.remedies),
+            **({"restrictions": list(self.restrictions)} if self.restrictions else {}),
         }
 
 
@@ -3398,6 +3408,7 @@ def find(
             score,
             title=entry.record.get("title"),
             license_class=entry.rights.license_class,
+            restrictions=list(entry.rights.restrictions),
             missing=gaps,
             remedies=remedies,
             federated=federated,
