@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-06
+- **A knocked body slides, and a falling one rests on another** (#807, first slice): `topple` takes `slide: <friction>` (+ `shove`): a knock shoves the struck body along its floor (`v²/(2·slide·g)` px, slowing evenly) before it tips, so a chain lands on its target from where the body stood; and `rests_on: <body>`: the fall stops on that body's top edge instead of falling through to the floor behind it. Report: `slide_px`, a `slide` event, the `land` event names the support (`on`). Not built: resting on a body that itself topples, rolling, two contacts at once, `solve: {rigid: pymunk}`.
 - A prop that stands in for a part of another entity keeps that part's size: `stage: {stands_in_for: "<entity>/<part>"}` solves the prop's scale from the compiled boxes (an explicit `scale` multiplies it), and `an validate` flags an entity or part the shot lacks (an#810).
 - **`an world show` prints each entity's px box** (an#808): a rig is built at 345 scene px per `view_box` height whatever its art units, so `stage.scale` is a fraction of that, not of the `view_box`; `world_report(..., mall=...)` now carries `size_px` and the CLI prints `box WxHpx`; the rule is documented on `StagePlacement.scale`.
 - The private aliases of the an#730 names (`an.motion._tweens`, `an.ir.validate._rig_document`, `an.stage.rig._asset_file`, …) are removed; `text_block_ids(ctx)` is a pure getter that never reports (an#747).
