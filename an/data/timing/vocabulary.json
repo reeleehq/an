@@ -2275,6 +2275,38 @@
       "maximum": 2.0,
       "title": "Knock",
       "type": "number"
+     },
+     "slide": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Slide"
+     },
+     "shove": {
+      "default": 0.5,
+      "exclusiveMinimum": 0,
+      "maximum": 2.0,
+      "title": "Shove",
+      "type": "number"
+     },
+     "rests_on": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rests On"
      }
     },
     "required": [

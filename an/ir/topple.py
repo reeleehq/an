@@ -29,7 +29,7 @@ from pydantic import Field
 from an.genres.registry import CORE_OWNER, ActionKind, action_kind, register_action_kind
 from an.ir.schema import ExtensionAction
 
-__all__ = ["DFLT_PUSH", "DFLT_KNOCK", "ToppleAction", "topple"]
+__all__ = ["DFLT_PUSH", "DFLT_KNOCK", "DFLT_SHOVE", "ToppleAction", "topple"]
 
 #: The angular velocity a topple starts with when nothing knocks it (rad/s):
 #: a nudge, enough to start a balanced body falling.
@@ -37,6 +37,9 @@ DFLT_PUSH: float = 0.6
 #: The share of the knocking body's speed at the contact a knocked body starts
 #: turning with (its tip speed over its height).
 DFLT_KNOCK: float = 0.6
+#: The share of the knocker's speed along the floor a body is shoved with when it
+#: has a ``slide`` (the tip's turn rate is the knock's, unchanged: the shove is extra; ignored without ``slide``).
+DFLT_SHOVE: float = 0.5
 
 
 class ToppleAction(ExtensionAction):
@@ -67,6 +70,23 @@ class ToppleAction(ExtensionAction):
     bounce: float | None = Field(default=None, ge=0, le=0.95, allow_inf_nan=False)
     #: The share of the knocker's speed it starts with (``after`` only).
     knock: float = Field(default=DFLT_KNOCK, gt=0, le=2.0, allow_inf_nan=False)
+    #: The friction coefficient of the floor under the body (an#807; ``after`` only):
+    #: when a knock shoves it, it first SLIDES along its floor, at ``shove`` times
+    #: the knocker's speed along the floor where they touched, slowing at ``slide``
+    #: times gravity until it stops (``v**2 / (2 * slide * g)`` px), and only then
+    #: tips. Unset: no shove (it tips where it stands). The compiled report says how
+    #: far it slid (``slide_px``), so a chain that must land on a target from where
+    #: the body really stood is tuned by this one number.
+    slide: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    #: The share of the knocker's speed along the floor it is shoved with (``slide`` only).
+    shove: float = Field(default=DFLT_SHOVE, gt=0, le=2.0, allow_inf_nan=False)
+    #: A body of the shot that stays put (not itself a topple) the falling body comes
+    #: to rest ON, rather than falling through to the floor behind it (an#807): a
+    #: camera lying across a figurine, an item let go onto a table. The support is
+    #: its drawn ink where this topple starts; the fall stops where a point of the
+    #: falling body reaches the support's top edge (or the floor, where there is none
+    #: under it). A body that topples itself is not a support yet (it is a later slice).
+    rests_on: str | None = None
 
 
 def topple(body: str, **kw: Any) -> ToppleAction:
@@ -93,6 +113,7 @@ def _write_md(action: Any) -> dict[str, Any]:
         ("toward", "right"),
         ("push", DFLT_PUSH),
         ("knock", DFLT_KNOCK),
+        ("shove", DFLT_SHOVE),
     ):
         if entry.get(key) == default:
             entry.pop(key)

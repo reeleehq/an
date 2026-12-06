@@ -21,6 +21,18 @@ hand holds. For each ``topple`` action, in the order they start:
    ``__topple__<entity>`` clip after the solve's (the last clip of a track
    wins its channels).
 
+**A shove** (``slide:``, an#807; a knocked body only): before it tips, the knock slides
+the body along its floor at ``shove`` times the knocker's speed along the floor where
+they touched, slowing at ``slide`` x gravity (:func:`slide_distance`), so a body that
+really stood a few px short of a target is brought to it by one friction number rather
+than by moving the scene; the tip then starts from where it stopped (the report's
+``slide_px``, a ``slide`` event at the contact).
+
+**A rest** (``rests_on:``, an#807): the fall stops where a point of the body reaches
+the top edge of another body that stays put (its ink where the topple starts), not the
+floor behind it (:func:`support_height`), or where its underside meets one of that
+body's upper corners (:func:`hull_bottom`); its ``land`` event then says ``on:`` the support.
+
 The report, ``meta.extensions.topple``, lists each topple and its ``events``
 (``topple``, ``hit``, ``land``, ``pin``, ``bounce``, ``rest``), which a sound
 cue can be timed by (``at: {when: cam, event: land}``, :mod:`an.sound_anchors`).
@@ -34,7 +46,15 @@ from typing import Any
 
 from an.stage.compile import CutoutCompileError
 
-__all__ = ["TOPPLE_EXTENSION", "TOPPLE_ORDER", "ToppleError", "topple_pass"]
+__all__ = [
+    "TOPPLE_EXTENSION",
+    "TOPPLE_ORDER",
+    "ToppleError",
+    "hull_bottom",
+    "slide_distance",
+    "support_height",
+    "topple_pass",
+]
 
 #: Where the pass runs: after ``solve`` (525), before the camera follows (550).
 TOPPLE_ORDER: int = 535
@@ -210,6 +230,60 @@ def _flat_topples(shot: Any) -> list[tuple[Any, float, str]]:
     return out
 
 
+def slide_distance(v0: float, mu: float, g: float) -> tuple[float, float]:
+    """``(distance, time)`` a body shoved along its floor at ``v0`` px/s slides before
+    friction ``mu`` (times gravity ``g``) stops it: ``v0**2 / (2 mu g)`` px, over
+    ``|v0| / (mu g)`` s. The distance is signed like ``v0``.
+
+    >>> d, t = slide_distance(200.0, 0.5, 1000.0)
+    >>> round(d, 1), round(t, 2)
+    (40.0, 0.4)
+    >>> slide_distance(-200.0, 0.5, 1000.0)[0]
+    -40.0
+    """
+    decel = mu * g
+    return (math.copysign(v0 * v0 / (2.0 * decel), v0), abs(v0) / decel)
+
+
+def support_height(x: float, hull: Sequence[Point], floor: float) -> float:
+    """The ``y`` (stage, down positive) of the surface a falling point at ``x`` lands on:
+    the top edge of the convex ``hull`` where ``x`` is over it, else ``floor``.
+
+    >>> sq = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]  # a block 50 high on a floor at 150
+    >>> support_height(25.0, sq, 150.0), support_height(80.0, sq, 150.0)
+    (100.0, 150.0)
+    """
+    top = None
+    for (x0, y0), (x1, y1) in zip(hull, [*hull[1:], hull[0]]):
+        if x0 == x1:
+            continue
+        lo, hi = (x0, x1) if x0 < x1 else (x1, x0)
+        if lo <= x <= hi:
+            y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            top = y if top is None else min(top, y)
+    if top is None:
+        return floor
+    return min(floor, top)
+
+
+def hull_bottom(x: float, hull: Sequence[Point]) -> float | None:
+    """The lowest ``y`` (stage, down positive) of the convex ``hull`` at ``x``, or ``None``
+    when ``x`` is outside it: the underside a support's corner would meet.
+
+    >>> hull_bottom(1.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)]), hull_bottom(5.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)])
+    (4.0, None)
+    """
+    low = None
+    for (x0, y0), (x1, y1) in zip(hull, [*hull[1:], hull[0]]):
+        if x0 == x1:
+            continue
+        lo, hi = (x0, x1) if x0 < x1 else (x1, x0)
+        if lo <= x <= hi:
+            y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            low = y if low is None else max(low, y)
+    return low
+
+
 def topple_pass(state: Any) -> None:
     """The ``topple`` compile pass (order :data:`TOPPLE_ORDER`); a no-op for a shot with no ``topple``."""
     shot = state.shot
@@ -251,6 +325,16 @@ def topple_pass(state: Any) -> None:
                 f"{where}: {a.body!r} topples more than once: give each topple an `id:`"
             )
     for a, _t, where in topples:
+        if a.slide is not None and a.after is None:
+            raise ToppleError(
+                f"{where}: `slide` needs `after`: the shove comes from the knocker's "
+                f"speed, and {a.body!r} is not knocked"
+            )
+        if a.rests_on is not None and a.rests_on in bodies:
+            raise ToppleError(
+                f"{where}: `rests_on: {a.rests_on}` is a body that topples itself; a "
+                "support has to stay put (resting on a body that falls is a later slice)"
+            )
         if a.after is not None and a.after not in named:
             raise ToppleError(
                 f"{where}: `after: {a.after}` names no topple of this shot (their ids: {sorted(named)})"
@@ -297,18 +381,26 @@ def topple_pass(state: Any) -> None:
                         f"move {a.body!r} into its path, or start it with `start:` and a `push`"
                     )
                 t_start, omega = hit["at"], a.knock * hit["speed"]
+                shove = hit["along"]
             else:
-                omega = a.push
+                omega, shove = a.push, 0.0
             sign = 1.0 if a.toward == "right" else -1.0
             omega = sign * abs(omega)
-            p0 = pose(t_start)
-            items = carried(a.body, t_start)
+            t_hit = t_start  # the knock; the tip starts after any slide
+            slid, slide_s = (
+                slide_distance(a.shove * shove, a.slide, g)
+                if a.slide is not None
+                else (0.0, 0.0)
+            )
+            t_start = t_hit + slide_s
+            p0 = pose(t_hit)
+            items = carried(a.body, t_hit)
             for item in items:
-                later = [at for at, _h in holders.get(item, ()) if at > t_start + 1e-6]
+                later = [at for at, _h in holders.get(item, ()) if at > t_hit + 1e-6]
                 if later:
                     raise ToppleError(
                         f"{where}: {item!r} is held by {a.body!r} when it topples at "
-                        f"{t_start:.2f} s, and its holder changes again at {later[0]:.2f} s: "
+                        f"{t_hit:.2f} s, and its holder changes again at {later[0]:.2f} s: "
                         "the hold layer does not see the topple yet, so an item a toppled "
                         "body holds stays with it to the end of the shot (move the later "
                         "gesture before the topple, or into the next shot)"
@@ -318,6 +410,7 @@ def topple_pass(state: Any) -> None:
                 pts.extend(_ink(doc, state.mall, item, p0))
             if not pts:
                 raise ToppleError(f"{where}: {a.body!r} draws nothing to topple")
+            pts = [(x + slid, y) for x, y in pts]  # where the shove left it
             hull = _hull(pts)
             com = _centroid(hull)
             low = max(p[1] for p in hull)
@@ -347,6 +440,31 @@ def topple_pass(state: Any) -> None:
                     )
             # The points that can come down onto the floor: not the feet it stands on.
             others = [p for p in hull if floor - p[1] > FOOT_BAND_PX]
+            support, corners = None, []
+            if a.rests_on is not None:
+                if not _nodes_under(doc, a.rests_on.split("/", 1)[0]):
+                    raise ToppleError(
+                        f"{where}: `rests_on: {a.rests_on}` names no entity of the shot"
+                    )
+                rest_pts = _ink(doc, state.mall, a.rests_on, p0)
+                if not rest_pts:
+                    raise ToppleError(
+                        f"{where}: `rests_on: {a.rests_on}` draws nothing to rest on"
+                    )
+                support = _hull(rest_pts)
+                # The support's own upper corners: what a body falling ACROSS it meets
+                # with its underside, between the body's corners.
+                corners = [q for q in support if floor - q[1] > FOOT_BAND_PX]
+                if any(
+                    support_height(p[0], support, floor) - p[1] <= 0.0 for p in others
+                ) or any(
+                    (b := hull_bottom(q[0], hull)) is not None and q[1] - b <= 0.0
+                    for q in corners
+                ):
+                    raise ToppleError(
+                        f"{where}: {a.body!r} already overlaps {a.rests_on!r}: stand "
+                        "them apart, or drop `rests_on`"
+                    )
             pin = None
             if a.until is not None:
                 if a.point is None:
@@ -355,6 +473,7 @@ def topple_pass(state: Any) -> None:
                     )
                 scope = _scope(doc, shot, state.mall)
                 q = _point(doc, a.point, p0, where=where, scope=scope)
+                q = (q[0] + slid, q[1])  # a point of the body moves with it
                 target = _point(doc, a.until, p0, where=where, scope=scope)
                 r_q = math.hypot(q[0] - pivot[0], q[1] - pivot[1])
                 r_t = math.hypot(target[0] - pivot[0], target[1] - pivot[1])
@@ -388,13 +507,27 @@ def topple_pass(state: Any) -> None:
                 pin = (want, target)
 
             def floor_gap(
-                angle: float, others=others, pivot=pivot, floor=floor
+                angle: float,
+                others=others,
+                pivot=pivot,
+                floor=floor,
+                support=support,
+                corners=corners,
+                hull=hull,
             ) -> float:
-                return (
-                    min(floor - _rot_about(p, pivot, angle)[1] for p in others)
-                    if others
-                    else 1.0
-                )
+                if not others:
+                    return 1.0
+                moved = [_rot_about(p, pivot, angle) for p in others]
+                if support is None:
+                    return min(floor - p[1] for p in moved)
+                gap = min(support_height(p[0], support, floor) - p[1] for p in moved)
+                if corners:
+                    turned = [_rot_about(p, pivot, angle) for p in hull]
+                    for q in corners:
+                        b = hull_bottom(q[0], turned)
+                        if b is not None:
+                            gap = min(gap, q[1] - b)
+                return gap
 
             def stop(angle: float, pin=pin) -> float:
                 gap = floor_gap(angle)
@@ -410,8 +543,19 @@ def topple_pass(state: Any) -> None:
             end_angle = fall.turn(fall.duration)
             pinned = pin is not None and abs(end_angle - pin[0]) < 1e-3
             kind = "pin" if pinned else "land"
+            if a.slide is not None:
+                events.append({"event": "slide", "item": a.body, "at": round(t_hit, 4)})
             events.append({"event": "topple", "item": a.body, "at": round(t_start, 4)})
-            events.append({"event": kind, "item": a.body, "at": round(end_t, 4)})
+            events.append(
+                {
+                    "event": kind,
+                    "item": a.body,
+                    "at": round(end_t, 4),
+                    **(
+                        {"on": a.rests_on} if support is not None and not pinned else {}
+                    ),
+                }
+            )
             bounces = []
             if not pinned and fall.stopped:
                 e = DFLT_BOUNCE if a.bounce is None else a.bounce
@@ -449,6 +593,7 @@ def topple_pass(state: Any) -> None:
             hits: dict[str, dict[str, float]] = {}
             near: dict[str, float] = {}
             victims = [b.body for b, _t, _w in topples if b.after == (a.id or "")]
+            sign_k = sign  # the side this body falls toward, for the shove it gives
             if victims:
                 steps = max(2, int(fall.duration * CONTACT_HZ))
                 for body in victims:
@@ -476,7 +621,12 @@ def topple_pass(state: Any) -> None:
                             height = max(
                                 1.0, max(p[1] for p in other) - min(p[1] for p in other)
                             )
-                            hits[body] = {"at": t_start + u, "speed": speed / height}
+                            hits[body] = {
+                                "at": t_start + u,
+                                "speed": speed / height,
+                                # px/s along the floor, signed (+: to the right)
+                                "along": sign_k * abs(w_now) * abs(c[1] - pivot[1]),
+                            }
                             events.append(
                                 {
                                     "event": "hit",
@@ -512,8 +662,12 @@ def topple_pass(state: Any) -> None:
                 )
                 prev_rot = None
                 # A key at its start (the pose it has then), then one per frame.
-                for tk in [t_start, *(t for t in times if t > t_start + 1e-6)]:
+                for tk in [t_hit, *(t for t in times if t > t_hit + 1e-6)]:
                     ang = angle_at(tk)
+                    # The shove: the body slides ``slid`` px along the floor, slowing evenly
+                    # to rest at ``t_start`` (constant friction: x = slid * (2u - u**2)).
+                    u = min(1.0, (tk - t_hit) / slide_s) if slide_s > 0 else 1.0
+                    shift = slid * (2.0 * u - u * u)
                     c, s = math.cos(ang), math.sin(ang)
                     d = (
                         c,
@@ -523,7 +677,13 @@ def topple_pass(state: Any) -> None:
                         pivot[0] - c * pivot[0] + s * pivot[1],
                         pivot[1] - s * pivot[0] - c * pivot[1],
                     )
-                    world = _compose(d, _affine(doc, path, pose(tk)))
+                    world = _compose(
+                        d,
+                        _compose(
+                            (1.0, 0.0, 0.0, 1.0, shift, 0.0),
+                            _affine(doc, path, pose(tk)),
+                        ),
+                    )
                     par = (
                         _affine(doc, parent, pose(tk))
                         if parent
@@ -543,7 +703,7 @@ def topple_pass(state: Any) -> None:
                         ("scale_x", -sx if mirrored else sx),
                         ("scale_y", sy),
                     ):
-                        values[prop].append((tk - t_start, v))
+                        values[prop].append((tk - t_hit, v))
                 for prop, keys in values.items():
                     if keys:
                         channels.append(
@@ -558,13 +718,13 @@ def topple_pass(state: Any) -> None:
                         )
             name = f"{TOPPLE_CLIP_PREFIX}{a.id or a.body}"
             # Placed from its start: before it, the body and what it carries move as they did.
-            duration = max(0.001, float(shot.duration) - t_start)
+            duration = max(0.001, float(shot.duration) - t_hit)
             state.animations[name] = AnimationClipJSON(
                 name=name, duration=duration, channels=channels
             )
             for root in sorted({p.split("/", 1)[0] for p in [a.body, *items]}):
                 placed = PlacedClipJSON(
-                    animation_id=name, start_time=t_start, duration=duration
+                    animation_id=name, start_time=t_hit, duration=duration
                 )
                 track = next(
                     (tr for tr in state.tracks if tr.target_root == root), None
@@ -583,6 +743,8 @@ def topple_pass(state: Any) -> None:
                     "ends": kind,
                     "carries": items,
                     **({"after": a.after} if a.after else {}),
+                    **({"slide_px": round(slid, 2)} if a.slide is not None else {}),
+                    **({"rests_on": a.rests_on} if a.rests_on else {}),
                 }
             )
             pending.remove(entry)

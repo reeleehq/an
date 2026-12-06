@@ -39,11 +39,18 @@ def _entities(*, b_at=60.0, stick=True):
 
 def _compile(tmp_path, actions, **kw):
     project = make_project(
-        tmp_path / "p", scene(actions, entities=_entities(**kw), shot="duration: 4.0\nsolve: {ground: 200}")
+        tmp_path / "p",
+        scene(
+            actions,
+            entities=_entities(**kw),
+            shot="duration: 4.0\nsolve: {ground: 200}",
+        ),
     )
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return compile_shot(project.scene.timeline[0], project.mall, fps=24, width=W, height=H)
+        return compile_shot(
+            project.scene.timeline[0], project.mall, fps=24, width=W, height=H
+        )
 
 
 def _stage(doc, path, t, point=(0.0, 0.0)):
@@ -57,7 +64,9 @@ def _events(doc):
 
 
 def test_a_pushed_stand_falls_onto_its_side_and_carries_what_it_holds(tmp_path):
-    doc = _compile(tmp_path, "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5}")
+    doc = _compile(
+        tmp_path, "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5}"
+    )
     assert _events(doc)[0] == ("topple", "a") and ("land", "a") in _events(doc)
     rot = evaluate_timeline(timeline_from_scene(doc), 3.9)[("a", "rotation")]
     assert rot == pytest.approx(math.pi / 2, abs=0.03)  # on its right side
@@ -65,16 +74,23 @@ def test_a_pushed_stand_falls_onto_its_side_and_carries_what_it_holds(tmp_path):
     assert lowest == pytest.approx(FLOOR, abs=1.5)
     # Before it starts it has not moved; the stick in its socket turns with it.
     assert _stage(doc, "a", 0.4) == pytest.approx((-100.0, 200.0), abs=1e-3)
+
     def heading(t):
-        (x0, y0), (x1, y1) = _stage(doc, "stick", t), _stage(doc, "stick", t, point=(0.0, 10.0))
+        (x0, y0), (x1, y1) = _stage(doc, "stick", t), _stage(
+            doc, "stick", t, point=(0.0, 10.0)
+        )
         return math.atan2(y1 - y0, x1 - x0)
 
-    assert math.remainder(heading(3.9) - heading(0.4), 2 * math.pi) == pytest.approx(rot, abs=0.03)
+    assert math.remainder(heading(3.9) - heading(0.4), 2 * math.pi) == pytest.approx(
+        rot, abs=0.03
+    )
 
 
 def test_a_push_too_weak_to_tip_it_is_refused_with_the_push_it_needs(tmp_path):
     with pytest.raises(ToppleError, match=r"rocks back.*`push:` at least"):
-        _compile(tmp_path, "- {kind: topple, body: a, toward: right, push: 0.2, start: 0.5}")
+        _compile(
+            tmp_path, "- {kind: topple, body: a, toward: right, push: 0.2, start: 0.5}"
+        )
 
 
 def test_one_body_knocks_the_next_over_when_it_reaches_it(tmp_path):
@@ -150,7 +166,9 @@ def test_a_point_and_its_target_may_be_bones_of_the_rigs(tmp_path):
         stick=False,
     )
     assert ("pin", "a") in _events(doc)
-    assert _hand_after(doc, "a", -100.0, 3.9) == pytest.approx((b_at, FLOOR - 250.0 * K), abs=1.0)
+    assert _hand_after(doc, "a", -100.0, 3.9) == pytest.approx(
+        (b_at, FLOOR - 250.0 * K), abs=1.0
+    )
     with pytest.raises(ToppleError, match=r"'nose' is not a bone of 'a'"):
         _compile(
             tmp_path / "unknown",
@@ -159,3 +177,169 @@ def test_a_point_and_its_target_may_be_bones_of_the_rigs(tmp_path):
             b_at=b_at,
             stick=False,
         )
+
+
+# --- an#807: the shove (slide) and the rest (rests_on) -------------------------
+
+
+def _slide_actions(**kw):
+    extra = "".join(f", {k}: {v}" for k, v in kw.items())
+    return (
+        "- {kind: topple, id: first, body: a, toward: right, push: 3.0, start: 0.5}\n"
+        f"- {{kind: topple, body: b, toward: right, after: first, knock: 1.5{extra}}}"
+    )
+
+
+def _topple_report(doc, body):
+    return next(
+        t for t in doc.meta.extensions["topple"]["topples"] if t["body"] == body
+    )
+
+
+def test_slide_distance_is_the_friction_stopping_distance():
+    from an.stage.topple import slide_distance
+
+    assert slide_distance(200.0, 0.5, 1000.0) == pytest.approx((40.0, 0.4))
+    assert slide_distance(-200.0, 0.5, 1000.0)[0] == pytest.approx(-40.0)
+
+
+def test_a_shoved_body_slides_along_its_floor_before_it_tips(tmp_path):
+    plain = _compile(tmp_path / "plain", _slide_actions())
+    slid = _compile(tmp_path / "slid", _slide_actions(slide=0.5, shove=1.0))
+    p, s = _topple_report(plain, "b"), _topple_report(slid, "b")
+    # The tip starts later, and its pivot (the foot) has moved right by the slide.
+    assert s["start"] > p["start"]
+    assert s["pivot"][0] > p["pivot"][0] + 1.0
+    assert s["pivot"][1] == pytest.approx(p["pivot"][1], abs=0.5)  # along the floor
+    events = [(e["event"], e["item"]) for e in slid.meta.extensions["topple"]["events"]]
+    assert ("slide", "b") in events and ("land", "b") in events
+    assert s["slide_px"] > 1.0 and s["start"] - p["start"] > 0.0
+    # Mid-slide it has moved along the floor but not yet turned.
+    t_hit = next(
+        e["at"]
+        for e in slid.meta.extensions["topple"]["events"]
+        if e["event"] == "slide"
+    )
+    mid = (t_hit + s["start"]) / 2.0
+    assert _stage(slid, "b", mid)[0] > _stage(slid, "b", t_hit - 0.01)[0] + 0.5
+    assert evaluate_timeline(timeline_from_scene(slid), mid)[
+        ("b", "rotation")
+    ] == pytest.approx(0.0, abs=1e-6)
+    # No slide asked: byte-for-byte what it was (no ``slide`` event).
+    assert ("slide", "b") not in _events(plain)
+
+
+def test_more_friction_slides_less(tmp_path):
+    grip = _compile(tmp_path / "g", _slide_actions(slide=2.0, shove=1.0))
+    ice = _compile(tmp_path / "i", _slide_actions(slide=0.2, shove=1.0))
+    assert _topple_report(ice, "b")["pivot"][0] > _topple_report(grip, "b")["pivot"][0]
+
+
+def test_slide_without_a_knocker_is_refused(tmp_path):
+    with pytest.raises(ToppleError, match="`slide` needs `after`"):
+        _compile(
+            tmp_path,
+            "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, slide: 0.5}",
+        )
+
+
+def test_the_scene_4_case_a_shove_lands_the_tip_from_where_the_body_stood(tmp_path):
+    """The target sits on the circle b's corner sweeps about the foot b is shoved TO, not the one it stood on."""
+    shoved = _topple_report(
+        _compile(tmp_path / "probe", _slide_actions(slide=0.5, shove=1.0)), "b"
+    )
+    foot = tuple(shoved["pivot"])  # where the shove left its right foot
+    corner = (foot[0], FLOOR - 150.0 * K)  # b's top right corner, still over that foot
+    radius = FLOOR - corner[1]
+    angle = math.radians(50.0)
+    target = (foot[0] + radius * math.sin(angle), foot[1] - radius * math.cos(angle))
+    pin = f"point: 'b@1.0,0.0', until: 'world@{target[0]:.3f},{target[1]:.3f}'"
+    # Where it stood, the target is off the circle: the old answer was "move the body".
+    with pytest.raises(ToppleError, match=r"Move 'b' about \d+ px"):
+        _compile(
+            tmp_path / "no",
+            _slide_actions(
+                **{
+                    "point": "'b@1.0,0.0'",
+                    "until": f"'world@{target[0]:.3f},{target[1]:.3f}'",
+                }
+            ),
+        )
+    doc = _compile(
+        tmp_path / "yes",
+        _slide_actions(slide=0.5, shove=1.0).replace(
+            "slide: 0.5", "slide: 0.5, " + pin
+        ),
+    )
+    assert ("pin", "b") in _events(doc)
+    assert _stage(doc, "b", 3.9, point=BOX[3]) == pytest.approx(target, abs=1.5)
+
+
+def test_a_body_comes_to_rest_on_the_one_it_falls_across(tmp_path):
+    # a falls right over b, which stays put: a's far end stops on b's top (150K px up), not the floor.
+    on_floor = _compile(
+        tmp_path / "f",
+        "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5}",
+        b_at=-10.0,
+    )
+    on_b = _compile(
+        tmp_path / "b",
+        "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}",
+        b_at=-10.0,
+    )
+    land = next(
+        e for e in on_b.meta.extensions["topple"]["events"] if e["event"] == "land"
+    )
+    assert land["on"] == "b"
+    angle_floor, angle_b = (
+        _topple_report(on_floor, "a")["angle"],
+        _topple_report(on_b, "a")["angle"],
+    )
+    assert 0.0 < angle_b < angle_floor  # it stops short of the floor, resting across b
+    # And it really rests ON b: no corner of a is below b's top, and a touches it.
+    top = FLOOR - 150.0 * K
+    lowest_end = max(_stage(on_b, "a", 3.9, point=c)[1] for c in BOX)
+    assert lowest_end > top - 1.0  # a's far end reached b's top level
+    assert all(_stage(on_b, "a", 3.9, point=c)[1] <= FLOOR + 1.5 for c in BOX)
+
+
+def test_a_narrow_support_under_the_middle_of_the_falling_side_stops_it_too(tmp_path):
+    # b stands under the middle of a's falling side, farther than a's top corner would reach it.
+    doc = _compile(
+        tmp_path,
+        "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}",
+        b_at=-100.0 + 40.0 * K + 75.0 * K,
+    )
+    angle = _topple_report(doc, "a")["angle"]
+    assert 0.0 < angle < 85.0  # it did not lie through b (a flat fall is 90)
+
+
+def test_a_support_that_is_not_in_the_shot_is_refused(tmp_path):
+    with pytest.raises(ToppleError, match="names no entity"):
+        _compile(
+            tmp_path,
+            "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: ghost}",
+        )
+
+
+def test_rests_on_a_body_that_topples_or_overlaps_is_refused(tmp_path):
+    with pytest.raises(ToppleError, match="topples itself"):
+        _compile(
+            tmp_path / "t",
+            "- {kind: topple, id: first, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}\n"
+            "- {kind: topple, body: b, toward: right, after: first}",
+        )
+    with pytest.raises(ToppleError, match="already overlaps"):
+        _compile(
+            tmp_path / "o",
+            "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}",
+            b_at=-100.0,
+        )
+
+
+def test_support_height_is_the_top_edge_over_x_else_the_floor():
+    from an.stage.topple import support_height
+
+    block = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]
+    assert support_height(25.0, block, 150.0) == 100.0
+    assert support_height(80.0, block, 150.0) == 150.0
