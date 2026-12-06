@@ -2010,6 +2010,45 @@ def _core_stage_after(ctx: ValidationContext) -> None:
             )
 
 
+def _core_stands_in_for(ctx: ValidationContext) -> None:
+    """``stage.stands_in_for`` (an#810) names an entity the shot has and a part of
+    it that draws, the one statement the compiler's stand-in pass makes: compiling
+    this shot raises otherwise."""
+    from an.stage.stand_in import (
+        entity_path,
+        split_target,
+        subtree_box,
+        target_problem,
+    )
+    from an.verify.constraints import compiled_shot
+
+    shot, path, report = ctx.shot, ctx.path, ctx.report
+    asks = [
+        (j, e)
+        for j, e in enumerate(shot.entities)
+        if e.stage is not None and e.stage.stands_in_for
+    ]
+    if not asks:
+        return
+    for j, entity in asks:
+        spec = entity.stage.stands_in_for
+        problem = target_problem(shot, entity.id, spec)
+        if problem is None:
+            doc = compiled_shot(ctx)
+            if doc is None:
+                continue  # the shot does not compile: reported where it fails
+            owner, part = split_target(spec)
+            owner_path = entity_path(doc, owner)
+            if owner_path is None or subtree_box(doc, f"{owner_path}/{part}") is None:
+                problem = f"entity {owner!r} has no drawn part {part!r} in this shot."
+        if problem is not None:
+            report.add(
+                "error",
+                f"{path}/entities/{j}/stage/stands_in_for",
+                f"{problem} Compiling this shot raises.",
+            )
+
+
 def _core_action_targets(ctx: ValidationContext) -> None:
     res = ctx.scene.meta.resolution
     _check_action_targets(
@@ -3064,6 +3103,12 @@ def _register_core_checks() -> None:
         SemanticCheck("trim_targets", _core_trim_targets, order=70),
         SemanticCheck("text_blocks", _core_text_blocks, order=80),
         SemanticCheck("stage_after", _core_stage_after, order=85),
+        SemanticCheck(
+            "stands_in_for",
+            _core_stands_in_for,
+            order=86,
+            description="a stand-in's `stage.stands_in_for` names an entity of the shot and a part of it that draws",
+        ),
         SemanticCheck("action_targets", _core_action_targets, order=90),
         SemanticCheck("field_kinds", _core_field_kinds, order=95),
         SemanticCheck("entity_refs", _core_entity_refs, order=100),

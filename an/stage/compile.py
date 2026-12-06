@@ -1253,6 +1253,20 @@ def _mirror_states_pass(state: CompileState) -> None:
     mirror_states_pass(state)
 
 
+def _stand_ins_pass(state: CompileState) -> None:
+    """``stage.stands_in_for`` (an#810): a prop takes the size of a part of another
+    entity, read from the document the scene pass just built. A no-op, and no
+    assembly, for a shot where none asks (so every other document is byte-identical)."""
+    from an.stage.stand_in import StandInError, apply_stand_ins
+
+    if not any(e.stage is not None and e.stage.stands_in_for for e in state.shot.entities):
+        return
+    try:
+        apply_stand_ins(_assemble_document(state, background="#000000"), state.shot)
+    except StandInError as exc:
+        raise CutoutCompileError(f"shot {state.shot.id!r}: {exc}") from exc
+
+
 def _contact_shadows_pass(state: CompileState) -> None:
     """Contact shadows (an#519, catalogue D2): an ellipse under each supported
     member that asks for one (``shadow: contact``), after every pass that moves
@@ -1787,6 +1801,12 @@ STAGE_COMPILE_PASSES: tuple[CompilePass, ...] = (
         _scene_pass,
         order=100,
         description="the scene tree, overlay, grain, vocabulary",
+    ),
+    CompilePass(
+        "stand_ins",
+        _stand_ins_pass,
+        order=105,
+        description="a prop that stands in for a part of another entity takes its size (an#810)",
     ),
     CompilePass(
         "counters",

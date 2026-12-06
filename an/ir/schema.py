@@ -349,13 +349,29 @@ class StagePlacement(_IRModel):
     #: ``characters_after`` cuts. A plane's parallax carries an entity placed
     #: after it; an entity placed after an entity rides the default depth.
     after: str | None = None
+    #: A prop that stands in for a part of another entity keeps that part's size
+    #: (an#810): ``"<entity>/<part>"``, e.g. ``"nv/face"``, the node path of the part
+    #: in the same shot (a head prop on a pillow, a hat that falls off, a mask taken
+    #: off a face). The compiler solves the prop's scale so the box its art spans
+    #: equals the part's box on screen, at the entity's current ``scale`` (both read
+    #: from the compiled shot, in the same camera view); an explicit ``scale`` then
+    #: MULTIPLIES that (``scale: 1.1`` = 10% larger than the part). So the stand-in
+    #: follows its part whenever the entity's ``scale`` changes, with no probe and
+    #: no hand-computed number. The scale is a static placement: a ``scale`` the
+    #: shot animates on the prop is applied on top of it. `an validate` flags an
+    #: entity or part the shot does not have. (`an world show` prints the box of
+    #: the placement as written, before this is solved.)
+    stands_in_for: str | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset_after(self, handler):
-        """``after: null`` is never written: every stored scene stays as it was."""
+        """``after: null`` and ``stands_in_for: null`` are never written: every stored
+        scene stays as it was."""
         data = handler(self)
-        if isinstance(data, dict) and self.after is None:
-            data.pop("after", None)
+        if isinstance(data, dict):
+            for name in ("after", "stands_in_for"):
+                if getattr(self, name) is None:
+                    data.pop(name, None)
         return data
 
 

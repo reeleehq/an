@@ -3341,6 +3341,7 @@ def _lower_shot(
                 at=p.at,
                 scale=p.scale,
                 after=stage.after if stage is not None else members[entity.id].after,
+                stands_in_for=stage.stands_in_for if stage is not None else None,
             )
             ordered.append(
                 (

@@ -720,6 +720,7 @@ def test_the_report_order_is_pinned():
         "trim_targets",
         "text_blocks",
         "stage_after",  # an#344: a placement's anchor, before the targets it moves
+        "stands_in_for",  # an#810: a stand-in's entity and part, before the targets
         "action_targets",
         "field_kinds",
         "entity_refs",
