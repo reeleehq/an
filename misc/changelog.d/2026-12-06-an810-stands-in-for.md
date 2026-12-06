@@ -1,1 +1,0 @@
-- A prop that stands in for a part of another entity keeps that part's size: `stage: {stands_in_for: "<entity>/<part>"}` solves the prop's scale from the compiled boxes (an explicit `scale` multiplies it), and `an validate` flags an entity or part the shot lacks (an#810).
