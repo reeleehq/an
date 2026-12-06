@@ -1808,7 +1808,36 @@ def lines_matching(scene: SceneIR, match: str) -> list[tuple[Any, Any]]:
     ]
 
 
-def retake_lines(
+@dataclass(frozen=True)
+class LineRetake:
+    """What :func:`retake_report` did with one line it matched (an#576).
+
+    ``status``: ``released`` (its take is let go), ``nothing_yet`` (no take is
+    recorded: the next render chooses one, so nothing needed releasing),
+    ``no_takes_declared`` (the voice declares no takes under this provider) or
+    ``takes_gone`` (a rescore cannot run: takes are missing from the audio
+    store). The last two are failures: the line was asked for and not done.
+    """
+
+    line: str
+    status: str
+    message: str
+
+    @property
+    def failed(self) -> bool:
+        """Whether the line was asked for and not released, for a reason the author must act on.
+
+        >>> LineRetake("x", "released", "m").failed, LineRetake("x", "takes_gone", "m").failed
+        (False, True)
+        """
+        return self.status in RETAKE_FAILURES
+
+
+#: The statuses of :class:`LineRetake` that are failures.
+RETAKE_FAILURES: frozenset[str] = frozenset({"no_takes_declared", "takes_gone"})
+
+
+def retake_report(
     scene: SceneIR,
     mall: Mapping[str, MutableMapping],
     match: str,
@@ -1816,9 +1845,10 @@ def retake_lines(
     tts: TTSProvider,
     rescore: bool = False,
     take_scorer: TakeScorerFactory = make_take_scorer,
-) -> list[str]:
+) -> list[LineRetake]:
     """Mark the recorded takes of the lines whose text contains ``match`` to be
-    chosen again on the next render; one message per matching line.
+    chosen again on the next render; one :class:`LineRetake` per matching line
+    (empty when no line matches: the caller says so).
 
     ``rescore=True`` re-chooses among the takes already synthesized (with the
     current scorer; nothing billed while they are cached); otherwise a new roll
@@ -1830,29 +1860,43 @@ def retake_lines(
     from an.audio.shared_mixing import warn_if_mixing_too_old
 
     warn_if_mixing_too_old()  # a reroll is billed (an#644)
-    out: list[str] = []
+    out: list[LineRetake] = []
     for shot, line in lines_matching(scene, match):
         voice_id = line_voice_id(line, shot, mall)
         req = _line_request(
             line, mall, tts, voice_id, take_scorer=take_scorer, strict=False
         )
         if req.spec is None:
-            out.append(f"{line.text!r}: its voice declares no takes under {tts.name}")
+            out.append(
+                LineRetake(
+                    line.text,
+                    "no_takes_declared",
+                    f"{line.text!r}: its voice declares no takes under {tts.name}",
+                )
+            )
             continue
         record = req.record
         if record is None or record.get("chosen") is None:
             out.append(
-                f"{line.text!r}: no take recorded yet; the next render chooses one"
+                LineRetake(
+                    line.text,
+                    "nothing_yet",
+                    f"{line.text!r}: no take recorded yet; the next render chooses one",
+                )
             )
             continue
         roll = int(record.get("roll", 0))
         missing = _missing_takes(req, mall)
         if rescore and missing:
             out.append(
-                f"{line.text!r}: not rescored — take(s) {missing} of roll {roll} are "
-                "gone from the audio store, and re-synthesizing them under their old "
-                "keys would desynchronize the mouth. "
-                f"{REROLL_ONLY_HINT}"
+                LineRetake(
+                    line.text,
+                    "takes_gone",
+                    f"{line.text!r}: not rescored — take(s) {missing} of roll {roll} are "
+                    "gone from the audio store, and re-synthesizing them under their old "
+                    "keys would desynchronize the mouth. "
+                    f"{REROLL_ONLY_HINT}",
+                )
             )
             continue
         write_takes_record(
@@ -1881,16 +1925,35 @@ def retake_lines(
             },
         )
         out.append(
-            f"{line.text!r}: take {record['chosen']} released; the next render "
-            + (
-                "re-chooses from the cached takes"
-                if rescore
-                else f"synthesizes {req.spec.n} new takes (roll {roll + 1})"
+            LineRetake(
+                line.text,
+                "released",
+                f"{line.text!r}: take {record['chosen']} released; the next render "
+                + (
+                    "re-chooses from the cached takes"
+                    if rescore
+                    else f"synthesizes {req.spec.n} new takes (roll {roll + 1})"
+                ),
             )
         )
-    if not out:
-        out.append(f"no dialogue line contains {match!r}")
     return out
+
+
+def retake_lines(
+    scene: SceneIR,
+    mall: Mapping[str, MutableMapping],
+    match: str,
+    *,
+    tts: TTSProvider,
+    rescore: bool = False,
+    take_scorer: TakeScorerFactory = make_take_scorer,
+) -> list[str]:
+    """:func:`retake_report` as one message per matching line (``no dialogue line
+    contains ...`` when none does): what a reader of the CLI sees."""
+    report = retake_report(
+        scene, mall, match, tts=tts, rescore=rescore, take_scorer=take_scorer
+    )
+    return [r.message for r in report] or [f"no dialogue line contains {match!r}"]
 
 
 def _load_or_apply_effects(
