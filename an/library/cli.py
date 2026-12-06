@@ -454,9 +454,10 @@ def find(
     if json_out:
         return json.dumps(result.to_dict(), indent=2, sort_keys=True)
     lines = [f"{len(result.hits)} match(es)"]
-    lines += [
-        f"  {h.ref}  [{h.license_class}]  {h.title or ''}".rstrip() for h in result.hits
-    ]
+    for h in result.hits:
+        lines.append(f"  {h.ref}  [{h.license_class}]  {h.title or ''}".rstrip())
+        if h.restrictions:
+            lines.append(f"      restrictions: {'; '.join(h.restrictions)}")
     if near:
         lines.append(f"{len(result.near)} near miss(es)")
         for h in result.near:
@@ -527,6 +528,11 @@ def show(
             f" ({'; '.join(info['rights']['reasons'])})"
             if info["rights"]["reasons"]
             else ""
+        ),
+        *(
+            [f"  restrictions: {'; '.join(info['rights']['restrictions'])}"]
+            if info["rights"].get("restrictions")
+            else []
         ),
         f"  files: {_file_count(record, version)}  art: {version.get('art')}  "
         f"manifest: {version['manifest_sha256'][:16]}",

@@ -73,6 +73,7 @@ __all__ = [
     "license_restriction",
     "normalise_license",
     "restriction_breaches",
+    "restrictions_of",
     "requires_attribution",
 ]
 
@@ -426,6 +427,43 @@ def license_restriction(source: AssetSource) -> str | None:
     return (
         NONCOMMERCIAL_RESTRICTION if license_class(source) == "noncommercial" else None
     )
+
+
+def _restriction_text(x: Any) -> str:
+    """One structured restriction (a ``lacing.Restriction``) as a line: its terms (or kind) and parameters."""
+    data = x.model_dump(mode="json")
+    kind = data.pop("kind", "restriction")
+    terms = data.pop("terms", None)
+    params = ", ".join(
+        f"{k}={', '.join(map(str, v)) if isinstance(v, list) else v}"
+        for k, v in sorted(data.items())
+        if v is not None
+    )
+    head = f"{terms}: {kind}" if terms else str(kind)
+    return f"{head} ({params})" if params else head
+
+
+def restrictions_of(source: AssetSource) -> list[str]:
+    """Every restriction ``source`` carries beyond its class, as report lines, distinct and in order.
+
+    The provider-terms prose (:func:`provider_terms_restriction`) and each structured
+    ``restrictions`` record (an#743), for a library roll-up and ``an library show`` (an#744).
+
+    >>> restrictions_of(AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))[0][:21]
+    'ElevenLabs free plan:'
+    >>> restrictions_of(AssetSource(provider="foley", license="CC-BY-4.0", restrictions=[
+    ...     {"kind": "revenue_cap", "usd": 1000000, "terms": "stability-community"}]))
+    ['stability-community: revenue_cap (usd=1000000)']
+    >>> restrictions_of(AssetSource(provider="p", license="cc0-1.0"))
+    []
+    """
+    found = [t for t in (provider_terms_restriction(source),) if t]
+    found += [_restriction_text(x) for x in source.restrictions]
+    # a stand-in for a version off the search path speaks with the rights it recorded
+    recorded = (source.extra or {}).get("recorded_rights")
+    if isinstance(recorded, Mapping):
+        found += [str(r) for r in recorded.get("restrictions") or []]
+    return list(dict.fromkeys(found))
 
 
 def restriction_breaches(source: AssetSource, use: Any = None) -> list[str]:
