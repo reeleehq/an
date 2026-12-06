@@ -615,3 +615,22 @@ def test_world_report_prints_each_entitys_px_box_from_its_art_and_scale(tmp_path
     assert 0 < sizes["box"][1] <= SCENE_PX_PER_VIEW_BOX * max(scale, 1.0) * 1.01
     # without a mall nothing is measured and the report is as before
     assert "size_px" not in world_report(lowered)[0]["entities"][0]
+
+
+def test_a_stand_in_keeps_its_authors_multiplier_through_world_lowering(tmp_path):
+    """an#810: the world's perspective scale replaces a member's ``stage.scale``, but a
+    stand-in's size is solved at compile from its part's (which carries the
+    perspective), so lowering leaves its multiplier and its field alone."""
+    members = [_member("wal", "walker", (0.0, G, 5.0)), _member("box", "crate", (1.0, G, 8.0))]
+    entities = (
+        "- {kind: prop, id: wal, store: props, ref: walker}\n"
+        "- {kind: prop, id: box, store: props, ref: crate, "
+        "stage: {scale: 1.3, stands_in_for: wal/torso}}\n"
+        "- {kind: prop, id: plain, store: props, ref: crate, stage: {scale: 1.3}}\n"
+    )
+    members.append(_member("plain", "crate", (1.0, G, 8.0)))
+    project, scene = _world(tmp_path, members, entities=entities)
+    lowered = _lowered(project, scene)
+    box, plain = _entity(lowered, "box"), _entity(lowered, "plain")
+    assert box.stage.stands_in_for == "wal/torso" and box.stage.scale == 1.3
+    assert plain.stage.scale != 1.3  # an ordinary member's scale is the world's
