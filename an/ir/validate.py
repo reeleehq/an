@@ -2020,7 +2020,7 @@ def _core_stands_in_for(ctx: ValidationContext) -> None:
         subtree_box,
         target_problem,
     )
-    from an.verify.constraints import compiled_shot
+    from an.verify.constraints import compile_outcome
 
     shot, path, report = ctx.shot, ctx.path, ctx.report
     asks = [
@@ -2034,13 +2034,21 @@ def _core_stands_in_for(ctx: ValidationContext) -> None:
         spec = entity.stage.stands_in_for
         problem = target_problem(shot, entity.id, spec)
         if problem is None:
-            doc = compiled_shot(ctx)
-            if doc is None:
-                continue  # the shot does not compile: reported where it fails
-            owner, part = split_target(spec)
-            owner_path = entity_path(doc, owner)
-            if owner_path is None or subtree_box(doc, f"{owner_path}/{part}") is None:
-                problem = f"entity {owner!r} has no drawn part {part!r} in this shot."
+            doc, error = compile_outcome(ctx)
+            if doc is not None:
+                owner, part = split_target(spec)
+                owner_path = entity_path(doc, owner)
+                if (
+                    owner_path is None
+                    or subtree_box(doc, f"{owner_path}/{part}") is None
+                ):
+                    problem = (
+                        f"entity {owner!r} has no drawn part {part!r} in this shot."
+                    )
+            elif error is not None and f"{entity.id!r}: `stands_in_for" in str(error):
+                problem = str(
+                    error
+                )  # the stand-in pass refused it: say so at the field
         if problem is not None:
             report.add(
                 "error",
