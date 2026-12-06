@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
+    <script src="../../../_static/documentation_options.js?v=4f1a2a68"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.442" />
+  <meta name="docsearch:version" content="0.1.443" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2690,30 +2690,26 @@ window.runMermaid = runMermaid;</script>
     <span class="n">_check_trim_targets</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">shot</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">report</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">stores</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">,</span> <span class="n">report</span><span class="p">:</span> <span class="s2">"ValidationReport"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">resolution</span>
+    <span class="k">return</span> <span class="n">_check_text_blocks</span><span class="p">(</span>
+        <span class="n">ctx</span><span class="o">.</span><span class="n">shot</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">report</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">stores</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">height</span>
+    <span class="p">)</span>
+
+
 <div class="viewcode-block" id="text_block_ids">
 <a class="viewcode-back" href="../../../_autosummary/an.ir.validate.html#an.text_block_ids">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">text_block_ids</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">text_block_ids</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The current shot's text-block entity ids, which the target and</span>
-<span class="sd">    entity-reference checks skip. Not a pure getter: the first call per shot</span>
-<span class="sd">    RUNS the text-block check (`_check_text_blocks`), reporting through</span>
-<span class="sd">    ``ctx.report``; later calls return the cached ids (an#730)."""</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">resolution</span>
-    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cached</span><span class="p">(</span>
-        <span class="p">(</span><span class="s2">"text ids"</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">),</span>
-        <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_text_blocks</span><span class="p">(</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">shot</span><span class="p">,</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">report</span><span class="p">,</span>
-            <span class="n">ctx</span><span class="o">.</span><span class="n">stores</span><span class="p">,</span>
-            <span class="n">width</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">width</span><span class="p">,</span>
-            <span class="n">height</span><span class="o">=</span><span class="n">res</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
-        <span class="p">),</span>
-    <span class="p">)</span></div>
+<span class="sd">    entity-reference checks skip: a pure getter (an#747), computed once per shot</span>
+<span class="sd">    and never reporting. The text-block check itself is the core check that</span>
+<span class="sd">    reports what a block would refuse (:func:`_core_text_blocks`)."""</span>
+    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cached</span><span class="p">((</span><span class="s2">"text ids"</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_scan_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">ValidationReport</span><span class="p">()))</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_core_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">text_block_ids</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+    <span class="n">ctx</span><span class="o">.</span><span class="n">memo</span><span class="p">[(</span><span class="s2">"text ids"</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">)]</span> <span class="o">=</span> <span class="n">_scan_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">report</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_core_stage_after</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">ValidationContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -4254,11 +4250,6 @@ window.runMermaid = runMermaid;</script>
 
 <span class="n">_register_core_checks</span><span class="p">()</span>
 
-
-<span class="c1">#: The private spellings genre packages imported before they were public (API level &lt; 16); removed by an#747.</span>
-<span class="n">_built_node_paths</span> <span class="o">=</span> <span class="n">built_node_paths</span>
-<span class="n">_rig_document</span> <span class="o">=</span> <span class="n">rig_document</span>
-<span class="n">_text_ids</span> <span class="o">=</span> <span class="n">text_block_ids</span>
 </pre></div>
 
                 </article>

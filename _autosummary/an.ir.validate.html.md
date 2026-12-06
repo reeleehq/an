@@ -37,7 +37,7 @@ Layout-overlap checks (boxes off-screen, text behind sprites) live in
 | [`rig_scope`](#an.ir.validate.rig_scope)(shot, stores)                            | `(rigged entities by id, ids whose rig store was not supplied)`: which of `shot`'s entities a rig check can read, public for a genre's own checks (reeleehq/cutan#148, `an.genres.API_LEVEL` 13).             |
 | [`rig_stores`](#an.ir.validate.rig_stores)()                                       | `{entity kind: (mall store, descriptor kind)}` for every kind that has a rig.                                                                                                                                 |
 | [`shot_dialogue_overruns`](#an.ir.validate.shot_dialogue_overruns)(shot, \*[, ...])            | `(k, message)` for each line of `shot` that ends past the shot's end.                                                                                                                                         |
-| [`text_block_ids`](#an.ir.validate.text_block_ids)(ctx)                                | The current shot's text-block entity ids, which the target and entity-reference checks skip.                                                                                                                  |
+| [`text_block_ids`](#an.ir.validate.text_block_ids)(ctx)                                | The current shot's text-block entity ids, which the target and entity-reference checks skip: a pure getter (an#747), computed once per shot and never reporting.                                              |
 | [`validate_schema`](#an.ir.validate.validate_schema)(doc)                               | Validate that `doc` (dict, JSON string, or SceneIR) conforms to the schema.                                                                                                                                   |
 | [`validate_semantic`](#an.ir.validate.validate_semantic)(scene, \*[, ...])                | Cross-field semantic checks.                                                                                                                                                                                  |
 
@@ -362,12 +362,12 @@ not trim — the fix of trimming the silence a real voice pads a line with.
 ### an.ir.validate.text_block_ids(ctx)
 
 The current shot’s text-block entity ids, which the target and
-entity-reference checks skip. Not a pure getter: the first call per shot
-RUNS the text-block check (`_check_text_blocks`), reporting through
-`ctx.report`; later calls return the cached ids (an#730).
+entity-reference checks skip: a pure getter (an#747), computed once per shot
+and never reporting. The text-block check itself is the core check that
+reports what a block would refuse (`_core_text_blocks()`).
 
 * **Return type:**
-  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
+  [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 ### an.ir.validate.validate_schema(doc)
 
