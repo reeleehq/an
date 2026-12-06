@@ -105,6 +105,10 @@ class RenderContext:
     #: leave a shot with no shadow byte-identical, and the document it does
     #: change is what the shot cache digests.
     light: Any = None
+    #: The scene's ``meta.px_per_metre`` (an#805): the scale falls derive their
+    #: gravity from. ``None``: the bare default, and a document byte-identical
+    #: to before the field existed.
+    px_per_metre: float | None = None
     #: Per output frame, the scene instants to render and average into it —
     #: ``None`` is one instant at ``i / fps``, the path every render took before
     #: this field existed, byte for byte. Several instants per frame are an open

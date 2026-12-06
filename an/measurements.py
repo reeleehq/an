@@ -303,6 +303,7 @@ def render_context_for(project: Any, **overrides: Any) -> "RenderContext":
             meta.resolution.height or DEFAULT_RESOLUTION[1],
         ),
         "light": meta.light,
+        "px_per_metre": meta.px_per_metre,
     }
     kwargs.update(overrides)
     return RenderContext(**kwargs)

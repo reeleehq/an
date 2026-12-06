@@ -867,6 +867,8 @@ def _md_meta_body(scene: SceneIR) -> str:
     }
     if scene.meta.step_hz is not None:
         meta_dict["step_hz"] = scene.meta.step_hz
+    if scene.meta.px_per_metre is not None:  # an#805, same rule
+        meta_dict["px_per_metre"] = scene.meta.px_per_metre
     # Written only when set, like `step_hz`: this writer ENUMERATES the meta
     # keys, so a field added to `Meta` and not named here silently drops on
     # write — which is the an#89 trap, and the reason a round-trip test is the

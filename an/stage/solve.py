@@ -1755,7 +1755,9 @@ class Settings:
 
 def resolve_settings(shot: Shot, style_pack: Any, puppet: Puppet) -> Settings:
     """Shot over style pack over the solver's defaults; ``dynamic`` when gravity
-    or a string acts and the shot does not say ``pose``."""
+    or a string acts and the shot does not say ``pose``. The scene's scale and a
+    shot's ``fall_gravity`` act on falls only (:func:`an.stage.hold._gravity`),
+    never on this solve."""
     from an.kinematics import DFLT_ITERATIONS, DFLT_SUBSTEPS, Distance
     from an.kinematics.solver import DFLT_DAMPING
 
