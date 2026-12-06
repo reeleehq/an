@@ -1,1 +1,0 @@
-- `set`, `release` and a tween's `start` can be timed by a hold or topple event, `at: {when: nap, event: pin, offset: 0.1}`, resolved at compile and checked by `an validate` (`action_event`); an action cannot wait on an event it causes (an#814).
