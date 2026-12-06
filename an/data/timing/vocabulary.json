@@ -40,6 +40,10 @@
      "duration": {
       "title": "Duration",
       "type": "number"
+     },
+     "anchor": {
+      "default": null,
+      "title": "Anchor"
      }
     },
     "required": [
@@ -296,6 +300,10 @@
        "duration": {
         "title": "Duration",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -538,6 +546,10 @@
         "default": 0.0,
         "title": "At",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -684,6 +696,10 @@
        "duration": {
         "title": "Duration",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -926,6 +942,10 @@
         "default": 0.0,
         "title": "At",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -1425,6 +1445,89 @@
     "a"
    ],
    "params": {
+    "$defs": {
+     "CueAnchor": {
+      "additionalProperties": true,
+      "description": "A sound cue's time, taken from the picture (an#317): when a node reaches\na frame row or column, or when an item's hold event happens.\n\n**A crossing:** ``when`` is a node path in a stage shot (``crawl/line_7``:\na text block's unit, a prop, a plane); ``reaches`` is ``{\"y\": px}`` or\n``{\"x\": px}`` in the frame's pixels (0 at the top or left), crossed in\neither direction by the node's on-screen centre — the camera, parallax and\na crawl's tilt included.\n\n**A hold event:** ``when`` is an item (an entity a hold verb moves, or a\nbody a ``topple`` moves) and ``event`` what happens to it, as the compiled\nshot's hold report records it (:data:`an.stage.hold.HOLD_EVENTS`):\n``grasp`` (a hand takes it), ``place`` (it arrives where it is put),\n``contact`` (either), ``release`` (let go), ``land`` (it first touches the\nfloor), ``bounce``, ``rest``; ``nth`` picks the n-th such event (1: the\nfirst). The swap's clink is ``{when: sabre, event: place}``; the drop's\nthud ``{when: musket, event: land}``.\n\n**An authored change** (an#815): ``when`` is the node a ``set`` or a\n``tween`` of the shot targets and ``changes`` the property it changes;\n``to`` (optional) the value it changes it to. The anchor is the instant of\nthe ``nth`` such action in the shot's own actions (a ``set``'s ``at``, a\n``tween``'s start), so a page-turn sound follows the page wherever its\n``set`` is retimed: ``{when: book/body, changes: state, to: page_l}``.\n\nResolved when the film is laid out, never written back into the scene: a\nlayout or timing change moves the sound with the picture. ``offset`` is\nadded after. ``shot`` names the shot to look in, for a cue in\n``meta.sounds`` (default: the first shot that has the node).\n\n>>> CueAnchor(when=\"crawl/line_7\", reaches={\"y\": 840}).axis\n('y', 840.0)\n>>> CueAnchor(when=\"musket\", event=\"land\").describe()\n'musket land'\n>>> CueAnchor(when=\"musket\", event=\"land\").model_dump()\n{'when': 'musket', 'event': 'land', 'offset': 0.0, 'shot': None}\n>>> CueAnchor(when=\"book/body\", changes=\"state\", to=\"page_l\").describe()\n'book/body state to page_l'",
+      "properties": {
+       "when": {
+        "title": "When",
+        "type": "string"
+       },
+       "reaches": {
+        "anyOf": [
+         {
+          "additionalProperties": {
+           "type": "number"
+          },
+          "type": "object"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Reaches"
+       },
+       "event": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Event"
+       },
+       "changes": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Changes"
+       },
+       "to": {
+        "default": null,
+        "title": "To"
+       },
+       "nth": {
+        "default": 1,
+        "minimum": 1,
+        "title": "Nth",
+        "type": "integer"
+       },
+       "offset": {
+        "default": 0.0,
+        "title": "Offset",
+        "type": "number"
+       },
+       "shot": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Shot"
+       }
+      },
+      "required": [
+       "when"
+      ],
+      "title": "CueAnchor",
+      "type": "object"
+     }
+    },
     "additionalProperties": true,
     "description": "The hand holding ``item`` lets it go at ``at``: it falls (never rising)\nonto the ground, ``onto: ground@x`` nudged to land there, or tossed up\nfirst when ``arc`` (px above the hand) is positive; it lands one end\nfirst, tips onto its side at ``rotation`` (default: the side of it it falls nearest to) and\nbounces a little (``bounce``: the coefficient of restitution, default\n:data:`an.stage.rigid.DFLT_BOUNCE`; 0 lands dead).\n\n>>> ReleaseAction(item=\"cup\", at=1.0).onto is None\nTrue",
     "properties": {
@@ -1448,6 +1551,17 @@
       "default": 0.0,
       "title": "At",
       "type": "number"
+     },
+     "anchor": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/CueAnchor"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
      },
      "onto": {
       "anyOf": [
@@ -1538,6 +1652,10 @@
        "duration": {
         "title": "Duration",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -1780,6 +1898,10 @@
         "default": 0.0,
         "title": "At",
         "type": "number"
+       },
+       "anchor": {
+        "default": null,
+        "title": "Anchor"
        }
       },
       "required": [
@@ -1930,6 +2052,10 @@
       "default": 0.0,
       "title": "At",
       "type": "number"
+     },
+     "anchor": {
+      "default": null,
+      "title": "Anchor"
      }
     },
     "required": [

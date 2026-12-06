@@ -972,6 +972,16 @@ def compile_shot(
     measures pixels, where a stand-in is a wrong answer wearing a right one's
     clothes (an#33).
     """
+    kwargs = dict(locals())  # the arguments, before any other local exists
+    kwargs.pop("shot")
+    from an.action_anchors import compile_with_anchors, has_action_anchors
+
+    if has_action_anchors(shot):
+        # Actions timed by an event (an#814): compiled without them, then with
+        # the seconds the events happened at, then checked not to have moved.
+        return compile_with_anchors(
+            shot, lambda s: compile_shot(s, **kwargs), fps=fps
+        )
     from an.stage import STAGE_RENDERER_NAMES, draws_on_stage
 
     if not draws_on_stage(shot):

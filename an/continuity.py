@@ -154,13 +154,15 @@ def opened_channels(shot: Shot, *, fps: float) -> set[tuple[str, str]]:
     """``(target, write group)`` the shot itself gives a value in its first
     frame: a ``set``, or a ``tween`` with a ``from``. A tween from where the
     entity is (no ``from``) starts from the carried value, so it opens nothing."""
+    from an.action_anchors import is_anchored
     from an.ir.compose import flatten, parallel
     from an.stage.timeline import write_group
 
     first = 1.0 / float(fps)
+    # an action timed by an event (an#814) opens nothing in the first frame
     return {
         (f.action.target, write_group(f.action.property))
-        for f in flatten(parallel(*shot.actions))
+        for f in flatten(parallel(*(a for a in shot.actions if not is_anchored(a))))
         if f.start < first
         and (
             isinstance(f.action, SetAction)

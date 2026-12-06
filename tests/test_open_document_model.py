@@ -736,6 +736,7 @@ def test_the_report_order_is_pinned():
         "gravity",  # catalogue B4: a declared flight is a parabola and does not hover
         "causality",  # catalogue B7: a sound is not ahead of its named cause
         "cue_event",  # a cue timed by a hold event names one the shot has
+        "action_event",  # an action timed by a hold event names one the shot has
         "light",  # catalogue D1: art is shaded away from the scene's one light
         "lettering",  # an#819: art with lettering is not drawn mirrored without its mirror drawing
         "facing_travel",  # an#818: art does not travel the other way to where it faces
