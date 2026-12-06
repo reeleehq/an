@@ -215,12 +215,45 @@ def test_voices_rescore_exits_0_when_a_line_matches(tmp_path, monkeypatch):
 
     scene = NS(timeline=[NS(id="s", dialogue=[NS(text="He did not ask")])])
     monkeypatch.setattr("an.project.load", lambda project, **kw: NS(scene=scene, mall={}))
+    from an.audio.pipeline import LineRetake
+
     monkeypatch.setattr(
-        "an.audio.pipeline.retake_lines",
-        lambda *a, **k: ["'He did not ask': no take recorded yet"],
+        "an.audio.pipeline.retake_report",
+        lambda *a, **k: [
+            LineRetake("He did not ask", "nothing_yet", "'He did not ask': no take recorded yet")
+        ],
     )
     out = _run("voices", "rescore", str(tmp_path), "did not")
     assert "no take recorded yet" in out.output and out.exit_code == 0
+
+
+@pytest.mark.parametrize(
+    "status, code",
+    [("released", 0), ("nothing_yet", 0), ("takes_gone", 1), ("no_takes_declared", 1)],
+)
+def test_voices_rescore_exits_1_when_a_matched_line_could_not_be_released(
+    status, code, tmp_path, monkeypatch
+):
+    """A matched line that was asked for and not released is a failure, even when
+    another line was released (an#576).
+
+    MUTATION: in `an.audio.cli.retake`, return `text` whatever the statuses say.
+    """
+    from types import SimpleNamespace as NS
+
+    from an.audio.pipeline import LineRetake
+
+    scene = NS(timeline=[NS(id="s", dialogue=[NS(text="He did not ask")])])
+    monkeypatch.setattr("an.project.load", lambda project, **kw: NS(scene=scene, mall={}))
+    monkeypatch.setattr(
+        "an.audio.pipeline.retake_report",
+        lambda *a, **k: [
+            LineRetake("one", "released", "'one': take 1 released"),
+            LineRetake("two", status, f"'two': {status}"),
+        ],
+    )
+    out = _run("voices", "reroll", str(tmp_path), "o")
+    assert f"'two': {status}" in out.output and out.exit_code == code, out.output
 
 
 def test_bench_mutants_exits_1_on_a_survivor_and_on_rot(monkeypatch):

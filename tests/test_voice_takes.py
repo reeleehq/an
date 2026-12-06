@@ -687,6 +687,10 @@ def test_rescore_after_a_lost_take_is_refused_and_reroll_keeps_the_mouth_in_step
         _run(scene, mall, tts)
     msg = retake_lines(scene, mall, TEXT, tts=tts, rescore=True, take_scorer=_duration_scorer)[0]
     assert "not rescored" in msg and "an voices reroll" in msg
+    [report] = pipeline.retake_report(
+        scene, mall, TEXT, tts=tts, rescore=True, take_scorer=_duration_scorer
+    )
+    assert report.status == "takes_gone" and report.failed and report.message == msg  # an#576
     key, original = _record(mall)
     assert original["chosen"] == 1  # untouched
 
