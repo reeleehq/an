@@ -110,7 +110,9 @@ class Rights:
             "publishable": self.publishable,
             "reasons": list(self.reasons),
         }
-        if self.restrictions:  # absent when none: a version stored before reads the same
+        if (
+            self.restrictions
+        ):  # absent when none: a version stored before reads the same
             out["restrictions"] = list(self.restrictions)
         return out
 
