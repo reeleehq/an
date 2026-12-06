@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-06
+- A scene can declare `meta.px_per_metre` (or a shot `solve: {px_per_metre}`) and a release or topple derives its gravity from it; `solve: {fall_gravity}` sets the pull of falls alone without turning the puppet dynamic (an#805).
 - The library rights roll-up carries the restrictions of everything it rolled up (a provider-terms cap or disclosure, a structured `restrictions` record) as `Rights.restrictions`; `an library show` and `an library find` print them (an#744).
 
 ## 2026-11-26
