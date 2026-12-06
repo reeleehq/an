@@ -3,6 +3,9 @@
 AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
+## 2026-12-06
+- The library rights roll-up carries the restrictions of everything it rolled up (a provider-terms cap or disclosure, a structured `restrictions` record) as `Rights.restrictions`; `an library show` and `an library find` print them (an#744).
+
 ## 2026-11-26
 - A view's `set` of a world member's `scale_x` (from `EntityKind.view_for`) is a sign that mirrors it, composed with the world's scale at rest and over its motion (an#868, genre API level 21).
 - A world member may carry a `facing` (a yaw in degrees); a kind answers `EntityKind.view_for(entity, mall, relative_yaw)` with the actions that show it from the camera's angle, put at t=0 ahead of the shot's own (an#734, genre API level 20).
