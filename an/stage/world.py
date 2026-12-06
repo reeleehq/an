@@ -524,7 +524,10 @@ def _size_px(
     }
     try:
         box = native_box(
-            e.model_copy(update={"overrides": overrides}), mall, width=width, height=height
+            e.model_copy(update={"overrides": overrides}),
+            mall,
+            width=width,
+            height=height,
         )
     except Exception:  # noqa: BLE001 — a measurement that cannot be made is just absent
         return None

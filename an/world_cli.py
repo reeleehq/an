@@ -86,7 +86,9 @@ def show(
                 if e.get("size_px") is not None
                 else ""
             )
-            lines.append(f"  {e['kind']:<12}{e['id']:<24}{at}{scale}{size}{after}{floor}")
+            lines.append(
+                f"  {e['kind']:<12}{e['id']:<24}{at}{scale}{size}{after}{floor}"
+            )
         lines.append(f"  actions: {row['actions']}")
         for n in row["notes"]:
             lines.append(f"  [{n['severity']}] {n['entity']}: {n['message']}")
