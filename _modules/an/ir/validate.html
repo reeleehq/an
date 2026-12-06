@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=4f1a2a68"></script>
+    <script src="../../../_static/documentation_options.js?v=8493baa5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.443" />
+  <meta name="docsearch:version" content="0.1.444" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2704,7 +2704,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    entity-reference checks skip: a pure getter (an#747), computed once per shot</span>
 <span class="sd">    and never reporting. The text-block check itself is the core check that</span>
 <span class="sd">    reports what a block would refuse (:func:`_core_text_blocks`)."""</span>
-    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cached</span><span class="p">((</span><span class="s2">"text ids"</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_scan_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">ValidationReport</span><span class="p">()))</span></div>
+    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">cached</span><span class="p">(</span>
+        <span class="p">(</span><span class="s2">"text ids"</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_scan_text_blocks</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">ValidationReport</span><span class="p">())</span>
+    <span class="p">)</span></div>
 
 
 
@@ -4249,7 +4251,6 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="n">_register_core_checks</span><span class="p">()</span>
-
 </pre></div>
 
                 </article>
