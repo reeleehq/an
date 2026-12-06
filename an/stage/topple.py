@@ -236,7 +236,10 @@ def topple_pass(state: Any) -> None:
     # Gravity is the falls' (shot, else style pack, else the hold layer's
     # default). The floor is each body's own foot line, not `solve.ground`: in
     # a 2.5D set a body standing farther back falls onto its own line.
-    g = (_gravity(shot, state.style_pack) or (0.0, DFLT_FALL_GRAVITY))[1]
+    g = (
+        _gravity(shot, state.style_pack, px_per_metre=state.px_per_metre)
+        or (0.0, DFLT_FALL_GRAVITY)
+    )[1]
     holders = (
         (state.meta_extensions.get("solve") or {}).get("holds", {}).get("holders", {})
     )

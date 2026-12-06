@@ -300,6 +300,7 @@ def context_compile_args(shot: Shot, ctx: RenderContext) -> dict:
         default_easing=ctx.default_easing,
         frame_samples=ctx.frame_samples,
         light=ctx.light,
+        px_per_metre=ctx.px_per_metre,
     )
 
 

@@ -4,11 +4,20 @@ Rigid motion under gravity in the stage plane (stage px, y down). Two motions sh
 
 ## Gravity that reads as weight
 
-The default is 980 px/s² (9.8 m/s² at 100 px per metre). Scale it to the figures: a figure H px tall standing for a person of about 1.7 m wants `9.8 * H / 1.7` (a 400 px figure: about 2200). Say it for the falls only, so the characters' limbs do not start to swing:
+The default is 980 px/s² (9.8 m/s² at 100 px per metre). Say the scale once and the falls derive their pull from it (`9.8 × px per metre`): a figure H px tall standing for a person of about 1.7 m is `H / 1.7` px to a metre (400 px: about 235, a pull of about 2300). It does not change the puppet's solve, so the limbs do not start to swing:
 
 ```yaml
-solve: {ground: 502, gravity: down 2200, mode: pose}
+# in the scene's meta: every shot's falls
+px_per_metre: 235
 ```
+
+```yaml
+# or one shot's: its own scale, or a pull for falls alone
+solve: {ground: 502, px_per_metre: 235}
+solve: {ground: 502, fall_gravity: down 2200}
+```
+
+Order for a fall: the shot's `fall_gravity`, its `gravity`, its `px_per_metre`, the scene's `px_per_metre`, the style pack's gravity, else 980. `gravity` (unlike `fall_gravity`) also turns the puppet dynamic unless `mode: pose`; a bare `down` is 980, so say a number or the scale.
 
 ## A let-go item
 

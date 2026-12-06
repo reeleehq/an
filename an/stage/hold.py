@@ -2465,13 +2465,27 @@ def _meet(ctx: _Ctx, base: Run, g: Gesture, k: int) -> tuple[float, float]:
 # -----------------------------------------------------------------------------
 
 
-def _gravity(shot: Any, style_pack: Any) -> tuple[float, float] | None:
-    from an.ir.schema import gravity_vector
+def _gravity(
+    shot: Any, style_pack: Any, *, px_per_metre: float | None = None
+) -> tuple[float, float] | None:
+    """The pull of a fall (an#805): the shot's ``fall_gravity``, its ``gravity``,
+    its ``px_per_metre``, the scene's (``px_per_metre`` here), the style pack's
+    gravity, else :data:`DFLT_FALL_GRAVITY`. A scale is a fact about THIS
+    scene, which a style pack shared by many cannot know; a pack's gravity is
+    often there to swing limbs. ``none`` lets a released item stay in the air;
+    a topple has no such reading and falls under the default."""
+    from an.ir.schema import gravity_from_scale, gravity_vector
     from an.stage.solve import _field
 
     own = shot.solve
+    if own is not None and own.fall_gravity is not None:
+        return own.fall_gravity_vector()
     if own is not None and own.gravity is not None:
         return own.gravity_vector()
+    if own is not None and own.px_per_metre is not None:
+        return (0.0, gravity_from_scale(own.px_per_metre))
+    if px_per_metre is not None:
+        return (0.0, gravity_from_scale(px_per_metre))
     pack = _field(style_pack, "gravity") if style_pack is not None else None
     if pack is not None:
         return gravity_vector(pack)
@@ -2503,7 +2517,7 @@ def solve_holds(
         raise HoldError(
             f"shot {shot.id!r}: its holds do not add up:\n{lines}", ctx.problems
         )
-    ctx.gravity = _gravity(shot, state.style_pack)
+    ctx.gravity = _gravity(shot, state.style_pack, px_per_metre=state.px_per_metre)
     ctx.ground = shot.solve.ground if shot.solve is not None else None
     ctx.floor_run = base
     ctx.stands = _standing_entities(ctx, base, vocab=state.vocab)

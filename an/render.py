@@ -1239,6 +1239,7 @@ def _prepare_shots(
         style_pack=_style_pack(scene, project),
         default_easing=scene.meta.default_easing,
         light=scene.meta.light,
+        px_per_metre=scene.meta.px_per_metre,
     )
 
     from an.measurements import settle_durations, warn_findings

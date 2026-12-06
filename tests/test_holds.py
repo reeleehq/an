@@ -1320,3 +1320,36 @@ def test_an_item_lifted_from_a_lower_floor_line_is_not_sunk_while_it_rises(tmp_p
     )
     project = _project(tmp_path, actions, entities=entities, shot="duration: 4.0")
     assert _holds(_compile(project))["sunk"] == []
+
+
+# --- the scale of a scene sets the pull of its falls (an#805) -----------------
+
+
+def _lands_at(tmp_path, *, shot="duration: 4.0\nsolve: {ground: 200}", px_per_metre=None):
+    actions = "- {kind: grasp, by: fig/arm_r, item: stick, start: 0.5}\n- {kind: release, item: stick, at: 2.0}"
+    project = make_project(tmp_path / "p", scene(actions, shot=shot))
+    return _event(_compile_scaled(project, px_per_metre), "land")["at"]
+
+
+def _compile_scaled(project, px_per_metre):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return compile_shot(
+            project.scene.timeline[0], project.mall, fps=24, width=W, height=H,
+            px_per_metre=px_per_metre,
+        )
+
+
+def test_a_scene_scale_makes_a_dropped_item_land_sooner(tmp_path):
+    bare = _lands_at(tmp_path / "a")
+    scaled = _lands_at(tmp_path / "b", px_per_metre=235.0)
+    assert 2.0 < scaled < bare
+    # t = sqrt(2 d / g): 2.35 times the pull, a fall in about 0.65 of the time.
+    assert (scaled - 2.0) / (bare - 2.0) == pytest.approx(1 / math.sqrt(2.35), abs=0.08)
+
+
+def test_a_shots_fall_gravity_sets_the_fall_without_a_dynamic_solve(tmp_path):
+    named = _lands_at(tmp_path / "a", shot="duration: 4.0\nsolve: {ground: 200, fall_gravity: down 2305}")
+    scaled = _lands_at(tmp_path / "b", shot="duration: 4.0\nsolve: {ground: 200, px_per_metre: 235}")
+    bare = _lands_at(tmp_path / "c")
+    assert named < bare and named == pytest.approx(scaled, abs=0.05)

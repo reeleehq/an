@@ -764,6 +764,23 @@ IMPLIED_DISTANCE_MODE: dict[str, str] = {"string": "at_most", "rod": "equal"}
 #: (a 1080-px frame is about 1.1 m of a standing figure, so 980 is earth's g at
 #: roughly one pixel per millimetre: the conventional animation default).
 DFLT_GRAVITY: float = 980.0
+
+
+def gravity_from_scale(px_per_metre: float) -> float:
+    """Earth's gravity in scene px/s² for a scene drawn at ``px_per_metre`` (an#805).
+
+    The bare default (:data:`DFLT_GRAVITY`) reads one pixel as a millimetre; a
+    1080-px frame holding 300-450 px figures (about 235 px to a metre) falls
+    1.5 times too slowly under it. Declaring the scale derives the pull from it.
+
+    >>> gravity_from_scale(100.0)
+    981.0
+    >>> round(gravity_from_scale(235.0))
+    2305
+    """
+    return DFLT_WORLD_GRAVITY * float(px_per_metre)
+
+
 #: Where each named gravity direction pulls, on the stage's y-down axes.
 GRAVITY_DIRECTIONS: dict[str, tuple[float, float]] = {
     "down": (0.0, 1.0),
@@ -1006,12 +1023,22 @@ class SolveSettings(_IRModel):
 
     mode: Literal["pose", "dynamic"] | None = None
     gravity: Any = None
+    #: The pull of FALLS only (a ``release``, a ``topple``), spelled like
+    #: ``gravity`` but never turning the puppet dynamic: a fall at ``down 2200``
+    #: without ``mode: pose`` (an#805). It wins over ``gravity`` for falls, so a
+    #: shot can swing limbs at one pull and drop things at another. A bare
+    #: ``down`` is still :data:`DFLT_GRAVITY`: a number or ``px_per_metre`` says more.
+    fall_gravity: Any = None
+    #: This shot's scale, scene px to a metre; falls derive their pull from it
+    #: (:func:`gravity_from_scale`) when no gravity is named. Overrides the
+    #: scene's ``meta.px_per_metre``.
+    px_per_metre: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     damping: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False)
     iterations: int | None = Field(default=None, ge=1)
     substeps: int | None = Field(default=None, ge=1)
     ground: float | None = Field(default=None, allow_inf_nan=False)
 
-    @field_validator("gravity")
+    @field_validator("gravity", "fall_gravity")
     @classmethod
     def _gravity_reads(cls, v: Any) -> Any:
         gravity_vector(v)
@@ -1021,12 +1048,18 @@ class SolveSettings(_IRModel):
         """This shot's own gravity (``None`` also when it says nothing)."""
         return gravity_vector(self.gravity)
 
+    def fall_gravity_vector(self) -> tuple[float, float] | None:
+        """The pull this shot gives falls alone (``None`` also when it says nothing)."""
+        return gravity_vector(self.fall_gravity)
+
     @model_serializer(mode="wrap")
     def _omit_unset(self, handler):
         return _omit_none(
             handler(self),
             "mode",
             "gravity",
+            "fall_gravity",
+            "px_per_metre",
             "damping",
             "iterations",
             "substeps",
@@ -2605,6 +2638,11 @@ class Meta(_IRModel):
     #: The scene's one light (:class:`SceneLight`, catalogue D1); ``None`` —
     #: the default — declares none, checks nothing, and is omitted from JSON.
     light: SceneLight | None = None
+    #: How many scene px make a metre (a figure 1.7 m tall at 400 px: ~235).
+    #: Falls (``release``, ``topple``) derive their pull from it
+    #: (:func:`gravity_from_scale`) unless the shot or the style pack names
+    #: one; ``None`` — the default — keeps the bare 980 px/s² (an#805).
+    px_per_metre: float | None = Field(default=None, gt=0, allow_inf_nan=False)
 
     @model_serializer(mode="wrap")
     def _omit_unset_style_pack(self, handler):
@@ -2642,6 +2680,9 @@ class Meta(_IRModel):
         # `light` likewise (catalogue D1).
         if isinstance(data, dict) and self.light is None:
             data.pop("light", None)
+        # `px_per_metre` likewise (an#805).
+        if isinstance(data, dict) and self.px_per_metre is None:
+            data.pop("px_per_metre", None)
         return data
 
 
