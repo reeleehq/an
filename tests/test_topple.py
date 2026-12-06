@@ -287,14 +287,39 @@ def test_a_body_comes_to_rest_on_the_one_it_falls_across(tmp_path):
         "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}",
         b_at=-10.0,
     )
-    assert ("rest_on", "a") in _events(on_b) or _topple_report(on_b, "a")[
-        "ends"
-    ] == "rest_on"
+    land = next(
+        e for e in on_b.meta.extensions["topple"]["events"] if e["event"] == "land"
+    )
+    assert land["on"] == "b"
     angle_floor, angle_b = (
         _topple_report(on_floor, "a")["angle"],
         _topple_report(on_b, "a")["angle"],
     )
     assert 0.0 < angle_b < angle_floor  # it stops short of the floor, resting across b
+    # And it really rests ON b: no corner of a is below b's top, and a touches it.
+    top = FLOOR - 150.0 * K
+    lowest_end = max(_stage(on_b, "a", 3.9, point=c)[1] for c in BOX)
+    assert lowest_end > top - 1.0  # a's far end reached b's top level
+    assert all(_stage(on_b, "a", 3.9, point=c)[1] <= FLOOR + 1.5 for c in BOX)
+
+
+def test_a_narrow_support_under_the_middle_of_the_falling_side_stops_it_too(tmp_path):
+    # b stands under the middle of a's falling side, farther than a's top corner would reach it.
+    doc = _compile(
+        tmp_path,
+        "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: b}",
+        b_at=-100.0 + 40.0 * K + 75.0 * K,
+    )
+    angle = _topple_report(doc, "a")["angle"]
+    assert 0.0 < angle < 85.0  # it did not lie through b (a flat fall is 90)
+
+
+def test_a_support_that_is_not_in_the_shot_is_refused(tmp_path):
+    with pytest.raises(ToppleError, match="names no entity"):
+        _compile(
+            tmp_path,
+            "- {kind: topple, body: a, toward: right, push: 3.0, start: 0.5, rests_on: ghost}",
+        )
 
 
 def test_rests_on_a_body_that_topples_or_overlaps_is_refused(tmp_path):

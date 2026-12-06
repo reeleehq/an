@@ -30,7 +30,8 @@ than by moving the scene; the tip then starts from where it stopped (the report'
 
 **A rest** (``rests_on:``, an#807): the fall stops where a point of the body reaches
 the top edge of another body that stays put (its ink where the topple starts), not the
-floor behind it (:func:`support_height`); the topple ends ``rest``.
+floor behind it (:func:`support_height`), or where its underside meets one of that
+body's upper corners (:func:`hull_bottom`); its ``land`` event then says ``on:`` the support.
 
 The report, ``meta.extensions.topple``, lists each topple and its ``events``
 (``topple``, ``hit``, ``land``, ``pin``, ``bounce``, ``rest``), which a sound
@@ -49,6 +50,7 @@ __all__ = [
     "TOPPLE_EXTENSION",
     "TOPPLE_ORDER",
     "ToppleError",
+    "hull_bottom",
     "slide_distance",
     "support_height",
     "topple_pass",
@@ -264,6 +266,24 @@ def support_height(x: float, hull: Sequence[Point], floor: float) -> float:
     return min(floor, top)
 
 
+def hull_bottom(x: float, hull: Sequence[Point]) -> float | None:
+    """The lowest ``y`` (stage, down positive) of the convex ``hull`` at ``x``, or ``None``
+    when ``x`` is outside it: the underside a support's corner would meet.
+
+    >>> hull_bottom(1.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)]), hull_bottom(5.0, [(0.0, 0.0), (2.0, 0.0), (2.0, 4.0), (0.0, 4.0)])
+    (4.0, None)
+    """
+    low = None
+    for (x0, y0), (x1, y1) in zip(hull, [*hull[1:], hull[0]]):
+        if x0 == x1:
+            continue
+        lo, hi = (x0, x1) if x0 < x1 else (x1, x0)
+        if lo <= x <= hi:
+            y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            low = y if low is None else max(low, y)
+    return low
+
+
 def topple_pass(state: Any) -> None:
     """The ``topple`` compile pass (order :data:`TOPPLE_ORDER`); a no-op for a shot with no ``topple``."""
     shot = state.shot
@@ -380,7 +400,7 @@ def topple_pass(state: Any) -> None:
                 if later:
                     raise ToppleError(
                         f"{where}: {item!r} is held by {a.body!r} when it topples at "
-                        f"{t_start:.2f} s, and its holder changes again at {later[0]:.2f} s: "
+                        f"{t_hit:.2f} s, and its holder changes again at {later[0]:.2f} s: "
                         "the hold layer does not see the topple yet, so an item a toppled "
                         "body holds stays with it to the end of the shot (move the later "
                         "gesture before the topple, or into the next shot)"
@@ -420,16 +440,26 @@ def topple_pass(state: Any) -> None:
                     )
             # The points that can come down onto the floor: not the feet it stands on.
             others = [p for p in hull if floor - p[1] > FOOT_BAND_PX]
-            support = None
+            support, corners = None, []
             if a.rests_on is not None:
+                if not _nodes_under(doc, a.rests_on.split("/", 1)[0]):
+                    raise ToppleError(
+                        f"{where}: `rests_on: {a.rests_on}` names no entity of the shot"
+                    )
                 rest_pts = _ink(doc, state.mall, a.rests_on, p0)
                 if not rest_pts:
                     raise ToppleError(
                         f"{where}: `rests_on: {a.rests_on}` draws nothing to rest on"
                     )
                 support = _hull(rest_pts)
+                # The support's own upper corners: what a body falling ACROSS it meets
+                # with its underside, between the body's corners.
+                corners = [q for q in support if floor - q[1] > FOOT_BAND_PX]
                 if any(
                     support_height(p[0], support, floor) - p[1] <= 0.0 for p in others
+                ) or any(
+                    (b := hull_bottom(q[0], hull)) is not None and q[1] - b <= 0.0
+                    for q in corners
                 ):
                     raise ToppleError(
                         f"{where}: {a.body!r} already overlaps {a.rests_on!r}: stand "
@@ -477,14 +507,27 @@ def topple_pass(state: Any) -> None:
                 pin = (want, target)
 
             def floor_gap(
-                angle: float, others=others, pivot=pivot, floor=floor, support=support
+                angle: float,
+                others=others,
+                pivot=pivot,
+                floor=floor,
+                support=support,
+                corners=corners,
+                hull=hull,
             ) -> float:
                 if not others:
                     return 1.0
                 moved = [_rot_about(p, pivot, angle) for p in others]
                 if support is None:
                     return min(floor - p[1] for p in moved)
-                return min(support_height(p[0], support, floor) - p[1] for p in moved)
+                gap = min(support_height(p[0], support, floor) - p[1] for p in moved)
+                if corners:
+                    turned = [_rot_about(p, pivot, angle) for p in hull]
+                    for q in corners:
+                        b = hull_bottom(q[0], turned)
+                        if b is not None:
+                            gap = min(gap, q[1] - b)
+                return gap
 
             def stop(angle: float, pin=pin) -> float:
                 gap = floor_gap(angle)
@@ -499,11 +542,20 @@ def topple_pass(state: Any) -> None:
             end_t = t_start + fall.duration
             end_angle = fall.turn(fall.duration)
             pinned = pin is not None and abs(end_angle - pin[0]) < 1e-3
-            kind = "pin" if pinned else ("rest_on" if support is not None else "land")
+            kind = "pin" if pinned else "land"
             if a.slide is not None:
                 events.append({"event": "slide", "item": a.body, "at": round(t_hit, 4)})
             events.append({"event": "topple", "item": a.body, "at": round(t_start, 4)})
-            events.append({"event": kind, "item": a.body, "at": round(end_t, 4)})
+            events.append(
+                {
+                    "event": kind,
+                    "item": a.body,
+                    "at": round(end_t, 4),
+                    **(
+                        {"on": a.rests_on} if support is not None and not pinned else {}
+                    ),
+                }
+            )
             bounces = []
             if not pinned and fall.stopped:
                 e = DFLT_BOUNCE if a.bounce is None else a.bounce

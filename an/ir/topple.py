@@ -38,7 +38,7 @@ DFLT_PUSH: float = 0.6
 #: turning with (its tip speed over its height).
 DFLT_KNOCK: float = 0.6
 #: The share of the knocker's speed along the floor a body is shoved with when it
-#: has a ``slide`` (the rest goes into tipping it).
+#: has a ``slide`` (the tip's turn rate is the knock's, unchanged: the shove is extra; ignored without ``slide``).
 DFLT_SHOVE: float = 0.5
 
 
