@@ -1934,27 +1934,23 @@ def _core_trim_targets(ctx: ValidationContext) -> None:
     _check_trim_targets(ctx.shot, ctx.path, ctx.report, ctx.stores)
 
 
-def text_block_ids(ctx: ValidationContext) -> list:
-    """The current shot's text-block entity ids, which the target and
-    entity-reference checks skip. Not a pure getter: the first call per shot
-    RUNS the text-block check (`_check_text_blocks`), reporting through
-    ``ctx.report``; later calls return the cached ids (an#730)."""
+def _scan_text_blocks(ctx: ValidationContext, report: "ValidationReport") -> set[str]:
     res = ctx.scene.meta.resolution
-    return ctx.cached(
-        ("text ids", ctx.index),
-        lambda: _check_text_blocks(
-            ctx.shot,
-            ctx.path,
-            ctx.report,
-            ctx.stores,
-            width=res.width,
-            height=res.height,
-        ),
+    return _check_text_blocks(
+        ctx.shot, ctx.path, report, ctx.stores, width=res.width, height=res.height
     )
 
 
+def text_block_ids(ctx: ValidationContext) -> set[str]:
+    """The current shot's text-block entity ids, which the target and
+    entity-reference checks skip: a pure getter (an#747), computed once per shot
+    and never reporting. The text-block check itself is the core check that
+    reports what a block would refuse (:func:`_core_text_blocks`)."""
+    return ctx.cached(("text ids", ctx.index), lambda: _scan_text_blocks(ctx, ValidationReport()))
+
+
 def _core_text_blocks(ctx: ValidationContext) -> None:
-    text_block_ids(ctx)
+    ctx.memo[("text ids", ctx.index)] = _scan_text_blocks(ctx, ctx.report)
 
 
 def _core_stage_after(ctx: ValidationContext) -> None:
@@ -3489,8 +3485,3 @@ def _sound_duration_problem(sounds: Mapping[str, Any], key: str) -> str | None:
 
 _register_core_checks()
 
-
-#: The private spellings genre packages imported before they were public (API level < 16); removed by an#747.
-_built_node_paths = built_node_paths
-_rig_document = rig_document
-_text_ids = text_block_ids

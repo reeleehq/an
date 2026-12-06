@@ -642,13 +642,3 @@ __all__ = [
     "through",
     "tweens_of",
 ]
-
-
-#: The private spellings genre packages imported before they were public (API level < 16); removed by an#747.
-_alternating = alternating
-_positive = require_positive
-_rest = rest_value
-_settled = settled
-_side_sign = side_sign
-_through = through
-_tweens = tweens_of
