@@ -46,6 +46,7 @@ an.ir.schema
 
    .. autosummary::
    
+      gravity_from_scale
       gravity_vector
       resolve_step_hz
       stage_specimen

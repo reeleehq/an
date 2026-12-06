@@ -86,7 +86,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Remotion-based renderer (skeleton).
 
-### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, light=None, frame_samples=None, capture=None, extra=dict())
+### *class* an.adapters.RenderContext(mall, work_dir, fps=30, resolution=(1920, 1080), strict_assets=False, supersample=1, pix_fmt=None, step_hz=None, style_pack=None, default_easing=None, light=None, px_per_metre=None, frame_samples=None, capture=None, extra=dict())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -167,6 +167,15 @@ buys 66%.
 rebinds the module default — still reaches an unset render. The default
 stays 4:2:0 for a PRODUCT reason and not an encoder one: High 4:4:4
 Predictive is refused by many hardware decoders, browsers and platforms.
+
+#### px_per_metre *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+the scale falls derive their
+gravity from. `None`: the bare default, and a document byte-identical
+to before the field existed.
+
+* **Type:**
+  The scene’s `meta.px_per_metre` (an#805)
 
 #### step_hz *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 

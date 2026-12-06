@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../../../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -787,6 +787,7 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"license_restriction"</span><span class="p">,</span>
     <span class="s2">"normalise_license"</span><span class="p">,</span>
     <span class="s2">"restriction_breaches"</span><span class="p">,</span>
+    <span class="s2">"restrictions_of"</span><span class="p">,</span>
     <span class="s2">"requires_attribution"</span><span class="p">,</span>
 <span class="p">]</span>
 
@@ -1157,6 +1158,46 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">NONCOMMERCIAL_RESTRICTION</span> <span class="k">if</span> <span class="n">license_class</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"noncommercial"</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_restriction_text</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One structured restriction (a ``lacing.Restriction``) as a line: its terms (or kind) and parameters."""</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"restriction"</span><span class="p">)</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"terms"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">))</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="nb">list</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">v</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">head</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">terms</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">terms</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">params</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">params</span> <span class="k">else</span> <span class="n">head</span>
+
+
+<div class="viewcode-block" id="restrictions_of">
+<a class="viewcode-back" href="../../../_autosummary/an.ir.assets.html#an.ir.assets.restrictions_of">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">restrictions_of</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">AssetSource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Every restriction ``source`` carries beyond its class, as report lines, distinct and in order.</span>
+
+<span class="sd">    The provider-terms prose (:func:`provider_terms_restriction`) and each structured</span>
+<span class="sd">    ``restrictions`` record (an#743), for a library roll-up and ``an library show`` (an#744).</span>
+
+<span class="sd">    &gt;&gt;&gt; restrictions_of(AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))[0][:21]</span>
+<span class="sd">    'ElevenLabs free plan:'</span>
+<span class="sd">    &gt;&gt;&gt; restrictions_of(AssetSource(provider="foley", license="CC-BY-4.0", restrictions=[</span>
+<span class="sd">    ...     {"kind": "revenue_cap", "usd": 1000000, "terms": "stability-community"}]))</span>
+<span class="sd">    ['stability-community: revenue_cap (usd=1000000)']</span>
+<span class="sd">    &gt;&gt;&gt; restrictions_of(AssetSource(provider="p", license="cc0-1.0"))</span>
+<span class="sd">    []</span>
+<span class="sd">    """</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="n">provider_terms_restriction</span><span class="p">(</span><span class="n">source</span><span class="p">),)</span> <span class="k">if</span> <span class="n">t</span><span class="p">]</span>
+    <span class="n">found</span> <span class="o">+=</span> <span class="p">[</span><span class="n">_restriction_text</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">restrictions</span><span class="p">]</span>
+    <span class="c1"># a stand-in for a version off the search path speaks with the rights it recorded</span>
+    <span class="n">recorded</span> <span class="o">=</span> <span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">extra</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"recorded_rights"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">recorded</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="n">found</span> <span class="o">+=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">recorded</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]]</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">found</span><span class="p">))</span></div>
 
 
 

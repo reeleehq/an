@@ -90,7 +90,7 @@ A JSON-ready view.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### *class* an.library.api.Hit(library, asset_id, version, score, title=None, license_class='unknown', missing=list(), remedies=dict(), federated=False)
+### *class* an.library.api.Hit(library, asset_id, version, score, title=None, license_class='unknown', missing=list(), remedies=dict(), federated=False, restrictions=list())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -102,6 +102,10 @@ namespaced when the search spanned several libraries.
 
 * **Type:**
   The reference to pin
+
+#### restrictions *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
+
+What the version’s rights restrict beyond their class (an#744).
 
 #### to_dict()
 

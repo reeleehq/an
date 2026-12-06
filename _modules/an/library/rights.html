@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../../../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -756,7 +756,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.assets</span><span class="w"> </span><span class="kn">import</span> <span class="n">AssetSource</span><span class="p">,</span> <span class="n">LicenseClass</span><span class="p">,</span> <span class="n">license_class</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.assets</span><span class="w"> </span><span class="kn">import</span> <span class="n">AssetSource</span><span class="p">,</span> <span class="n">LicenseClass</span><span class="p">,</span> <span class="n">license_class</span><span class="p">,</span> <span class="n">restrictions_of</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"LICENSE_CLASS_ORDER"</span><span class="p">,</span>
@@ -807,6 +807,10 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">license_class</span><span class="p">:</span> <span class="n">LicenseClass</span>
     <span class="n">reasons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="c1">#: What the sources rolled up restrict beyond their class (a provider's revenue</span>
+    <span class="c1">#: cap, an AI-disclosure duty, a structured ``restrictions`` record): the distinct</span>
+    <span class="c1">#: lines of all of them, whatever the winning class (an#744).</span>
+    <span class="n">restrictions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">publishable</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -822,11 +826,16 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../_autosummary/an.library.rights.html#an.library.Rights.to_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The ``rights`` block of a version document."""</span>
-        <span class="k">return</span> <span class="p">{</span>
+        <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">"license_class"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span>
             <span class="s2">"publishable"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">publishable</span><span class="p">,</span>
             <span class="s2">"reasons"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reasons</span><span class="p">),</span>
-        <span class="p">}</span></div>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">restrictions</span>
+        <span class="p">):</span>  <span class="c1"># absent when none: a version stored before reads the same</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"restrictions"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">restrictions</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span></div>
 
 
 <div class="viewcode-block" id="Rights.from_dict">
@@ -834,7 +843,11 @@ window.runMermaid = runMermaid;</script>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"Rights"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read a version's ``rights`` block back."""</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"license_class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reasons"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]))</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"license_class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reasons"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+            <span class="nb">list</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+        <span class="p">)</span></div>
 </div>
 
 
@@ -870,15 +883,21 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    &gt;&gt;&gt; roll_up([("asset", None)]).to_dict()</span>
 <span class="sd">    {'license_class': 'unknown', 'publishable': False, 'reasons': ['asset: no source recorded (unknown)']}</span>
+<span class="sd">    &gt;&gt;&gt; r = roll_up([("asset", AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))])</span>
+<span class="sd">    &gt;&gt;&gt; r.restrictions[0][:21], roll_up([], inherited=[("v", r)]).restrictions == r.restrictions</span>
+<span class="sd">    ('ElevenLabs free plan:', True)</span>
 <span class="sd">    """</span>
     <span class="n">contributions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">restrictions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">contributions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"unknown"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: no source recorded (unknown)"</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">license_class</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
             <span class="n">contributions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_reason</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)))</span>
+            <span class="n">restrictions</span> <span class="o">+=</span> <span class="n">restrictions_of</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">rights</span> <span class="ow">in</span> <span class="n">inherited</span><span class="p">:</span>
+        <span class="n">restrictions</span> <span class="o">+=</span> <span class="n">rights</span><span class="o">.</span><span class="n">restrictions</span>
         <span class="n">contributions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span>
@@ -887,7 +906,7 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
     <span class="n">winner</span> <span class="o">=</span> <span class="n">most_restrictive</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">contributions</span><span class="p">)</span>
     <span class="n">reasons</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">contributions</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="n">winner</span> <span class="ow">and</span> <span class="n">winner</span> <span class="o">!=</span> <span class="s2">"free"</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">Rights</span><span class="p">(</span><span class="n">winner</span><span class="p">,</span> <span class="n">reasons</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">Rights</span><span class="p">(</span><span class="n">winner</span><span class="p">,</span> <span class="n">reasons</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">restrictions</span><span class="p">)))</span></div>
 
 
 

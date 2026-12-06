@@ -364,7 +364,7 @@ take them; the runtime refuses any other kind.
 The visual’s place among its node’s children when the node sorts them
 (an#403): a part drawn over the chain nested under it.
 
-### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None)
+### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None, px_per_metre=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -388,6 +388,10 @@ curve of every authored tween that names none (tween > this > the built-in
 (`shadow: contact`, [`an.stage.shadow`](an.stage.shadow.html.md#module-an.stage.shadow)) is cast. It reaches nothing
 else, so the document of a shot with no shadow is byte-identical with it
 or without it.
+
+`px_per_metre` (an#805) is the scene’s `meta.px_per_metre`: the scale a
+`release` or a `topple` derives its gravity from when neither the shot
+nor the style pack names one. It reaches nothing else.
 
 `expression_provider` (an#98) is the seam that turns authored
 `expression` leaves and dialogue `[emotion]` sugar into per-axis

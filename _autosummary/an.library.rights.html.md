@@ -56,8 +56,8 @@ Order, most restrictive first: `private` > `unknown` > `attribution` >
 
 ### Classes
 
-| [`Rights`](#an.library.rights.Rights)(license_class[, reasons])   | The rolled-up rights of one version, as stored on it.   |
-|-------------------------------------------------------------------------------------|---------------------------------------------------------|
+| [`Rights`](#an.library.rights.Rights)(license_class[, reasons, restrictions])   | The rolled-up rights of one version, as stored on it.   |
+|---------------------------------------------------------------------------------------------------|---------------------------------------------------------|
 
 ### Exceptions
 
@@ -78,7 +78,7 @@ The classes a video may ship with (`attribution` and `noncommercial`
 with their credit displayed; `noncommercial` only in a video nobody earns
 from — an#373: flagged for commercial use, never blocked).
 
-### *class* an.library.rights.Rights(license_class, reasons=list())
+### *class* an.library.rights.Rights(license_class, reasons=list(), restrictions=list())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -98,6 +98,12 @@ Read a version’s `rights` block back.
 #### *property* publishable *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether a video containing this asset may ship (commercially or not).
+
+#### restrictions *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
+
+What the sources rolled up restrict beyond their class (a provider’s revenue
+cap, an AI-disclosure duty, a structured `restrictions` record): the distinct
+lines of all of them, whatever the winning class (an#744).
 
 #### to_dict()
 
@@ -141,6 +147,9 @@ winning class, so a reader sees *why* a version is restricted.
 ```pycon
 >>> roll_up([("asset", None)]).to_dict()
 {'license_class': 'unknown', 'publishable': False, 'reasons': ['asset: no source recorded (unknown)']}
+>>> r = roll_up([("asset", AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))])
+>>> r.restrictions[0][:21], roll_up([], inherited=[("v", r)]).restrictions == r.restrictions
+('ElevenLabs free plan:', True)
 ```
 
 * **Return type:**

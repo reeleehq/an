@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../../../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2520,7 +2520,9 @@ window.runMermaid = runMermaid;</script>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">resolve_settings</span><span class="p">(</span><span class="n">shot</span><span class="p">:</span> <span class="n">Shot</span><span class="p">,</span> <span class="n">style_pack</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">puppet</span><span class="p">:</span> <span class="n">Puppet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Settings</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Shot over style pack over the solver's defaults; ``dynamic`` when gravity</span>
-<span class="sd">    or a string acts and the shot does not say ``pose``."""</span>
+<span class="sd">    or a string acts and the shot does not say ``pose``. The scene's scale and a</span>
+<span class="sd">    shot's ``fall_gravity`` act on falls only (:func:`an.stage.hold._gravity`),</span>
+<span class="sd">    never on this solve."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.kinematics</span><span class="w"> </span><span class="kn">import</span> <span class="n">DFLT_ITERATIONS</span><span class="p">,</span> <span class="n">DFLT_SUBSTEPS</span><span class="p">,</span> <span class="n">Distance</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.kinematics.solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">DFLT_DAMPING</span>
 

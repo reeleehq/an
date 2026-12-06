@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -733,7 +733,10 @@ what keeps <code class="code docutils literal notranslate"><span class="pre">an<
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.assets.restriction_breaches" title="an.ir.assets.restriction_breaches"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restriction_breaches</span></code></a>(source[, use])</p></td>
 <td><p>Why <code class="docutils literal notranslate"><span class="pre">use</span></code> breaks each of <code class="docutils literal notranslate"><span class="pre">source</span></code>'s restrictions, in order; <code class="docutils literal notranslate"><span class="pre">[]</span></code> when it meets them (an#743).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.assets.requires_attribution" title="an.ir.assets.requires_attribution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">requires_attribution</span></code></a>(source)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.assets.restrictions_of" title="an.ir.assets.restrictions_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restrictions_of</span></code></a>(source)</p></td>
+<td><p>Every restriction <code class="docutils literal notranslate"><span class="pre">source</span></code> carries beyond its class, as report lines, distinct and in order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.assets.requires_attribution" title="an.ir.assets.requires_attribution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">requires_attribution</span></code></a>(source)</p></td>
 <td><p>Whether shipping this asset obliges the user to credit someone.</p></td>
 </tr>
 </tbody>
@@ -998,6 +1001,28 @@ are breaches.</p>
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="an.ir.assets.restrictions_of">
+<span class="sig-prename descclassname"><span class="pre">an.ir.assets.</span></span><span class="sig-name descname"><span class="pre">restrictions_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/assets.html#restrictions_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.assets.restrictions_of" title="Link to this definition">#</a></dt>
+<dd><p>Every restriction <code class="docutils literal notranslate"><span class="pre">source</span></code> carries beyond its class, as report lines, distinct and in order.</p>
+<p>The provider-terms prose (<a class="reference internal" href="#an.ir.assets.provider_terms_restriction" title="an.ir.assets.provider_terms_restriction"><code class="xref py py-func docutils literal notranslate"><span class="pre">provider_terms_restriction()</span></code></a>) and each structured
+<code class="docutils literal notranslate"><span class="pre">restrictions</span></code> record (an#743), for a library roll-up and <code class="docutils literal notranslate"><span class="pre">an</span> <span class="pre">library</span> <span class="pre">show</span></code> (an#744).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">restrictions_of</span><span class="p">(</span><span class="n">AssetSource</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">"elevenlabs"</span><span class="p">,</span> <span class="n">license</span><span class="o">=</span><span class="s2">"elevenlabs-free-plan"</span><span class="p">))[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">21</span><span class="p">]</span>
+<span class="go">'ElevenLabs free plan:'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">restrictions_of</span><span class="p">(</span><span class="n">AssetSource</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">"foley"</span><span class="p">,</span> <span class="n">license</span><span class="o">=</span><span class="s2">"CC-BY-4.0"</span><span class="p">,</span> <span class="n">restrictions</span><span class="o">=</span><span class="p">[</span>
+<span class="gp">... </span>    <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"revenue_cap"</span><span class="p">,</span> <span class="s2">"usd"</span><span class="p">:</span> <span class="mi">1000000</span><span class="p">,</span> <span class="s2">"terms"</span><span class="p">:</span> <span class="s2">"stability-community"</span><span class="p">}]))</span>
+<span class="go">['stability-community: revenue_cap (usd=1000000)']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">restrictions_of</span><span class="p">(</span><span class="n">AssetSource</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">license</span><span class="o">=</span><span class="s2">"cc0-1.0"</span><span class="p">))</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
 
@@ -1066,6 +1091,7 @@ are breaches.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.assets.provider_terms_restriction"><code class="docutils literal notranslate"><span class="pre">provider_terms_restriction()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.assets.requires_attribution"><code class="docutils literal notranslate"><span class="pre">requires_attribution()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.assets.restriction_breaches"><code class="docutils literal notranslate"><span class="pre">restriction_breaches()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.assets.restrictions_of"><code class="docutils literal notranslate"><span class="pre">restrictions_of()</span></code></a></li>
 </ul>
   </nav></div>
 

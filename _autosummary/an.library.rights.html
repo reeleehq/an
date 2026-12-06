@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -725,7 +725,7 @@ who and why — is the first statement (an#263); it relaxes nothing anyone said.
 <p class="rubric">Classes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.library.rights.Rights" title="an.library.rights.Rights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Rights</span></code></a>(license_class[, reasons])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.library.rights.Rights" title="an.library.rights.Rights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Rights</span></code></a>(license_class[, reasons, restrictions])</p></td>
 <td><p>The rolled-up rights of one version, as stored on it.</p></td>
 </tr>
 </tbody>
@@ -762,7 +762,7 @@ from — an#373: flagged for commercial use, never blocked).</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="an.library.rights.Rights">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.library.rights.</span></span><span class="sig-name descname"><span class="pre">Rights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">license_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reasons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">list()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/library/rights.html#Rights"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.library.rights.Rights" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.library.rights.</span></span><span class="sig-name descname"><span class="pre">Rights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">license_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reasons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">list()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restrictions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">list()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/library/rights.html#Rights"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.library.rights.Rights" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>The rolled-up rights of one version, as stored on it.</p>
 <dl class="field-list simple">
@@ -788,6 +788,14 @@ from — an#373: flagged for commercial use, never blocked).</p>
 <dt class="sig sig-object py" id="an.library.rights.Rights.publishable">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">publishable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#an.library.rights.Rights.publishable" title="Link to this definition">#</a></dt>
 <dd><p>Whether a video containing this asset may ship (commercially or not).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="an.library.rights.Rights.restrictions">
+<span class="sig-name descname"><span class="pre">restrictions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#an.library.rights.Rights.restrictions" title="Link to this definition">#</a></dt>
+<dd><p>What the sources rolled up restrict beyond their class (a provider’s revenue
+cap, an AI-disclosure duty, a structured <code class="docutils literal notranslate"><span class="pre">restrictions</span></code> record): the distinct
+lines of all of them, whatever the winning class (an#744).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -844,6 +852,9 @@ from — an#373: flagged for commercial use, never blocked).</p>
 winning class, so a reader sees <em>why</em> a version is restricted.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">roll_up</span><span class="p">([(</span><span class="s2">"asset"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 <span class="go">{'license_class': 'unknown', 'publishable': False, 'reasons': ['asset: no source recorded (unknown)']}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">roll_up</span><span class="p">([(</span><span class="s2">"asset"</span><span class="p">,</span> <span class="n">AssetSource</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">"elevenlabs"</span><span class="p">,</span> <span class="n">license</span><span class="o">=</span><span class="s2">"elevenlabs-free-plan"</span><span class="p">))])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">restrictions</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">21</span><span class="p">],</span> <span class="n">roll_up</span><span class="p">([],</span> <span class="n">inherited</span><span class="o">=</span><span class="p">[(</span><span class="s2">"v"</span><span class="p">,</span> <span class="n">r</span><span class="p">)])</span><span class="o">.</span><span class="n">restrictions</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">restrictions</span>
+<span class="go">('ElevenLabs free plan:', True)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
@@ -945,6 +956,7 @@ descriptor stamp does not pin, is <code class="docutils literal notranslate"><sp
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.library.rights.Rights.commercial"><code class="docutils literal notranslate"><span class="pre">Rights.commercial</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.library.rights.Rights.from_dict"><code class="docutils literal notranslate"><span class="pre">Rights.from_dict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.library.rights.Rights.publishable"><code class="docutils literal notranslate"><span class="pre">Rights.publishable</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.library.rights.Rights.restrictions"><code class="docutils literal notranslate"><span class="pre">Rights.restrictions</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.library.rights.Rights.to_dict"><code class="docutils literal notranslate"><span class="pre">Rights.to_dict()</span></code></a></li>
 </ul>
 </li>

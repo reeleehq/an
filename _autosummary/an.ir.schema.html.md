@@ -77,8 +77,9 @@ True
 
 ### Functions
 
-| [`gravity_vector`](#an.ir.schema.gravity_vector)(spec)                        | The acceleration a gravity declaration means, or `None` for none.                                                               |
+| [`gravity_from_scale`](#an.ir.schema.gravity_from_scale)(px_per_metre)            | Earth's gravity in scene px/s² for a scene drawn at `px_per_metre` (an#805).                                                    |
 |----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| [`gravity_vector`](#an.ir.schema.gravity_vector)(spec)                        | The acceleration a gravity declaration means, or `None` for none.                                                               |
 | [`resolve_step_hz`](#an.ir.schema.resolve_step_hz)(shot, scene_step_hz)        | The stepped-timing policy `shot` renders under: its own `step_hz` when it declares one, else the scene's, else `None` (smooth). |
 | [`stage_specimen`](#an.ir.schema.stage_specimen)(ref)                         | A short shot showing the one stage entity `ref` casts, on its own (an#347).                                                     |
 | [`unregistered_action_kind`](#an.ir.schema.unregistered_action_kind)(kind, \*[, where]) | The error for an action `kind` no loaded genre registered.                                                                      |
@@ -112,7 +113,7 @@ True
 | [`SequenceAction`](#an.ir.schema.SequenceAction)(\*[, name, kind, children])         | Composition: run children one after the other.                                                                                                                                                                                                                                           |
 | [`SetAction`](#an.ir.schema.SetAction)(\*[, name, kind, at])                    | Set a property to a value at a specific time.                                                                                                                                                                                                                                            |
 | [`Shot`](#an.ir.schema.Shot)(\*, id[, renderer, duration, camera, ...])    | A single rendered unit.                                                                                                                                                                                                                                                                  |
-| [`SolveSettings`](#an.ir.schema.SolveSettings)(\*[, mode, gravity, damping, ...])   | How a shot's joints are solved: a per-shot override of the style pack's `gravity` and `damping`, and the solve's mode and effort (ADR 0008 decision 4).                                                                                                                                  |
+| [`SolveSettings`](#an.ir.schema.SolveSettings)(\*[, mode, gravity, ...])            | How a shot's joints are solved: a per-shot override of the style pack's `gravity` and `damping`, and the solve's mode and effort (ADR 0008 decision 4).                                                                                                                                  |
 | [`SoundCue`](#an.ir.schema.SoundCue)(\*, sound[, at, until, cause, ...])       | One sound placed on the timeline: an SFX hit, an ambience, a music bed.                                                                                                                                                                                                                  |
 | [`StagePlacement`](#an.ir.schema.StagePlacement)(\*[, at, scale, after])             | Where an entity stands on the stage, and how big it is.                                                                                                                                                                                                                                  |
 | [`Stream`](#an.ir.schema.Stream)(\*, id, ref[, kind, store, height, ...])    | A row of one prop along a travel's direction (ADR 0009 decision 4).                                                                                                                                                                                                                      |
@@ -996,7 +997,7 @@ Composition: repeat `child` `count` times.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.Meta(\*, title='', author='', duration=0.0, fps=30, resolution=<factory>, default_renderer='cutout', notes='', step_hz=None, style_pack=None, default_easing=None, sounds=<factory>, captions=None, closing_transition=None, voice_loudness=None, light=None, \*\*extra_data)
+### *class* an.ir.schema.Meta(\*, title='', author='', duration=0.0, fps=30, resolution=<factory>, default_renderer='cutout', notes='', step_hz=None, style_pack=None, default_easing=None, sounds=<factory>, captions=None, closing_transition=None, voice_loudness=None, light=None, px_per_metre=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1046,6 +1047,16 @@ the default — declares none, checks nothing, and is omitted from JSON.
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
+
+#### px_per_metre *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+~235).
+Falls (`release`, `topple`) derive their pull from it
+([`gravity_from_scale()`](#an.ir.schema.gravity_from_scale)) unless the shot or the style pack names
+one; `None` — the default — keeps the bare 980 px/s² (an#805).
+
+* **Type:**
+  How many scene px make a metre (a figure 1.7 m tall at 400 px
 
 #### sounds *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[SoundCue](#an.ir.schema.SoundCue)]*
 
@@ -1334,7 +1345,7 @@ when unset, like `policy`.
 
 Items held by something for a span ([`Weld`](#an.ir.schema.Weld)); omitted when empty.
 
-### *class* an.ir.schema.SolveSettings(, mode=None, gravity=None, damping=None, iterations=None, substeps=None, ground=None, \*\*extra_data)
+### *class* an.ir.schema.SolveSettings(, mode=None, gravity=None, fall_gravity=None, px_per_metre=None, damping=None, iterations=None, substeps=None, ground=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1365,6 +1376,21 @@ stands on (the bottom of its rig’s root parts).
 {'ground': 502.0}
 ```
 
+#### fall_gravity *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)*
+
+The pull of FALLS only (a `release`, a `topple`), spelled like
+`gravity` but never turning the puppet dynamic: a fall at `down 2200`
+without `mode: pose` (an#805). It wins over `gravity` for falls, so a
+shot can swing limbs at one pull and drop things at another. A bare
+`down` is still [`DFLT_GRAVITY`](#an.ir.schema.DFLT_GRAVITY): a number or `px_per_metre` says more.
+
+#### fall_gravity_vector()
+
+The pull this shot gives falls alone (`None` also when it says nothing).
+
+* **Return type:**
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
 #### gravity_vector()
 
 This shot’s own gravity (`None` also when it says nothing).
@@ -1375,6 +1401,12 @@ This shot’s own gravity (`None` also when it says nothing).
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
+
+#### px_per_metre *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+This shot’s scale, scene px to a metre; falls derive their pull from it
+([`gravity_from_scale()`](#an.ir.schema.gravity_from_scale)) when no gravity is named. Overrides the
+scene’s `meta.px_per_metre`.
 
 ### *class* an.ir.schema.SoundCue(, sound, at=0.0, until=None, cause=None, duration=None, gain_db=0.0, loop=False, fade_in=0.0, fade_out=0.0, duck_db=None, duck_attack=0.08, duck_release=0.3, \*\*extra_data)
 
@@ -1944,6 +1976,24 @@ cabin plate and a sky plate).
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
+
+### an.ir.schema.gravity_from_scale(px_per_metre)
+
+Earth’s gravity in scene px/s² for a scene drawn at `px_per_metre` (an#805).
+
+The bare default ([`DFLT_GRAVITY`](#an.ir.schema.DFLT_GRAVITY)) reads one pixel as a millimetre; a
+1080-px frame holding 300-450 px figures (about 235 px to a metre) falls
+1.5 times too slowly under it. Declaring the scale derives the pull from it.
+
+```pycon
+>>> gravity_from_scale(100.0)
+981.0
+>>> round(gravity_from_scale(235.0))
+2305
+```
+
+* **Return type:**
+  [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
 ### an.ir.schema.gravity_vector(spec)
 

@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-12-03 16:57 UTC** from commit <a href="https://github.com/reeleehq/an/commit/71cc14a1e3c6003be5175ccff7217775fff4dd7c"><code>71cc14a</code></a> on branch <code>main</code>, for **an 0.1.439** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 02:42 UTC** from commit <a href="https://github.com/reeleehq/an/commit/f1231a66265d9ae5ed8b3e1d4580f0517bc9a66d"><code>f1231a6</code></a> on branch <code>main</code>, for **an 0.1.440** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,9 +11,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                    |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/reeleehq/an/commit/71cc14a1e3c6003be5175ccff7217775fff4dd7c"><code>71cc14a1e3c6003be5175ccff7217775fff4dd7c</code></a> |
+| Commit              | <a href="https://github.com/reeleehq/an/commit/f1231a66265d9ae5ed8b3e1d4580f0517bc9a66d"><code>f1231a66265d9ae5ed8b3e1d4580f0517bc9a66d</code></a> |
 | Branch              | <code>main</code>                                                                                                                                  |
-| Tags at this commit | <code>0.1.439</code>                                                                                                                               |
+| Tags at this commit | none                                                                                                                                               |
 | Working tree        | clean                                                                                                                                              |
 | Remote              | <code>https://github.com/reeleehq/an</code>                                                                                                        |
 
@@ -22,15 +22,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>reeleehq/an</code>                                                                   |
-| Run          | <a href="https://github.com/reeleehq/an/actions/runs/47154796599">47154796599</a>          |
+| Run          | <a href="https://github.com/reeleehq/an/actions/runs/47598800763">47598800763</a>          |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>0bda7aecd81628446505a1d0e60ac4b3003435c6</code> (in the history of the built commit) |
+| Event commit | <code>9dd8cbee75a12914af3fb232496096f6b9122403</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -49,14 +49,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/an/0.1.439/">0.1.439</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/an/0.1.440/">0.1.440</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout 71cc14a1e3c6003be5175ccff7217775fff4dd7c
-pip install "epythet==0.2.25"
+git checkout f1231a66265d9ae5ed8b3e1d4580f0517bc9a66d
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

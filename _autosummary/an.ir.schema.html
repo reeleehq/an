@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -794,16 +794,19 @@ refuse by name. The union is never rebuilt at registration.</p></li>
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.gravity_vector" title="an.ir.schema.gravity_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gravity_vector</span></code></a>(spec)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.gravity_from_scale" title="an.ir.schema.gravity_from_scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gravity_from_scale</span></code></a>(px_per_metre)</p></td>
+<td><p>Earth's gravity in scene px/s² for a scene drawn at <code class="docutils literal notranslate"><span class="pre">px_per_metre</span></code> (an#805).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.gravity_vector" title="an.ir.schema.gravity_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gravity_vector</span></code></a>(spec)</p></td>
 <td><p>The acceleration a gravity declaration means, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for none.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.resolve_step_hz" title="an.ir.schema.resolve_step_hz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_step_hz</span></code></a>(shot, scene_step_hz)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.resolve_step_hz" title="an.ir.schema.resolve_step_hz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_step_hz</span></code></a>(shot, scene_step_hz)</p></td>
 <td><p>The stepped-timing policy <code class="docutils literal notranslate"><span class="pre">shot</span></code> renders under: its own <code class="docutils literal notranslate"><span class="pre">step_hz</span></code> when it declares one, else the scene's, else <code class="docutils literal notranslate"><span class="pre">None</span></code> (smooth).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.stage_specimen" title="an.ir.schema.stage_specimen"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage_specimen</span></code></a>(ref)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.stage_specimen" title="an.ir.schema.stage_specimen"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage_specimen</span></code></a>(ref)</p></td>
 <td><p>A short shot showing the one stage entity <code class="docutils literal notranslate"><span class="pre">ref</span></code> casts, on its own (an#347).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.unregistered_action_kind" title="an.ir.schema.unregistered_action_kind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unregistered_action_kind</span></code></a>(kind, *[, where])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.unregistered_action_kind" title="an.ir.schema.unregistered_action_kind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unregistered_action_kind</span></code></a>(kind, *[, where])</p></td>
 <td><p>The error for an action <code class="docutils literal notranslate"><span class="pre">kind</span></code> no loaded genre registered.</p></td>
 </tr>
 </tbody>
@@ -890,7 +893,7 @@ refuse by name. The union is never rebuilt at registration.</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.Shot" title="an.ir.schema.Shot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Shot</span></code></a>(*, id[, renderer, duration, camera, ...])</p></td>
 <td><p>A single rendered unit.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.SolveSettings" title="an.ir.schema.SolveSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SolveSettings</span></code></a>(*[, mode, gravity, damping, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.ir.schema.SolveSettings" title="an.ir.schema.SolveSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SolveSettings</span></code></a>(*[, mode, gravity, ...])</p></td>
 <td><p>How a shot's joints are solved: a per-shot override of the style pack's <code class="docutils literal notranslate"><span class="pre">gravity</span></code> and <code class="docutils literal notranslate"><span class="pre">damping</span></code>, and the solve's mode and effort (ADR 0008 decision 4).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.ir.schema.SoundCue" title="an.ir.schema.SoundCue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SoundCue</span></code></a>(*, sound[, at, until, cause, ...])</p></td>
@@ -2020,7 +2023,7 @@ On an entity (<code class="docutils literal notranslate"><span class="pre">Asset
 
 <dl class="py class">
 <dt class="sig sig-object py" id="an.ir.schema.Meta">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">Meta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_renderer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cutout'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style_pack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_easing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">captions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">closing_transition</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voice_loudness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.Meta" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">Meta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_renderer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cutout'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style_pack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_easing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">captions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">closing_transition</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voice_loudness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">px_per_metre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.Meta" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_IRModel</span></code></p>
 <p>Scene metadata.</p>
 <dl class="field-list simple">
@@ -2084,6 +2087,20 @@ the default — declares none, checks nothing, and is omitted from JSON.</p>
 <dt class="sig sig-object py" id="an.ir.schema.Meta.model_config">
 <span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'extra':</span> <span class="pre">'allow',</span> <span class="pre">'populate_by_name':</span> <span class="pre">True}</span></span><a class="headerlink" href="#an.ir.schema.Meta.model_config" title="Link to this definition">#</a></dt>
 <dd><p>Configuration for the model, should be a dictionary conforming to [<code class="code docutils literal notranslate"><span class="pre">ConfigDict</span></code>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="an.ir.schema.Meta.px_per_metre">
+<span class="sig-name descname"><span class="pre">px_per_metre</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#an.ir.schema.Meta.px_per_metre" title="Link to this definition">#</a></dt>
+<dd><p>~235).
+Falls (<code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">topple</span></code>) derive their pull from it
+(<a class="reference internal" href="#an.ir.schema.gravity_from_scale" title="an.ir.schema.gravity_from_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">gravity_from_scale()</span></code></a>) unless the shot or the style pack names
+one; <code class="docutils literal notranslate"><span class="pre">None</span></code> — the default — keeps the bare 980 px/s² (an#805).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How many scene px make a metre (a figure 1.7 m tall at 400 px</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2477,7 +2494,7 @@ when unset, like <code class="docutils literal notranslate"><span class="pre">po
 
 <dl class="py class">
 <dt class="sig sig-object py" id="an.ir.schema.SolveSettings">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">SolveSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gravity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substeps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#SolveSettings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.SolveSettings" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">SolveSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gravity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fall_gravity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">px_per_metre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substeps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">extra_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#SolveSettings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.SolveSettings" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_IRModel</span></code></p>
 <p>How a shot’s joints are solved: a per-shot override of the style pack’s
 <code class="docutils literal notranslate"><span class="pre">gravity</span></code> and <code class="docutils literal notranslate"><span class="pre">damping</span></code>, and the solve’s mode and effort (ADR 0008
@@ -2503,6 +2520,27 @@ stands on (the bottom of its rig’s root parts).</p>
 </div>
 <dl class="field-list simple">
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="an.ir.schema.SolveSettings.fall_gravity">
+<span class="sig-name descname"><span class="pre">fall_gravity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#an.ir.schema.SolveSettings.fall_gravity" title="Link to this definition">#</a></dt>
+<dd><p>The pull of FALLS only (a <code class="docutils literal notranslate"><span class="pre">release</span></code>, a <code class="docutils literal notranslate"><span class="pre">topple</span></code>), spelled like
+<code class="docutils literal notranslate"><span class="pre">gravity</span></code> but never turning the puppet dynamic: a fall at <code class="docutils literal notranslate"><span class="pre">down</span> <span class="pre">2200</span></code>
+without <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">pose</span></code> (an#805). It wins over <code class="docutils literal notranslate"><span class="pre">gravity</span></code> for falls, so a
+shot can swing limbs at one pull and drop things at another. A bare
+<code class="docutils literal notranslate"><span class="pre">down</span></code> is still <a class="reference internal" href="#an.ir.schema.DFLT_GRAVITY" title="an.ir.schema.DFLT_GRAVITY"><code class="xref py py-data docutils literal notranslate"><span class="pre">DFLT_GRAVITY</span></code></a>: a number or <code class="docutils literal notranslate"><span class="pre">px_per_metre</span></code> says more.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="an.ir.schema.SolveSettings.fall_gravity_vector">
+<span class="sig-name descname"><span class="pre">fall_gravity_vector</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#SolveSettings.fall_gravity_vector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.SolveSettings.fall_gravity_vector" title="Link to this definition">#</a></dt>
+<dd><p>The pull this shot gives falls alone (<code class="docutils literal notranslate"><span class="pre">None</span></code> also when it says nothing).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="an.ir.schema.SolveSettings.gravity_vector">
 <span class="sig-name descname"><span class="pre">gravity_vector</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#SolveSettings.gravity_vector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.SolveSettings.gravity_vector" title="Link to this definition">#</a></dt>
@@ -2518,6 +2556,14 @@ stands on (the bottom of its rig’s root parts).</p>
 <dt class="sig sig-object py" id="an.ir.schema.SolveSettings.model_config">
 <span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'extra':</span> <span class="pre">'allow',</span> <span class="pre">'populate_by_name':</span> <span class="pre">True}</span></span><a class="headerlink" href="#an.ir.schema.SolveSettings.model_config" title="Link to this definition">#</a></dt>
 <dd><p>Configuration for the model, should be a dictionary conforming to [<code class="code docutils literal notranslate"><span class="pre">ConfigDict</span></code>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="an.ir.schema.SolveSettings.px_per_metre">
+<span class="sig-name descname"><span class="pre">px_per_metre</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#an.ir.schema.SolveSettings.px_per_metre" title="Link to this definition">#</a></dt>
+<dd><p>This shot’s scale, scene px to a metre; falls derive their pull from it
+(<a class="reference internal" href="#an.ir.schema.gravity_from_scale" title="an.ir.schema.gravity_from_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">gravity_from_scale()</span></code></a>) when no gravity is named. Overrides the
+scene’s <code class="docutils literal notranslate"><span class="pre">meta.px_per_metre</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -3185,6 +3231,26 @@ cabin plate and a sky plate).</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="an.ir.schema.gravity_from_scale">
+<span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">gravity_from_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">px_per_metre</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#gravity_from_scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.gravity_from_scale" title="Link to this definition">#</a></dt>
+<dd><p>Earth’s gravity in scene px/s² for a scene drawn at <code class="docutils literal notranslate"><span class="pre">px_per_metre</span></code> (an#805).</p>
+<p>The bare default (<a class="reference internal" href="#an.ir.schema.DFLT_GRAVITY" title="an.ir.schema.DFLT_GRAVITY"><code class="xref py py-data docutils literal notranslate"><span class="pre">DFLT_GRAVITY</span></code></a>) reads one pixel as a millimetre; a
+1080-px frame holding 300-450 px figures (about 235 px to a metre) falls
+1.5 times too slowly under it. Declaring the scale derives the pull from it.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gravity_from_scale</span><span class="p">(</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="go">981.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">gravity_from_scale</span><span class="p">(</span><span class="mf">235.0</span><span class="p">))</span>
+<span class="go">2305</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="an.ir.schema.gravity_vector">
 <span class="sig-prename descclassname"><span class="pre">an.ir.schema.</span></span><span class="sig-name descname"><span class="pre">gravity_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/ir/schema.html#gravity_vector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.ir.schema.gravity_vector" title="Link to this definition">#</a></dt>
 <dd><p>The acceleration a gravity declaration means, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for none.</p>
@@ -3445,6 +3511,7 @@ without loading them (<a class="reference internal" href="an.genres.html#an.genr
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.default_renderer"><code class="docutils literal notranslate"><span class="pre">Meta.default_renderer</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.light"><code class="docutils literal notranslate"><span class="pre">Meta.light</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.model_config"><code class="docutils literal notranslate"><span class="pre">Meta.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.px_per_metre"><code class="docutils literal notranslate"><span class="pre">Meta.px_per_metre</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.sounds"><code class="docutils literal notranslate"><span class="pre">Meta.sounds</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.step_hz"><code class="docutils literal notranslate"><span class="pre">Meta.step_hz</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.Meta.style_pack"><code class="docutils literal notranslate"><span class="pre">Meta.style_pack</span></code></a></li>
@@ -3505,8 +3572,11 @@ without loading them (<a class="reference internal" href="an.genres.html#an.genr
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings"><code class="docutils literal notranslate"><span class="pre">SolveSettings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings.fall_gravity"><code class="docutils literal notranslate"><span class="pre">SolveSettings.fall_gravity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings.fall_gravity_vector"><code class="docutils literal notranslate"><span class="pre">SolveSettings.fall_gravity_vector()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings.gravity_vector"><code class="docutils literal notranslate"><span class="pre">SolveSettings.gravity_vector()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings.model_config"><code class="docutils literal notranslate"><span class="pre">SolveSettings.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SolveSettings.px_per_metre"><code class="docutils literal notranslate"><span class="pre">SolveSettings.px_per_metre</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.SoundCue"><code class="docutils literal notranslate"><span class="pre">SoundCue</span></code></a><ul class="nav section-nav flex-column">
@@ -3590,6 +3660,7 @@ without loading them (<a class="reference internal" href="an.genres.html#an.genr
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.WorldMember.model_config"><code class="docutils literal notranslate"><span class="pre">WorldMember.model_config</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.gravity_from_scale"><code class="docutils literal notranslate"><span class="pre">gravity_from_scale()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.gravity_vector"><code class="docutils literal notranslate"><span class="pre">gravity_vector()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.resolve_step_hz"><code class="docutils literal notranslate"><span class="pre">resolve_step_hz()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.ir.schema.stage_specimen"><code class="docutils literal notranslate"><span class="pre">stage_specimen()</span></code></a></li>

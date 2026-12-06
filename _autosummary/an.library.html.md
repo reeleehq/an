@@ -97,7 +97,7 @@ What lives where:
 | [`LibraryRef`](#an.library.LibraryRef)(asset_id[, version, namespace])        | A parsed `[<namespace>:]<asset_id>[@<version>]`.                                     |
 | [`ProjectLock`](#an.library.ProjectLock)(project_dir)                          | `<store>/<key> -> pin` over a project's `assets.lock.json`.                          |
 | [`PublishResult`](#an.library.PublishResult)(ref, manifest_sha256, created, ...) | What a publish did: the version it names, and whether it made one.                   |
-| [`Rights`](#an.library.Rights)(license_class[, reasons])                  | The rolled-up rights of one version, as stored on it.                                |
+| [`Rights`](#an.library.Rights)(license_class[, reasons, restrictions])    | The rolled-up rights of one version, as stored on it.                                |
 
 ### Exceptions
 
@@ -172,7 +172,7 @@ A JSON-ready view.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### *class* an.library.Hit(library, asset_id, version, score, title=None, license_class='unknown', missing=list(), remedies=dict(), federated=False)
+### *class* an.library.Hit(library, asset_id, version, score, title=None, license_class='unknown', missing=list(), remedies=dict(), federated=False, restrictions=list())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -184,6 +184,10 @@ namespaced when the search spanned several libraries.
 
 * **Type:**
   The reference to pin
+
+#### restrictions *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
+
+What the version’s rights restrict beyond their class (an#744).
 
 #### to_dict()
 
@@ -329,7 +333,7 @@ Bases: [`OSError`](https://docs.python.org/3/builtins/exceptions.html#OSError)
 
 The machine’s registry or statement memory cannot be read or written; nothing proceeds.
 
-### *class* an.library.Rights(license_class, reasons=list())
+### *class* an.library.Rights(license_class, reasons=list(), restrictions=list())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -349,6 +353,12 @@ Read a version’s `rights` block back.
 #### *property* publishable *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether a video containing this asset may ship (commercially or not).
+
+#### restrictions *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
+
+What the sources rolled up restrict beyond their class (a provider’s revenue
+cap, an AI-disclosure duty, a structured `restrictions` record): the distinct
+lines of all of them, whatever the winning class (an#744).
 
 #### to_dict()
 
@@ -962,6 +972,9 @@ winning class, so a reader sees *why* a version is restricted.
 ```pycon
 >>> roll_up([("asset", None)]).to_dict()
 {'license_class': 'unknown', 'publishable': False, 'reasons': ['asset: no source recorded (unknown)']}
+>>> r = roll_up([("asset", AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))])
+>>> r.restrictions[0][:21], roll_up([], inherited=[("v", r)]).restrictions == r.restrictions
+('ElevenLabs free plan:', True)
 ```
 
 * **Return type:**

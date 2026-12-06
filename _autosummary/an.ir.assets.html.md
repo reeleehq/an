@@ -64,6 +64,7 @@ what keeps `an` from shipping unattributed work in the meantime.
 | [`license_restriction`](#an.ir.assets.license_restriction)(source)          | What a licence restricts beyond its class's credit, for a report line (an#373).               |
 | [`normalise_license`](#an.ir.assets.normalise_license)(code)              | A licence code folded to lowercase words joined by `-`.                                       |
 | [`restriction_breaches`](#an.ir.assets.restriction_breaches)(source[, use])  | Why `use` breaks each of `source`'s restrictions, in order; `[]` when it meets them (an#743). |
+| [`restrictions_of`](#an.ir.assets.restrictions_of)(source)              | Every restriction `source` carries beyond its class, as report lines, distinct and in order.  |
 | [`requires_attribution`](#an.ir.assets.requires_attribution)(source)         | Whether shipping this asset obliges the user to credit someone.                               |
 
 ### Classes
@@ -277,6 +278,26 @@ are breaches.
 []
 >>> restriction_breaches(s)
 ['stability-community: allowed only below $1,000,000 of revenue (state the revenue)']
+```
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
+
+### an.ir.assets.restrictions_of(source)
+
+Every restriction `source` carries beyond its class, as report lines, distinct and in order.
+
+The provider-terms prose ([`provider_terms_restriction()`](#an.ir.assets.provider_terms_restriction)) and each structured
+`restrictions` record (an#743), for a library roll-up and `an library show` (an#744).
+
+```pycon
+>>> restrictions_of(AssetSource(provider="elevenlabs", license="elevenlabs-free-plan"))[0][:21]
+'ElevenLabs free plan:'
+>>> restrictions_of(AssetSource(provider="foley", license="CC-BY-4.0", restrictions=[
+...     {"kind": "revenue_cap", "usd": 1000000, "terms": "stability-community"}]))
+['stability-community: revenue_cap (usd=1000000)']
+>>> restrictions_of(AssetSource(provider="p", license="cc0-1.0"))
+[]
 ```
 
 * **Return type:**

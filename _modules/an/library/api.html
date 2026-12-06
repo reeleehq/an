@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=1a172089"></script>
+    <script src="../../../_static/documentation_options.js?v=78e2a002"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.439" />
+  <meta name="docsearch:version" content="0.1.440" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2822,7 +2822,9 @@ window.runMermaid = runMermaid;</script>
     <span class="n">relicense</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">RELICENSE_FIELD</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">relicense</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">Rights</span><span class="p">(</span>
-            <span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">rights</span><span class="o">.</span><span class="n">reasons</span><span class="p">,</span> <span class="n">_relicense_note</span><span class="p">(</span><span class="n">relicense</span><span class="p">)]</span>
+            <span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span>
+            <span class="p">[</span><span class="o">*</span><span class="n">rights</span><span class="o">.</span><span class="n">reasons</span><span class="p">,</span> <span class="n">_relicense_note</span><span class="p">(</span><span class="n">relicense</span><span class="p">)],</span>
+            <span class="n">rights</span><span class="o">.</span><span class="n">restrictions</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="n">notes</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">_relabel_note</span><span class="p">(</span><span class="n">relabel</span><span class="p">)</span>
@@ -2833,7 +2835,9 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">relabel</span>
     <span class="p">]</span>
     <span class="k">if</span> <span class="n">notes</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Rights</span><span class="p">(</span><span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">rights</span><span class="o">.</span><span class="n">reasons</span><span class="p">,</span> <span class="o">*</span><span class="n">notes</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">Rights</span><span class="p">(</span>
+            <span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">rights</span><span class="o">.</span><span class="n">reasons</span><span class="p">,</span> <span class="o">*</span><span class="n">notes</span><span class="p">],</span> <span class="n">rights</span><span class="o">.</span><span class="n">restrictions</span>
+        <span class="p">)</span>
     <span class="k">return</span> <span class="n">rights</span></div>
 
 
@@ -2841,7 +2845,10 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">_stricter</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Rights</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Rights</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rights</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The more restrictive of two rights; on a tie, ``b`` (the recomputed one)."""</span>
     <span class="n">order</span> <span class="o">=</span> <span class="n">LICENSE_CLASS_ORDER</span><span class="o">.</span><span class="n">index</span>
-    <span class="k">return</span> <span class="n">a</span> <span class="k">if</span> <span class="n">order</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">license_class</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">license_class</span><span class="p">)</span> <span class="k">else</span> <span class="n">b</span>
+    <span class="n">winner</span> <span class="o">=</span> <span class="n">a</span> <span class="k">if</span> <span class="n">order</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">license_class</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">license_class</span><span class="p">)</span> <span class="k">else</span> <span class="n">b</span>
+    <span class="c1"># Restrictions are not a class: the recomputed side reads today's wording and</span>
+    <span class="c1"># every source; the stored side may predate the field or an older wording.</span>
+    <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">winner</span><span class="p">,</span> <span class="n">restrictions</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">restrictions</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_label_version</span><span class="p">(</span>
@@ -3941,6 +3948,8 @@ window.runMermaid = runMermaid;</script>
     <span class="n">missing</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">remedies</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
     <span class="n">federated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1">#: What the version's rights restrict beyond their class (an#744).</span>
+    <span class="n">restrictions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ref</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -3965,6 +3974,7 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"license_class"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span>
             <span class="s2">"missing"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">missing</span><span class="p">),</span>
             <span class="s2">"remedies"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">remedies</span><span class="p">),</span>
+            <span class="o">**</span><span class="p">({</span><span class="s2">"restrictions"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">restrictions</span><span class="p">)}</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions</span> <span class="k">else</span> <span class="p">{}),</span>
         <span class="p">}</span></div>
 </div>
 
@@ -4183,6 +4193,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">score</span><span class="p">,</span>
             <span class="n">title</span><span class="o">=</span><span class="n">entry</span><span class="o">.</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span>
             <span class="n">license_class</span><span class="o">=</span><span class="n">entry</span><span class="o">.</span><span class="n">rights</span><span class="o">.</span><span class="n">license_class</span><span class="p">,</span>
+            <span class="n">restrictions</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">rights</span><span class="o">.</span><span class="n">restrictions</span><span class="p">),</span>
             <span class="n">missing</span><span class="o">=</span><span class="n">gaps</span><span class="p">,</span>
             <span class="n">remedies</span><span class="o">=</span><span class="n">remedies</span><span class="p">,</span>
             <span class="n">federated</span><span class="o">=</span><span class="n">federated</span><span class="p">,</span>

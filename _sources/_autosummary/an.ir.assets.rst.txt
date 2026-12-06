@@ -25,6 +25,7 @@ an.ir.assets
       license_restriction
       normalise_license
       restriction_breaches
+      restrictions_of
       requires_attribution
    
    .. rubric:: Classes
