@@ -3342,7 +3342,9 @@ def _lower_shot(
             new_stage = StagePlacement(
                 at=p.at,
                 scale=(
-                    stage.scale if stage is not None and stage.stands_in_for else p.scale
+                    stage.scale
+                    if stage is not None and stage.stands_in_for
+                    else p.scale
                 ),
                 after=stage.after if stage is not None else members[entity.id].after,
                 stands_in_for=stage.stands_in_for if stage is not None else None,

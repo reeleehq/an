@@ -1259,7 +1259,9 @@ def _stand_ins_pass(state: CompileState) -> None:
     assembly, for a shot where none asks (so every other document is byte-identical)."""
     from an.stage.stand_in import StandInError, apply_stand_ins
 
-    if not any(e.stage is not None and e.stage.stands_in_for for e in state.shot.entities):
+    if not any(
+        e.stage is not None and e.stage.stands_in_for for e in state.shot.entities
+    ):
         return
     try:
         apply_stand_ins(_assemble_document(state, background="#000000"), state.shot)
