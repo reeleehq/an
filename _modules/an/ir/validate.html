@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -3386,6 +3386,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="p">(</span>
             <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="p">(</span><span class="n">SetAction</span><span class="p">,</span> <span class="n">TweenAction</span><span class="p">))</span>
             <span class="ow">or</span> <span class="n">action</span><span class="o">.</span><span class="n">target</span> <span class="o">!=</span> <span class="n">entity_id</span>
+            <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="s2">"anchor"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># timed by an event (an#814)</span>
         <span class="p">):</span>
             <span class="k">continue</span>
         <span class="n">when</span> <span class="o">=</span> <span class="p">(</span>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -803,19 +803,24 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Release the recorded takes of the lines of ``project`` containing ``line``.</span>
 
 <span class="sd">    The plain-function core of ``an voices rescore`` / ``an voices reroll``: see</span>
-<span class="sd">    :func:`an.audio.pipeline.retake_lines`. ``tts`` must be the provider the</span>
+<span class="sd">    :func:`an.audio.pipeline.retake_report`. ``tts`` must be the provider the</span>
 <span class="sd">    line is rendered with (its takes are keyed by it). ``scene`` names another</span>
-<span class="sd">    scene file of the project (``scene.studio.md``, an#554). When no dialogue</span>
-<span class="sd">    line contains ``line`` nothing was released, and the CLI exits 1 (an#559).</span>
+<span class="sd">    scene file of the project (``scene.studio.md``, an#554). The command fails</span>
+<span class="sd">    (exit 1) when no dialogue line contains ``line`` and when a matched line could</span>
+<span class="sd">    not be released (its voice declares no takes, or a rescore finds its takes</span>
+<span class="sd">    gone), the report saying which (an#559, an#576); a line with no take recorded</span>
+<span class="sd">    yet is not a failure: the next render chooses one.</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">an.audio.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">lines_matching</span><span class="p">,</span> <span class="n">retake_lines</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.audio.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">retake_report</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.cli_status</span><span class="w"> </span><span class="kn">import</span> <span class="n">failed</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
 
     <span class="n">proj</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">scene_file</span><span class="o">=</span><span class="n">scene</span><span class="p">)</span>
-    <span class="n">messages</span> <span class="o">=</span> <span class="n">retake_lines</span><span class="p">(</span><span class="n">proj</span><span class="o">.</span><span class="n">scene</span><span class="p">,</span> <span class="n">proj</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">tts</span><span class="o">=</span><span class="n">make</span><span class="p">(</span><span class="n">tts</span><span class="p">),</span> <span class="n">rescore</span><span class="o">=</span><span class="n">rescore</span><span class="p">)</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="n">lines_matching</span><span class="p">(</span><span class="n">proj</span><span class="o">.</span><span class="n">scene</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span> <span class="k">else</span> <span class="n">failed</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">retake_report</span><span class="p">(</span><span class="n">proj</span><span class="o">.</span><span class="n">scene</span><span class="p">,</span> <span class="n">proj</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">tts</span><span class="o">=</span><span class="n">make</span><span class="p">(</span><span class="n">tts</span><span class="p">),</span> <span class="n">rescore</span><span class="o">=</span><span class="n">rescore</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">report</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">failed</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no dialogue line contains </span><span class="si">{</span><span class="n">line</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">message</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">failed</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">failed</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="p">)</span> <span class="k">else</span> <span class="n">text</span></div>
 
 
 

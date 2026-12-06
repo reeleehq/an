@@ -6,6 +6,7 @@
 ## Pages in this subsection
 
 - [an](an.html.md): an — AI-driven structured animation.
+- [an.action_anchors](an.action_anchors.html.md): Actions timed by a hold or topple event (an#814): &#96;at: {when: nap, event: pin, offset: 0}&#96;.
 - [an.adapters](an.adapters.html.md): Renderer adapters — facades over backends (the stage, Manim, Remotion, whiteboard).
 - [an.adapters.cutout](an.adapters.cutout.html.md): The cut-out backend’s old package: the stage moved to &#96;an.stage&#96; (an#247).
 - [an.adapters.cutout.cache_key](an.adapters.cutout.cache_key.html.md): Moved to &#96;an.stage.cache_key&#96; (an#247); this path is a LIVE alias of it.

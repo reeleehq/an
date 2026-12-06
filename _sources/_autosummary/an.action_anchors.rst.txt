@@ -1,0 +1,27 @@
+an.action\_anchors
+==================
+
+.. automodule:: an.action_anchors
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      FEEDBACK_TOLERANCE_FRAMES
+      EXTENSION_KEY
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      compile_with_anchors
+      has_action_anchors
+      is_anchored
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      ActionAnchorError
+   

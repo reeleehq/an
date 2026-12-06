@@ -96,7 +96,7 @@ True
 | [`Captions`](#an.ir.schema.Captions)(\*[, burn, sidecar, max_chars, ...])      | Captions for the whole film, built from the dialogue's word timings.                                                                                                                                                                                                                     |
 | [`CueAnchor`](#an.ir.schema.CueAnchor)(\*, when[, reaches, event, ...])         | A sound cue's time, taken from the picture (an#317): when a node reaches a frame row or column, or when an item's hold event happens.                                                                                                                                                    |
 | [`CueUntil`](#an.ir.schema.CueUntil)(\*, cue[, offset])                        | Where a sound cue ends: at another cue's start, plus `offset` (an#317).                                                                                                                                                                                                                  |
-| [`DelayAction`](#an.ir.schema.DelayAction)(\*[, name, kind])                      | Composition: an empty span that consumes time.                                                                                                                                                                                                                                           |
+| [`DelayAction`](#an.ir.schema.DelayAction)(\*[, name, kind, anchor])              | Composition: an empty span that consumes time.                                                                                                                                                                                                                                           |
 | [`Dialogue`](#an.ir.schema.Dialogue)(\*, speaker, text[, voice_ref, ...])      | One line of spoken dialogue.                                                                                                                                                                                                                                                             |
 | [`ExtensionAction`](#an.ir.schema.ExtensionAction)(\*[, name])                        | An action of a kind the core does not define: the IR's one open member.                                                                                                                                                                                                                  |
 | [`Frame`](#an.ir.schema.Frame)(\*[, parent, at, look, coupling, ...])       | A frame of reference: a pose (position and orientation) over film time, relative to its `parent` (ADR 0009 amendment, an#501).                                                                                                                                                           |
@@ -111,7 +111,7 @@ True
 | [`SceneIR`](#an.ir.schema.SceneIR)(\*[, version, compatible_version, ...])    | Top-level Scene IR document.                                                                                                                                                                                                                                                             |
 | [`SceneLight`](#an.ir.schema.SceneLight)(\*[, direction, key, elevation])        | The scene's one light (catalogue D1, an#519): where it comes FROM on screen, a `direction` `[dx, dy]` (x right, y down) or a named `key` ([`LIGHT_KEYS`](#an.ir.schema.LIGHT_KEYS)), and its `elevation` in degrees when it matters.                                  |
 | [`SequenceAction`](#an.ir.schema.SequenceAction)(\*[, name, kind, children])         | Composition: run children one after the other.                                                                                                                                                                                                                                           |
-| [`SetAction`](#an.ir.schema.SetAction)(\*[, name, kind, at])                    | Set a property to a value at a specific time.                                                                                                                                                                                                                                            |
+| [`SetAction`](#an.ir.schema.SetAction)(\*[, name, kind, at, anchor])            | Set a property to a value at a specific time.                                                                                                                                                                                                                                            |
 | [`Shot`](#an.ir.schema.Shot)(\*, id[, renderer, duration, camera, ...])    | A single rendered unit.                                                                                                                                                                                                                                                                  |
 | [`SolveSettings`](#an.ir.schema.SolveSettings)(\*[, mode, gravity, ...])            | How a shot's joints are solved: a per-shot override of the style pack's `gravity` and `damping`, and the solve's mode and effort (ADR 0008 decision 4).                                                                                                                                  |
 | [`SoundCue`](#an.ir.schema.SoundCue)(\*, sound[, at, until, cause, ...])       | One sound placed on the timeline: an SFX hit, an ambience, a music bed.                                                                                                                                                                                                                  |
@@ -621,11 +621,17 @@ metres): Earth’s. A `motion: ballistic` reframe falls with it
 
 How a distance holds its length; `string` and `rod` imply one.
 
-### *class* an.ir.schema.DelayAction(, name=None, kind='delay', duration, \*\*extra_data)
+### *class* an.ir.schema.DelayAction(, name=None, kind='delay', duration, anchor=None, \*\*extra_data)
 
 Bases: `_ActionBase`
 
 Composition: an empty span that consumes time.
+
+#### anchor *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)*
+
+`start: {when: nap, event: pin}` on a tween in `scene.md` (an#814):
+the delay is the event’s time, resolved by the compiler. See
+[`SetAction.anchor`](#an.ir.schema.SetAction.anchor).
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 
@@ -1250,11 +1256,18 @@ Composition: run children one after the other.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.SetAction(, name=None, kind='set', target, property, value, at=0.0, \*\*extra_data)
+### *class* an.ir.schema.SetAction(, name=None, kind='set', target, property, value, at=0.0, anchor=None, \*\*extra_data)
 
 Bases: `_ActionBase`
 
 Set a property to a value at a specific time. Discrete, no tween.
+
+#### anchor *: [Any](https://docs.python.org/3/library/typing.html#typing.Any)*
+
+Time the action by a hold or topple event instead of `at` (an#814):
+`at: {when: nap, event: pin}` in `scene.md`. Resolved by the compiler
+([`an.action_anchors`](an.action_anchors.html.md#module-an.action_anchors)) and never written back as seconds; `at` is
+ignored while it is set. `None` (omitted from JSON): `at` it is.
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 

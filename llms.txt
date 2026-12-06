@@ -8,6 +8,7 @@
 - [an](index.html.md): AI-driven structured animation in Python. The user is the &#42;&#42;director&#42;&#42;; an AI agent (Claude Opus 4.7...
 - [API reference](api.html.md): | &#96;an&#96;   | an — AI-driven structured animation.   |
 - [an](_autosummary/an.html.md): an — AI-driven structured animation.
+- [an.action_anchors](_autosummary/an.action_anchors.html.md): Actions timed by a hold or topple event (an#814): &#96;at: {when: nap, event: pin, offset: 0}&#96;.
 - [an.adapters](_autosummary/an.adapters.html.md): Renderer adapters — facades over backends (the stage, Manim, Remotion, whiteboard).
 - [an.adapters.cutout](_autosummary/an.adapters.cutout.html.md): The cut-out backend’s old package: the stage moved to &#96;an.stage&#96; (an#247).
 - [an.adapters.cutout.cache_key](_autosummary/an.adapters.cutout.cache_key.html.md): Moved to &#96;an.stage.cache_key&#96; (an#247); this path is a LIVE alias of it.
@@ -250,7 +251,7 @@
 - [an.verify.vision](_autosummary/an.verify.vision.html.md): VisionLMVerifier — Claude vision looks at sampled frames and reports issues.
 - [an.world_cli](_autosummary/an.world_cli.html.md): &#96;an world …&#96;: the scene’s world from the shell (ADR 0009).
 - [For AI agents](ai-agents.html.md): &#96;an&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 02:53 UTC&#42;&#42; from commit &lt;a href="https://github.com/ree...
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 03:15 UTC&#42;&#42; from commit &lt;a href="https://github.com/ree...
 
 ## Optional
 

@@ -32,6 +32,7 @@ than its voice declares is a [`VoiceStandInWarning`](#an.audio.pipeline.VoiceSta
 | [`OVERRUN_TOLERANCE_S`](#an.audio.pipeline.OVERRUN_TOLERANCE_S)         | a frame at 60 fps (the same as `an validate`'s).                                                            |
 | [`AUDIO_OUTPUT_STORES`](#an.audio.pipeline.AUDIO_OUTPUT_STORES)         | The stores the audio pipeline writes what it makes to.                                                      |
 | [`REROLL_ONLY_HINT`](#an.audio.pipeline.REROLL_ONLY_HINT)            | only a new roll (new keys) replaces it.                                                                     |
+| [`RETAKE_FAILURES`](#an.audio.pipeline.RETAKE_FAILURES)             | The statuses of [`LineRetake`](#an.audio.pipeline.LineRetake) that are failures.              |
 | [`LEGACY_DURATION_TOLERANCE_S`](#an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S) | How far a legacy sidecar's duration may sit from its audio's and still be the same take: a frame at 60 fps. |
 
 ### Functions
@@ -47,7 +48,8 @@ than its voice declares is a [`VoiceStandInWarning`](#an.audio.pipeline.VoiceSta
 | [`lines_matching`](#an.audio.pipeline.lines_matching)(scene, match)                      | The `(shot, line)` pairs of `scene` whose dialogue text contains `match`, case-insensitively: the lines `an voices rescore|reroll` act on.                                                                                                                                             |
 | [`produce_audio_for_dialogue`](#an.audio.pipeline.produce_audio_for_dialogue)(dialogue[, mall, ...]) | Synthesize audio + visemes for one dialogue line.                                                                                                                                                                                                                                      |
 | [`produce_audio_for_scene`](#an.audio.pipeline.produce_audio_for_scene)(scene[, mall, tts, ...])  | Walk every dialogue line, synthesize, and stamp viseme tracks back.                                                                                                                                                                                                                    |
-| [`retake_lines`](#an.audio.pipeline.retake_lines)(scene, mall, match, \*, tts[, ...])  | Mark the recorded takes of the lines whose text contains `match` to be chosen again on the next render; one message per matching line.                                                                                                                                                 |
+| [`retake_lines`](#an.audio.pipeline.retake_lines)(scene, mall, match, \*, tts[, ...])  | [`retake_report()`](#an.audio.pipeline.retake_report) as one message per matching line (`no dialogue line contains ...` when none does): what a reader of the CLI sees.                                                                                                     |
+| [`retake_report`](#an.audio.pipeline.retake_report)(scene, mall, match, \*, tts[, ...]) | Mark the recorded takes of the lines whose text contains `match` to be chosen again on the next render; one [`LineRetake`](#an.audio.pipeline.LineRetake) per matching line (empty when no line matches: the caller says so).                                            |
 | [`retime_dialogue`](#an.audio.pipeline.retime_dialogue)(scene, \*[, timed_shots_only])    | Stamp every synthesized line's `start` from its `pause` / `at`.                                                                                                                                                                                                                        |
 | [`speech_quote`](#an.audio.pipeline.speech_quote)(scene, mall, \*[, tts])              | What speaking `scene`'s dialogue would bill in dollars: `0.0` when every line is spoken by a provider that declares `billed = False` (offline, `mac_say`, recorded takes), else `None`: unknown, never free.                                                                           |
 | [`stamp_from_stores`](#an.audio.pipeline.stamp_from_stores)(scene, mall, \*[, tts, ...])    | Stamp `scene`'s dialogue exactly as [`produce_audio_for_scene()`](#an.audio.pipeline.produce_audio_for_scene) would with these providers — `tts` as it takes it: `None` for each voice's own (an#305) — from the content-keyed `audio` and `visemes` stores only.                     |
@@ -59,8 +61,9 @@ than its voice declares is a [`VoiceStandInWarning`](#an.audio.pipeline.VoiceSta
 
 ### Classes
 
-| [`InMemoryOverlay`](#an.audio.pipeline.InMemoryOverlay)(store)   | A store view that reads through and keeps every write IN MEMORY: what a reader of a render's cache keys stamps free audio into (an#311), so the keys it computes next see that audio while the store itself is untouched.   |
-|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`InMemoryOverlay`](#an.audio.pipeline.InMemoryOverlay)(store)            | A store view that reads through and keeps every write IN MEMORY: what a reader of a render's cache keys stamps free audio into (an#311), so the keys it computes next see that audio while the store itself is untouched.   |
+|------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`LineRetake`](#an.audio.pipeline.LineRetake)(line, status, message) | What [`retake_report()`](#an.audio.pipeline.retake_report) did with one line it matched (an#576).                                                                                                                |
 
 ### Exceptions
 
@@ -116,6 +119,27 @@ Deleting is refused.
 How far a legacy sidecar’s duration may sit from its audio’s and still be
 the same take: a frame at 60 fps.
 
+### *class* an.audio.pipeline.LineRetake(line, status, message)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+What [`retake_report()`](#an.audio.pipeline.retake_report) did with one line it matched (an#576).
+
+`status`: `released` (its take is let go), `nothing_yet` (no take is
+recorded: the next render chooses one, so nothing needed releasing),
+`no_takes_declared` (the voice declares no takes under this provider) or
+`takes_gone` (a rescore cannot run: takes are missing from the audio
+store). The last two are failures: the line was asked for and not done.
+
+#### *property* failed *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
+
+Whether the line was asked for and not released, for a reason the author must act on.
+
+```pycon
+>>> LineRetake("x", "released", "m").failed, LineRetake("x", "takes_gone", "m").failed
+(False, True)
+```
+
 ### an.audio.pipeline.OVERRUN_TOLERANCE_S *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 0.016666666666666666*
 
 a frame at 60 fps
@@ -130,6 +154,10 @@ only a new roll (new keys) replaces it.
 
 * **Type:**
   The remedy when a recorded take is gone
+
+### an.audio.pipeline.RETAKE_FAILURES *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'no_takes_declared', 'takes_gone'})*
+
+The statuses of [`LineRetake`](#an.audio.pipeline.LineRetake) that are failures.
 
 ### *exception* an.audio.pipeline.TakeDigestWarning
 
@@ -393,8 +421,17 @@ line is never billed and never counted.
 
 ### an.audio.pipeline.retake_lines(scene, mall, match, \*, tts, rescore=False, take_scorer=<function make_take_scorer>)
 
+[`retake_report()`](#an.audio.pipeline.retake_report) as one message per matching line (`no dialogue line
+contains ...` when none does): what a reader of the CLI sees.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
+
+### an.audio.pipeline.retake_report(scene, mall, match, \*, tts, rescore=False, take_scorer=<function make_take_scorer>)
+
 Mark the recorded takes of the lines whose text contains `match` to be
-chosen again on the next render; one message per matching line.
+chosen again on the next render; one [`LineRetake`](#an.audio.pipeline.LineRetake) per matching line
+(empty when no line matches: the caller says so).
 
 `rescore=True` re-chooses among the takes already synthesized (with the
 current scorer; nothing billed while they are cached); otherwise a new roll
@@ -404,7 +441,7 @@ take has its own key, so its visemes and word timings are aligned afresh.
 This is the only way a recorded take is replaced (ADR 0003).
 
 * **Return type:**
-  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`LineRetake`](#an.audio.pipeline.LineRetake)]
 
 ### an.audio.pipeline.retime_dialogue(scene, , timed_shots_only=False)
 

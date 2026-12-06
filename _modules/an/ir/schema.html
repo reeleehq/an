@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2425,6 +2425,15 @@ window.runMermaid = runMermaid;</script>
 <span class="c1"># -----------------------------------------------------------------------------</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_anchor</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An action's ``anchor`` as a :class:`CueAnchor` (an#814): a mapping is read,</span>
+<span class="sd">    an anchor is kept, ``None`` stays. The field is annotated ``Any`` because</span>
+<span class="sd">    :class:`CueAnchor` is defined after the action union it would sit in."""</span>
+    <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">CueAnchor</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">v</span>
+    <span class="k">return</span> <span class="n">CueAnchor</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+
 <span class="k">class</span><span class="w"> </span><span class="nc">_ActionBase</span><span class="p">(</span><span class="n">_IRModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Common fields for all action variants."""</span>
 
@@ -2441,7 +2450,21 @@ window.runMermaid = runMermaid;</script>
     <span class="n">target</span><span class="p">:</span> <span class="n">PathStr</span>
     <span class="nb">property</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">value</span><span class="p">:</span> <span class="n">Any</span>
-    <span class="n">at</span><span class="p">:</span> <span class="n">Seconds</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+    <span class="n">at</span><span class="p">:</span> <span class="n">Seconds</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="c1">#: Time the action by a hold or topple event instead of ``at`` (an#814):</span>
+    <span class="c1">#: ``at: {when: nap, event: pin}`` in ``scene.md``. Resolved by the compiler</span>
+    <span class="c1">#: (:mod:`an.action_anchors`) and never written back as seconds; ``at`` is</span>
+    <span class="c1">#: ignored while it is set. ``None`` (omitted from JSON): ``at`` it is.</span>
+    <span class="n">anchor</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"anchor"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_anchor_reads</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_as_anchor</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+    <span class="nd">@model_serializer</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"wrap"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_omit_unset_anchor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handler</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_omit_none</span><span class="p">(</span><span class="n">handler</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="s2">"anchor"</span><span class="p">)</span></div>
 
 
 
@@ -2619,7 +2642,20 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Composition: an empty span that consumes time."""</span>
 
     <span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"delay"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"delay"</span>
-    <span class="n">duration</span><span class="p">:</span> <span class="n">Seconds</span></div>
+    <span class="n">duration</span><span class="p">:</span> <span class="n">Seconds</span>
+    <span class="c1">#: ``start: {when: nap, event: pin}`` on a tween in ``scene.md`` (an#814):</span>
+    <span class="c1">#: the delay is the event's time, resolved by the compiler. See</span>
+    <span class="c1">#: :attr:`SetAction.anchor`.</span>
+    <span class="n">anchor</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"anchor"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_anchor_reads</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_as_anchor</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+    <span class="nd">@model_serializer</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"wrap"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_omit_unset_anchor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">handler</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_omit_none</span><span class="p">(</span><span class="n">handler</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="s2">"anchor"</span><span class="p">)</span></div>
 
 
 

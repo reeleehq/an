@@ -48,6 +48,7 @@
    :toctree:
    :recursive:
 
+   action_anchors
    adapters
    assemble
    audio

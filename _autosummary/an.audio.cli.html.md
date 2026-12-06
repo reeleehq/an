@@ -105,10 +105,13 @@ scene: the scene file whose lines the takes voice (default scene.md; for example
 Release the recorded takes of the lines of `project` containing `line`.
 
 The plain-function core of `an voices rescore` / `an voices reroll`: see
-[`an.audio.pipeline.retake_lines()`](an.audio.pipeline.html.md#an.audio.pipeline.retake_lines). `tts` must be the provider the
+[`an.audio.pipeline.retake_report()`](an.audio.pipeline.html.md#an.audio.pipeline.retake_report). `tts` must be the provider the
 line is rendered with (its takes are keyed by it). `scene` names another
-scene file of the project (`scene.studio.md`, an#554). When no dialogue
-line contains `line` nothing was released, and the CLI exits 1 (an#559).
+scene file of the project (`scene.studio.md`, an#554). The command fails
+(exit 1) when no dialogue line contains `line` and when a matched line could
+not be released (its voice declares no takes, or a rescore finds its takes
+gone), the report saying which (an#559, an#576); a line with no take recorded
+yet is not a failure: the next render chooses one.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)

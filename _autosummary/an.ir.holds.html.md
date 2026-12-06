@@ -75,7 +75,7 @@ shelf needs them without saying character), registered when [`an.ir`](an.ir.html
 | [`GraspAction`](#an.ir.holds.GraspAction)(\*[, name, kind, reach, retract, ...])   | `by` (a body's point: a hand) reaches `item`'s grip and takes it.                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`PlaceAction`](#an.ir.holds.PlaceAction)(\*[, name, kind, by, rotation, ...])     | The hand holding `item` puts it `onto` a target and lets it go.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [`ReleaseAction`](#an.ir.holds.ReleaseAction)(\*[, name, kind, at, onto, ...])       | The hand holding `item` lets it go at `at`: it falls (never rising) onto the ground, `onto: ground@x` nudged to land there, or tossed up first when `arc` (px above the hand) is positive; it lands one end first, tips onto its side at `rotation` (default: the side of it it falls nearest to) and bounces a little (`bounce`: the coefficient of restitution, default [`an.stage.rigid.DFLT_BOUNCE`](an.stage.rigid.html.md#an.stage.rigid.DFLT_BOUNCE); 0 lands dead). |
+| [`ReleaseAction`](#an.ir.holds.ReleaseAction)(\*[, name, kind, at, anchor, ...])     | The hand holding `item` lets it go at `at`: it falls (never rising) onto the ground, `onto: ground@x` nudged to land there, or tossed up first when `arc` (px above the hand) is positive; it lands one end first, tips onto its side at `rotation` (default: the side of it it falls nearest to) and bounces a little (`bounce`: the coefficient of restitution, default [`an.stage.rigid.DFLT_BOUNCE`](an.stage.rigid.html.md#an.stage.rigid.DFLT_BOUNCE); 0 lands dead). |
 | [`HandoverAction`](#an.ir.holds.HandoverAction)(\*[, name, kind, by, meet, ...])      | The hand holding `item` gives it to `to` (a hand, or a socket).                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [`SwapAction`](#an.ir.holds.SwapAction)(\*[, name, kind, lag, rotation, ...])     | `by` takes `take` from `holder` and the hand holding `give` puts that there, `lag` seconds later: a `grasp` and a `place`.                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -201,7 +201,7 @@ True
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.holds.ReleaseAction(, name=None, kind='release', item, at=0.0, onto=None, arc=0.0, rotation=None, bounce=None, \*\*extra_data)
+### *class* an.ir.holds.ReleaseAction(, name=None, kind='release', item, at=0.0, anchor=None, onto=None, arc=0.0, rotation=None, bounce=None, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -216,6 +216,11 @@ bounces a little (`bounce`: the coefficient of restitution, default
 >>> ReleaseAction(item="cup", at=1.0).onto is None
 True
 ```
+
+#### anchor *: [CueAnchor](an.ir.schema.html.md#an.ir.schema.CueAnchor) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+Let go when a hold or topple event happens instead of at `at` (an#814),
+as [`an.ir.schema.SetAction.anchor`](an.ir.schema.html.md#an.ir.schema.SetAction.anchor).
 
 #### model_config *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[ConfigDict]* *= {'extra': 'allow', 'populate_by_name': True}*
 

@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -320,6 +320,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="an.html">an</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="an.action_anchors.html">an.action_anchors</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="an.adapters.html">an.adapters</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="an.adapters.cutout.html">an.adapters.cutout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="an.adapters.manim_adapter.html">an.adapters.manim_adapter</a></li>
@@ -691,7 +692,10 @@ than its voice declares is a <a class="reference internal" href="#an.audio.pipel
 <tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.REROLL_ONLY_HINT" title="an.audio.pipeline.REROLL_ONLY_HINT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">REROLL_ONLY_HINT</span></code></a></p></td>
 <td><p>only a new roll (new keys) replaces it.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S" title="an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LEGACY_DURATION_TOLERANCE_S</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.RETAKE_FAILURES" title="an.audio.pipeline.RETAKE_FAILURES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RETAKE_FAILURES</span></code></a></p></td>
+<td><p>The statuses of <a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineRetake</span></code></a> that are failures.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S" title="an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LEGACY_DURATION_TOLERANCE_S</span></code></a></p></td>
 <td><p>How far a legacy sidecar's duration may sit from its audio's and still be the same take: a frame at 60 fps.</p></td>
 </tr>
 </tbody>
@@ -731,30 +735,33 @@ than its voice declares is a <a class="reference internal" href="#an.audio.pipel
 <td><p>Walk every dialogue line, synthesize, and stamp viseme tracks back.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.retake_lines" title="an.audio.pipeline.retake_lines"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retake_lines</span></code></a>(scene, mall, match, *, tts[, ...])</p></td>
-<td><p>Mark the recorded takes of the lines whose text contains <code class="docutils literal notranslate"><span class="pre">match</span></code> to be chosen again on the next render; one message per matching line.</p></td>
+<td><p><a class="reference internal" href="#an.audio.pipeline.retake_report" title="an.audio.pipeline.retake_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">retake_report()</span></code></a> as one message per matching line (<code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">dialogue</span> <span class="pre">line</span> <span class="pre">contains</span> <span class="pre">...</span></code> when none does): what a reader of the CLI sees.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.retime_dialogue" title="an.audio.pipeline.retime_dialogue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retime_dialogue</span></code></a>(scene, *[, timed_shots_only])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.retake_report" title="an.audio.pipeline.retake_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retake_report</span></code></a>(scene, mall, match, *, tts[, ...])</p></td>
+<td><p>Mark the recorded takes of the lines whose text contains <code class="docutils literal notranslate"><span class="pre">match</span></code> to be chosen again on the next render; one <a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineRetake</span></code></a> per matching line (empty when no line matches: the caller says so).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.retime_dialogue" title="an.audio.pipeline.retime_dialogue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retime_dialogue</span></code></a>(scene, *[, timed_shots_only])</p></td>
 <td><p>Stamp every synthesized line's <code class="docutils literal notranslate"><span class="pre">start</span></code> from its <code class="docutils literal notranslate"><span class="pre">pause</span></code> / <code class="docutils literal notranslate"><span class="pre">at</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.speech_quote" title="an.audio.pipeline.speech_quote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">speech_quote</span></code></a>(scene, mall, *[, tts])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.speech_quote" title="an.audio.pipeline.speech_quote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">speech_quote</span></code></a>(scene, mall, *[, tts])</p></td>
 <td><p>What speaking <code class="docutils literal notranslate"><span class="pre">scene</span></code>'s dialogue would bill in dollars: <code class="docutils literal notranslate"><span class="pre">0.0</span></code> when every line is spoken by a provider that declares <code class="docutils literal notranslate"><span class="pre">billed</span> <span class="pre">=</span> <span class="pre">False</span></code> (offline, <code class="docutils literal notranslate"><span class="pre">mac_say</span></code>, recorded takes), else <code class="docutils literal notranslate"><span class="pre">None</span></code>: unknown, never free.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.stamp_from_stores" title="an.audio.pipeline.stamp_from_stores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stamp_from_stores</span></code></a>(scene, mall, *[, tts, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.stamp_from_stores" title="an.audio.pipeline.stamp_from_stores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stamp_from_stores</span></code></a>(scene, mall, *[, tts, ...])</p></td>
 <td><p>Stamp <code class="docutils literal notranslate"><span class="pre">scene</span></code>'s dialogue exactly as <a class="reference internal" href="#an.audio.pipeline.produce_audio_for_scene" title="an.audio.pipeline.produce_audio_for_scene"><code class="xref py py-func docutils literal notranslate"><span class="pre">produce_audio_for_scene()</span></code></a> would with these providers — <code class="docutils literal notranslate"><span class="pre">tts</span></code> as it takes it: <code class="docutils literal notranslate"><span class="pre">None</span></code> for each voice's own (an#305) — from the content-keyed <code class="docutils literal notranslate"><span class="pre">audio</span></code> and <code class="docutils literal notranslate"><span class="pre">visemes</span></code> stores only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.synthesis_options" title="an.audio.pipeline.synthesis_options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">synthesis_options</span></code></a>(tts, line, mall, voice_id)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.synthesis_options" title="an.audio.pipeline.synthesis_options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">synthesis_options</span></code></a>(tts, line, mall, voice_id)</p></td>
 <td><p>The provider-specific <code class="docutils literal notranslate"><span class="pre">synthesize</span></code> kwargs for <code class="docutils literal notranslate"><span class="pre">line</span></code> in <code class="docutils literal notranslate"><span class="pre">voice_id</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.takes_cost_message" title="an.audio.pipeline.takes_cost_message"><code class="xref py py-obj docutils literal notranslate"><span class="pre">takes_cost_message</span></code></a>(lines, tts, audio_store)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.takes_cost_message" title="an.audio.pipeline.takes_cost_message"><code class="xref py py-obj docutils literal notranslate"><span class="pre">takes_cost_message</span></code></a>(lines, tts, audio_store)</p></td>
 <td><p>What synthesizing <code class="docutils literal notranslate"><span class="pre">lines</span></code> with <code class="docutils literal notranslate"><span class="pre">tts</span></code> will bill, when any of them takes best-of-N or <code class="docutils literal notranslate"><span class="pre">tts</span></code> bills per character (an#305: a voice that names a paid provider is spoken by it with no flag, so its cost is said first); else <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.tts_chooser" title="an.audio.pipeline.tts_chooser"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tts_chooser</span></code></a>(tts, mall, *[, make])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.tts_chooser" title="an.audio.pipeline.tts_chooser"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tts_chooser</span></code></a>(tts, mall, *[, make])</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">voice_id</span> <span class="pre">-&gt;</span> <span class="pre">provider</span></code>: who speaks a line in that voice (an#305).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.viseme_key" title="an.audio.pipeline.viseme_key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">viseme_key</span></code></a>(audio_key_, lipsync_name, transcript)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.viseme_key" title="an.audio.pipeline.viseme_key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">viseme_key</span></code></a>(audio_key_, lipsync_name, transcript)</p></td>
 <td><p>Content key of a line's viseme track (a function of the audio HEARD).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.voice_stand_ins" title="an.audio.pipeline.voice_stand_ins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">voice_stand_ins</span></code></a>(lines, mall, *, overridden)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.voice_stand_ins" title="an.audio.pipeline.voice_stand_ins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">voice_stand_ins</span></code></a>(lines, mall, *, overridden)</p></td>
 <td><p>One message per voice whose lines are spoken by another provider than its document declares; <code class="docutils literal notranslate"><span class="pre">lines</span></code> is <code class="docutils literal notranslate"><span class="pre">(voice_id,</span> <span class="pre">provider)</span></code> per line, and <code class="docutils literal notranslate"><span class="pre">overridden</span></code> says whether a <code class="docutils literal notranslate"><span class="pre">tts</span></code> was given for every line.</p></td>
 </tr>
 </tbody>
@@ -765,6 +772,9 @@ than its voice declares is a <a class="reference internal" href="#an.audio.pipel
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.audio.pipeline.InMemoryOverlay" title="an.audio.pipeline.InMemoryOverlay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InMemoryOverlay</span></code></a>(store)</p></td>
 <td><p>A store view that reads through and keeps every write IN MEMORY: what a reader of a render's cache keys stamps free audio into (an#311), so the keys it computes next see that audio while the store itself is untouched.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineRetake</span></code></a>(line, status, message)</p></td>
+<td><p>What <a class="reference internal" href="#an.audio.pipeline.retake_report" title="an.audio.pipeline.retake_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">retake_report()</span></code></a> did with one line it matched (an#576).</p></td>
 </tr>
 </tbody>
 </table>
@@ -855,6 +865,30 @@ Deleting is refused.</p>
 the same take: a frame at 60 fps.</p>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="an.audio.pipeline.LineRetake">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">an.audio.pipeline.</span></span><span class="sig-name descname"><span class="pre">LineRetake</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/audio/pipeline.html#LineRetake"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.audio.pipeline.LineRetake" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>What <a class="reference internal" href="#an.audio.pipeline.retake_report" title="an.audio.pipeline.retake_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">retake_report()</span></code></a> did with one line it matched (an#576).</p>
+<p><code class="docutils literal notranslate"><span class="pre">status</span></code>: <code class="docutils literal notranslate"><span class="pre">released</span></code> (its take is let go), <code class="docutils literal notranslate"><span class="pre">nothing_yet</span></code> (no take is
+recorded: the next render chooses one, so nothing needed releasing),
+<code class="docutils literal notranslate"><span class="pre">no_takes_declared</span></code> (the voice declares no takes under this provider) or
+<code class="docutils literal notranslate"><span class="pre">takes_gone</span></code> (a rescore cannot run: takes are missing from the audio
+store). The last two are failures: the line was asked for and not done.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="an.audio.pipeline.LineRetake.failed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">failed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#an.audio.pipeline.LineRetake.failed" title="Link to this definition">#</a></dt>
+<dd><p>Whether the line was asked for and not released, for a reason the author must act on.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">LineRetake</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"released"</span><span class="p">,</span> <span class="s2">"m"</span><span class="p">)</span><span class="o">.</span><span class="n">failed</span><span class="p">,</span> <span class="n">LineRetake</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"takes_gone"</span><span class="p">,</span> <span class="s2">"m"</span><span class="p">)</span><span class="o">.</span><span class="n">failed</span>
+<span class="go">(False, True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="an.audio.pipeline.OVERRUN_TOLERANCE_S">
 <span class="sig-prename descclassname"><span class="pre">an.audio.pipeline.</span></span><span class="sig-name descname"><span class="pre">OVERRUN_TOLERANCE_S</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.016666666666666666</span></span><a class="headerlink" href="#an.audio.pipeline.OVERRUN_TOLERANCE_S" title="Link to this definition">#</a></dt>
@@ -876,6 +910,12 @@ the same take: a frame at 60 fps.</p>
 <dd class="field-odd"><p>The remedy when a recorded take is gone</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="an.audio.pipeline.RETAKE_FAILURES">
+<span class="sig-prename descclassname"><span class="pre">an.audio.pipeline.</span></span><span class="sig-name descname"><span class="pre">RETAKE_FAILURES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><span class="pre">frozenset</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'no_takes_declared',</span> <span class="pre">'takes_gone'})</span></span><a class="headerlink" href="#an.audio.pipeline.RETAKE_FAILURES" title="Link to this definition">#</a></dt>
+<dd><p>The statuses of <a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineRetake</span></code></a> that are failures.</p>
 </dd></dl>
 
 <dl class="py exception">
@@ -1173,8 +1213,21 @@ line is never billed and never counted.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="an.audio.pipeline.retake_lines">
 <span class="sig-prename descclassname"><span class="pre">an.audio.pipeline.</span></span><span class="sig-name descname"><span class="pre">retake_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mall</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rescore</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">take_scorer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">make_take_scorer&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/audio/pipeline.html#retake_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.audio.pipeline.retake_lines" title="Link to this definition">#</a></dt>
+<dd><p><a class="reference internal" href="#an.audio.pipeline.retake_report" title="an.audio.pipeline.retake_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">retake_report()</span></code></a> as one message per matching line (<code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">dialogue</span> <span class="pre">line</span>
+<span class="pre">contains</span> <span class="pre">...</span></code> when none does): what a reader of the CLI sees.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.audio.pipeline.retake_report">
+<span class="sig-prename descclassname"><span class="pre">an.audio.pipeline.</span></span><span class="sig-name descname"><span class="pre">retake_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mall</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rescore</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">take_scorer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">make_take_scorer&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/audio/pipeline.html#retake_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.audio.pipeline.retake_report" title="Link to this definition">#</a></dt>
 <dd><p>Mark the recorded takes of the lines whose text contains <code class="docutils literal notranslate"><span class="pre">match</span></code> to be
-chosen again on the next render; one message per matching line.</p>
+chosen again on the next render; one <a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineRetake</span></code></a> per matching line
+(empty when no line matches: the caller says so).</p>
 <p><code class="docutils literal notranslate"><span class="pre">rescore=True</span></code> re-chooses among the takes already synthesized (with the
 current scorer; nothing billed while they are cached); otherwise a new roll
 of takes is synthesized (billed — the render prints the cost first). Either
@@ -1183,7 +1236,7 @@ take has its own key, so its visemes and word timings are aligned afresh.
 This is the only way a recorded take is replaced (ADR 0003).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#an.audio.pipeline.LineRetake" title="an.audio.pipeline.LineRetake"><code class="xref py py-class docutils literal notranslate"><span class="pre">LineRetake</span></code></a>]</span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1420,8 +1473,13 @@ document declares; <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.DialogueOverrunWarning"><code class="docutils literal notranslate"><span class="pre">DialogueOverrunWarning</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.InMemoryOverlay"><code class="docutils literal notranslate"><span class="pre">InMemoryOverlay</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.LEGACY_DURATION_TOLERANCE_S"><code class="docutils literal notranslate"><span class="pre">LEGACY_DURATION_TOLERANCE_S</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.LineRetake"><code class="docutils literal notranslate"><span class="pre">LineRetake</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.LineRetake.failed"><code class="docutils literal notranslate"><span class="pre">LineRetake.failed</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.OVERRUN_TOLERANCE_S"><code class="docutils literal notranslate"><span class="pre">OVERRUN_TOLERANCE_S</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.REROLL_ONLY_HINT"><code class="docutils literal notranslate"><span class="pre">REROLL_ONLY_HINT</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.RETAKE_FAILURES"><code class="docutils literal notranslate"><span class="pre">RETAKE_FAILURES</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.TakeDigestWarning"><code class="docutils literal notranslate"><span class="pre">TakeDigestWarning</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.TakeScorerFactory"><code class="docutils literal notranslate"><span class="pre">TakeScorerFactory</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.VOICE_TTS"><code class="docutils literal notranslate"><span class="pre">VOICE_TTS</span></code></a></li>
@@ -1441,6 +1499,7 @@ document declares; <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.produce_audio_for_dialogue"><code class="docutils literal notranslate"><span class="pre">produce_audio_for_dialogue()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.produce_audio_for_scene"><code class="docutils literal notranslate"><span class="pre">produce_audio_for_scene()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.retake_lines"><code class="docutils literal notranslate"><span class="pre">retake_lines()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.retake_report"><code class="docutils literal notranslate"><span class="pre">retake_report()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.retime_dialogue"><code class="docutils literal notranslate"><span class="pre">retime_dialogue()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.speech_quote"><code class="docutils literal notranslate"><span class="pre">speech_quote()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.audio.pipeline.stamp_from_stores"><code class="docutils literal notranslate"><span class="pre">stamp_from_stores()</span></code></a></li>

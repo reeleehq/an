@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -791,6 +791,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">  :data:`CAUSE_TOLERANCE`) and sits within the audio-visual sync window</span>
 <span class="sd">  (warning). :func:`av_offset_fault` is the pure function under it. Dialogue and</span>
 <span class="sd">  lip-sync consistency are not built.</span>
+<span class="sd">- ``action_event``: an action timed by a hold or topple event (``at: {when: nap,</span>
+<span class="sd">  event: pin}``, an#814) names one the shot has and does not feed back into it.</span>
 <span class="sd">- ``cue_event``: a shot sound cue timed by a hold event (``at: {when: musket,</span>
 <span class="sd">  event: land}``) names an event the compiled shot has, and one timed by an</span>
 <span class="sd">  authored change (``at: {when: book/body, changes: state, to: page_l}``,</span>
@@ -836,6 +838,7 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"gravity_of"</span><span class="p">,</span>
     <span class="s2">"CAUSALITY"</span><span class="p">,</span>
     <span class="s2">"CUE_EVENT"</span><span class="p">,</span>
+    <span class="s2">"ACTION_EVENT"</span><span class="p">,</span>
     <span class="s2">"av_offset_fault"</span><span class="p">,</span>
     <span class="s2">"airborne_faults"</span><span class="p">,</span>
     <span class="s2">"Move"</span><span class="p">,</span>
@@ -2822,6 +2825,34 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">check_action_event</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The core's ``action_event`` check: an action timed by a hold or topple</span>
+<span class="sd">    event (``at: {when: nap, event: pin}``, an#814) names one the shot has, and</span>
+<span class="sd">    does not feed back into it; it says when."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.action_anchors</span><span class="w"> </span><span class="kn">import</span> <span class="n">EXTENSION_KEY</span><span class="p">,</span> <span class="n">ActionAnchorError</span><span class="p">,</span> <span class="n">has_action_anchors</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_action_anchors</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">shot</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="n">doc</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">compile_outcome</span><span class="p">(</span><span class="n">ctx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="n">ActionAnchorError</span><span class="p">):</span>
+        <span class="n">ctx</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">/actions"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+        <span class="k">return</span>
+    <span class="n">extensions</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"extensions"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">extensions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">EXTENSION_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+        <span class="n">ctx</span><span class="o">.</span><span class="n">report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="s2">"info"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ctx</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'at'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"happens at </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'seconds'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s (</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'anchor'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="n">ACTION_EVENT</span> <span class="o">=</span> <span class="n">Constraint</span><span class="p">(</span>
+    <span class="s2">"action_event"</span><span class="p">,</span>
+    <span class="n">check_action_event</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"an action timed by a hold or topple event (`at: {when: item, event: pin}`) names one the shot has and does not feed back into it"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
 <span class="c1"># -----------------------------------------------------------------------------</span>
 <span class="c1"># light (catalogue D1, an#519 rank 7): one light per scene; shading agrees</span>
 <span class="c1"># -----------------------------------------------------------------------------</span>
@@ -3199,6 +3230,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">GRAVITY</span><span class="p">,</span>
     <span class="n">CAUSALITY</span><span class="p">,</span>
     <span class="n">CUE_EVENT</span><span class="p">,</span>
+    <span class="n">ACTION_EVENT</span><span class="p">,</span>
     <span class="n">LIGHT</span><span class="p">,</span>
     <span class="n">LETTERING</span><span class="p">,</span>
 <span class="p">)</span>

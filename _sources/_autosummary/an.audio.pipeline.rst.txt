@@ -14,6 +14,7 @@ an.audio.pipeline
       OVERRUN_TOLERANCE_S
       AUDIO_OUTPUT_STORES
       REROLL_ONLY_HINT
+      RETAKE_FAILURES
       LEGACY_DURATION_TOLERANCE_S
    
    .. rubric:: Functions
@@ -31,6 +32,7 @@ an.audio.pipeline
       produce_audio_for_dialogue
       produce_audio_for_scene
       retake_lines
+      retake_report
       retime_dialogue
       speech_quote
       stamp_from_stores
@@ -45,6 +47,7 @@ an.audio.pipeline
    .. autosummary::
    
       InMemoryOverlay
+      LineRetake
    
    .. rubric:: Exceptions
 

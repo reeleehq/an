@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -760,6 +760,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
@@ -1331,16 +1332,90 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">registered</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span><span class="n">_unknown_md_kind_message</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">kind</span><span class="p">))</span>
         <span class="n">start</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">registered</span><span class="o">.</span><span class="n">md_start</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="c1"># `at:` / `start:` as a mapping times the action by an event (an#814).</span>
+        <span class="n">at_anchor</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"at"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"at"</span><span class="p">),</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">at_anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">item</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">item</span><span class="p">,</span> <span class="s2">"at"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">}</span>
+        <span class="n">start_anchor</span> <span class="o">=</span> <span class="n">start</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">registered</span><span class="o">.</span><span class="n">read_md</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">action</span> <span class="o">=</span> <span class="n">registered</span><span class="o">.</span><span class="n">read_md</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># A kind with no short form (a composite, a genre leaf without md</span>
             <span class="c1"># hooks) is written verbatim; it reads back through the schema.</span>
             <span class="n">action</span> <span class="o">=</span> <span class="n">_validate_action</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">start</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">at_anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">action</span> <span class="o">=</span> <span class="n">_with_anchor</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">at_anchor</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"at"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">start_anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">DelayAction</span><span class="p">,</span> <span class="n">TweenAction</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">TweenAction</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"actions[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] is a `</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">` with an event `start:`; only a `tween`'s start "</span>
+                    <span class="s2">"can be timed by an event (a `set` or `release` says `at:`) (an#814)"</span>
+                <span class="p">)</span>
+
+            <span class="n">action</span> <span class="o">=</span> <span class="n">_compose</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span>
+                <span class="n">DelayAction</span><span class="p">(</span>
+                    <span class="n">duration</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                    <span class="n">anchor</span><span class="o">=</span><span class="n">_read_anchor</span><span class="p">(</span><span class="n">start_anchor</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"start"</span><span class="p">),</span>
+                <span class="p">),</span>
+                <span class="n">action</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">start</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">action</span> <span class="o">=</span> <span class="n">_compose</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="n">_compose</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">start</span><span class="p">)),</span> <span class="n">action</span><span class="p">)</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_anchor</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``at:`` / ``start:`` written as ``{when, event, [nth], [offset]}`` (an#814)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">CueAnchor</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">CueAnchor</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">))</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"actions[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">].</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> is not an event anchor: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">if</span> <span class="n">anchor</span><span class="o">.</span><span class="n">shot</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"actions[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">].</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: `shot:` places a sound cue in `meta.sounds`; an "</span>
+            <span class="s2">"action waits for an event of its own shot"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">anchor</span><span class="o">.</span><span class="n">event</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"actions[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">].</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: an action is timed by a hold or topple "</span>
+            <span class="s2">"event, `{when: &lt;item&gt;, event: &lt;name&gt;}`; `reaches` and `changes` "</span>
+            <span class="s2">"anchors time a sound cue"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">anchor</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_with_anchor</span><span class="p">(</span><span class="n">action</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``action`` timed by the event ``spec`` names; a kind with no ``anchor`` refuses."""</span>
+    <span class="k">if</span> <span class="s2">"anchor"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="n">action</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SceneMarkdownError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"actions[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">] is a `</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">action</span><span class="p">,</span><span class="w"> </span><span class="s1">'kind'</span><span class="p">,</span><span class="w"> </span><span class="s1">'?'</span><span class="p">)</span><span class="si">}</span><span class="s2">`, which is not timed "</span>
+            <span class="s2">"by an event: only `set`, `release` and a `start` can be (an#814)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">action</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span>
+        <span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"anchor"</span><span class="p">:</span> <span class="n">_read_anchor</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)}</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">anchor_md</span><span class="p">(</span><span class="n">anchor</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""An event anchor as ``scene.md`` spells it: ``{when, event, [nth], [offset]}``.</span>
+
+<span class="sd">    &gt;&gt;&gt; from an.ir.schema import CueAnchor</span>
+<span class="sd">    &gt;&gt;&gt; anchor_md(CueAnchor(when="nap", event="pin", offset=0.1))</span>
+<span class="sd">    {'when': 'nap', 'event': 'pin', 'offset': 0.1}</span>
+<span class="sd">    """</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">anchor</span><span class="o">.</span><span class="n">model_dump</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">k</span><span class="p">:</span> <span class="n">v</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">k</span> <span class="o">==</span> <span class="s2">"offset"</span> <span class="ow">and</span> <span class="n">v</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="p">}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_action</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -1455,7 +1530,9 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"property"</span><span class="p">:</span> <span class="n">leaf</span><span class="o">.</span><span class="n">property</span><span class="p">,</span>
         <span class="s2">"value"</span><span class="p">:</span> <span class="n">leaf</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
     <span class="p">}</span>
-    <span class="k">if</span> <span class="n">leaf</span><span class="o">.</span><span class="n">at</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">leaf</span><span class="o">.</span><span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"at"</span><span class="p">]</span> <span class="o">=</span> <span class="n">anchor_md</span><span class="p">(</span><span class="n">leaf</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">leaf</span><span class="o">.</span><span class="n">at</span><span class="p">:</span>
         <span class="n">entry</span><span class="p">[</span><span class="s2">"at"</span><span class="p">]</span> <span class="o">=</span> <span class="n">leaf</span><span class="o">.</span><span class="n">at</span>
     <span class="k">return</span> <span class="n">entry</span>
 
@@ -1925,7 +2002,10 @@ window.runMermaid = runMermaid;</script>
             <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
             <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">DelayAction</span><span class="p">)</span>
         <span class="p">):</span>
-            <span class="n">start</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">duration</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">anchor_md</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span> <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">first</span><span class="o">.</span><span class="n">duration</span>
+            <span class="p">)</span>
             <span class="n">leaf</span> <span class="o">=</span> <span class="n">action</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">leaf</span><span class="p">)</span> <span class="ow">is</span> <span class="n">ExtensionAction</span><span class="p">:</span>
             <span class="n">leaf</span> <span class="o">=</span> <span class="n">leaf</span><span class="o">.</span><span class="n">resolved</span><span class="p">()</span>

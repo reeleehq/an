@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=dc9a241b"></script>
+    <script src="../../../_static/documentation_options.js?v=eb62ae71"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.441" />
+  <meta name="docsearch:version" content="0.1.442" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -2606,9 +2606,41 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<div class="viewcode-block" id="retake_lines">
-<a class="viewcode-back" href="../../../_autosummary/an.audio.pipeline.html#an.audio.retake_lines">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">retake_lines</span><span class="p">(</span>
+<div class="viewcode-block" id="LineRetake">
+<a class="viewcode-back" href="../../../_autosummary/an.audio.pipeline.html#an.audio.LineRetake">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LineRetake</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What :func:`retake_report` did with one line it matched (an#576).</span>
+
+<span class="sd">    ``status``: ``released`` (its take is let go), ``nothing_yet`` (no take is</span>
+<span class="sd">    recorded: the next render chooses one, so nothing needed releasing),</span>
+<span class="sd">    ``no_takes_declared`` (the voice declares no takes under this provider) or</span>
+<span class="sd">    ``takes_gone`` (a rescore cannot run: takes are missing from the audio</span>
+<span class="sd">    store). The last two are failures: the line was asked for and not done.</span>
+<span class="sd">    """</span>
+
+    <span class="n">line</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">failed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the line was asked for and not released, for a reason the author must act on.</span>
+
+<span class="sd">        &gt;&gt;&gt; LineRetake("x", "released", "m").failed, LineRetake("x", "takes_gone", "m").failed</span>
+<span class="sd">        (False, True)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="ow">in</span> <span class="n">RETAKE_FAILURES</span></div>
+
+
+
+<span class="c1">#: The statuses of :class:`LineRetake` that are failures.</span>
+<span class="n">RETAKE_FAILURES</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"no_takes_declared"</span><span class="p">,</span> <span class="s2">"takes_gone"</span><span class="p">})</span>
+
+
+<div class="viewcode-block" id="retake_report">
+<a class="viewcode-back" href="../../../_autosummary/an.audio.pipeline.html#an.audio.retake_report">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">retake_report</span><span class="p">(</span>
     <span class="n">scene</span><span class="p">:</span> <span class="n">SceneIR</span><span class="p">,</span>
     <span class="n">mall</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">MutableMapping</span><span class="p">],</span>
     <span class="n">match</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -2616,9 +2648,10 @@ window.runMermaid = runMermaid;</script>
     <span class="n">tts</span><span class="p">:</span> <span class="n">TTSProvider</span><span class="p">,</span>
     <span class="n">rescore</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">take_scorer</span><span class="p">:</span> <span class="n">TakeScorerFactory</span> <span class="o">=</span> <span class="n">make_take_scorer</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">LineRetake</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Mark the recorded takes of the lines whose text contains ``match`` to be</span>
-<span class="sd">    chosen again on the next render; one message per matching line.</span>
+<span class="sd">    chosen again on the next render; one :class:`LineRetake` per matching line</span>
+<span class="sd">    (empty when no line matches: the caller says so).</span>
 
 <span class="sd">    ``rescore=True`` re-chooses among the takes already synthesized (with the</span>
 <span class="sd">    current scorer; nothing billed while they are cached); otherwise a new roll</span>
@@ -2630,29 +2663,43 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.audio.shared_mixing</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn_if_mixing_too_old</span>
 
     <span class="n">warn_if_mixing_too_old</span><span class="p">()</span>  <span class="c1"># a reroll is billed (an#644)</span>
-    <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">LineRetake</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">shot</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines_matching</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">match</span><span class="p">):</span>
         <span class="n">voice_id</span> <span class="o">=</span> <span class="n">line_voice_id</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">shot</span><span class="p">,</span> <span class="n">mall</span><span class="p">)</span>
         <span class="n">req</span> <span class="o">=</span> <span class="n">_line_request</span><span class="p">(</span>
             <span class="n">line</span><span class="p">,</span> <span class="n">mall</span><span class="p">,</span> <span class="n">tts</span><span class="p">,</span> <span class="n">voice_id</span><span class="p">,</span> <span class="n">take_scorer</span><span class="o">=</span><span class="n">take_scorer</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">req</span><span class="o">.</span><span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: its voice declares no takes under </span><span class="si">{</span><span class="n">tts</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">LineRetake</span><span class="p">(</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+                    <span class="s2">"no_takes_declared"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: its voice declares no takes under </span><span class="si">{</span><span class="n">tts</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
             <span class="k">continue</span>
         <span class="n">record</span> <span class="o">=</span> <span class="n">req</span><span class="o">.</span><span class="n">record</span>
         <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"chosen"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: no take recorded yet; the next render chooses one"</span>
+                <span class="n">LineRetake</span><span class="p">(</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+                    <span class="s2">"nothing_yet"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: no take recorded yet; the next render chooses one"</span><span class="p">,</span>
+                <span class="p">)</span>
             <span class="p">)</span>
             <span class="k">continue</span>
         <span class="n">roll</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"roll"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
         <span class="n">missing</span> <span class="o">=</span> <span class="n">_missing_takes</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">mall</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rescore</span> <span class="ow">and</span> <span class="n">missing</span><span class="p">:</span>
             <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: not rescored — take(s) </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> of roll </span><span class="si">{</span><span class="n">roll</span><span class="si">}</span><span class="s2"> are "</span>
-                <span class="s2">"gone from the audio store, and re-synthesizing them under their old "</span>
-                <span class="s2">"keys would desynchronize the mouth. "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">REROLL_ONLY_HINT</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">LineRetake</span><span class="p">(</span>
+                    <span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+                    <span class="s2">"takes_gone"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: not rescored — take(s) </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> of roll </span><span class="si">{</span><span class="n">roll</span><span class="si">}</span><span class="s2"> are "</span>
+                    <span class="s2">"gone from the audio store, and re-synthesizing them under their old "</span>
+                    <span class="s2">"keys would desynchronize the mouth. "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">REROLL_ONLY_HINT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">)</span>
             <span class="p">)</span>
             <span class="k">continue</span>
         <span class="n">write_takes_record</span><span class="p">(</span>
@@ -2681,16 +2728,38 @@ window.runMermaid = runMermaid;</script>
             <span class="p">},</span>
         <span class="p">)</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: take </span><span class="si">{</span><span class="n">record</span><span class="p">[</span><span class="s1">'chosen'</span><span class="p">]</span><span class="si">}</span><span class="s2"> released; the next render "</span>
-            <span class="o">+</span> <span class="p">(</span>
-                <span class="s2">"re-chooses from the cached takes"</span>
-                <span class="k">if</span> <span class="n">rescore</span>
-                <span class="k">else</span> <span class="sa">f</span><span class="s2">"synthesizes </span><span class="si">{</span><span class="n">req</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2"> new takes (roll </span><span class="si">{</span><span class="n">roll</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="n">LineRetake</span><span class="p">(</span>
+                <span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">,</span>
+                <span class="s2">"released"</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: take </span><span class="si">{</span><span class="n">record</span><span class="p">[</span><span class="s1">'chosen'</span><span class="p">]</span><span class="si">}</span><span class="s2"> released; the next render "</span>
+                <span class="o">+</span> <span class="p">(</span>
+                    <span class="s2">"re-chooses from the cached takes"</span>
+                    <span class="k">if</span> <span class="n">rescore</span>
+                    <span class="k">else</span> <span class="sa">f</span><span class="s2">"synthesizes </span><span class="si">{</span><span class="n">req</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2"> new takes (roll </span><span class="si">{</span><span class="n">roll</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">),</span>
             <span class="p">)</span>
         <span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">out</span><span class="p">:</span>
-        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no dialogue line contains </span><span class="si">{</span><span class="n">match</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="retake_lines">
+<a class="viewcode-back" href="../../../_autosummary/an.audio.pipeline.html#an.audio.retake_lines">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">retake_lines</span><span class="p">(</span>
+    <span class="n">scene</span><span class="p">:</span> <span class="n">SceneIR</span><span class="p">,</span>
+    <span class="n">mall</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">MutableMapping</span><span class="p">],</span>
+    <span class="n">match</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">tts</span><span class="p">:</span> <span class="n">TTSProvider</span><span class="p">,</span>
+    <span class="n">rescore</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">take_scorer</span><span class="p">:</span> <span class="n">TakeScorerFactory</span> <span class="o">=</span> <span class="n">make_take_scorer</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">""":func:`retake_report` as one message per matching line (``no dialogue line</span>
+<span class="sd">    contains ...`` when none does): what a reader of the CLI sees."""</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">retake_report</span><span class="p">(</span>
+        <span class="n">scene</span><span class="p">,</span> <span class="n">mall</span><span class="p">,</span> <span class="n">match</span><span class="p">,</span> <span class="n">tts</span><span class="o">=</span><span class="n">tts</span><span class="p">,</span> <span class="n">rescore</span><span class="o">=</span><span class="n">rescore</span><span class="p">,</span> <span class="n">take_scorer</span><span class="o">=</span><span class="n">take_scorer</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">message</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="p">]</span> <span class="ow">or</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"no dialogue line contains </span><span class="si">{</span><span class="n">match</span><span class="si">!r}</span><span class="s2">"</span><span class="p">]</span></div>
 
 
 
