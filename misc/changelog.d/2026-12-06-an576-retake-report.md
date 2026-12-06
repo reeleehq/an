@@ -1,1 +1,0 @@
-- `an voices rescore|reroll` exit 1 when a matched line could not be released (its voice declares no takes, or a rescore finds its takes gone), not only when no line matches; `retake_report` returns structured per-line results (an#576).

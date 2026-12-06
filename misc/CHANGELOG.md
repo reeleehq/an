@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-06
+- `an voices rescore|reroll` exit 1 when a matched line could not be released (its voice declares no takes, or a rescore finds its takes gone), not only when no line matches; `retake_report` returns structured per-line results (an#576).
 - `set`, `release` and a tween's `start` can be timed by a hold or topple event, `at: {when: nap, event: pin, offset: 0.1}`, resolved at compile and checked by `an validate` (`action_event`); an action cannot wait on an event it causes (an#814).
 - A scene can declare `meta.px_per_metre` (or a shot `solve: {px_per_metre}`) and a release or topple derives its gravity from it; `solve: {fall_gravity}` sets the pull of falls alone without turning the puppet dynamic (an#805).
 - The library rights roll-up carries the restrictions of everything it rolled up (a provider-terms cap or disclosure, a structured `restrictions` record) as `Rights.restrictions`; `an library show` and `an library find` print them (an#744).
