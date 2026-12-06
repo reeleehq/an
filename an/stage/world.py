@@ -508,10 +508,49 @@ def _floor_row(shot: Any, entity: Any) -> dict[str, Any]:
     return row
 
 
-def world_report(lowered: Lowered) -> list[dict[str, Any]]:
+def _size_px(
+    e: AssetRef, mall: Mapping[str, Mapping], *, width: int, height: int
+) -> list[float] | None:
+    """The ``[width, height]`` in scene pixels the entity's art spans on stage:
+    its native box times its ``stage.scale``; ``None`` when it cannot be measured."""
+    from an.base import GROUND_OVERRIDE, STREAM_OVERRIDE
+
+    # The lowering's own records (the floor, the stream) are not authoring fields:
+    # measure the art alone, as `native_box` does for a member.
+    overrides = {
+        k: v
+        for k, v in (e.overrides or {}).items()
+        if k not in (GROUND_OVERRIDE, STREAM_OVERRIDE)
+    }
+    try:
+        box = native_box(
+            e.model_copy(update={"overrides": overrides}), mall, width=width, height=height
+        )
+    except Exception:  # noqa: BLE001 — a measurement that cannot be made is just absent
+        return None
+    if box is None:
+        return None
+    k = e.stage.scale if e.stage is not None else 1.0
+    return [round((box[2] - box[0]) * k, 1), round((box[3] - box[1]) * k, 1)]
+
+
+def world_report(
+    lowered: Lowered,
+    *,
+    mall: Mapping[str, Mapping] | None = None,
+    width: int = 1920,
+    height: int = 1080,
+) -> list[dict[str, Any]]:
     """What `an world show` prints: per framed shot, its entities as the
     compiler sees them (id, kind, at, scale, after, and the floor the world's
-    ``ground`` puts under it) and the lowering's notes."""
+    ``ground`` puts under it) and the lowering's notes.
+
+    With a ``mall``, each entity also carries ``size_px``: the box its art spans
+    on stage in scene pixels at its ``scale``. A rig is built at
+    ``SCENE_PX_PER_VIEW_BOX`` (345) scene pixels per ``view_box`` height whatever
+    the art's own units, so ``scale`` is a fraction of that, not of the
+    ``view_box``; this is the number to write a placement from (an#808).
+    """
     rows: list[dict[str, Any]] = []
     for i, shot in enumerate(lowered.scene.timeline):
         if shot.viewpoint is None:
@@ -532,6 +571,11 @@ def world_report(lowered: Lowered) -> list[dict[str, Any]]:
                         "scale": e.stage.scale if e.stage is not None else None,
                         "after": e.stage.after if e.stage is not None else None,
                         **_floor_row(shot, e),
+                        **(
+                            {"size_px": _size_px(e, mall, width=width, height=height)}
+                            if mall is not None
+                            else {}
+                        ),
                     }
                     for e in shot.entities
                 ],

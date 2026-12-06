@@ -40,7 +40,13 @@ def show(
     if frames:
         return _show_frames(project, shot=shot, json=json)
     try:
-        rows = world_report(lower_scene(project.scene, project.mall))
+        res = project.scene.meta.resolution
+        rows = world_report(
+            lower_scene(project.scene, project.mall),
+            mall=project.mall,
+            width=int(res.width),
+            height=int(res.height),
+        )
     except WorldError as e:
         raise SystemExit(f"the scene's world cannot be lowered: {e}") from None
     if shot:
@@ -75,7 +81,12 @@ def show(
                 if e.get("floor") is not None
                 else ""
             )
-            lines.append(f"  {e['kind']:<12}{e['id']:<24}{at}{scale}{after}{floor}")
+            size = (
+                f" box {e['size_px'][0]:.0f}x{e['size_px'][1]:.0f}px"
+                if e.get("size_px") is not None
+                else ""
+            )
+            lines.append(f"  {e['kind']:<12}{e['id']:<24}{at}{scale}{size}{after}{floor}")
         lines.append(f"  actions: {row['actions']}")
         for n in row["notes"]:
             lines.append(f"  [{n['severity']}] {n['entity']}: {n['message']}")
