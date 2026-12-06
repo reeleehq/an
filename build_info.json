@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T18:52:58Z",
+  "built_at": "2026-12-06T19:17:29Z",
   "package": {
     "name": "an",
-    "version": "0.1.446",
+    "version": "0.1.447",
     "display_name": "an",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "ffcf7515453e26928d2f7cf7fb462c8c5681fc9e",
-    "short_commit": "ffcf751",
+    "commit": "2f0dc08c6c83c27e30a6b035b4497b5462e2773e",
+    "short_commit": "2f0dc08",
     "branch": "main",
     "tags": [
-      "0.1.446"
+      "0.1.447"
     ],
     "dirty": false,
     "remote_url": "https://github.com/reeleehq/an",
-    "commit_url": "https://github.com/reeleehq/an/commit/ffcf7515453e26928d2f7cf7fb462c8c5681fc9e",
+    "commit_url": "https://github.com/reeleehq/an/commit/2f0dc08c6c83c27e30a6b035b4497b5462e2773e",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "reeleehq/an",
-    "sha": "eb7bd54eb3686dcee47b369428ecad887b99489a",
+    "sha": "a5dae08ac44a0895246ee2d58c95de0eeeda3d3f",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "47686924425",
-    "run_url": "https://github.com/reeleehq/an/actions/runs/47686924425",
+    "run_id": "47689229833",
+    "run_url": "https://github.com/reeleehq/an/actions/runs/47689229833",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -63,13 +63,15 @@
   "pypi": {
     "checked": true,
     "latest": "0.1.446",
-    "relation": "same",
+    "relation": "ahead",
     "error": null
   },
-  "reproduce": "git clone https://github.com/reeleehq/an && cd an\ngit checkout ffcf7515453e26928d2f7cf7fb462c8c5681fc9e\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/reeleehq/an && cd an\ngit checkout 2f0dc08c6c83c27e30a6b035b4497b5462e2773e\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.447) is ahead of the latest release on PyPI (0.1.446): these docs describe unreleased code."
+    ]
   }
 }
