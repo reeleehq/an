@@ -1,1 +1,0 @@
-- The library rights roll-up carries the restrictions of everything it rolled up (a provider-terms cap or disclosure, a structured `restrictions` record) as `Rights.restrictions`; `an library show` and `an library find` print them (an#744).
