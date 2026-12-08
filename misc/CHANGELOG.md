@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-08
+- A shoved body (`topple.slide`) that slides off the prop or character it stands on is warned about and named in the topple report (`slides_off`); it still does not drop (#807).
 - A shoved body (`topple.slide`) that would pass through a prop or character on its floor line is warned about and named in the topple report (`slides_into`); the slide itself is unchanged (#807).
 
 ## 2026-12-06
