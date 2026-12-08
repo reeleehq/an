@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-08
+- Contact shadows (an#519 rank 16): tests pin that a shadow shrinks with its fade as its member rises, stays on the floor under a member hopping across, appears under a standing rigged figure, and compiles to the same document every time.
 - A shoved body (`topple.slide`) that slides off the prop or character it stands on is warned about and named in the topple report (`slides_off`); it still does not drop (#807).
 - A shoved body (`topple.slide`) that would pass through a prop or character on its floor line is warned about and named in the topple report (`slides_into`); the slide itself is unchanged (#807).
 

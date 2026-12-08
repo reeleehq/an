@@ -1,1 +1,0 @@
-- Contact shadows (an#519 rank 16): tests pin that a shadow shrinks with its fade as its member rises, stays on the floor under a member hopping across, appears under a standing rigged figure, and compiles to the same document every time.
