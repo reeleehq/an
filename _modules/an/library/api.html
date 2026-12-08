@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=2bd5fa2c"></script>
+    <script src="../../../_static/documentation_options.js?v=e05c6ae1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.453" />
+  <meta name="docsearch:version" content="0.1.454" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -765,7 +765,13 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dol.content</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContentRef</span><span class="p">,</span> <span class="n">content_hash</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.assets</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRIVATE_STUDY</span><span class="p">,</span> <span class="n">PUBLIC_DOMAIN</span><span class="p">,</span> <span class="n">AssetSource</span><span class="p">,</span> <span class="n">license_class</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.assets</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PRIVATE_STUDY</span><span class="p">,</span>
+    <span class="n">PUBLIC_DOMAIN</span><span class="p">,</span>
+    <span class="n">AssetSource</span><span class="p">,</span>
+    <span class="n">license_class</span><span class="p">,</span>
+    <span class="n">restrictions_of</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_windows_reserved</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.credits</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">factory_recorded</span><span class="p">,</span>
@@ -2098,7 +2104,9 @@ window.runMermaid = runMermaid;</script>
             <span class="k">for</span> <span class="n">origin</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">statement</span> <span class="ow">in</span> <span class="n">floor</span><span class="o">.</span><span class="n">each</span><span class="p">(</span><span class="n">digest</span><span class="p">):</span>
                 <span class="bp">cls</span> <span class="o">=</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>
                 <span class="n">made_by</span> <span class="o">=</span> <span class="p">(</span><span class="n">origin</span><span class="p">,</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"manifest"</span><span class="p">))</span>
-                <span class="k">if</span> <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"free"</span> <span class="ow">or</span> <span class="n">made_by</span> <span class="ow">in</span> <span class="n">own</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">made_by</span> <span class="ow">in</span> <span class="n">own</span> <span class="ow">or</span> <span class="p">(</span>
+                    <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"free"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span>
+                <span class="p">):</span>
                     <span class="k">continue</span>
                 <span class="k">if</span> <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"unknown"</span> <span class="ow">and</span> <span class="n">made_by</span> <span class="ow">in</span> <span class="n">trusted</span><span class="p">:</span>
                     <span class="c1"># A verified version this walk read in full: its silence</span>
@@ -2118,7 +2126,32 @@ window.runMermaid = runMermaid;</script>
                     <span class="k">continue</span>
                 <span class="n">held</span> <span class="o">=</span> <span class="n">bound</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">held</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_stricter_statement</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">held</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">held</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">):</span>
+                        <span class="c1"># the stricter class wins; a restriction is not a class</span>
+                        <span class="n">statement</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="o">**</span><span class="n">statement</span><span class="p">,</span>
+                            <span class="s2">"restrictions"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span>
+                                <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span>
+                                    <span class="p">[</span>
+                                        <span class="o">*</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+                                        <span class="o">*</span><span class="n">held</span><span class="p">[</span><span class="s2">"restrictions"</span><span class="p">],</span>
+                                    <span class="p">]</span>
+                                <span class="p">)</span>
+                            <span class="p">),</span>
+                        <span class="p">}</span>
                     <span class="n">bound</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">statement</span>
+                <span class="k">elif</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">):</span>
+                    <span class="n">bound</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="o">**</span><span class="n">held</span><span class="p">,</span>
+                        <span class="s2">"restrictions"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span>
+                            <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span>
+                                <span class="p">[</span>
+                                    <span class="o">*</span><span class="p">(</span><span class="n">held</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+                                    <span class="o">*</span><span class="n">statement</span><span class="p">[</span><span class="s2">"restrictions"</span><span class="p">],</span>
+                                <span class="p">]</span>
+                            <span class="p">)</span>
+                        <span class="p">),</span>
+                    <span class="p">}</span>
             <span class="c1"># Another asset's silence (`unknown`) about bytes the factory</span>
             <span class="c1"># provably drew is no statement against them (an#269).</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"unknown"</span> <span class="k">for</span> <span class="n">st</span> <span class="ow">in</span> <span class="n">bound</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="ow">and</span> <span class="p">(</span>
@@ -2138,7 +2171,12 @@ window.runMermaid = runMermaid;</script>
                         <span class="k">if</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"unknown"</span>
                         <span class="k">else</span> <span class="n">label</span><span class="p">,</span>
                         <span class="n">_recorded_source</span><span class="p">(</span>
-                            <span class="n">Rights</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">),</span> <span class="p">[]),</span> <span class="n">ref</span>
+                            <span class="n">Rights</span><span class="p">(</span>
+                                <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">),</span>
+                                <span class="p">[],</span>
+                                <span class="nb">list</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+                            <span class="p">),</span>
+                            <span class="n">ref</span><span class="p">,</span>
                         <span class="p">),</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
@@ -2187,24 +2225,38 @@ window.runMermaid = runMermaid;</script>
     <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AssetSource</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">digest</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">digests</span><span class="p">):</span>
         <span class="bp">cls</span><span class="p">,</span> <span class="n">why</span> <span class="o">=</span> <span class="n">rule</span><span class="o">.</span><span class="n">statement</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">order</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">(</span><span class="n">walked</span><span class="o">.</span><span class="n">license_class</span><span class="p">):</span>
+        <span class="n">restrictions</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">restrictions</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">digest</span><span class="p">))</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">restrictions</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">walked</span><span class="o">.</span><span class="n">restrictions</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">order</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">(</span><span class="n">walked</span><span class="o">.</span><span class="n">license_class</span><span class="p">)</span> <span class="ow">or</span> <span class="n">new</span><span class="p">:</span>
             <span class="n">path</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">hashes</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="n">digest</span><span class="p">)</span>
-            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">_recorded_source</span><span class="p">(</span><span class="n">Rights</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="p">[]),</span> <span class="n">why</span><span class="p">)))</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">_recorded_source</span><span class="p">(</span><span class="n">Rights</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="p">[],</span> <span class="n">restrictions</span><span class="p">),</span> <span class="n">why</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_own_label_class</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_own_label_rights</span><span class="p">(</span>
     <span class="n">libraries</span><span class="p">:</span> <span class="n">Libraries</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The class of what a version says about every file it does not itemise</span>
-<span class="sd">    (with the labels recorded on it since, when ``owner`` holds it).</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rights</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a version says about every file it does not itemise (with the labels</span>
+<span class="sd">    recorded on it since, when ``owner`` holds it): its class and its restrictions.</span>
 
 <span class="sd">    Per-file statements (an#345) are left out at every depth of the walk: a</span>
 <span class="sd">    file another file's label names is no reason to restate THIS file.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">roll_up</span><span class="p">(</span>
         <span class="n">version_sources</span><span class="p">(</span><span class="n">libraries</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">floor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">owner</span><span class="o">=</span><span class="n">owner</span><span class="p">,</span> <span class="n">per_file</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">license_class</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_own_label_class</span><span class="p">(</span>
+    <span class="n">libraries</span><span class="p">:</span> <span class="n">Libraries</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The class of :func:`_own_label_rights`."""</span>
+    <span class="k">return</span> <span class="n">_own_label_rights</span><span class="p">(</span><span class="n">libraries</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">owner</span><span class="o">=</span><span class="n">owner</span><span class="p">)</span><span class="o">.</span><span class="n">license_class</span>
 
 
 <span class="c1">#: A statement as the never-relax rule weighs it: ``(class, why)``.</span>
@@ -2363,11 +2415,15 @@ window.runMermaid = runMermaid;</script>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached</span><span class="p">((</span><span class="s2">"per_file"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_vid</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">),</span> <span class="n">digest</span><span class="p">),</span> <span class="n">compute</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">own_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">holder</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">own_rights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">holder</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rights</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">""":func:`_own_label_rights`, once per version."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached</span><span class="p">(</span>
             <span class="p">(</span><span class="s2">"own"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_vid</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">)),</span>
-            <span class="k">lambda</span><span class="p">:</span> <span class="n">_own_label_class</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">readers</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">owner</span><span class="o">=</span><span class="n">holder</span><span class="p">),</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">_own_label_rights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">readers</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">owner</span><span class="o">=</span><span class="n">holder</span><span class="p">),</span>
         <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">own_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">holder</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">own_rights</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">)</span><span class="o">.</span><span class="n">license_class</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">lineage</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">holder</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">digest</span><span class="p">:</span> <span class="nb">str</span>
@@ -2455,6 +2511,92 @@ window.runMermaid = runMermaid;</script>
             <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">said</span><span class="p">))</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached</span><span class="p">((</span><span class="s2">"statement"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_vid</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">),</span> <span class="n">digest</span><span class="p">),</span> <span class="n">compute</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">restrictions</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">holder</span><span class="p">:</span> <span class="n">Library</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">digest</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Every restriction that travels with the bytes ``digest`` in ``version``, distinct, in order.</span>
+
+<span class="sd">        The restrictions of its per-file or per-part statement at each path</span>
+<span class="sd">        holding them (the version's own source where nothing itemises them),</span>
+<span class="sd">        then, unless a relicence covers them, those of every version of its</span>
+<span class="sd">        lineage that holds or binds them. A restriction is not a class, so the</span>
+<span class="sd">        strictest class is not enough: a stand-in for these bytes (the same</span>
+<span class="sd">        bytes in another asset, or a file a relicence did not cover) must carry</span>
+<span class="sd">        them too, or a revenue cap is lost when bytes are copied.</span>
+
+<span class="sd">        &gt;&gt;&gt; CAP = {"kind": "revenue_cap", "usd": 1000000, "terms": "t"}</span>
+<span class="sd">        &gt;&gt;&gt; lib = open_library("an", records={}, versions={}, blobs={})</span>
+<span class="sd">        &gt;&gt;&gt; _ = publish(lib, "prop.a", {"name": "a"}, {"h.png": b"head"},</span>
+<span class="sd">        ...     source={"provider": "p", "license": "cc0-1.0"},</span>
+<span class="sd">        ...     file_sources={"h.png": {"provider": "p", "license": "CC-BY-4.0",</span>
+<span class="sd">        ...                             "restrictions": [CAP]}})</span>
+<span class="sd">        &gt;&gt;&gt; v = read_version(lib, "prop.a", "v001")</span>
+<span class="sd">        &gt;&gt;&gt; [d] = _file_hashes(v["files"]).values()</span>
+<span class="sd">        &gt;&gt;&gt; _PerFileRule([lib]).restrictions(v, lib, d)</span>
+<span class="sd">        ('t: revenue_cap (usd=1000000)',)</span>
+<span class="sd">        """</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+            <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">paths</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">p</span>
+                <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_file_hashes</span><span class="p">(</span><span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"files"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="n">digest</span>
+            <span class="p">]</span>
+            <span class="c1"># The lineage binds these bytes unless every path holding them is the</span>
+            <span class="c1"># factory's own drawing (an#281), as for their class (`_at_path`).</span>
+            <span class="n">lineage_binds</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">paths</span>
+            <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+                <span class="n">entry</span> <span class="o">=</span> <span class="n">_file_entry</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span>
+                <span class="n">part</span> <span class="o">=</span> <span class="n">itemising_source</span><span class="p">(</span>
+                    <span class="n">version</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">digest</span><span class="p">,</span> <span class="n">read</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_reader</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">claims</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">claims</span><span class="p">:</span>
+                    <span class="c1"># the own label speaks for these bytes, lineage included, as</span>
+                    <span class="c1"># it does for their class</span>
+                    <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">own_rights</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">)</span><span class="o">.</span><span class="n">restrictions</span>
+                <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">claims</span><span class="p">:</span>
+                    <span class="n">found</span> <span class="o">+=</span> <span class="n">restrictions_of</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+                <span class="n">relicensed</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">RELICENSE_FIELD</span><span class="p">))</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">claims</span>
+                    <span class="ow">and</span> <span class="n">relicensed</span>
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">_relicence_covers</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span> <span class="ow">or</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="p">):</span>
+                    <span class="c1"># the relicence speaks for these bytes beside their claims (`_at_path`)</span>
+                    <span class="n">rel</span> <span class="o">=</span> <span class="n">_source_model</span><span class="p">(</span><span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source"</span><span class="p">))</span>
+                    <span class="n">found</span> <span class="o">+=</span> <span class="n">restrictions_of</span><span class="p">(</span><span class="n">rel</span><span class="p">)</span> <span class="k">if</span> <span class="n">rel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[]</span>
+                <span class="k">if</span> <span class="n">relicensed</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span>
+                    <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span>
+                    <span class="ow">and</span> <span class="n">part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="ow">and</span> <span class="n">factory_drew</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span>
+                <span class="p">):</span>
+                    <span class="n">lineage_binds</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="c1"># Deliberately stricter than the class: a claim answers the lineage's</span>
+            <span class="c1"># SILENCE about a licence (`known()` in `_at_path` drops its `unknown`), not</span>
+            <span class="c1"># a restriction an ancestor recorded, so an `unknown` ancestor's cap still</span>
+            <span class="c1"># binds the bytes. Only a relicence that covers them lets it go.</span>
+            <span class="k">if</span> <span class="n">lineage_binds</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_relicence_covers</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">digest</span><span class="p">):</span>
+                <span class="n">previous</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PREVIOUS_FIELD</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parents</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">found</span> <span class="o">+=</span> <span class="n">Rights</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
+                            <span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rights"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+                        <span class="p">)</span><span class="o">.</span><span class="n">restrictions</span>
+                        <span class="k">continue</span>
+                    <span class="n">holds</span> <span class="o">=</span> <span class="n">digest</span> <span class="ow">in</span> <span class="n">_file_hashes</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"files"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">holds</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">i</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">previous</span><span class="p">):</span>
+                        <span class="c1"># a derived_from parent binds bytes it does not hold with its</span>
+                        <span class="c1"># own label (`_said`), restrictions included</span>
+                        <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">own_rights</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span><span class="o">.</span><span class="n">restrictions</span>
+                    <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">at</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">found</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached</span><span class="p">(</span>
+            <span class="p">(</span><span class="s2">"restrictions"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_vid</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">holder</span><span class="p">),</span> <span class="n">digest</span><span class="p">),</span> <span class="n">compute</span>
+        <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_claims</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2600,6 +2742,9 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"label"</span><span class="p">:</span> <span class="n">why</span><span class="p">,</span>
             <span class="s2">"manifest"</span><span class="p">:</span> <span class="n">version</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"manifest_sha256"</span><span class="p">),</span>
         <span class="p">}</span>
+        <span class="n">restrictions</span> <span class="o">=</span> <span class="n">rule</span><span class="o">.</span><span class="n">restrictions</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="n">library</span><span class="p">,</span> <span class="n">digest</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">restrictions</span><span class="p">:</span>  <span class="c1"># absent when none: a statement stored before reads the same</span>
+            <span class="n">statement</span><span class="p">[</span><span class="s2">"restrictions"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">restrictions</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">digest</span> <span class="ow">in</span> <span class="n">conflicts</span><span class="p">:</span>
             <span class="n">statement</span><span class="p">[</span><span class="n">CONFLICTS_KEY</span><span class="p">]</span> <span class="o">=</span> <span class="n">conflicts</span><span class="p">[</span><span class="n">digest</span><span class="p">]</span>
         <span class="k">yield</span> <span class="p">(</span><span class="n">digest</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">,</span> <span class="n">statement</span><span class="p">)</span>
@@ -2704,10 +2849,18 @@ window.runMermaid = runMermaid;</script>
     <span class="n">after</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># the class a rebuild states ("" when it states none)</span>
     <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># why, as the rebuild states it</span>
     <span class="n">conflicts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># rights conflicts the rebuilt statement records</span>
+    <span class="c1">#: the restrictions the index holds now, and those a rebuild states</span>
+    <span class="n">restrictions_before</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">restrictions_after</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">where</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">paths</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">digest</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span>
         <span class="n">note</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">conflicts</span><span class="si">}</span><span class="s2"> rights conflict(s)"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">conflicts</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">gained</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions_after</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions_before</span>
+        <span class="p">]</span>
+        <span class="n">lost</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions_before</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">restrictions_after</span><span class="p">]</span>
+        <span class="n">note</span> <span class="o">+=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"; + </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">gained</span><span class="p">)</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"; - </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">lost</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">asset</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">before</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'-'</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">after</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'-'</span><span class="si">}</span><span class="s2"> "</span>
             <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="si">}{</span><span class="n">note</span><span class="si">}</span><span class="s2">)"</span>
@@ -2717,7 +2870,7 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">reindex_changes</span><span class="p">(</span>
     <span class="n">library</span><span class="p">:</span> <span class="n">Library</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">search</span><span class="p">:</span> <span class="n">Libraries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">LabelChange</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""A dry run of :func:`reindex`: every statement whose class would change, and nothing written.</span>
+<span class="w">    </span><span class="sd">"""A dry run of :func:`reindex`: every statement whose class or restrictions would change, and nothing written.</span>
 
 <span class="sd">    Neither the library, the machine registry nor its memory of statements is</span>
 <span class="sd">    touched. A statement that changes only its wording (its ``label``) or</span>
@@ -2741,7 +2894,14 @@ window.runMermaid = runMermaid;</script>
             <span class="n">gained</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CONFLICTS_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span>
                 <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CONFLICTS_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
             <span class="p">)</span>
-            <span class="k">if</span> <span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span> <span class="o">==</span> <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">gained</span><span class="p">:</span>
+            <span class="n">same_restrictions</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span>
+                <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span> <span class="o">==</span> <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">same_restrictions</span>
+                <span class="ow">and</span> <span class="ow">not</span> <span class="n">gained</span>
+            <span class="p">):</span>
                 <span class="k">continue</span>
             <span class="n">stating</span> <span class="o">=</span> <span class="n">after</span> <span class="ow">or</span> <span class="n">before</span>
             <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
@@ -2753,6 +2913,8 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
                     <span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
                     <span class="nb">len</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CONFLICTS_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span>
+                    <span class="nb">tuple</span><span class="p">(</span><span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">()),</span>
+                    <span class="nb">tuple</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"restrictions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">()),</span>
                 <span class="p">)</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
