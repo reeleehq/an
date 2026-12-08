@@ -24,6 +24,7 @@ from an.stage.serialize import to_dict
 from an.stage.shadow import (
     CONTACT_SHADOW_OFFSET,
     CONTACT_SHADOW_OPACITY,
+    CONTACT_SHADOW_SHRINK,
     CastShadowNotBuiltError,
     ShadowError,
     light_lean,
@@ -152,6 +153,89 @@ def test_it_fades_as_its_member_rises_and_is_gone_beyond_tolerance(tmp_path):
     rising = [_at(doc, f / 24)[2] for f in range(6, 13)]
     assert any(0 < a < CONTACT_SHADOW_OPACITY for a in rising)
     assert _at(doc, 1.9)[2] == pytest.approx(CONTACT_SHADOW_OPACITY)
+
+
+def _prop_at(doc, t, prop, name="cup__shadow"):
+    """The value of ``name``'s ``prop`` at ``t``: its channel, else its rest."""
+    pose = evaluate_timeline(timeline_from_scene(doc), t)
+    return pose.get((name, prop), getattr(_node(doc, name).transform, prop))
+
+
+def test_it_shrinks_with_its_fade_as_its_member_rises(tmp_path):
+    # the lift of the test above: up 40 px over 0.25-0.75 s, down over 1.25-1.75 s
+    lift = (
+        "- {kind: tween, target: cup, property: y, from: 200, to: 160, duration: 0.5, start: 0.25, easing: linear}\n"
+        "- {kind: tween, target: cup, property: y, from: 160, to: 200, duration: 0.5, start: 1.25, easing: linear}"
+    )
+    doc = _compile(_cup(tmp_path, actions=lift))
+    rising = [f / 24 for f in range(6, 19)]
+    sizes = [_prop_at(doc, t, "scale_y") for t in rising]
+    alphas = [_at(doc, t)[2] for t in rising]
+    # as it rises it never grows back, and it shrinks just as it fades
+    assert all(b <= a + 1e-9 for a, b in zip(sizes, sizes[1:]))
+    for size, alpha in zip(sizes, alphas):
+        k = 1.0 - alpha / CONTACT_SHADOW_OPACITY  # how far faded
+        assert size == pytest.approx(1.0 - CONTACT_SHADOW_SHRINK * k, abs=1e-5)
+    assert any(1.0 - CONTACT_SHADOW_SHRINK < s < 1.0 for s in sizes)
+    # at rest full size; at the top of the lift, shrunk all the way
+    assert _prop_at(doc, 0.0, "scale_y") == pytest.approx(1.0)
+    assert _prop_at(doc, 1.0, "scale_y") == pytest.approx(1.0 - CONTACT_SHADOW_SHRINK)
+    assert _prop_at(doc, 1.9, "scale_y") == pytest.approx(1.0)
+
+
+def test_a_jump_across_leaves_it_on_the_floor_under_its_member(tmp_path):
+    # a hop: 120 px to the right while 12 px up and back down
+    hop = (
+        "- {kind: tween, target: cup, property: x, from: 0, to: 120, duration: 1.0, easing: linear}\n"
+        "- {kind: tween, target: cup, property: y, from: 200, to: 188, duration: 0.5, easing: linear}\n"
+        "- {kind: tween, target: cup, property: y, from: 188, to: 200, duration: 0.5, start: 0.5, easing: linear}"
+    )
+    doc = _compile(_cup(tmp_path, actions=hop))
+    pose_at = lambda t: evaluate_timeline(timeline_from_scene(doc), t)  # noqa: E731
+    for frame in range(0, 25, 3):
+        t = frame / 24
+        x, y, _alpha = _at(doc, t)
+        # no light: straight under the cup, wherever it is, and on the floor
+        assert x == pytest.approx(pose_at(t).get(("cup", "x"), 0.0), abs=0.02), frame
+        assert y == pytest.approx(GROUND), frame
+    top = _at(doc, 0.5)[2]
+    assert 0.0 <= top < CONTACT_SHADOW_OPACITY  # faded at the top of the hop
+    assert _at(doc, 0.0)[2] == _at(doc, 1.5)[2] == pytest.approx(CONTACT_SHADOW_OPACITY)
+
+
+def test_a_standing_figure_casts_one_at_its_feet(tmp_path):
+    # the hold fixture's rigged figure (its `origin` between its feet), taken
+    # to stand on the shot's floor: one shadow, on the floor, under its feet
+    project = _project(
+        tmp_path,
+        entities=_entity("fig", "figure", 160, GROUND, SHADOW),
+        shot=_shot(),
+    )
+    doc = _compile(project)
+    names = _names(doc)
+    assert [n for n in names if "__shadow" in n] == ["fig__shadow"]
+    assert names.index("fig__shadow") < names.index("fig")
+    x, y, alpha = _at(doc, 0.0, name="fig__shadow")
+    assert (x, y) == (pytest.approx(160.0, abs=1e-5), pytest.approx(GROUND))
+    assert alpha == pytest.approx(CONTACT_SHADOW_OPACITY)
+
+
+def test_a_shot_with_shadows_compiles_deterministically(tmp_path):
+    from an.project import load
+
+    hop = (
+        "- {kind: tween, target: cup, property: x, from: 0, to: 120, duration: 1.0}\n"
+        "- {kind: tween, target: cup, property: y, from: 200, to: 170, duration: 0.5}"
+    )
+    project = _cup(tmp_path, actions=hop)
+
+    def dumped(p):
+        return json.dumps(to_dict(_compile(p, light=UPPER_LEFT)), sort_keys=True)
+
+    first = dumped(project)
+    assert "cup__shadow" in first
+    assert dumped(project) == first
+    assert dumped(load(project.root)) == first  # a fresh load, too
 
 
 def test_an_inferred_stance_on_the_floor_casts_one_too(tmp_path):
