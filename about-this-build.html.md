@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-12-08 13:24 UTC** from commit <a href="https://github.com/reeleehq/an/commit/a991f4d271ca70b5d9d98d779e96f695984f8892"><code>a991f4d</code></a> on branch <code>main</code>, for **an 0.1.452** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 14:18 UTC** from commit <a href="https://github.com/reeleehq/an/commit/bbe600289552c3f0950e1d3f9516cce441d60ced"><code>bbe6002</code></a> on branch <code>main</code>, for **an 0.1.453** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,9 +11,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                    |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/reeleehq/an/commit/a991f4d271ca70b5d9d98d779e96f695984f8892"><code>a991f4d271ca70b5d9d98d779e96f695984f8892</code></a> |
+| Commit              | <a href="https://github.com/reeleehq/an/commit/bbe600289552c3f0950e1d3f9516cce441d60ced"><code>bbe600289552c3f0950e1d3f9516cce441d60ced</code></a> |
 | Branch              | <code>main</code>                                                                                                                                  |
-| Tags at this commit | <code>0.1.452</code>                                                                                                                               |
+| Tags at this commit | <code>0.1.453</code>                                                                                                                               |
 | Working tree        | clean                                                                                                                                              |
 | Remote              | <code>https://github.com/reeleehq/an</code>                                                                                                        |
 
@@ -22,9 +22,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>reeleehq/an</code>                                                                   |
-| Run          | <a href="https://github.com/reeleehq/an/actions/runs/48067962500">48067962500</a>          |
+| Run          | <a href="https://github.com/reeleehq/an/actions/runs/48077351249">48077351249</a>          |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>4a9aa48ef852d77c993b4b9287375dc842a69047</code> (in the history of the built commit) |
+| Event commit | <code>4d7b2cbce32706a350528d58cfdba6a37595a012</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +49,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/an/0.1.452/">0.1.452</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/an/0.1.453/">0.1.453</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout a991f4d271ca70b5d9d98d779e96f695984f8892
+git checkout bbe600289552c3f0950e1d3f9516cce441d60ced
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
