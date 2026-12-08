@@ -1835,6 +1835,10 @@ class _PerFileRule:
                     and factory_drew(version, path, digest)
                 ):
                     lineage_binds = True
+            # Deliberately stricter than the class: a claim answers the lineage's
+            # SILENCE about a licence (`known()` in `_at_path` drops its `unknown`), not
+            # a restriction an ancestor recorded, so an `unknown` ancestor's cap still
+            # binds the bytes. Only a relicence that covers them lets it go.
             if lineage_binds and not _relicence_covers(version, digest):
                 previous = version.get(PREVIOUS_FIELD)
                 for i, (_, parent, at) in enumerate(self.parents(version, holder)):
