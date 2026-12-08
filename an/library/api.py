@@ -1370,7 +1370,9 @@ def version_sources(
             for origin, key, statement in floor.each(digest):
                 cls = statement.get("class", "unknown")
                 made_by = (origin, statement.get("manifest"))
-                if made_by in own or (cls == "free" and not statement.get("restrictions")):
+                if made_by in own or (
+                    cls == "free" and not statement.get("restrictions")
+                ):
                     continue
                 if cls == "unknown" and made_by in trusted:
                     # A verified version this walk read in full: its silence
@@ -1823,8 +1825,10 @@ class _PerFileRule:
                 for source in claims:
                     found += restrictions_of(source)
                 relicensed = bool(version.get(RELICENSE_FIELD))
-                if claims and relicensed and (
-                    _relicence_covers(version, digest) or entry is None
+                if (
+                    claims
+                    and relicensed
+                    and (_relicence_covers(version, digest) or entry is None)
                 ):
                     # the relicence speaks for these bytes beside their claims (`_at_path`)
                     rel = _source_model(version.get("source"))
@@ -1843,7 +1847,9 @@ class _PerFileRule:
                 previous = version.get(PREVIOUS_FIELD)
                 for i, (_, parent, at) in enumerate(self.parents(version, holder)):
                     if parent is None:
-                        found += Rights.from_dict(version.get("rights") or {}).restrictions
+                        found += Rights.from_dict(
+                            version.get("rights") or {}
+                        ).restrictions
                         continue
                     holds = digest in _file_hashes(parent.get("files") or {}).values()
                     if not holds and not (i == 0 and previous):
@@ -2112,7 +2118,9 @@ class LabelChange:
     def __str__(self) -> str:
         where = ", ".join(self.paths) or self.digest[:12]
         note = f"; {self.conflicts} rights conflict(s)" if self.conflicts else ""
-        gained = [r for r in self.restrictions_after if r not in self.restrictions_before]
+        gained = [
+            r for r in self.restrictions_after if r not in self.restrictions_before
+        ]
         lost = [r for r in self.restrictions_before if r not in self.restrictions_after]
         note += "".join(f"; + {r}" for r in gained) + "".join(f"; - {r}" for r in lost)
         return (
