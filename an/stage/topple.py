@@ -143,12 +143,28 @@ def _overlap(a: Sequence[Point], b: Sequence[Point]) -> bool:
     return True
 
 
-def sweeps_into(hull: Sequence[Point], dx: float, other: Sequence[Point]) -> bool:
+def _beyond(poly: Sequence[Point], x0: float, side: float) -> list[Point]:
+    """The part of convex ``poly`` past the vertical line ``x0``, toward ``side``."""
+    out: list[Point] = []
+    for (ax, ay), (bx, by) in zip(poly, [*poly[1:], poly[0]]):
+        a, b = (ax - x0) * side, (bx - x0) * side
+        if a > 0:
+            out.append((ax, ay))
+        if (a > 0) != (b > 0):
+            t = a / (a - b)
+            out.append((ax + t * (bx - ax), ay + t * (by - ay)))
+    return out
+
+
+def sweeps_into(
+    hull: Sequence[Point], dx: float, other: Sequence[Point], *, slack: float = 1.0
+) -> bool:
     """Whether convex ``hull``, slid ``dx`` px along the floor, runs into ``other``.
 
     A body already overlapping ``other`` before it moves counts only if the slide
-    carries it on past the other's middle: art that touches at the edges is staging,
-    going through it is not.
+    carries it on past the other's middle, or into a part of the other lying more
+    than ``slack`` px ahead of its front edge: art that touches at the edges is
+    staging, pushing further in is not.
 
     >>> box = [(0, 0), (10, 0), (10, 10), (0, 10)]
     >>> post = [(20, -5), (22, -5), (22, 15), (20, 15)]
@@ -157,11 +173,15 @@ def sweeps_into(hull: Sequence[Point], dx: float, other: Sequence[Point]) -> boo
     >>> near = [(9, -5), (11, -5), (11, 15), (9, 15)]  # overlaps by 1 px
     >>> sweeps_into(box, 30, near), sweeps_into(box, 2, near), sweeps_into(box, -30, near)
     (True, False, False)
+    >>> wall = [(9, -5), (109, -5), (109, 15), (9, 15)]
+    >>> sweeps_into(box, 40, wall), sweeps_into(box, -40, wall)
+    (True, False)
     """
     from an.stage.rigid import _hull
 
     if len(hull) < 3 or len(other) < 3:
         return False
+    swept = _hull([*hull, *((x + dx, y) for x, y in hull)])
     if _overlap(hull, other):
 
         def middle(points: Sequence[Point]) -> float:
@@ -169,8 +189,12 @@ def sweeps_into(hull: Sequence[Point], dx: float, other: Sequence[Point]) -> boo
             return (min(xs) + max(xs)) / 2.0
 
         ahead = middle(other) - middle(hull)
-        return ahead * dx > 0 and abs(dx) > abs(ahead)
-    swept = _hull([*hull, *((x + dx, y) for x, y in hull)])
+        if ahead * dx > 0 and abs(dx) > abs(ahead):
+            return True
+        side = math.copysign(1.0, dx)
+        front = max(x * side for x, _ in hull) * side
+        deeper = _beyond(other, front + side * slack, side)
+        return bool(dx) and len(deeper) >= 3 and _overlap(swept, deeper)
     return _overlap(swept, other)
 
 
