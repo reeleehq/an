@@ -390,3 +390,26 @@ def test_the_slide_through_warning_names_both_bodies(tmp_path):
         )
     (msg,) = [str(w.message) for w in seen if "slides" in str(w.message)]
     assert "'b' slides" in msg and "'c'" in msg
+
+
+# --- an#807: a slide off what it stands on -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "offset, off",
+    [
+        (0.0, True),  # the support is only as wide as a stand, and b slides past it
+        (None, False),  # no support drawn: b stands on the floor
+    ],
+)
+def test_a_slide_off_the_body_it_stands_on_is_reported(tmp_path, offset, off):
+    actions = _slide_actions(slide=0.2, shove=1.0)
+    slid = _topple_report(_compile(tmp_path / "probe", actions), "b")["slide_px"]
+    assert slid > 40.0 * K  # farther than half the support's width
+    # c is a stand placed so that its top is b's floor line
+    c_at = None if offset is None else (60.0 + offset, 200.0 + 150.0 * K)
+    doc = _compile(tmp_path / "c", actions, c_at=c_at)
+    report = _topple_report(doc, "b")
+    assert report.get("slides_off") == ("c" if off else None)
+    assert "slides_into" not in report
+    assert report["slide_px"] == slid

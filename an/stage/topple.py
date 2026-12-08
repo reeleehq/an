@@ -29,7 +29,8 @@ than by moving the scene; the tip then starts from where it stopped (the report'
 ``slide_px``, a ``slide`` event at the contact). The slide is not stopped by what is
 in its way: a prop or character standing on the same floor line that the body would
 pass through is named in the report (``slides_into``) and warned about
-(:func:`sweeps_into`).
+(:func:`sweeps_into`). So is a slide that carries it off the prop or character it
+stands on (``slides_off``): it does not drop.
 
 **A rest** (``rests_on:``, an#807): the fall stops where a point of the body reaches
 the top edge of another body that stays put (its ink where the topple starts), not the
@@ -405,6 +406,28 @@ def topple_pass(state: Any) -> None:
                 out.append(item)
         return out
 
+    def _slid_off(
+        hull: Sequence[Point], dx: float, *, skip: set[str], pose_at: Any
+    ) -> str | None:
+        """The prop or character ``hull`` stands on and slides off: one whose top is
+        at its floor line under the middle of its feet before the slide, when no such
+        top is under them after."""
+        floor = max(p[1] for p in hull)
+        feet = [p[0] for p in hull if p[1] >= floor - FOOT_BAND_PX]
+        mid = (min(feet) + max(feet)) / 2.0
+        tops = []  # (entity id, left, right) of each part level with its floor
+        for entity in shot.entities:
+            if entity.id in skip or entity.kind not in ("prop", "character"):
+                continue
+            for part in _ink_by_node(doc, state.mall, entity.id, pose_at):
+                if part and abs(min(p[1] for p in part) - floor) <= FOOT_BAND_PX:
+                    xs = [p[0] for p in part]
+                    tops.append((entity.id, min(xs), max(xs)))
+        under = [name for name, left, right in tops if left <= mid <= right]
+        if not under or any(left <= mid + dx <= right for _, left, right in tops):
+            return None
+        return under[0]
+
     def _in_the_way(
         hull: Sequence[Point], dx: float, *, skip: set[str], pose_at: Any
     ) -> list[str]:
@@ -477,22 +500,27 @@ def topple_pass(state: Any) -> None:
                 pts.extend(_ink(doc, state.mall, item, p0))
             if not pts:
                 raise ToppleError(f"{where}: {a.body!r} draws nothing to topple")
-            struck = []
+            struck, left_behind = [], None
             if slid:
-                struck = _in_the_way(
-                    _hull(pts),
-                    slid,
-                    # Not itself, what knocks it, or what either carries.
-                    skip={
-                        p.split("/", 1)[0]
-                        for p in [
-                            a.body,
-                            *items,
-                            knocker["body"],
-                            *carried(knocker["body"], t_hit),
-                        ]
-                    },
-                    pose_at=p0,
+                # Not itself, what knocks it, or what either carries.
+                own = {
+                    p.split("/", 1)[0]
+                    for p in [
+                        a.body,
+                        *items,
+                        knocker["body"],
+                        *carried(knocker["body"], t_hit),
+                    ]
+                }
+                struck = _in_the_way(_hull(pts), slid, skip=own, pose_at=p0)
+                left_behind = _slid_off(_hull(pts), slid, skip=own, pose_at=p0)
+            if left_behind:
+                warnings.warn(
+                    f"{where}: {a.body!r} slides {abs(slid):.0f} px off "
+                    f"{left_behind!r}, which it stands on, and does not drop: "
+                    "raise `slide`, lower `shove`, or end the shot before it",
+                    CutoutCompileWarning,
+                    stacklevel=2,
                 )
             if struck:
                 warnings.warn(
@@ -838,6 +866,7 @@ def topple_pass(state: Any) -> None:
                     **({"after": a.after} if a.after else {}),
                     **({"slide_px": round(slid, 2)} if a.slide is not None else {}),
                     **({"slides_into": struck} if struck else {}),
+                    **({"slides_off": left_behind} if left_behind else {}),
                     **({"rests_on": a.rests_on} if a.rests_on else {}),
                 }
             )
