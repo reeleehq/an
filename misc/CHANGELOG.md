@@ -3,6 +3,9 @@
 AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
+## 2026-12-08
+- A shoved body (`topple.slide`) that would pass through a prop or character on its floor line is warned about and named in the topple report (`slides_into`); the slide itself is unchanged (#807).
+
 ## 2026-12-06
 - **A knocked body slides, and a falling one rests on another** (#807, first slice): `topple` takes `slide: <friction>` (+ `shove`): a knock shoves the struck body along its floor (`v²/(2·slide·g)` px, slowing evenly) before it tips, so a chain lands on its target from where the body stood; and `rests_on: <body>`: the fall stops on that body's top edge instead of falling through to the floor behind it. Report: `slide_px`, a `slide` event, the `land` event names the support (`on`). Not built: resting on a body that itself topples, rolling, two contacts at once, `solve: {rigid: pymunk}`.
 - A prop that stands in for a part of another entity keeps that part's size: `stage: {stands_in_for: "<entity>/<part>"}` solves the prop's scale from the compiled boxes (an explicit `scale` multiplies it), and `an validate` flags an entity or part the shot lacks (an#810).

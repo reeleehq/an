@@ -25,11 +25,16 @@ FLOOR = 200.0
 BOX = [(sx * 40.0 * K, -sy * 150.0 * K) for sx in (-1, 1) for sy in (0, 1)]
 
 
-def _entities(*, b_at=60.0, stick=True):
+def _entities(*, b_at=60.0, stick=True, c_at=None):
     lines = [
         "- {kind: prop, id: a, store: props, ref: stand, stage: {at: [-100, 200]}}",
         f"- {{kind: prop, id: b, store: props, ref: stand, stage: {{at: [{b_at}, 200]}}}}",
     ]
+    if c_at is not None:
+        x, y = c_at
+        lines.append(
+            f"- {{kind: prop, id: c, store: props, ref: stand, stage: {{at: [{x}, {y}]}}}}"
+        )
     if stick:
         lines.append(
             "- {kind: prop, id: stick, store: props, ref: stick, stage: {at: [-100, 0], scale: 0.5, after: a}, overrides: {held_by: a@hand}}"
@@ -343,3 +348,45 @@ def test_support_height_is_the_top_edge_over_x_else_the_floor():
     block = [(0.0, 100.0), (50.0, 100.0), (50.0, 150.0), (0.0, 150.0)]
     assert support_height(25.0, block, 150.0) == 100.0
     assert support_height(80.0, block, 150.0) == 150.0
+
+
+# --- an#807: a slide through a body in its way ---------------------------------
+
+
+@pytest.mark.parametrize(
+    "gap, depth, struck",
+    [
+        (0.5, 0.0, True),  # c stands half the slide beyond b's side, on its floor
+        (3.0, 0.0, False),  # out of reach
+        (0.5, -60.0, False),  # farther back: another floor line
+    ],
+)
+def test_a_slide_through_a_body_on_the_same_floor_is_reported(
+    tmp_path, gap, depth, struck
+):
+    actions = _slide_actions(slide=0.2, shove=1.0)
+    slid = _topple_report(_compile(tmp_path / "probe", actions), "b")["slide_px"]
+    c_at = (60.0 + 80.0 * K + gap * slid, 200.0 + depth)
+    doc = _compile(tmp_path / "c", actions, c_at=c_at)
+    assert _topple_report(doc, "b").get("slides_into", []) == (["c"] if struck else [])
+    assert _topple_report(doc, "b")["slide_px"] == slid  # reported, not stopped
+
+
+def test_the_slide_through_warning_names_both_bodies(tmp_path):
+    actions = _slide_actions(slide=0.2, shove=1.0)
+    slid = _topple_report(_compile(tmp_path / "probe", actions), "b")["slide_px"]
+    project = make_project(
+        tmp_path / "p",
+        scene(
+            actions,
+            entities=_entities(c_at=(60.0 + 80.0 * K + 0.5 * slid, 200.0)),
+            shot="duration: 4.0\nsolve: {ground: 200}",
+        ),
+    )
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("always")
+        compile_shot(
+            project.scene.timeline[0], project.mall, fps=24, width=W, height=H
+        )
+    (msg,) = [str(w.message) for w in seen if "slides" in str(w.message)]
+    assert "'b' slides" in msg and "'c'" in msg
