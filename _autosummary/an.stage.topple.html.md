@@ -28,7 +28,10 @@ the body along its floor at `shove` times the knocker’s speed along the floor 
 they touched, slowing at `slide` x gravity ([`slide_distance()`](#an.stage.topple.slide_distance)), so a body that
 really stood a few px short of a target is brought to it by one friction number rather
 than by moving the scene; the tip then starts from where it stopped (the report’s
-`slide_px`, a `slide` event at the contact).
+`slide_px`, a `slide` event at the contact). The slide is not stopped by what is
+in its way: a prop or character standing on the same floor line that the body would
+pass through is named in the report (`slides_into`) and warned about
+([`sweeps_into()`](#an.stage.topple.sweeps_into)).
 
 **A rest** (`rests_on:`, an#807): the fall stops where a point of the body reaches
 the top edge of another body that stays put (its ink where the topple starts), not the
@@ -51,6 +54,7 @@ cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](an.sou
 |---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`slide_distance`](#an.stage.topple.slide_distance)(v0, mu, g)      | `(distance, time)` a body shoved along its floor at `v0` px/s slides before friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over `|v0| / (mu g)` s. |
 | [`support_height`](#an.stage.topple.support_height)(x, hull, floor) | The `y` (stage, down positive) of the surface a falling point at `x` lands on: the top edge of the convex `hull` where `x` is over it, else `floor`.                   |
+| [`sweeps_into`](#an.stage.topple.sweeps_into)(hull, dx, other)   | Whether convex `hull`, slid `dx` px along the floor, runs into `other`.                                                                                                |
 | [`topple_pass`](#an.stage.topple.topple_pass)(state)             | The `topple` compile pass (order [`TOPPLE_ORDER`](#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.                                  |
 
 ### Exceptions
@@ -118,6 +122,23 @@ the top edge of the convex `hull` where `x` is over it, else `floor`.
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
+
+### an.stage.topple.sweeps_into(hull, dx, other)
+
+Whether convex `hull`, slid `dx` px along the floor, runs into `other`.
+
+A body already overlapping `other` before it moves does not count: that is how
+the scene is staged, not the slide.
+
+```pycon
+>>> box = [(0, 0), (10, 0), (10, 10), (0, 10)]
+>>> post = [(20, -5), (22, -5), (22, 15), (20, 15)]
+>>> sweeps_into(box, 30, post), sweeps_into(box, 10, post), sweeps_into(box, -30, post)
+(True, False, False)
+```
+
+* **Return type:**
+  [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
 ### an.stage.topple.topple_pass(state)
 

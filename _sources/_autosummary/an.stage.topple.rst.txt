@@ -18,6 +18,7 @@ an.stage.topple
       hull_bottom
       slide_distance
       support_height
+      sweeps_into
       topple_pass
    
    .. rubric:: Exceptions
