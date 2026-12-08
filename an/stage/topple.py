@@ -146,18 +146,30 @@ def _overlap(a: Sequence[Point], b: Sequence[Point]) -> bool:
 def sweeps_into(hull: Sequence[Point], dx: float, other: Sequence[Point]) -> bool:
     """Whether convex ``hull``, slid ``dx`` px along the floor, runs into ``other``.
 
-    A body already overlapping ``other`` before it moves does not count: that is how
-    the scene is staged, not the slide.
+    A body already overlapping ``other`` before it moves counts only if the slide
+    carries it on past the other's middle: art that touches at the edges is staging,
+    going through it is not.
 
     >>> box = [(0, 0), (10, 0), (10, 10), (0, 10)]
     >>> post = [(20, -5), (22, -5), (22, 15), (20, 15)]
     >>> sweeps_into(box, 30, post), sweeps_into(box, 10, post), sweeps_into(box, -30, post)
     (True, False, False)
+    >>> near = [(9, -5), (11, -5), (11, 15), (9, 15)]  # overlaps by 1 px
+    >>> sweeps_into(box, 30, near), sweeps_into(box, 2, near), sweeps_into(box, -30, near)
+    (True, False, False)
     """
     from an.stage.rigid import _hull
 
-    if len(hull) < 3 or len(other) < 3 or _overlap(hull, other):
+    if len(hull) < 3 or len(other) < 3:
         return False
+    if _overlap(hull, other):
+
+        def middle(points: Sequence[Point]) -> float:
+            xs = [x for x, _ in points]
+            return (min(xs) + max(xs)) / 2.0
+
+        ahead = middle(other) - middle(hull)
+        return ahead * dx > 0 and abs(dx) > abs(ahead)
     swept = _hull([*hull, *((x + dx, y) for x, y in hull)])
     return _overlap(swept, other)
 
@@ -406,6 +418,15 @@ def topple_pass(state: Any) -> None:
                 out.append(item)
         return out
 
+    def _unseen(entity_id: str, pose_at: Any) -> bool:
+        """Faded out: nothing there to stand on or run into."""
+        from an.stage.timeline import entity_alpha
+
+        try:
+            return entity_alpha(doc, pose_at, entity_id) <= 0.0
+        except KeyError:  # not drawn: it has no ink either
+            return True
+
     def _slid_off(
         hull: Sequence[Point], dx: float, *, skip: set[str], pose_at: Any
     ) -> str | None:
@@ -418,6 +439,8 @@ def topple_pass(state: Any) -> None:
         tops = []  # (entity id, left, right) of each part level with its floor
         for entity in shot.entities:
             if entity.id in skip or entity.kind not in ("prop", "character"):
+                continue
+            if _unseen(entity.id, pose_at):
                 continue
             for part in _ink_by_node(doc, state.mall, entity.id, pose_at):
                 if part and abs(min(p[1] for p in part) - floor) <= FOOT_BAND_PX:
@@ -441,6 +464,8 @@ def topple_pass(state: Any) -> None:
         out = []
         for entity in shot.entities:
             if entity.id in skip or entity.kind not in ("prop", "character"):
+                continue
+            if _unseen(entity.id, pose_at):
                 continue
             parts = _ink_by_node(doc, state.mall, entity.id, pose_at)
             low = max((p[1] for part in parts for p in part), default=None)
