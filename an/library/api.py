@@ -51,7 +51,13 @@ from typing import Any, NamedTuple
 
 from dol.content import ContentRef, content_hash
 
-from an.ir.assets import PRIVATE_STUDY, PUBLIC_DOMAIN, AssetSource, license_class
+from an.ir.assets import (
+    PRIVATE_STUDY,
+    PUBLIC_DOMAIN,
+    AssetSource,
+    license_class,
+    restrictions_of,
+)
 from an.util import is_windows_reserved
 from an.credits import (
     factory_recorded,
@@ -1364,7 +1370,7 @@ def version_sources(
             for origin, key, statement in floor.each(digest):
                 cls = statement.get("class", "unknown")
                 made_by = (origin, statement.get("manifest"))
-                if cls == "free" or made_by in own:
+                if made_by in own or (cls == "free" and not statement.get("restrictions")):
                     continue
                 if cls == "unknown" and made_by in trusted:
                     # A verified version this walk read in full: its silence
@@ -1384,7 +1390,32 @@ def version_sources(
                     continue
                 held = bound.get(key)
                 if held is None or _stricter_statement(statement, held):
+                    if held is not None and held.get("restrictions"):
+                        # the stricter class wins; a restriction is not a class
+                        statement = {
+                            **statement,
+                            "restrictions": list(
+                                dict.fromkeys(
+                                    [
+                                        *(statement.get("restrictions") or []),
+                                        *held["restrictions"],
+                                    ]
+                                )
+                            ),
+                        }
                     bound[key] = statement
+                elif statement.get("restrictions"):
+                    bound[key] = {
+                        **held,
+                        "restrictions": list(
+                            dict.fromkeys(
+                                [
+                                    *(held.get("restrictions") or []),
+                                    *statement["restrictions"],
+                                ]
+                            )
+                        ),
+                    }
             # Another asset's silence (`unknown`) about bytes the factory
             # provably drew is no statement against them (an#269).
             if any(st.get("class") == "unknown" for st in bound.values()) and (
@@ -1404,7 +1435,12 @@ def version_sources(
                         if statement.get("class", "unknown") == "unknown"
                         else label,
                         _recorded_source(
-                            Rights(statement.get("class", "unknown"), []), ref
+                            Rights(
+                                statement.get("class", "unknown"),
+                                [],
+                                list(statement.get("restrictions") or []),
+                            ),
+                            ref,
                         ),
                     )
                 )
@@ -1452,24 +1488,38 @@ def _rule_contributions(
     out: list[tuple[str, AssetSource]] = []
     for digest in sorted(digests):
         cls, why = rule.statement(version, owner, digest)
-        if order(cls) < order(walked.license_class):
+        restrictions = list(rule.restrictions(version, owner, digest))
+        new = [r for r in restrictions if r not in walked.restrictions]
+        if order(cls) < order(walked.license_class) or new:
             path = next(p for p, d in sorted(hashes.items()) if d == digest)
-            out.append((f"{path}: {why}", _recorded_source(Rights(cls, []), why)))
+            out.append(
+                (
+                    f"{path}: {why}",
+                    _recorded_source(Rights(cls, [], restrictions), why),
+                )
+            )
     return out
 
 
-def _own_label_class(
+def _own_label_rights(
     libraries: Libraries, version: Mapping[str, Any], *, owner: Library | None = None
-) -> str:
-    """The class of what a version says about every file it does not itemise
-    (with the labels recorded on it since, when ``owner`` holds it).
+) -> Rights:
+    """What a version says about every file it does not itemise (with the labels
+    recorded on it since, when ``owner`` holds it): its class and its restrictions.
 
     Per-file statements (an#345) are left out at every depth of the walk: a
     file another file's label names is no reason to restate THIS file.
     """
     return roll_up(
         version_sources(libraries, version, floor=None, owner=owner, per_file=False)
-    ).license_class
+    )
+
+
+def _own_label_class(
+    libraries: Libraries, version: Mapping[str, Any], *, owner: Library | None = None
+) -> str:
+    """The class of :func:`_own_label_rights`."""
+    return _own_label_rights(libraries, version, owner=owner).license_class
 
 
 #: A statement as the never-relax rule weighs it: ``(class, why)``.
@@ -1628,11 +1678,15 @@ class _PerFileRule:
 
         return self._cached(("per_file", *self._vid(version, holder), digest), compute)
 
-    def own_label(self, version: Mapping[str, Any], holder: Library | None) -> str:
+    def own_rights(self, version: Mapping[str, Any], holder: Library | None) -> Rights:
+        """:func:`_own_label_rights`, once per version."""
         return self._cached(
             ("own", *self._vid(version, holder)),
-            lambda: _own_label_class(self.readers, version, owner=holder),
+            lambda: _own_label_rights(self.readers, version, owner=holder),
         )
+
+    def own_label(self, version: Mapping[str, Any], holder: Library | None) -> str:
+        return self.own_rights(version, holder).license_class
 
     def lineage(
         self, version: Mapping[str, Any], holder: Library | None, digest: str
@@ -1720,6 +1774,88 @@ class _PerFileRule:
             return tuple(dict.fromkeys(said))
 
         return self._cached(("statement", *self._vid(version, holder), digest), compute)
+
+    def restrictions(
+        self, version: Mapping[str, Any], holder: Library | None, digest: str
+    ) -> tuple[str, ...]:
+        """Every restriction that travels with the bytes ``digest`` in ``version``, distinct, in order.
+
+        The restrictions of its per-file or per-part statement at each path
+        holding them (the version's own source where nothing itemises them),
+        then, unless a relicence covers them, those of every version of its
+        lineage that holds or binds them. A restriction is not a class, so the
+        strictest class is not enough: a stand-in for these bytes (the same
+        bytes in another asset, or a file a relicence did not cover) must carry
+        them too, or a revenue cap is lost when bytes are copied.
+
+        >>> CAP = {"kind": "revenue_cap", "usd": 1000000, "terms": "t"}
+        >>> lib = open_library("an", records={}, versions={}, blobs={})
+        >>> _ = publish(lib, "prop.a", {"name": "a"}, {"h.png": b"head"},
+        ...     source={"provider": "p", "license": "cc0-1.0"},
+        ...     file_sources={"h.png": {"provider": "p", "license": "CC-BY-4.0",
+        ...                             "restrictions": [CAP]}})
+        >>> v = read_version(lib, "prop.a", "v001")
+        >>> [d] = _file_hashes(v["files"]).values()
+        >>> _PerFileRule([lib]).restrictions(v, lib, d)
+        ('t: revenue_cap (usd=1000000)',)
+        """
+
+        def compute() -> tuple[str, ...]:
+            found: list[str] = []
+            paths = [
+                p
+                for p, d in sorted(_file_hashes(version.get("files") or {}).items())
+                if d == digest
+            ]
+            # The lineage binds these bytes unless every path holding them is the
+            # factory's own drawing (an#281), as for their class (`_at_path`).
+            lineage_binds = not paths
+            for path in paths:
+                entry = _file_entry(version, path, digest)
+                part = itemising_source(
+                    version, path, digest, read=self._reader(version, holder)
+                )
+                claims = [x for x in (entry, part) if x is not None]
+                if not claims:
+                    # the own label speaks for these bytes, lineage included, as
+                    # it does for their class
+                    found += self.own_rights(version, holder).restrictions
+                for source in claims:
+                    found += restrictions_of(source)
+                relicensed = bool(version.get(RELICENSE_FIELD))
+                if claims and relicensed and (
+                    _relicence_covers(version, digest) or entry is None
+                ):
+                    # the relicence speaks for these bytes beside their claims (`_at_path`)
+                    rel = _source_model(version.get("source"))
+                    found += restrictions_of(rel) if rel is not None else []
+                if relicensed or not (
+                    entry is None
+                    and part is not None
+                    and factory_drew(version, path, digest)
+                ):
+                    lineage_binds = True
+            # Deliberately stricter than the class: a claim answers the lineage's
+            # SILENCE about a licence (`known()` in `_at_path` drops its `unknown`), not
+            # a restriction an ancestor recorded, so an `unknown` ancestor's cap still
+            # binds the bytes. Only a relicence that covers them lets it go.
+            if lineage_binds and not _relicence_covers(version, digest):
+                previous = version.get(PREVIOUS_FIELD)
+                for i, (_, parent, at) in enumerate(self.parents(version, holder)):
+                    if parent is None:
+                        found += Rights.from_dict(version.get("rights") or {}).restrictions
+                        continue
+                    holds = digest in _file_hashes(parent.get("files") or {}).values()
+                    if not holds and not (i == 0 and previous):
+                        # a derived_from parent binds bytes it does not hold with its
+                        # own label (`_said`), restrictions included
+                        found += self.own_rights(parent, at).restrictions
+                    found += self.restrictions(parent, at, digest)
+            return tuple(dict.fromkeys(found))
+
+        return self._cached(
+            ("restrictions", *self._vid(version, holder), digest), compute
+        )
 
     def _claims(
         self,
@@ -1865,6 +2001,9 @@ def _version_statements(
             "label": why,
             "manifest": version.get("manifest_sha256"),
         }
+        restrictions = rule.restrictions(version, library, digest)
+        if restrictions:  # absent when none: a statement stored before reads the same
+            statement["restrictions"] = list(restrictions)
         if digest in conflicts:
             statement[CONFLICTS_KEY] = conflicts[digest]
         yield (digest, asset_key, statement)
@@ -1966,10 +2105,16 @@ class LabelChange:
     after: str  # the class a rebuild states ("" when it states none)
     label: str  # why, as the rebuild states it
     conflicts: int = 0  # rights conflicts the rebuilt statement records
+    #: the restrictions the index holds now, and those a rebuild states
+    restrictions_before: tuple[str, ...] = ()
+    restrictions_after: tuple[str, ...] = ()
 
     def __str__(self) -> str:
         where = ", ".join(self.paths) or self.digest[:12]
         note = f"; {self.conflicts} rights conflict(s)" if self.conflicts else ""
+        gained = [r for r in self.restrictions_after if r not in self.restrictions_before]
+        lost = [r for r in self.restrictions_before if r not in self.restrictions_after]
+        note += "".join(f"; + {r}" for r in gained) + "".join(f"; - {r}" for r in lost)
         return (
             f"{self.asset} {where}: {self.before or '-'} -> {self.after or '-'} "
             f"({self.label}{note})"
@@ -1979,7 +2124,7 @@ class LabelChange:
 def reindex_changes(
     library: Library, *, search: Libraries | None = None
 ) -> list[LabelChange]:
-    """A dry run of :func:`reindex`: every statement whose class would change, and nothing written.
+    """A dry run of :func:`reindex`: every statement whose class or restrictions would change, and nothing written.
 
     Neither the library, the machine registry nor its memory of statements is
     touched. A statement that changes only its wording (its ``label``) or
@@ -2003,7 +2148,14 @@ def reindex_changes(
             gained = len(after.get(CONFLICTS_KEY) or []) > len(
                 before.get(CONFLICTS_KEY) or []
             )
-            if after.get("class") == before.get("class") and not gained:
+            same_restrictions = list(after.get("restrictions") or []) == list(
+                before.get("restrictions") or []
+            )
+            if (
+                after.get("class") == before.get("class")
+                and same_restrictions
+                and not gained
+            ):
                 continue
             stating = after or before
             out.append(
@@ -2015,6 +2167,8 @@ def reindex_changes(
                     after.get("class", ""),
                     after.get("label") or before.get("label") or "",
                     len(after.get(CONFLICTS_KEY) or []),
+                    tuple(before.get("restrictions") or ()),
+                    tuple(after.get("restrictions") or ()),
                 )
             )
     return out

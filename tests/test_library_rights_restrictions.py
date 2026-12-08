@@ -117,3 +117,118 @@ def test_a_restriction_the_recomputation_cannot_see_is_kept_from_the_stored_righ
     assert out.license_class == "attribution" and out.restrictions == ["revenue cap: stored"]
     both = _stricter(Rights("free", [], ["old wording", "same"]), Rights("free", [], ["same", "new"]))
     assert both.restrictions == ["same", "new", "old wording"]
+
+
+# --- a stand-in for the same bytes keeps their restrictions -------------------
+
+_CAP = {"kind": "revenue_cap", "usd": 1_000_000, "terms": "stability-community"}
+_CAP_LINE = "stability-community: revenue_cap (usd=1000000)"
+_CC0 = {"provider": "an-tests", "license": "cc0-1.0"}
+_HEAD = b"\x89PNG a head with a capped licence"
+
+
+def _capped_parent(license="CC-BY-4.0"):
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": license, "restrictions": [_CAP]}
+    publish(lib, "prop.stu", {"name": "stu"},
+            {"parts/head.png": _HEAD, "parts/collar.svg": b"<svg>collar</svg>"},
+            source=_CC0, file_sources={"parts/head.png": capped})  # fmt: skip
+    return lib
+
+
+def test_the_same_bytes_in_another_asset_keep_their_cap():
+    from an.library import publish
+
+    lib = _capped_parent()
+    r = publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    assert r.rights.license_class == "attribution"
+    assert _CAP_LINE in r.rights.restrictions
+
+
+def test_a_free_file_with_a_cap_keeps_it_in_another_asset():
+    from an.library import publish
+
+    lib = _capped_parent(license="cc0-1.0")
+    r = publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    assert _CAP_LINE in r.rights.restrictions
+
+
+def test_a_file_a_relicence_does_not_cover_keeps_its_cap():
+    import warnings
+
+    from an.library import publish
+
+    lib = _capped_parent()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = publish(lib, "prop.stu", {"name": "stu"},
+                    {"heads/h.png": _HEAD, "parts/collar.svg": b"<svg>collar</svg>"},
+                    source=_CC0, relicense={"by": "tests", "reason": "collar drawn"})  # fmt: skip
+    assert _CAP_LINE in r.rights.restrictions
+
+
+def test_new_bytes_in_a_capped_lineage_keep_the_cap_when_copied():
+    """A file nothing itemises is bound by the version's own label, lineage included:
+    its cap must travel with its bytes as its class does."""
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes"}, source=capped)
+    kid = publish(lib, "prop.kid", {"name": "k"}, {"b.png": b"kid bytes"},
+                  source=_CC0, derived_from=["cutan:prop.par@v001"])  # fmt: skip
+    assert _CAP_LINE in kid.rights.restrictions
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"b.png": b"kid bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes", "c.png": b"v2 bytes"},
+            source=_CC0)  # fmt: skip
+    copy = publish(lib, "prop.copy", {"name": "c"}, {"c.png": b"v2 bytes"}, source=_CC0)
+    assert _CAP_LINE in lib.versions["prop.par@v002"]["rights"]["restrictions"]
+    assert _CAP_LINE in copy.rights.restrictions  # new bytes of a capped chain
+
+
+def test_reindex_changes_lists_a_restriction_only_change():
+    from an.library import open_library, publish
+    from an.library.api import reindex_changes
+
+    lib = _capped_parent()
+    publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    store = lib.blob_rights
+    for digest in list(store):  # an index written before statements carried restrictions
+        store[digest] = {
+            k: {kk: vv for kk, vv in st.items() if kk != "restrictions"}
+            for k, st in store[digest].items()
+        }
+    changes = reindex_changes(lib)
+    assert changes and all(c.before == c.after for c in changes)
+    assert any(_CAP_LINE in str(c) for c in changes)
+
+
+def test_itemised_new_bytes_under_a_capped_parent_keep_the_cap_when_copied():
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes"}, source=capped)
+    publish(lib, "prop.kid", {"name": "k"}, {"n.png": b"new kid bytes"}, source=_CC0,
+            derived_from=["cutan:prop.par@v001"], file_sources={"n.png": _CC0})  # fmt: skip
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"n.png": b"new kid bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions
+
+
+def test_a_relicence_with_a_cap_binds_itemised_bytes_too():
+    import warnings
+
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.a", {"name": "a"}, {"n.png": b"n bytes"}, source=_CC0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        publish(lib, "prop.a", {"name": "a"}, {"n.png": b"n bytes"}, source=capped,
+                relicense={"by": "t", "reason": "r"}, file_sources={"n.png": _CC0})  # fmt: skip
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"x.png": b"n bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions

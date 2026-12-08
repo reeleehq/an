@@ -385,13 +385,13 @@ def test_a_version_label_is_computed_once_however_many_files(monkeypatch):
     """R4-N3: the asset label walks the lineage; it is the same for every file."""
     lib = open_library("cutan", records={}, versions={}, blobs={})
     calls = []
-    real = library_api._own_label_class
+    real = library_api._own_label_rights  # the label's class and restrictions, one walk
 
     def counting(libraries, version, **kw):
         calls.append(version.get("version"))
         return real(libraries, version, **kw)
 
-    monkeypatch.setattr(library_api, "_own_label_class", counting)
+    monkeypatch.setattr(library_api, "_own_label_rights", counting)
     files = {f"parts/p{i}.png": f"part {i}".encode() for i in range(12)}
     publish(lib, "prop.kit", {"name": "kit"}, files, source=PRIVATE)
     assert calls == ["v001"]
