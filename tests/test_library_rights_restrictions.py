@@ -117,3 +117,53 @@ def test_a_restriction_the_recomputation_cannot_see_is_kept_from_the_stored_righ
     assert out.license_class == "attribution" and out.restrictions == ["revenue cap: stored"]
     both = _stricter(Rights("free", [], ["old wording", "same"]), Rights("free", [], ["same", "new"]))
     assert both.restrictions == ["same", "new", "old wording"]
+
+
+# --- a stand-in for the same bytes keeps their restrictions -------------------
+
+_CAP = {"kind": "revenue_cap", "usd": 1_000_000, "terms": "stability-community"}
+_CAP_LINE = "stability-community: revenue_cap (usd=1000000)"
+_CC0 = {"provider": "an-tests", "license": "cc0-1.0"}
+_HEAD = b"\x89PNG a head with a capped licence"
+
+
+def _capped_parent(license="CC-BY-4.0"):
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": license, "restrictions": [_CAP]}
+    publish(lib, "prop.stu", {"name": "stu"},
+            {"parts/head.png": _HEAD, "parts/collar.svg": b"<svg>collar</svg>"},
+            source=_CC0, file_sources={"parts/head.png": capped})  # fmt: skip
+    return lib
+
+
+def test_the_same_bytes_in_another_asset_keep_their_cap():
+    from an.library import publish
+
+    lib = _capped_parent()
+    r = publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    assert r.rights.license_class == "attribution"
+    assert _CAP_LINE in r.rights.restrictions
+
+
+def test_a_free_file_with_a_cap_keeps_it_in_another_asset():
+    from an.library import publish
+
+    lib = _capped_parent(license="cc0-1.0")
+    r = publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    assert _CAP_LINE in r.rights.restrictions
+
+
+def test_a_file_a_relicence_does_not_cover_keeps_its_cap():
+    import warnings
+
+    from an.library import publish
+
+    lib = _capped_parent()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = publish(lib, "prop.stu", {"name": "stu"},
+                    {"heads/h.png": _HEAD, "parts/collar.svg": b"<svg>collar</svg>"},
+                    source=_CC0, relicense={"by": "tests", "reason": "collar drawn"})  # fmt: skip
+    assert _CAP_LINE in r.rights.restrictions

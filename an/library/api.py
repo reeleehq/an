@@ -51,7 +51,13 @@ from typing import Any, NamedTuple
 
 from dol.content import ContentRef, content_hash
 
-from an.ir.assets import PRIVATE_STUDY, PUBLIC_DOMAIN, AssetSource, license_class
+from an.ir.assets import (
+    PRIVATE_STUDY,
+    PUBLIC_DOMAIN,
+    AssetSource,
+    license_class,
+    restrictions_of,
+)
 from an.util import is_windows_reserved
 from an.credits import (
     factory_recorded,
@@ -1364,7 +1370,7 @@ def version_sources(
             for origin, key, statement in floor.each(digest):
                 cls = statement.get("class", "unknown")
                 made_by = (origin, statement.get("manifest"))
-                if cls == "free" or made_by in own:
+                if made_by in own or (cls == "free" and not statement.get("restrictions")):
                     continue
                 if cls == "unknown" and made_by in trusted:
                     # A verified version this walk read in full: its silence
@@ -1404,7 +1410,12 @@ def version_sources(
                         if statement.get("class", "unknown") == "unknown"
                         else label,
                         _recorded_source(
-                            Rights(statement.get("class", "unknown"), []), ref
+                            Rights(
+                                statement.get("class", "unknown"),
+                                [],
+                                list(statement.get("restrictions") or []),
+                            ),
+                            ref,
                         ),
                     )
                 )
@@ -1452,9 +1463,16 @@ def _rule_contributions(
     out: list[tuple[str, AssetSource]] = []
     for digest in sorted(digests):
         cls, why = rule.statement(version, owner, digest)
-        if order(cls) < order(walked.license_class):
+        restrictions = list(rule.restrictions(version, owner, digest))
+        new = [r for r in restrictions if r not in walked.restrictions]
+        if order(cls) < order(walked.license_class) or new:
             path = next(p for p, d in sorted(hashes.items()) if d == digest)
-            out.append((f"{path}: {why}", _recorded_source(Rights(cls, []), why)))
+            out.append(
+                (
+                    f"{path}: {why}",
+                    _recorded_source(Rights(cls, [], restrictions), why),
+                )
+            )
     return out
 
 
@@ -1721,6 +1739,59 @@ class _PerFileRule:
 
         return self._cached(("statement", *self._vid(version, holder), digest), compute)
 
+    def restrictions(
+        self, version: Mapping[str, Any], holder: Library | None, digest: str
+    ) -> tuple[str, ...]:
+        """Every restriction that travels with the bytes ``digest`` in ``version``, distinct, in order.
+
+        The restrictions of its per-file or per-part statement at each path
+        holding them (the version's own source where nothing itemises them),
+        then, unless a relicence covers them, those of every version of its
+        lineage that holds or binds them. A restriction is not a class, so the
+        strictest class is not enough: a stand-in for these bytes (the same
+        bytes in another asset, or a file a relicence did not cover) must carry
+        them too, or a revenue cap is lost when bytes are copied.
+
+        >>> CAP = {"kind": "revenue_cap", "usd": 1000000, "terms": "t"}
+        >>> lib = open_library("an", records={}, versions={}, blobs={})
+        >>> _ = publish(lib, "prop.a", {"name": "a"}, {"h.png": b"head"},
+        ...     source={"provider": "p", "license": "cc0-1.0"},
+        ...     file_sources={"h.png": {"provider": "p", "license": "CC-BY-4.0",
+        ...                             "restrictions": [CAP]}})
+        >>> v = read_version(lib, "prop.a", "v001")
+        >>> [d] = _file_hashes(v["files"]).values()
+        >>> _PerFileRule([lib]).restrictions(v, lib, d)
+        ('t: revenue_cap (usd=1000000)',)
+        """
+
+        def compute() -> tuple[str, ...]:
+            found: list[str] = []
+            paths = [
+                p
+                for p, d in sorted(_file_hashes(version.get("files") or {}).items())
+                if d == digest
+            ]
+            for path in paths:
+                entry = _file_entry(version, path, digest)
+                part = itemising_source(
+                    version, path, digest, read=self._reader(version, holder)
+                )
+                claims = [x for x in (entry, part) if x is not None]
+                if not claims:
+                    own = _source_model(version.get("source"))
+                    claims = [own] if own is not None else []
+                for source in claims:
+                    found += restrictions_of(source)
+            if not _relicence_covers(version, digest):
+                for _, parent, at in self.parents(version, holder):
+                    if parent is not None:
+                        found += self.restrictions(parent, at, digest)
+            return tuple(dict.fromkeys(found))
+
+        return self._cached(
+            ("restrictions", *self._vid(version, holder), digest), compute
+        )
+
     def _claims(
         self,
         version: Mapping[str, Any],
@@ -1865,6 +1936,9 @@ def _version_statements(
             "label": why,
             "manifest": version.get("manifest_sha256"),
         }
+        restrictions = rule.restrictions(version, library, digest)
+        if restrictions:  # absent when none: a statement stored before reads the same
+            statement["restrictions"] = list(restrictions)
         if digest in conflicts:
             statement[CONFLICTS_KEY] = conflicts[digest]
         yield (digest, asset_key, statement)
@@ -2003,7 +2077,14 @@ def reindex_changes(
             gained = len(after.get(CONFLICTS_KEY) or []) > len(
                 before.get(CONFLICTS_KEY) or []
             )
-            if after.get("class") == before.get("class") and not gained:
+            same_restrictions = list(after.get("restrictions") or []) == list(
+                before.get("restrictions") or []
+            )
+            if (
+                after.get("class") == before.get("class")
+                and same_restrictions
+                and not gained
+            ):
                 continue
             stating = after or before
             out.append(
