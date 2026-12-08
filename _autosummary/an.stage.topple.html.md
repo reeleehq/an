@@ -128,13 +128,17 @@ the top edge of the convex `hull` where `x` is over it, else `floor`.
 
 Whether convex `hull`, slid `dx` px along the floor, runs into `other`.
 
-A body already overlapping `other` before it moves does not count: that is how
-the scene is staged, not the slide.
+A body already overlapping `other` before it moves counts only if the slide
+carries it on past the other’s middle: art that touches at the edges is staging,
+going through it is not.
 
 ```pycon
 >>> box = [(0, 0), (10, 0), (10, 10), (0, 10)]
 >>> post = [(20, -5), (22, -5), (22, 15), (20, 15)]
 >>> sweeps_into(box, 30, post), sweeps_into(box, 10, post), sweeps_into(box, -30, post)
+(True, False, False)
+>>> near = [(9, -5), (11, -5), (11, 15), (9, 15)]  # overlaps by 1 px
+>>> sweeps_into(box, 30, near), sweeps_into(box, 2, near), sweeps_into(box, -30, near)
 (True, False, False)
 ```
 

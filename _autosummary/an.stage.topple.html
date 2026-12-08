@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=1c2d7046"></script>
+    <script src="../_static/documentation_options.js?v=b855f45f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.450" />
+  <meta name="docsearch:version" content="0.1.451" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -815,11 +815,15 @@ the top edge of the convex <code class="docutils literal notranslate"><span clas
 <dt class="sig sig-object py" id="an.stage.topple.sweeps_into">
 <span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">sweeps_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hull</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#sweeps_into"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.sweeps_into" title="Link to this definition">#</a></dt>
 <dd><p>Whether convex <code class="docutils literal notranslate"><span class="pre">hull</span></code>, slid <code class="docutils literal notranslate"><span class="pre">dx</span></code> px along the floor, runs into <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p>
-<p>A body already overlapping <code class="docutils literal notranslate"><span class="pre">other</span></code> before it moves does not count: that is how
-the scene is staged, not the slide.</p>
+<p>A body already overlapping <code class="docutils literal notranslate"><span class="pre">other</span></code> before it moves counts only if the slide
+carries it on past the other’s middle: art that touches at the edges is staging,
+going through it is not.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">post</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">post</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">post</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="n">post</span><span class="p">)</span>
+<span class="go">(True, False, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">near</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">9</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>  <span class="c1"># overlaps by 1 px</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">near</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">near</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="n">near</span><span class="p">)</span>
 <span class="go">(True, False, False)</span>
 </pre></div>
 </div>

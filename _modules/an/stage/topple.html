@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1c2d7046"></script>
+    <script src="../../../_static/documentation_options.js?v=b855f45f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.450" />
+  <meta name="docsearch:version" content="0.1.451" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -868,18 +868,30 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">sweeps_into</span><span class="p">(</span><span class="n">hull</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">],</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether convex ``hull``, slid ``dx`` px along the floor, runs into ``other``.</span>
 
-<span class="sd">    A body already overlapping ``other`` before it moves does not count: that is how</span>
-<span class="sd">    the scene is staged, not the slide.</span>
+<span class="sd">    A body already overlapping ``other`` before it moves counts only if the slide</span>
+<span class="sd">    carries it on past the other's middle: art that touches at the edges is staging,</span>
+<span class="sd">    going through it is not.</span>
 
 <span class="sd">    &gt;&gt;&gt; box = [(0, 0), (10, 0), (10, 10), (0, 10)]</span>
 <span class="sd">    &gt;&gt;&gt; post = [(20, -5), (22, -5), (22, 15), (20, 15)]</span>
 <span class="sd">    &gt;&gt;&gt; sweeps_into(box, 30, post), sweeps_into(box, 10, post), sweeps_into(box, -30, post)</span>
 <span class="sd">    (True, False, False)</span>
+<span class="sd">    &gt;&gt;&gt; near = [(9, -5), (11, -5), (11, 15), (9, 15)]  # overlaps by 1 px</span>
+<span class="sd">    &gt;&gt;&gt; sweeps_into(box, 30, near), sweeps_into(box, 2, near), sweeps_into(box, -30, near)</span>
+<span class="sd">    (True, False, False)</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.rigid</span><span class="w"> </span><span class="kn">import</span> <span class="n">_hull</span>
 
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hull</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">_overlap</span><span class="p">(</span><span class="n">hull</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hull</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">_overlap</span><span class="p">(</span><span class="n">hull</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">middle</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+            <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">points</span><span class="p">]</span>
+            <span class="k">return</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span> <span class="o">/</span> <span class="mf">2.0</span>
+
+        <span class="n">ahead</span> <span class="o">=</span> <span class="n">middle</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="o">-</span> <span class="n">middle</span><span class="p">(</span><span class="n">hull</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ahead</span> <span class="o">*</span> <span class="n">dx</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ahead</span><span class="p">)</span>
     <span class="n">swept</span> <span class="o">=</span> <span class="n">_hull</span><span class="p">([</span><span class="o">*</span><span class="n">hull</span><span class="p">,</span> <span class="o">*</span><span class="p">((</span><span class="n">x</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">hull</span><span class="p">)])</span>
     <span class="k">return</span> <span class="n">_overlap</span><span class="p">(</span><span class="n">swept</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span></div>
 
@@ -1140,6 +1152,15 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">out</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_unseen</span><span class="p">(</span><span class="n">entity_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Faded out: nothing there to stand on or run into."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">entity_alpha</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">entity_alpha</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">,</span> <span class="n">entity_id</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.0</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>  <span class="c1"># not drawn: it has no ink either</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_slid_off</span><span class="p">(</span>
         <span class="n">hull</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Point</span><span class="p">],</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">skip</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">pose_at</span><span class="p">:</span> <span class="n">Any</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1152,6 +1173,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">tops</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (entity id, left, right) of each part level with its floor</span>
         <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">skip</span> <span class="ow">or</span> <span class="n">entity</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"prop"</span><span class="p">,</span> <span class="s2">"character"</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">_unseen</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">):</span>
                 <span class="k">continue</span>
             <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">_ink_by_node</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">part</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">part</span><span class="p">)</span> <span class="o">-</span> <span class="n">floor</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">FOOT_BAND_PX</span><span class="p">:</span>
@@ -1175,6 +1198,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">skip</span> <span class="ow">or</span> <span class="n">entity</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"prop"</span><span class="p">,</span> <span class="s2">"character"</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">_unseen</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">):</span>
                 <span class="k">continue</span>
             <span class="n">parts</span> <span class="o">=</span> <span class="n">_ink_by_node</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">pose_at</span><span class="p">)</span>
             <span class="n">low</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">part</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
