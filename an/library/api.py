@@ -1822,7 +1822,18 @@ class _PerFileRule:
                     found += self.own_rights(version, holder).restrictions
                 for source in claims:
                     found += restrictions_of(source)
-                if not (entry is None and part is not None and factory_drew(version, path, digest)):
+                relicensed = bool(version.get(RELICENSE_FIELD))
+                if claims and relicensed and (
+                    _relicence_covers(version, digest) or entry is None
+                ):
+                    # the relicence speaks for these bytes beside their claims (`_at_path`)
+                    rel = _source_model(version.get("source"))
+                    found += restrictions_of(rel) if rel is not None else []
+                if relicensed or not (
+                    entry is None
+                    and part is not None
+                    and factory_drew(version, path, digest)
+                ):
                     lineage_binds = True
             if lineage_binds and not _relicence_covers(version, digest):
                 previous = version.get(PREVIOUS_FIELD)

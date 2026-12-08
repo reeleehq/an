@@ -216,3 +216,19 @@ def test_itemised_new_bytes_under_a_capped_parent_keep_the_cap_when_copied():
             derived_from=["cutan:prop.par@v001"], file_sources={"n.png": _CC0})  # fmt: skip
     thief = publish(lib, "prop.thief", {"name": "t"}, {"n.png": b"new kid bytes"}, source=_CC0)
     assert _CAP_LINE in thief.rights.restrictions
+
+
+def test_a_relicence_with_a_cap_binds_itemised_bytes_too():
+    import warnings
+
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.a", {"name": "a"}, {"n.png": b"n bytes"}, source=_CC0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        publish(lib, "prop.a", {"name": "a"}, {"n.png": b"n bytes"}, source=capped,
+                relicense={"by": "t", "reason": "r"}, file_sources={"n.png": _CC0})  # fmt: skip
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"x.png": b"n bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions
