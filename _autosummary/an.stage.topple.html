@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b855f45f"></script>
+    <script src="../_static/documentation_options.js?v=8fad7e35"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.451" />
+  <meta name="docsearch:version" content="0.1.452" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -716,7 +716,7 @@ cue can be timed by (<code class="docutils literal notranslate"><span class="pre
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.topple.support_height" title="an.stage.topple.support_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">support_height</span></code></a>(x, hull, floor)</p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">y</span></code> (stage, down positive) of the surface a falling point at <code class="docutils literal notranslate"><span class="pre">x</span></code> lands on: the top edge of the convex <code class="docutils literal notranslate"><span class="pre">hull</span></code> where <code class="docutils literal notranslate"><span class="pre">x</span></code> is over it, else <code class="docutils literal notranslate"><span class="pre">floor</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.topple.sweeps_into" title="an.stage.topple.sweeps_into"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sweeps_into</span></code></a>(hull, dx, other)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.topple.sweeps_into" title="an.stage.topple.sweeps_into"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sweeps_into</span></code></a>(hull, dx, other, *[, slack])</p></td>
 <td><p>Whether convex <code class="docutils literal notranslate"><span class="pre">hull</span></code>, slid <code class="docutils literal notranslate"><span class="pre">dx</span></code> px along the floor, runs into <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.topple.topple_pass" title="an.stage.topple.topple_pass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">topple_pass</span></code></a>(state)</p></td>
@@ -813,11 +813,12 @@ the top edge of the convex <code class="docutils literal notranslate"><span clas
 
 <dl class="py function">
 <dt class="sig sig-object py" id="an.stage.topple.sweeps_into">
-<span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">sweeps_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hull</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#sweeps_into"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.sweeps_into" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">an.stage.topple.</span></span><span class="sig-name descname"><span class="pre">sweeps_into</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hull</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">slack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/topple.html#sweeps_into"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.topple.sweeps_into" title="Link to this definition">#</a></dt>
 <dd><p>Whether convex <code class="docutils literal notranslate"><span class="pre">hull</span></code>, slid <code class="docutils literal notranslate"><span class="pre">dx</span></code> px along the floor, runs into <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p>
 <p>A body already overlapping <code class="docutils literal notranslate"><span class="pre">other</span></code> before it moves counts only if the slide
-carries it on past the other’s middle: art that touches at the edges is staging,
-going through it is not.</p>
+carries it on past the other’s middle, or into a part of the other lying more
+than <code class="docutils literal notranslate"><span class="pre">slack</span></code> px ahead of its front edge: art that touches at the edges is
+staging, pushing further in is not.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">post</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">post</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">post</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="n">post</span><span class="p">)</span>
@@ -825,6 +826,9 @@ going through it is not.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">near</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">9</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>  <span class="c1"># overlaps by 1 px</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">near</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">near</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="n">near</span><span class="p">)</span>
 <span class="go">(True, False, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wall</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">9</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">109</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">109</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">wall</span><span class="p">),</span> <span class="n">sweeps_into</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="n">wall</span><span class="p">)</span>
+<span class="go">(True, False)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">

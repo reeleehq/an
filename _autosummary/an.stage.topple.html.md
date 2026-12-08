@@ -51,12 +51,12 @@ cue can be timed by (`at: {when: cam, event: land}`, [`an.sound_anchors`](an.sou
 
 ### Functions
 
-| [`hull_bottom`](#an.stage.topple.hull_bottom)(x, hull)           | The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None` when `x` is outside it: the underside a support's corner would meet.                      |
-|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`slide_distance`](#an.stage.topple.slide_distance)(v0, mu, g)      | `(distance, time)` a body shoved along its floor at `v0` px/s slides before friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over `|v0| / (mu g)` s. |
-| [`support_height`](#an.stage.topple.support_height)(x, hull, floor) | The `y` (stage, down positive) of the surface a falling point at `x` lands on: the top edge of the convex `hull` where `x` is over it, else `floor`.                   |
-| [`sweeps_into`](#an.stage.topple.sweeps_into)(hull, dx, other)   | Whether convex `hull`, slid `dx` px along the floor, runs into `other`.                                                                                                |
-| [`topple_pass`](#an.stage.topple.topple_pass)(state)             | The `topple` compile pass (order [`TOPPLE_ORDER`](#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.                                  |
+| [`hull_bottom`](#an.stage.topple.hull_bottom)(x, hull)                      | The lowest `y` (stage, down positive) of the convex `hull` at `x`, or `None` when `x` is outside it: the underside a support's corner would meet.                      |
+|--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`slide_distance`](#an.stage.topple.slide_distance)(v0, mu, g)                 | `(distance, time)` a body shoved along its floor at `v0` px/s slides before friction `mu` (times gravity `g`) stops it: `v0**2 / (2 mu g)` px, over `|v0| / (mu g)` s. |
+| [`support_height`](#an.stage.topple.support_height)(x, hull, floor)            | The `y` (stage, down positive) of the surface a falling point at `x` lands on: the top edge of the convex `hull` where `x` is over it, else `floor`.                   |
+| [`sweeps_into`](#an.stage.topple.sweeps_into)(hull, dx, other, \*[, slack]) | Whether convex `hull`, slid `dx` px along the floor, runs into `other`.                                                                                                |
+| [`topple_pass`](#an.stage.topple.topple_pass)(state)                        | The `topple` compile pass (order [`TOPPLE_ORDER`](#an.stage.topple.TOPPLE_ORDER)); a no-op for a shot with no `topple`.                                  |
 
 ### Exceptions
 
@@ -124,13 +124,14 @@ the top edge of the convex `hull` where `x` is over it, else `floor`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.topple.sweeps_into(hull, dx, other)
+### an.stage.topple.sweeps_into(hull, dx, other, , slack=1.0)
 
 Whether convex `hull`, slid `dx` px along the floor, runs into `other`.
 
 A body already overlapping `other` before it moves counts only if the slide
-carries it on past the other’s middle: art that touches at the edges is staging,
-going through it is not.
+carries it on past the other’s middle, or into a part of the other lying more
+than `slack` px ahead of its front edge: art that touches at the edges is
+staging, pushing further in is not.
 
 ```pycon
 >>> box = [(0, 0), (10, 0), (10, 10), (0, 10)]
@@ -140,6 +141,9 @@ going through it is not.
 >>> near = [(9, -5), (11, -5), (11, 15), (9, 15)]  # overlaps by 1 px
 >>> sweeps_into(box, 30, near), sweeps_into(box, 2, near), sweeps_into(box, -30, near)
 (True, False, False)
+>>> wall = [(9, -5), (109, -5), (109, 15), (9, 15)]
+>>> sweeps_into(box, 40, wall), sweeps_into(box, -40, wall)
+(True, False)
 ```
 
 * **Return type:**
