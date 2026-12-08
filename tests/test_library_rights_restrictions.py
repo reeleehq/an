@@ -204,3 +204,15 @@ def test_reindex_changes_lists_a_restriction_only_change():
     changes = reindex_changes(lib)
     assert changes and all(c.before == c.after for c in changes)
     assert any(_CAP_LINE in str(c) for c in changes)
+
+
+def test_itemised_new_bytes_under_a_capped_parent_keep_the_cap_when_copied():
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes"}, source=capped)
+    publish(lib, "prop.kid", {"name": "k"}, {"n.png": b"new kid bytes"}, source=_CC0,
+            derived_from=["cutan:prop.par@v001"], file_sources={"n.png": _CC0})  # fmt: skip
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"n.png": b"new kid bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions

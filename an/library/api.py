@@ -1807,6 +1807,9 @@ class _PerFileRule:
                 for p, d in sorted(_file_hashes(version.get("files") or {}).items())
                 if d == digest
             ]
+            # The lineage binds these bytes unless every path holding them is the
+            # factory's own drawing (an#281), as for their class (`_at_path`).
+            lineage_binds = not paths
             for path in paths:
                 entry = _file_entry(version, path, digest)
                 part = itemising_source(
@@ -1815,14 +1818,24 @@ class _PerFileRule:
                 claims = [x for x in (entry, part) if x is not None]
                 if not claims:
                     # the own label speaks for these bytes, lineage included, as
-                    # it does for their class (`_at_path`)
+                    # it does for their class
                     found += self.own_rights(version, holder).restrictions
                 for source in claims:
                     found += restrictions_of(source)
-            if not _relicence_covers(version, digest):
-                for _, parent, at in self.parents(version, holder):
-                    if parent is not None:
-                        found += self.restrictions(parent, at, digest)
+                if not (entry is None and part is not None and factory_drew(version, path, digest)):
+                    lineage_binds = True
+            if lineage_binds and not _relicence_covers(version, digest):
+                previous = version.get(PREVIOUS_FIELD)
+                for i, (_, parent, at) in enumerate(self.parents(version, holder)):
+                    if parent is None:
+                        found += Rights.from_dict(version.get("rights") or {}).restrictions
+                        continue
+                    holds = digest in _file_hashes(parent.get("files") or {}).values()
+                    if not holds and not (i == 0 and previous):
+                        # a derived_from parent binds bytes it does not hold with its
+                        # own label (`_said`), restrictions included
+                        found += self.own_rights(parent, at).restrictions
+                    found += self.restrictions(parent, at, digest)
             return tuple(dict.fromkeys(found))
 
         return self._cached(
