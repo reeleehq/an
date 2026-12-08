@@ -31,7 +31,8 @@ than by moving the scene; the tip then starts from where it stopped (the reportâ
 `slide_px`, a `slide` event at the contact). The slide is not stopped by what is
 in its way: a prop or character standing on the same floor line that the body would
 pass through is named in the report (`slides_into`) and warned about
-([`sweeps_into()`](#an.stage.topple.sweeps_into)).
+([`sweeps_into()`](#an.stage.topple.sweeps_into)). So is a slide that carries it off the prop or character it
+stands on (`slides_off`): it does not drop.
 
 **A rest** (`rests_on:`, an#807): the fall stops where a point of the body reaches
 the top edge of another body that stays put (its ink where the topple starts), not the

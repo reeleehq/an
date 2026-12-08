@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ff091714"></script>
+    <script src="../_static/documentation_options.js?v=1c2d7046"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.449" />
+  <meta name="docsearch:version" content="0.1.450" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -683,7 +683,8 @@ than by moving the scene; the tip then starts from where it stopped (the reportâ
 <code class="docutils literal notranslate"><span class="pre">slide_px</span></code>, a <code class="docutils literal notranslate"><span class="pre">slide</span></code> event at the contact). The slide is not stopped by what is
 in its way: a prop or character standing on the same floor line that the body would
 pass through is named in the report (<code class="docutils literal notranslate"><span class="pre">slides_into</span></code>) and warned about
-(<a class="reference internal" href="#an.stage.topple.sweeps_into" title="an.stage.topple.sweeps_into"><code class="xref py py-func docutils literal notranslate"><span class="pre">sweeps_into()</span></code></a>).</p>
+(<a class="reference internal" href="#an.stage.topple.sweeps_into" title="an.stage.topple.sweeps_into"><code class="xref py py-func docutils literal notranslate"><span class="pre">sweeps_into()</span></code></a>). So is a slide that carries it off the prop or character it
+stands on (<code class="docutils literal notranslate"><span class="pre">slides_off</span></code>): it does not drop.</p>
 <p><strong>A rest</strong> (<code class="docutils literal notranslate"><span class="pre">rests_on:</span></code>, an#807): the fall stops where a point of the body reaches
 the top edge of another body that stays put (its ink where the topple starts), not the
 floor behind it (<a class="reference internal" href="#an.stage.topple.support_height" title="an.stage.topple.support_height"><code class="xref py py-func docutils literal notranslate"><span class="pre">support_height()</span></code></a>), or where its underside meets one of that
