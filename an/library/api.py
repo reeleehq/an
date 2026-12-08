@@ -2102,12 +2102,22 @@ def effective_rights(
 
 
 def _stricter(a: Rights, b: Rights) -> Rights:
-    """The more restrictive of two rights; on a tie, ``b`` (the recomputed one)."""
+    """The more restrictive of two rights; on a tie, ``b`` (the recomputed one).
+
+    Restrictions are not a class, so neither side's are dropped: the recomputed
+    side's (today's wording) first, then any the stored side has that it lacks. A
+    recomputation that cannot see a parent or a source in another library would
+    otherwise lose a revenue cap the stored rights still name; an older wording
+    of a restriction showing twice is the cheaper mistake.
+
+    >>> _stricter(Rights("free", [], ["cap"]), Rights("free", [], [])).restrictions
+    ['cap']
+    """
     order = LICENSE_CLASS_ORDER.index
     winner = a if order(a.license_class) < order(b.license_class) else b
-    # Restrictions are not a class: the recomputed side reads today's wording and
-    # every source; the stored side may predate the field or an older wording.
-    return replace(winner, restrictions=list(b.restrictions))
+    return replace(
+        winner, restrictions=list(dict.fromkeys([*b.restrictions, *a.restrictions]))
+    )
 
 
 def _label_version(
