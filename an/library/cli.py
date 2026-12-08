@@ -772,7 +772,7 @@ def reindex(
     package: whose library to reindex (an, or a genre such as cutan)
     root: that library's root (default: the package's data folder)
     extra: further libraries where lineage resolves, by package name, comma-separated
-    dry_run: list every statement whose licence class would change (asset, file, before -> after, why), and write nothing
+    dry_run: list every statement whose licence class or restrictions would change (asset, file, before -> after, why), and write nothing
     """
     from an.library.api import reindex as _reindex, reindex_changes
 

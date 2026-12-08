@@ -1390,7 +1390,32 @@ def version_sources(
                     continue
                 held = bound.get(key)
                 if held is None or _stricter_statement(statement, held):
+                    if held is not None and held.get("restrictions"):
+                        # the stricter class wins; a restriction is not a class
+                        statement = {
+                            **statement,
+                            "restrictions": list(
+                                dict.fromkeys(
+                                    [
+                                        *(statement.get("restrictions") or []),
+                                        *held["restrictions"],
+                                    ]
+                                )
+                            ),
+                        }
                     bound[key] = statement
+                elif statement.get("restrictions"):
+                    bound[key] = {
+                        **held,
+                        "restrictions": list(
+                            dict.fromkeys(
+                                [
+                                    *(held.get("restrictions") or []),
+                                    *statement["restrictions"],
+                                ]
+                            )
+                        ),
+                    }
             # Another asset's silence (`unknown`) about bytes the factory
             # provably drew is no statement against them (an#269).
             if any(st.get("class") == "unknown" for st in bound.values()) and (
@@ -1476,18 +1501,25 @@ def _rule_contributions(
     return out
 
 
-def _own_label_class(
+def _own_label_rights(
     libraries: Libraries, version: Mapping[str, Any], *, owner: Library | None = None
-) -> str:
-    """The class of what a version says about every file it does not itemise
-    (with the labels recorded on it since, when ``owner`` holds it).
+) -> Rights:
+    """What a version says about every file it does not itemise (with the labels
+    recorded on it since, when ``owner`` holds it): its class and its restrictions.
 
     Per-file statements (an#345) are left out at every depth of the walk: a
     file another file's label names is no reason to restate THIS file.
     """
     return roll_up(
         version_sources(libraries, version, floor=None, owner=owner, per_file=False)
-    ).license_class
+    )
+
+
+def _own_label_class(
+    libraries: Libraries, version: Mapping[str, Any], *, owner: Library | None = None
+) -> str:
+    """The class of :func:`_own_label_rights`."""
+    return _own_label_rights(libraries, version, owner=owner).license_class
 
 
 #: A statement as the never-relax rule weighs it: ``(class, why)``.
@@ -1646,11 +1678,15 @@ class _PerFileRule:
 
         return self._cached(("per_file", *self._vid(version, holder), digest), compute)
 
-    def own_label(self, version: Mapping[str, Any], holder: Library | None) -> str:
+    def own_rights(self, version: Mapping[str, Any], holder: Library | None) -> Rights:
+        """:func:`_own_label_rights`, once per version."""
         return self._cached(
             ("own", *self._vid(version, holder)),
-            lambda: _own_label_class(self.readers, version, owner=holder),
+            lambda: _own_label_rights(self.readers, version, owner=holder),
         )
+
+    def own_label(self, version: Mapping[str, Any], holder: Library | None) -> str:
+        return self.own_rights(version, holder).license_class
 
     def lineage(
         self, version: Mapping[str, Any], holder: Library | None, digest: str
@@ -1778,8 +1814,9 @@ class _PerFileRule:
                 )
                 claims = [x for x in (entry, part) if x is not None]
                 if not claims:
-                    own = _source_model(version.get("source"))
-                    claims = [own] if own is not None else []
+                    # the own label speaks for these bytes, lineage included, as
+                    # it does for their class (`_at_path`)
+                    found += self.own_rights(version, holder).restrictions
                 for source in claims:
                     found += restrictions_of(source)
             if not _relicence_covers(version, digest):
@@ -2040,10 +2077,16 @@ class LabelChange:
     after: str  # the class a rebuild states ("" when it states none)
     label: str  # why, as the rebuild states it
     conflicts: int = 0  # rights conflicts the rebuilt statement records
+    #: the restrictions the index holds now, and those a rebuild states
+    restrictions_before: tuple[str, ...] = ()
+    restrictions_after: tuple[str, ...] = ()
 
     def __str__(self) -> str:
         where = ", ".join(self.paths) or self.digest[:12]
         note = f"; {self.conflicts} rights conflict(s)" if self.conflicts else ""
+        gained = [r for r in self.restrictions_after if r not in self.restrictions_before]
+        lost = [r for r in self.restrictions_before if r not in self.restrictions_after]
+        note += "".join(f"; + {r}" for r in gained) + "".join(f"; - {r}" for r in lost)
         return (
             f"{self.asset} {where}: {self.before or '-'} -> {self.after or '-'} "
             f"({self.label}{note})"
@@ -2053,7 +2096,7 @@ class LabelChange:
 def reindex_changes(
     library: Library, *, search: Libraries | None = None
 ) -> list[LabelChange]:
-    """A dry run of :func:`reindex`: every statement whose class would change, and nothing written.
+    """A dry run of :func:`reindex`: every statement whose class or restrictions would change, and nothing written.
 
     Neither the library, the machine registry nor its memory of statements is
     touched. A statement that changes only its wording (its ``label``) or
@@ -2096,6 +2139,8 @@ def reindex_changes(
                     after.get("class", ""),
                     after.get("label") or before.get("label") or "",
                     len(after.get(CONFLICTS_KEY) or []),
+                    tuple(before.get("restrictions") or ()),
+                    tuple(after.get("restrictions") or ()),
                 )
             )
     return out

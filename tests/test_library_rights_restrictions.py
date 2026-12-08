@@ -167,3 +167,40 @@ def test_a_file_a_relicence_does_not_cover_keeps_its_cap():
                     {"heads/h.png": _HEAD, "parts/collar.svg": b"<svg>collar</svg>"},
                     source=_CC0, relicense={"by": "tests", "reason": "collar drawn"})  # fmt: skip
     assert _CAP_LINE in r.rights.restrictions
+
+
+def test_new_bytes_in_a_capped_lineage_keep_the_cap_when_copied():
+    """A file nothing itemises is bound by the version's own label, lineage included:
+    its cap must travel with its bytes as its class does."""
+    from an.library import open_library, publish
+
+    lib = open_library("cutan", records={}, versions={}, blobs={})
+    capped = {"provider": "foley", "license": "CC-BY-4.0", "restrictions": [_CAP]}
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes"}, source=capped)
+    kid = publish(lib, "prop.kid", {"name": "k"}, {"b.png": b"kid bytes"},
+                  source=_CC0, derived_from=["cutan:prop.par@v001"])  # fmt: skip
+    assert _CAP_LINE in kid.rights.restrictions
+    thief = publish(lib, "prop.thief", {"name": "t"}, {"b.png": b"kid bytes"}, source=_CC0)
+    assert _CAP_LINE in thief.rights.restrictions
+    publish(lib, "prop.par", {"name": "p"}, {"a.png": b"parent bytes", "c.png": b"v2 bytes"},
+            source=_CC0)  # fmt: skip
+    copy = publish(lib, "prop.copy", {"name": "c"}, {"c.png": b"v2 bytes"}, source=_CC0)
+    assert _CAP_LINE in lib.versions["prop.par@v002"]["rights"]["restrictions"]
+    assert _CAP_LINE in copy.rights.restrictions  # new bytes of a capped chain
+
+
+def test_reindex_changes_lists_a_restriction_only_change():
+    from an.library import open_library, publish
+    from an.library.api import reindex_changes
+
+    lib = _capped_parent()
+    publish(lib, "prop.thief", {"name": "t"}, {"h.png": _HEAD}, source=_CC0)
+    store = lib.blob_rights
+    for digest in list(store):  # an index written before statements carried restrictions
+        store[digest] = {
+            k: {kk: vv for kk, vv in st.items() if kk != "restrictions"}
+            for k, st in store[digest].items()
+        }
+    changes = reindex_changes(lib)
+    assert changes and all(c.before == c.after for c in changes)
+    assert any(_CAP_LINE in str(c) for c in changes)
