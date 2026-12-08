@@ -104,3 +104,16 @@ def test_the_recomputed_restrictions_win_even_when_the_stored_class_is_stricter(
     today = Rights("free", [], ["a restriction in today's wording"])
     out = _stricter(stored, today)
     assert out.license_class == "unknown" and out.restrictions == today.restrictions
+
+
+def test_a_restriction_the_recomputation_cannot_see_is_kept_from_the_stored_rights():
+    """The recomputation can miss a parent or source in another library: the stored
+    revenue cap must not disappear on ``show`` or ``promote``."""
+    from an.library.api import _stricter
+
+    stored = Rights("attribution", [], ["revenue cap: stored"])
+    today = Rights("free", [], [])
+    out = _stricter(stored, today)
+    assert out.license_class == "attribution" and out.restrictions == ["revenue cap: stored"]
+    both = _stricter(Rights("free", [], ["old wording", "same"]), Rights("free", [], ["same", "new"]))
+    assert both.restrictions == ["same", "new", "old wording"]
