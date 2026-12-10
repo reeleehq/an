@@ -30,7 +30,7 @@ Recommendation, in order:
 - **The procedure**: the `cutan-style` skill (script → pick a style → state the cost class → set meta and StylePack → shots to the cut-rate and shot-length targets → characters → render → lint → adjust).
 - **A worked example**: the `south-park-style` demo in `misc/demos/build_demos.py`.
 
-Not built, and ranked in section 7 and tracked in [an#163](https://github.com/thorwhalen/an/issues/163): `StyleSpec` as a versioned document the compiler reads, a sound layer, text, surface treatments, transitions. The motion library (gap 4) has since shipped as `an.motion` (an#165); the specs map each style's moves to its presets under `live.motion_presets`. Transitions (cut, fade, dissolve — not wipes or morphs) and a sound layer v1 (music bed, SFX cues, ducking — not voice effects) have since shipped as `an.assemble` (an#163); the specs carry them under `live.transitions` and `live.sound`.
+Not built, and ranked in section 7 and tracked in [an#163](https://github.com/reeleehq/an/issues/163): `StyleSpec` as a versioned document the compiler reads, a sound layer, text, surface treatments, transitions. The motion library (gap 4) has since shipped as `an.motion` (an#165); the specs map each style's moves to its presets under `live.motion_presets`. Transitions (cut, fade, dissolve — not wipes or morphs) and a sound layer v1 (music bed, SFX cues, ducking — not voice effects) have since shipped as `an.assemble` (an#163); the specs carry them under `live.transitions` and `live.sound`.
 
 ## 1. Evidence and its limits
 
@@ -305,4 +305,4 @@ Reading the list: items 1 to 4 are style-neutral and unlock all six styles, so t
 [20] [Terry Gilliam Reveals the Secrets of Monty Python Animations — Open Culture](https://www.openculture.com/2014/07/terry-gilliam-reveals-the-secrets-of-monty-python-animations.html)
 [21] [How-To: Cut-out Animation with Monty Python's Terry Gilliam — Make:](https://makezine.com/article/craft/how-to_cut-out_animation_with/)
 [22] [Limited animation — Wikipedia](https://en.wikipedia.org/wiki/Limited_animation)
-[23] In-house: [thorwhalen/an](https://github.com/thorwhalen/an) at main 13b20a83 — `CLAUDE.md`, `.claude/skills/an/SKILL.md`, `misc/docs/wave6_research.md`, `misc/docs/Real Character Art for an — A 2D Cutout Pipeline Upgrade Plan.md`
+[23] In-house: [reeleehq/an](https://github.com/reeleehq/an) at main 13b20a83 — `CLAUDE.md`, `.claude/skills/an/SKILL.md`, `misc/docs/wave6_research.md`, `misc/docs/Real Character Art for an — A 2D Cutout Pipeline Upgrade Plan.md`

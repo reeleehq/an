@@ -49,7 +49,7 @@ An unlabelled PR never starts the job, so the default cost is zero.
 **Adding the label is open to agents as well as humans:**
 
 ```bash
-gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f 'labels[]=run-browser-tests'
+gh api -X POST repos/reeleehq/an/issues/<N>/labels -f 'labels[]=run-browser-tests'
 ```
 
 **Not `gh pr edit --add-label`** — on this owner's repos that call goes through the

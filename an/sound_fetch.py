@@ -6,7 +6,7 @@ by hand, :func:`an.sounds.add_sound`. :func:`add_sound_from_url` is that script:
 
 - the download is a seam, ``fetcher=``: any ``(url) -> Fetched`` (the bytes in
   any container ffmpeg reads, and what the source says about itself). The
-  default, :func:`yb_fetcher`, uses `yb <https://github.com/thorwhalen/yb>`_
+  default, :func:`yb_fetcher`, uses `yb <https://github.com/reeleehq/yb>`_
   when it is installed (``pip install yb`` with its ``yt-dlp`` extra); it is
   never a dependency of ``an``. Another ingest (braidio's) plugs in here;
 - the cut (``start``, ``duration``, ``fade_out``) is made by ffmpeg into a

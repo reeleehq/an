@@ -2,7 +2,7 @@
 
 **Scope.** Where art direction lives, and the retirement of the word "style" as a renderer
 selector. Everything below is cited `file:line` against the tree at
-`/Users/thorwhalen/Dropbox/py/proj/t/an` (HEAD `9aa35f8`, branch `wave7-research`, clean).
+`/Users/thorwhalen/Dropbox/py/proj/r/an` (HEAD `9aa35f8`, branch `wave7-research`, clean).
 External sources were fetched on 2026-08-25 and are quoted; anything not fetchable is marked
 **UNVERIFIED**. Honours the contract-hash ruling in `w7_T5.md` §3.
 

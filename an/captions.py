@@ -56,7 +56,7 @@ facade is lazy, so importing ``mixing.srt`` is cheap — but INSTALLING
 (BSD-2) and would never see it. :class:`Cue`, :func:`seconds_to_srt_time` and
 :func:`dump_srt` therefore mirror ``mixing.srt`` field for field and byte for
 byte, and ``tests/test_captions.py`` pins both against ``mixing`` whenever it
-is importable, and against a literal otherwise; thorwhalen/mixing#54 asks
+is importable, and against a literal otherwise; reeleehq/mixing#54 asks
 for the light base install that would let this become an import. WebVTT is ``lacing``'s (its
 adapter owns the body schema), so it is not written here.
 """

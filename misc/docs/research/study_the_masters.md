@@ -1,6 +1,6 @@
 # Study the masters: the methods behind cut-out animation, from 38 sources
 
-*2026-10-01 · scope: production methods (rig, replacement, speech, face, locomotion, timing, staging, camera, surface, FX, text, transitions, sound) of 38 cut-out and adjacent sources, a method × source matrix, and a method taxonomy written as candidate ADR 0002 methods · requested for: [an#223](https://github.com/thorwhalen/an/issues/223), phase P11 of `misc/docs/plan_core_and_cutan_2026-10.md` · per-source analyses: [`masters/`](masters/)*
+*2026-10-01 · scope: production methods (rig, replacement, speech, face, locomotion, timing, staging, camera, surface, FX, text, transitions, sound) of 38 cut-out and adjacent sources, a method × source matrix, and a method taxonomy written as candidate ADR 0002 methods · requested for: [an#223](https://github.com/reeleehq/an/issues/223), phase P11 of `misc/docs/plan_core_and_cutan_2026-10.md` · per-source analyses: [`masters/`](masters/)*
 
 ## Summary and recommendation
 

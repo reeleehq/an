@@ -507,7 +507,7 @@ tail or Wave 7's successor — deliberately after the pan, because the pan is th
 **Found in passing, outside the wave:** muvid's animation renderer writes
 `camera: {move: static}` into the `scene.md` it hands to `an.orchestrate`, which `an` has never
 implemented — reproduced against 0.1.58 and filed as
-[muvid#44](https://github.com/thorwhalen/muvid/issues/44).
+[muvid#44](https://github.com/reeleehq/muvid/issues/44).
 
 ---
 

@@ -447,7 +447,7 @@ def produce_audio_for_scene(
                 "walks shot.dialogue only. Narration produces neither audio nor "
                 "video today. Use a dialogue line with an off-screen speaker as "
                 "the workaround; the real fix is tracked at "
-                "https://github.com/thorwhalen/an/issues/9."
+                "https://github.com/reeleehq/an/issues/9."
             )
         for line in shot.dialogue:
             if (

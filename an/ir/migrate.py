@@ -226,7 +226,7 @@ def _warn_dropped(before: list, after: list, *, where: str) -> None:
         f"entit{'y' if len(before) - len(after) == 1 else 'ies'} ({gone}) from {where}: "
         "the kind was retired in an#106 because it selected nothing — the compiler "
         "skipped it and no reader of the styles store existed. Art direction returns "
-        "as a StylePack (see https://github.com/thorwhalen/an/issues/112).",
+        "as a StylePack (see https://github.com/reeleehq/an/issues/112).",
         # 1 = here, 2 = the migration step, 3 = `migrate()`'s dispatch loop,
         # 4 = whoever called `migrate()`. Measured: 3 attributed the warning to
         # `an/ir/migrate.py` itself, so a `-W` filter keyed on module would have

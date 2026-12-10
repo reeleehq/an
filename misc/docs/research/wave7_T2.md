@@ -65,7 +65,7 @@ warning that names the multiplane future explicitly (`:795-803`):
 
 > `environment {ref} declares {unknown}, which the cutout renderer does not read (it uses
 > {sorted(preset)}), so they have no effect on the render. Layered plates and parallax planes
-> are planned; see https://github.com/thorwhalen/an/issues/9`
+> are planned; see https://github.com/reeleehq/an/issues/9`
 
 That warning is a **warning and not an error** deliberately, because the store is a free-form
 `meta.json` and `name`/`description`/`tags` are its natural shape (`:790-794`) — a fact the

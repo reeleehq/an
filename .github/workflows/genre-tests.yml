@@ -35,8 +35,8 @@ jobs:
           uv python install 3.12
           uv venv --python 3.12
           uv pip install -e '.[dev,stage]'
-          git clone --depth 1 --branch feat/225-genre-move https://github.com/thorwhalen/cutan.git ../cutan \
-            || git clone --depth 1 https://github.com/thorwhalen/cutan.git ../cutan
+          git clone --depth 1 --branch feat/225-genre-move https://github.com/reeleehq/cutan.git ../cutan \
+            || git clone --depth 1 https://github.com/reeleehq/cutan.git ../cutan
           uv pip install --no-deps -e ../cutan
           uv pip install pyyaml
 

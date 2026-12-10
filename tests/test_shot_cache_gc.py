@@ -1048,7 +1048,7 @@ def test_a_fresh_process_finds_the_renderers_through_the_lazy_registry(tmp_path,
 
 class _UnfreeOfflineLipSync:
     """The default ``offline`` lip-sync as these tests mean it: one that does
-    not declare itself free (cutan's, until thorwhalen/cutan#29), so a line
+    not declare itself free (cutan's, until reeleehq/cutan#29), so a line
     whose visemes are missing cannot be keyed in memory. Pinned, because which
     provider ``offline`` is depends on whether the cut-out genre is installed
     (without it, the core's ``NullLipSync``, which IS free)."""

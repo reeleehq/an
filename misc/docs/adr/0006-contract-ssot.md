@@ -1,6 +1,6 @@
 # ADR 0006 — The shared structured-animation contract is authored in `an` and published as a data package
 
-**Status:** Accepted, 2026-10-01 (the maintainer's choice, option C on [an#257](https://github.com/thorwhalen/an/issues/257)) · **Decider:** the maintainer · **Related:** [an#257](https://github.com/thorwhalen/an/issues/257) (previz under `an`; the options and the decision), [an#261](https://github.com/thorwhalen/an/issues/261) (the publishing work), an#248 (P7, the vocabulary export), ADR 0001 decision 10 (the timing kernel is a cross-language contract), ADR 0003 decision 6 (one vocabulary registry), `misc/docs/core_from_three_genres.md` §3 and §7 decision 7; refines §7 decision 7, does not supersede it
+**Status:** Accepted, 2026-10-01 (the maintainer's choice, option C on [an#257](https://github.com/reeleehq/an/issues/257)) · **Decider:** the maintainer · **Related:** [an#257](https://github.com/reeleehq/an/issues/257) (previz under `an`; the options and the decision), [an#261](https://github.com/reeleehq/an/issues/261) (the publishing work), an#248 (P7, the vocabulary export), ADR 0001 decision 10 (the timing kernel is a cross-language contract), ADR 0003 decision 6 (one vocabulary registry), `misc/docs/core_from_three_genres.md` §3 and §7 decision 7; refines §7 decision 7, does not supersede it
 
 ## Context
 
@@ -38,7 +38,7 @@ Two facts bound the answer. First, every entry in the contract is today generate
 
 ## First slice
 
-The work is [an#261](https://github.com/thorwhalen/an/issues/261). **Status, 2026-10-01:** items 1 and 2 are built (the vocabulary export, the drift test, the `contract/` package and its workflow); the first publish waits on the maintainer's `NPM_TOKEN` secret and the package name (a `manual-task` issue); item 3 follows the first publish; item 4 is half done (the shape is in `architecture_as_built.md` §13; the name and first version are recorded when published).
+The work is [an#261](https://github.com/reeleehq/an/issues/261). **Status, 2026-10-01:** items 1 and 2 are built (the vocabulary export, the drift test, the `contract/` package and its workflow); the first publish waits on the maintainer's `NPM_TOKEN` secret and the package name (a `manual-task` issue); item 3 follows the first publish; item 4 is half done (the shape is in `architecture_as_built.md` §13; the name and first version are recorded when published).
 
 1. Export from the registries to `an/data/timing/` (already the home of the five timing files) plus the vocabulary export once P7 (an#248) lands; the drift test (decision 4).
 2. A package definition and a CI job that builds the data-only package and publishes it on a release that changes a contract file, with the contract's own version. The npm token is requested from the maintainer through a `manual-task` when the workflow is ready.
@@ -49,5 +49,5 @@ The work is [an#261](https://github.com/thorwhalen/an/issues/261). **Status, 202
 
 - `misc/docs/core_from_three_genres.md` §3 (the core contract, assembled) and §7 decision 7 (contract files live in `an`; this ADR refines it: still authored in `an`, but JavaScript consumers get a published package instead of copies).
 - ADR 0001 decision 10 (the timing kernel as a cross-language contract) and ADR 0003 decision 6 (one vocabulary registry, from which the export is generated).
-- [an#257](https://github.com/thorwhalen/an/issues/257) — previz under `an`, the camera-move view-space model, the options A/B/C and the decision.
+- [an#257](https://github.com/reeleehq/an/issues/257) — previz under `an`, the camera-move view-space model, the options A/B/C and the decision.
 - `misc/docs/design_principles.md` — principle 3 (reuse over re-definition): one authored contract, many readers.
