@@ -4,13 +4,13 @@
   "description": "The shared structured-animation contract of `an`: timing kernel golden vectors, JSON Schemas, easing and field-kind tables, and the code-free vocabulary. Generated data only.",
   "license": "MIT",
   "author": "Thor Whalen",
-  "homepage": "https://github.com/thorwhalen/an/tree/main/contract",
+  "homepage": "https://github.com/reeleehq/an/tree/main/contract",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thorwhalen/an.git",
+    "url": "git+https://github.com/reeleehq/an.git",
     "directory": "contract"
   },
-  "bugs": "https://github.com/thorwhalen/an/issues",
+  "bugs": "https://github.com/reeleehq/an/issues",
   "keywords": [
     "animation",
     "timeline",

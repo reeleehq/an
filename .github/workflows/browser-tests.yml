@@ -109,8 +109,8 @@ jobs:
         # is open, else main -- never PyPI, which may lag `an` main (an#225).
         run: |
           source .venv/bin/activate
-          git clone --depth 1 --branch feat/225-genre-move https://github.com/thorwhalen/cutan.git ../cutan \
-            || git clone --depth 1 https://github.com/thorwhalen/cutan.git ../cutan
+          git clone --depth 1 --branch feat/225-genre-move https://github.com/reeleehq/cutan.git ../cutan \
+            || git clone --depth 1 https://github.com/reeleehq/cutan.git ../cutan
           uv pip install --no-deps -e ../cutan
           uv pip install pyyaml
 

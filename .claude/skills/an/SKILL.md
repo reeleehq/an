@@ -7,7 +7,7 @@ description: Use whenever the user wants to author, edit, render, or iterate on 
 
 `an` is a Python package that turns a directorial chat conversation into rendered video. The user is the **director**; you are the **assistant orchestrator**; backends (cutout, Manim, Remotion, whiteboard) are the **executors**.
 
-This skill is self-contained: the **Reference index** below links the recipes (`references/assets-recipe.md`, `references/scene-and-shots.md`), which hold a complete `scene.md` and the Python that creates every asset document, so nothing here needs the `an` source repo. Paths such as `misc/docs/…`, `misc/demos/…` and `examples/…` are in that repo (github.com/thorwhalen/an) — background for someone changing `an`, not steps you need.
+This skill is self-contained: the **Reference index** below links the recipes (`references/assets-recipe.md`, `references/scene-and-shots.md`), which hold a complete `scene.md` and the Python that creates every asset document, so nothing here needs the `an` source repo. Paths such as `misc/docs/…`, `misc/demos/…` and `examples/…` are in that repo (github.com/reeleehq/an) — background for someone changing `an`, not steps you need.
 
 ## What works today
 

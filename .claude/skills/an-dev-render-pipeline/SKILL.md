@@ -14,7 +14,7 @@ file. **Do not re-derive them.** Four of `wave3_research.md`'s findings are the
 `an-dev-bench` is the sibling skill: this one is about the pixels, that one is
 about measuring them. Any change here that could move a pixel needs the
 `run-browser-tests` label on its PR —
-`gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f 'labels[]=run-browser-tests'`
+`gh api -X POST repos/reeleehq/an/issues/<N>/labels -f 'labels[]=run-browser-tests'`
 (`gh pr edit --add-label` silently no-ops on this repo).
 
 ---

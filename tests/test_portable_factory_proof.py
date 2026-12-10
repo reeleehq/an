@@ -22,7 +22,7 @@ from an.stores import build_project_mall
 
 pytestmark = [
     pytest.mark.genre("cutout_animation"),
-    pytest.mark.skipif(  # cutan before thorwhalen/cutan#49
+    pytest.mark.skipif(  # cutan before reeleehq/cutan#49
         service("credits.factory_redraw") is None,
         reason="the installed genre records no factory recipe",
     ),

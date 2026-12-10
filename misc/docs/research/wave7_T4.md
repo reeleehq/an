@@ -1,7 +1,7 @@
 # Wave 7 / T4 — props: non-character drawables that reach the screen
 
 Measured 2026-08-25 against `main` at `9aa35f8` (an 0.1.58, clean tree), repo
-`/Users/thorwhalen/Dropbox/py/proj/t/an`. Every code claim carries `file:line`; every
+`/Users/thorwhalen/Dropbox/py/proj/r/an`. Every code claim carries `file:line`; every
 external claim carries a fetched URL and a verbatim quote. Anything I could not fetch or
 could not run is marked **UNVERIFIED**. Where this document and the code disagree, the code
 wins and this document gets fixed.
@@ -87,7 +87,7 @@ elif entity.kind == "prop":
         f"shot {shot.id!r}: entity {entity.id!r} is a prop, which the "
         "cutout renderer does not draw yet. Props — images, nine-slice "
         "panels, things a character holds — are planned; see "
-        "https://github.com/thorwhalen/an/issues/9. Until then, remove the entity rather than leaving it "
+        "https://github.com/reeleehq/an/issues/9. Until then, remove the entity rather than leaving it "
         "in the scene, where it would be silently absent from the render."
     )
 ```
@@ -1141,7 +1141,7 @@ Mutant(name="prop_emitted_before_environment",
 **Standing honesty rule** (CLAUDE.md, `an-dev-bench` SKILL): never write that a rendering
 behaviour is "verified in CI". The browser lane runs on demand or on a PR carrying
 `run-browser-tests`, added with
-`gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f 'labels[]=run-browser-tests'` —
+`gh api -X POST repos/reeleehq/an/issues/<N>/labels -f 'labels[]=run-browser-tests'` —
 **not** `gh pr edit --add-label`, which exits 0 and applies nothing. Every prop PR can change a
 pixel, so every prop PR gets the label.
 

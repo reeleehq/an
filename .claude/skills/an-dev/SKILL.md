@@ -215,7 +215,7 @@ binary** — the extra ships `ffmpeg-python`, a wrapper, not the binary, so
 **On a PR, ask for the lane by labelling it — this is yours to do:**
 
 ```bash
-gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f 'labels[]=run-browser-tests'
+gh api -X POST repos/reeleehq/an/issues/<N>/labels -f 'labels[]=run-browser-tests'
 ```
 
 **Not `gh pr edit --add-label`** — on this owner's repos that call goes through the
@@ -267,7 +267,7 @@ was findable by reading, and all three fell to mutation:
 Three properties they share, and each is the reason the next one will be missed too:
 
 1. **The failure is invisible to whoever it currently works for.** The person with ffmpeg
-   installed, or working directly in `$PP/t/an`, sees a passing guard and no signal. They
+   installed, or working directly in `$PP/r/an`, sees a passing guard and no signal. They
    are also the person most likely to delete the line that fixes it as redundant — which is
    why `tests/test_bench_mutation.py`'s `sys.path.insert` carries a KEEP THIS LINE FIRST
    comment explaining the conditionality rather than just asserting the line matters.

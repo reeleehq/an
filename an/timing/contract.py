@@ -86,7 +86,7 @@ REL_TOL: float = 1e-9
 EASING_SAMPLE_STEPS: int = 20
 JSON_SCHEMA_DIALECT: str = "https://json-schema.org/draft/2020-12/schema"
 SCHEMA_ID_ROOT: str = (
-    "https://raw.githubusercontent.com/thorwhalen/an/main/an/data/timing/"
+    "https://raw.githubusercontent.com/reeleehq/an/main/an/data/timing/"
 )
 
 EASING_FILE = "easing.json"

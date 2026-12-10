@@ -2,7 +2,7 @@
 
 **Scope.** The pan golden, the ratio test, and what a camera / plane / prop / StylePack
 does to `scene_contract_sha256` and to the determinism perimeter. Everything below is
-cited `file:line` against the tree at `/Users/thorwhalen/Dropbox/py/proj/t/an` (HEAD
+cited `file:line` against the tree at `/Users/thorwhalen/Dropbox/py/proj/r/an` (HEAD
 `9aa35f8`, branch `wave7-research`, clean tree; ledger row `misc/bench/ledger/2026-08-24-bca83b3.json`). Where a claim is
 not code- or measurement-backed it is marked **UNVERIFIED**.
 
@@ -739,7 +739,7 @@ the same — the negative form is not extensible").
 10. **Standing honesty rule** (`SKILL.md`, and `an/CLAUDE.md`): never write that a rendering
     behaviour is "verified in CI". The browser lane runs on demand or on a PR carrying
     `run-browser-tests`, added with
-    `gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f 'labels[]=run-browser-tests'`
+    `gh api -X POST repos/reeleehq/an/issues/<N>/labels -f 'labels[]=run-browser-tests'`
     — **not** `gh pr edit --add-label`, which exits 0 and applies nothing.
 
 ---

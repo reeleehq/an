@@ -594,6 +594,6 @@ geometry and an SVG sprite is a pre-rasterised texture.
 
 **Never write that a rendering behaviour is "verified in CI."** It is verified
 on a developer machine, on a labelled PR, or on an on-demand run — say which.
-To add the label: `gh api -X POST repos/thorwhalen/an/issues/<N>/labels -f
+To add the label: `gh api -X POST repos/reeleehq/an/issues/<N>/labels -f
 'labels[]=run-browser-tests'`. **Not** `gh pr edit --add-label`, which prints a
 projects-classic error, exits 0, and applies nothing.

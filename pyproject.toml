@@ -138,9 +138,9 @@ packages = ["an"]
 # Revisit at a corpus over 20 MB, or a single re-bless over 5 MB.
 
 [project.urls]
-Homepage = "https://github.com/thorwhalen/an"
-Repository = "https://github.com/thorwhalen/an"
-Documentation = "https://thorwhalen.github.io/an"
+Homepage = "https://github.com/reeleehq/an"
+Repository = "https://github.com/reeleehq/an"
+Documentation = "https://reeleehq.github.io/an"
 
 [project.optional-dependencies]
 dev = [
