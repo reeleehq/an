@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://raw.githubusercontent.com/reeleehq/an/main/an/data/timing/timeline.schema.json",
+ "$id": "https://raw.githubusercontent.com/thorwhalen/an/main/an/data/timing/timeline.schema.json",
  "title": "an flat timeline",
  "description": "The authored flat timeline: every action at absolute seconds, as (start, end, address, change). A change is 'set' or 'tween'; a tween without 'from' starts from whatever the property has at 'start'.",
  "type": "object",

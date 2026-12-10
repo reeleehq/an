@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://raw.githubusercontent.com/reeleehq/an/main/an/data/timing/compiled.schema.json",
+ "$id": "https://raw.githubusercontent.com/thorwhalen/an/main/an/data/timing/compiled.schema.json",
  "title": "an compiled timeline",
  "description": "The compiled evaluation form, as runtime.js consumes it: tracks of placed clips (a clip is active on [start, end] inclusive; later wins by track then clip order; an ended clip's final value holds; an unstarted property is at rest and absent), clips with a loop mode, channels of keyframes (half-open segments, easing on the leaving key). A target whose entity (its first path segment) is listed in meta.entity_spaces is evaluated in that property space, defined in meta.spaces; every other target in the engine's default space. Other top-level and meta members (an engine's scene tree) are allowed.",
  "type": "object",
