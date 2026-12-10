@@ -1,6 +1,6 @@
 # @thorwhalen/an-contract
 
-The shared structured-animation contract of [`an`](https://github.com/reeleehq/an), as data: golden vectors, JSON Schemas, easing and field-kind tables, and the code-free vocabulary. No code, no dependencies.
+The shared structured-animation contract of [`an`](https://github.com/thorwhalen/an), as data: golden vectors, JSON Schemas, easing and field-kind tables, and the code-free vocabulary. No code, no dependencies.
 
 **This package is generated. Never edit its files, and never hand-edit the copies in a consumer.** Every file is written from `an`'s registries by `python -m an.timing.contract write` and `python -m an.semantic.export write`, checked for drift by `an`'s tests, and copied here by CI (`contract/build.py` in the `an` repository). To change a name, a curve, a field kind or a vocabulary entry, change it in `an` and release.
 
@@ -27,4 +27,4 @@ Numbers agree within `1e-9 * max(1, |x|, |y|)`; strings, booleans, `null`, list 
 
 The version is the contract's own, not `an`'s. It changes only when a contract file changes, and a release is cut only then. An additive change (a new easing, field kind or vocabulary entry) is a minor bump; a changed meaning of an existing name is a major bump (ADR 0006, decision 3). Consumers depend on this package at a version range and load vectors and schemas from it; they do not copy files. A case a consumer needs and the vectors lack is proposed to `an`.
 
-Source: [`contract/`](https://github.com/reeleehq/an/tree/main/contract) · design: ADR 0006 (`misc/docs/adr/0006-contract-ssot.md`) · MIT.
+Source: [`contract/`](https://github.com/thorwhalen/an/tree/main/contract) · design: ADR 0006 (`misc/docs/adr/0006-contract-ssot.md`) · MIT.
