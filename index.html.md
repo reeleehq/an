@@ -8,7 +8,7 @@ AI-driven structured animation in Python. The user is the **director**; an AI ag
 pip install an
 ```
 
-Renamed from `anima` (PyPI conflict). Repo: [https://github.com/thorwhalen/an](https://github.com/thorwhalen/an).
+Renamed from `anima` (PyPI conflict). Repo: [https://github.com/reeleehq/an](https://github.com/reeleehq/an).
 
 ---
 

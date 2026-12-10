@@ -8,7 +8,7 @@ by hand, [`an.sounds.add_sound()`](an.sounds.html.md#an.sounds.add_sound). [`add
 
 - the download is a seam, `fetcher=`: any `(url) -> Fetched` (the bytes in
   any container ffmpeg reads, and what the source says about itself). The
-  default, [`yb_fetcher()`](#an.sound_fetch.yb_fetcher), uses [yb](https://github.com/thorwhalen/yb)
+  default, [`yb_fetcher()`](#an.sound_fetch.yb_fetcher), uses [yb](https://github.com/reeleehq/yb)
   when it is installed (`pip install yb` with its `yt-dlp` extra); it is
   never a dependency of `an`. Another ingest (braidio’s) plugs in here;
 - the cut (`start`, `duration`, `fade_out`) is made by ffmpeg into a
