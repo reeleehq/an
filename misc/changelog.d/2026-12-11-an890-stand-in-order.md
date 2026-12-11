@@ -1,0 +1,1 @@
+- **Stand-ins solved owner first** (an#890): a chained `stands_in_for` no longer depends on entity order, a cycle is refused by compile and validate, `an validate` finds a stand-in refusal by `StandInError.entity_id` rather than its wording, and the docs say the boxes are measured at the built pose with every visual counted.

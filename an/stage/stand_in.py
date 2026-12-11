@@ -28,7 +28,15 @@ Box = tuple[float, float, float, float]
 
 
 class StandInError(ValueError):
-    """A ``stands_in_for`` that cannot be solved (an unknown entity or part, an unmeasurable box)."""
+    """A ``stands_in_for`` that cannot be solved (an unknown entity or part, an unmeasurable box).
+
+    ``entity_id`` is the stand-in it is about, so a caller (``an validate``) finds
+    the entity without reading the message (an#890).
+    """
+
+    def __init__(self, message: str, *, entity_id: str | None = None) -> None:
+        super().__init__(message)
+        self.entity_id = entity_id
 
 
 def split_target(spec: str) -> tuple[str, str]:
@@ -61,11 +69,63 @@ def target_problem(shot: Any, prop_id: str, spec: str) -> str | None:
             "not have: the stand-in's size is read from the compiled shot, so the "
             "entity must be in it (it may be faded out)."
         )
+    chain = _chain(shot.entities, prop_id)
+    if chain[-1] == prop_id:
+        return (
+            "the stand-ins form a cycle ("
+            + " -> ".join(repr(e) for e in chain)
+            + "): each takes its size from the next, so none has one."
+        )
     return None
 
 
+def _chain(entities: Iterable[Any], prop_id: str) -> list[str]:
+    """``prop_id``, the entity it stands in for, the one THAT stands in for, ... until
+    an entity that is not a stand-in, or one already seen (a cycle)."""
+    owner_of = {
+        e.id: owner
+        for e in _stand_ins(entities)
+        if (owner := e.stage.stands_in_for.partition("/")[0])
+    }
+    chain = [prop_id]
+    while chain[-1] in owner_of:
+        owner = owner_of[chain[-1]]
+        chain.append(owner)
+        if owner in chain[:-1]:
+            break
+    return chain
+
+
+def solve_order(entities: Iterable[Any]) -> list[Any]:
+    """The stand-ins among ``entities``, each after the stand-in it takes its size
+    from, so a chain (a badge for a part of a prop that itself stands in) is solved
+    owner first, whatever the order the entities are listed in (an#890)."""
+    asks = _stand_ins(entities)
+    by_id = {e.id: e for e in asks}
+    ordered: list[Any] = []
+    placed: set[str] = set()
+
+    def place(entity: Any, seen: frozenset[str]) -> None:
+        if entity.id in placed or entity.id in seen:
+            return  # done, or a cycle, which target_problem refuses
+        owner = by_id.get(entity.stage.stands_in_for.partition("/")[0])
+        if owner is not None:
+            place(owner, seen | {entity.id})
+        placed.add(entity.id)
+        ordered.append(entity)
+
+    for entity in asks:
+        place(entity, frozenset())
+    return ordered
+
+
 def subtree_box(doc: Any, path: str) -> Box | None:
-    """The union of the boxes of every visual at ``path`` and below it, or ``None``."""
+    """The union of the boxes of every visual at ``path`` and below it, or ``None``.
+
+    Every visual counts, as built: one hidden by an alpha of 0 and a member attached
+    below the node too (an#890), and the pose is the built one (``stage.scale``
+    and the rig's rest pose), not the shot's first frame.
+    """
     from an.stage.timeline import node_box
     from an.stage.tree import walk_document
 
@@ -116,31 +176,34 @@ def apply_stand_ins(doc: Any, shot: Any) -> None:
     """
     from an.stage.tree import node_at
 
-    for entity in _stand_ins(shot.entities):
+    for entity in solve_order(shot.entities):
         spec = entity.stage.stands_in_for
         problem = target_problem(shot, entity.id, spec)
         if problem is not None:
-            raise StandInError(f"{entity.id!r}: {problem}")
+            raise StandInError(f"{entity.id!r}: {problem}", entity_id=entity.id)
         owner, part = split_target(spec)
         owner_path = entity_path(doc, owner)
         prop_path = entity_path(doc, entity.id)
         if owner_path is None or prop_path is None:
             raise StandInError(
                 f"{entity.id!r}: `stands_in_for: {spec}`: the shot's document has no "
-                f"node for {(owner if owner_path is None else entity.id)!r}."
+                f"node for {(owner if owner_path is None else entity.id)!r}.",
+                entity_id=entity.id,
             )
         part_box = subtree_box(doc, f"{owner_path}/{part}")
         if part_box is None:
             raise StandInError(
                 f"{entity.id!r}: `stands_in_for: {spec}`: {owner!r} has no drawn part "
-                f"{part!r} in this shot."
+                f"{part!r} in this shot.",
+                entity_id=entity.id,
             )
         prop_box = subtree_box(doc, prop_path)
         part_wh, prop_wh = _size(part_box), _size(prop_box) if prop_box else (0.0, 0.0)
         if min(part_wh) <= 0 or min(prop_wh) <= 0:
             raise StandInError(
                 f"{entity.id!r}: `stands_in_for: {spec}`: a box measured zero "
-                f"(part {part_wh}, prop {prop_wh}); nothing to match."
+                f"(part {part_wh}, prop {prop_wh}); nothing to match.",
+                entity_id=entity.id,
             )
         # The prop's box already carries its explicit scale; the target is the part's
         # box times that scale, so the explicit scale multiplies the solved size.
