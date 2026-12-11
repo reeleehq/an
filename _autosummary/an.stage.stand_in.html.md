@@ -31,14 +31,15 @@ and art of another aspect keeps its own.
 |--------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`entity_path`](#an.stage.stand_in.entity_path)(doc, entity_id)         | The node path of entity `entity_id`'s root in `doc`: its id, since the runtime indexes an entity by its id as the first path segment (the stage's synthetic containers are indexed through, an#344), or `None` when it draws nothing. |
 | [`factor`](#an.stage.stand_in.factor)(part, prop)                  | The multiplier that makes a `prop`-sized box `part`-sized: the geometric mean of the two axes' ratios (`(width, height)` pairs).                                                                                                      |
+| [`solve_order`](#an.stage.stand_in.solve_order)(entities)               | The stand-ins among `entities`, each after the stand-in it takes its size from, so a chain (a badge for a part of a prop that itself stands in) is solved owner first, whatever the order the entities are listed in (an#890).        |
 | [`split_target`](#an.stage.stand_in.split_target)(spec)                  | `("nv", "face")` from `"nv/face"`: the entity id, then the part's path below it.                                                                                                                                                      |
 | [`subtree_box`](#an.stage.stand_in.subtree_box)(doc, path)              | The union of the boxes of every visual at `path` and below it, or `None`.                                                                                                                                                             |
 | [`target_problem`](#an.stage.stand_in.target_problem)(shot, prop_id, spec) | What is wrong with `spec` before any compile, or `None`: its form, the entity standing in for itself, or an entity the shot does not have.                                                                                            |
 
 ### Exceptions
 
-| [`StandInError`](#an.stage.stand_in.StandInError)   | A `stands_in_for` that cannot be solved (an unknown entity or part, an unmeasurable box).   |
-|-----------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| [`StandInError`](#an.stage.stand_in.StandInError)(message, \*[, entity_id])   | A `stands_in_for` that cannot be solved (an unknown entity or part, an unmeasurable box).   |
+|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
 
 ### an.stage.stand_in.Box
 
@@ -46,11 +47,14 @@ A box `(x0, y0, x1, y1)` on the canvas.
 
 alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### *exception* an.stage.stand_in.StandInError
+### *exception* an.stage.stand_in.StandInError(message, , entity_id=None)
 
 Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError)
 
 A `stands_in_for` that cannot be solved (an unknown entity or part, an unmeasurable box).
+
+`entity_id` is the stand-in it is about, so a caller (`an validate`) finds
+the entity without reading the message (an#890).
 
 ### an.stage.stand_in.apply_stand_ins(doc, shot)
 
@@ -83,6 +87,15 @@ mean of the two axes’ ratios (`(width, height)` pairs).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
+### an.stage.stand_in.solve_order(entities)
+
+The stand-ins among `entities`, each after the stand-in it takes its size
+from, so a chain (a badge for a part of a prop that itself stands in) is solved
+owner first, whatever the order the entities are listed in (an#890).
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
+
 ### an.stage.stand_in.split_target(spec)
 
 `("nv", "face")` from `"nv/face"`: the entity id, then the part’s path below it.
@@ -98,6 +111,10 @@ mean of the two axes’ ratios (`(width, height)` pairs).
 ### an.stage.stand_in.subtree_box(doc, path)
 
 The union of the boxes of every visual at `path` and below it, or `None`.
+
+Every visual counts, as built: one hidden by an alpha of 0 and a member attached
+below the node too (an#890), and the pose is the built one (`stage.scale`
+and the rig’s rest pose), not the shot’s first frame.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)

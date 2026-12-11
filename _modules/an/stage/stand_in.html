@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=73dc6492"></script>
+    <script src="../../../_static/documentation_options.js?v=d7a4e08b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.456" />
+  <meta name="docsearch:version" content="0.1.457" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -747,7 +747,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="StandInError">
 <a class="viewcode-back" href="../../../_autosummary/an.stage.stand_in.html#an.stage.stand_in.StandInError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StandInError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A ``stands_in_for`` that cannot be solved (an unknown entity or part, an unmeasurable box)."""</span></div>
+<span class="w">    </span><span class="sd">"""A ``stands_in_for`` that cannot be solved (an unknown entity or part, an unmeasurable box).</span>
+
+<span class="sd">    ``entity_id`` is the stand-in it is about, so a caller (``an validate``) finds</span>
+<span class="sd">    the entity without reading the message (an#890).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">entity_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">entity_id</span> <span class="o">=</span> <span class="n">entity_id</span></div>
 
 
 
@@ -786,14 +794,70 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"not have: the stand-in's size is read from the compiled shot, so the "</span>
             <span class="s2">"entity must be in it (it may be faded out)."</span>
         <span class="p">)</span>
+    <span class="n">chain</span> <span class="o">=</span> <span class="n">_chain</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">,</span> <span class="n">prop_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">chain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">prop_id</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">"the stand-ins form a cycle ("</span>
+            <span class="o">+</span> <span class="s2">" -&gt; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">)</span>
+            <span class="o">+</span> <span class="s2">"): each takes its size from the next, so none has one."</span>
+        <span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_chain</span><span class="p">(</span><span class="n">entities</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">prop_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``prop_id``, the entity it stands in for, the one THAT stands in for, ... until</span>
+<span class="sd">    an entity that is not a stand-in, or one already seen (a cycle)."""</span>
+    <span class="n">owner_of</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">_stand_ins</span><span class="p">(</span><span class="n">entities</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>  <span class="c1"># a malformed spec is refused on its own entity, never as a link</span>
+            <span class="n">owner_of</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_target</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">except</span> <span class="n">StandInError</span><span class="p">:</span>
+            <span class="k">continue</span>
+    <span class="n">chain</span> <span class="o">=</span> <span class="p">[</span><span class="n">prop_id</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">chain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">owner_of</span><span class="p">:</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="n">owner_of</span><span class="p">[</span><span class="n">chain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">chain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">chain</span>
+
+
+<div class="viewcode-block" id="solve_order">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.stand_in.html#an.stage.stand_in.solve_order">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_order</span><span class="p">(</span><span class="n">entities</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The stand-ins among ``entities``, each after the stand-in it takes its size</span>
+<span class="sd">    from, so a chain (a badge for a part of a prop that itself stands in) is solved</span>
+<span class="sd">    owner first, whatever the order the entities are listed in (an#890)."""</span>
+    <span class="n">asks</span> <span class="o">=</span> <span class="n">_stand_ins</span><span class="p">(</span><span class="n">entities</span><span class="p">)</span>
+    <span class="n">by_id</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">asks</span><span class="p">}</span>
+    <span class="n">ordered</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">placed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">entity</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">seen</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">placed</span> <span class="ow">or</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">return</span>  <span class="c1"># done, or a cycle, which target_problem refuses</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">place</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">seen</span> <span class="o">|</span> <span class="p">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">})</span>
+        <span class="n">placed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+        <span class="n">ordered</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entity</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">asks</span><span class="p">:</span>
+        <span class="n">place</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">ordered</span></div>
 
 
 
 <div class="viewcode-block" id="subtree_box">
 <a class="viewcode-back" href="../../../_autosummary/an.stage.stand_in.html#an.stage.stand_in.subtree_box">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">subtree_box</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Box</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The union of the boxes of every visual at ``path`` and below it, or ``None``."""</span>
+<span class="w">    </span><span class="sd">"""The union of the boxes of every visual at ``path`` and below it, or ``None``.</span>
+
+<span class="sd">    Every visual counts, as built: one hidden by an alpha of 0 and a member attached</span>
+<span class="sd">    below the node too (an#890), and the pose is the built one (``stage.scale``</span>
+<span class="sd">    and the rig's rest pose), not the shot's first frame.</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">node_box</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">walk_document</span>
 
@@ -853,31 +917,34 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">node_at</span>
 
-    <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">_stand_ins</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">solve_order</span><span class="p">(</span><span class="n">shot</span><span class="o">.</span><span class="n">entities</span><span class="p">):</span>
         <span class="n">spec</span> <span class="o">=</span> <span class="n">entity</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">stands_in_for</span>
         <span class="n">problem</span> <span class="o">=</span> <span class="n">target_problem</span><span class="p">(</span><span class="n">shot</span><span class="p">,</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">spec</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">StandInError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">StandInError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">entity_id</span><span class="o">=</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
         <span class="n">owner</span><span class="p">,</span> <span class="n">part</span> <span class="o">=</span> <span class="n">split_target</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
         <span class="n">owner_path</span> <span class="o">=</span> <span class="n">entity_path</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">owner</span><span class="p">)</span>
         <span class="n">prop_path</span> <span class="o">=</span> <span class="n">entity_path</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">owner_path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">prop_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">StandInError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: `stands_in_for: </span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">`: the shot's document has no "</span>
-                <span class="sa">f</span><span class="s2">"node for </span><span class="si">{</span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">owner_path</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="si">!r}</span><span class="s2">."</span>
+                <span class="sa">f</span><span class="s2">"node for </span><span class="si">{</span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">owner_path</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="si">!r}</span><span class="s2">."</span><span class="p">,</span>
+                <span class="n">entity_id</span><span class="o">=</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="n">part_box</span> <span class="o">=</span> <span class="n">subtree_box</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">owner_path</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">part_box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">StandInError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: `stands_in_for: </span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">`: </span><span class="si">{</span><span class="n">owner</span><span class="si">!r}</span><span class="s2"> has no drawn part "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2"> in this shot."</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2"> in this shot."</span><span class="p">,</span>
+                <span class="n">entity_id</span><span class="o">=</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="n">prop_box</span> <span class="o">=</span> <span class="n">subtree_box</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">prop_path</span><span class="p">)</span>
         <span class="n">part_wh</span><span class="p">,</span> <span class="n">prop_wh</span> <span class="o">=</span> <span class="n">_size</span><span class="p">(</span><span class="n">part_box</span><span class="p">),</span> <span class="n">_size</span><span class="p">(</span><span class="n">prop_box</span><span class="p">)</span> <span class="k">if</span> <span class="n">prop_box</span> <span class="k">else</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">part_wh</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">prop_wh</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">StandInError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">: `stands_in_for: </span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">`: a box measured zero "</span>
-                <span class="sa">f</span><span class="s2">"(part </span><span class="si">{</span><span class="n">part_wh</span><span class="si">}</span><span class="s2">, prop </span><span class="si">{</span><span class="n">prop_wh</span><span class="si">}</span><span class="s2">); nothing to match."</span>
+                <span class="sa">f</span><span class="s2">"(part </span><span class="si">{</span><span class="n">part_wh</span><span class="si">}</span><span class="s2">, prop </span><span class="si">{</span><span class="n">prop_wh</span><span class="si">}</span><span class="s2">); nothing to match."</span><span class="p">,</span>
+                <span class="n">entity_id</span><span class="o">=</span><span class="n">entity</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="c1"># The prop's box already carries its explicit scale; the target is the part's</span>
         <span class="c1"># box times that scale, so the explicit scale multiplies the solved size.</span>

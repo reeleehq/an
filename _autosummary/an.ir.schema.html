@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=73dc6492"></script>
+    <script src="../_static/documentation_options.js?v=d7a4e08b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.456" />
+  <meta name="docsearch:version" content="0.1.457" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -2753,15 +2753,18 @@ resulting box in px.</p>
 (an#810): <code class="docutils literal notranslate"><span class="pre">&quot;&lt;entity&gt;/&lt;part&gt;&quot;</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;nv/face&quot;</span></code>, the node path of the part
 in the same shot (a head prop on a pillow, a hat that falls off, a mask taken
 off a face). The compiler solves the prop’s scale so the box its art spans
-equals the part’s box on screen, at the entity’s current <code class="docutils literal notranslate"><span class="pre">scale</span></code> (both read
-from the compiled shot, in the same camera view); an explicit <code class="docutils literal notranslate"><span class="pre">scale</span></code> then
-MULTIPLIES that (<code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">1.1</span></code> = 10% larger than the part). So the stand-in
-follows its part whenever the entity’s <code class="docutils literal notranslate"><span class="pre">scale</span></code> changes, with no probe and
+equals the part’s box on screen, at the entity’s <code class="docutils literal notranslate"><span class="pre">stage.scale</span></code> and built
+rest pose (both read from the compiled shot, in the same camera view, before
+the shot’s actions: a <code class="docutils literal notranslate"><span class="pre">set</span></code> or rotation at t=0 is NOT seen, an#890; counting
+every visual below the part, an alpha-0 one and an attached member included;
+chained stand-ins are solved owner first, a cycle is refused); an explicit
+<code class="docutils literal notranslate"><span class="pre">scale</span></code> then MULTIPLIES that (<code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">1.1</span></code> = 10% larger than the part). So
+the stand-in follows its part whenever the owner’s <code class="docutils literal notranslate"><span class="pre">stage.scale</span></code> changes, with no probe and
 no hand-computed number. The scale is a static placement: a <code class="docutils literal notranslate"><span class="pre">scale</span></code> the
 shot sets or tweens on the prop REPLACES it, as it does <code class="docutils literal notranslate"><span class="pre">stage.scale</span></code>, and
 whatever is built from the prop’s scale before the solve (a member attached
 to it) keeps the unsolved one. The part’s box is axis-aligned: a part tilted
-at the start measures its bounding box, so size from an upright pose. In a
+in its built pose measures its bounding box, so size from an upright one. In a
 world-framed shot the world’s perspective scale is NOT applied to the
 stand-in (its part already carries it). <code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">validate</span></code> flags an
 entity or part the shot does not have. (<code class="code docutils literal notranslate"><span class="pre">an</span> <span class="pre">world</span> <span class="pre">show</span></code> prints the box of

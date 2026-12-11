@@ -17,6 +17,7 @@ an.stage.stand\_in
       apply_stand_ins
       entity_path
       factor
+      solve_order
       split_target
       subtree_box
       target_problem
