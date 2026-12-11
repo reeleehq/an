@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=d7a4e08b"></script>
+    <script src="../../../_static/documentation_options.js?v=3fbe4349"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.457" />
+  <meta name="docsearch:version" content="0.1.458" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -780,8 +780,11 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"LicenseClass"</span><span class="p">,</span>
     <span class="s2">"PRIVATE_STUDY"</span><span class="p">,</span>
     <span class="s2">"PUBLIC_DOMAIN"</span><span class="p">,</span>
+    <span class="s2">"NAMED_LICENSES"</span><span class="p">,</span>
+    <span class="s2">"NAMED_LICENSE_RESTRICTIONS"</span><span class="p">,</span>
     <span class="s2">"PROVIDER_TERMS"</span><span class="p">,</span>
     <span class="s2">"PROVIDER_TERMS_RESTRICTIONS"</span><span class="p">,</span>
+    <span class="s2">"UNCLASSED_LICENSES"</span><span class="p">,</span>
     <span class="s2">"provider_terms_restriction"</span><span class="p">,</span>
     <span class="s2">"license_class"</span><span class="p">,</span>
     <span class="s2">"license_restriction"</span><span class="p">,</span>
@@ -895,6 +898,98 @@ window.runMermaid = runMermaid;</script>
             <span class="k">return</span> <span class="n">PROVIDER_TERMS_RESTRICTIONS</span><span class="p">[</span><span class="n">term</span><span class="p">]</span>
     <span class="k">return</span> <span class="kc">None</span></div>
 
+
+
+<span class="c1">#: Licence documents a code names, whatever the ``provider`` (an#756). foley</span>
+<span class="c1">#: exports most of these codes (not ``sonniss-gdc-2-0``: it writes the</span>
+<span class="c1">#: unversioned ``Sonniss-GDC``), and the provider beside them is where foley got the</span>
+<span class="c1">#: sound (``sonniss``, or ``user`` for a user's own ingest), which says nothing</span>
+<span class="c1">#: about the licence. Keys are codes as :func:`_code_key` folds them (``+`` read</span>
+<span class="c1">#: as ``plus``), matched WHOLE: ``user-owned but downloaded`` is not</span>
+<span class="c1">#: ``user-owned``, and a version is part of the code. Each row was read</span>
+<span class="c1">#: first-hand on 2026-12-11:</span>
+<span class="c1">#:</span>
+<span class="c1">#: - ``sonniss-gdc-2-0``: the Sonniss GDC bundle licence, version 2.0, effective</span>
+<span class="c1">#:   2026-08-27 (sonniss.com/gdc-bundle-license): use "for personal and</span>
+<span class="c1">#:   commercial projects ... without attribution to the original creator";</span>
+<span class="c1">#:   finished projects "may be shared, published and sold in the normal way";</span>
+<span class="c1">#:   the sounds may not be sold or supplied "as sound effects", nor used to</span>
+<span class="c1">#:   train AI. So ``free``, with those restrictions named. Only that version:</span>
+<span class="c1">#:   a bundle is governed by the version in force when it was downloaded, and</span>
+<span class="c1">#:   the earlier ones were not read (plain ``sonniss-gdc``, the code foley</span>
+<span class="c1">#:   writes, stays unknown). The row is for a source recorded outside foley,</span>
+<span class="c1">#:   or by a foley that exports the version (reeleehq/foley#346).</span>
+<span class="c1">#: - ``pixabay-content``: the Pixabay Content License (pixabay.com/service/terms,</span>
+<span class="c1">#:   last updated 2026-10-20): use "for commercial or non-commercial purposes",</span>
+<span class="c1">#:   "You do not need to credit Pixabay or the contributor"; content may not be</span>
+<span class="c1">#:   sold or distributed "on a Standalone basis" (unchanged), used as a trade</span>
+<span class="c1">#:   mark, or used in an immoral or illegal way, above all one showing a</span>
+<span class="c1">#:   recognisable person. So ``free``, with those restrictions named. No</span>
+<span class="c1">#:   version is needed: the earlier Pixabay terms granted at least as much.</span>
+<span class="c1">#: - ``procedural-free``: the statement, foley's or the user's (it is one of</span>
+<span class="c1">#:   foley's assertable codes), that a procedural generator (pyfxr,</span>
+<span class="c1">#:   ``foley/sources/pyfxr``) made the sound and attaches no licence: ``free``</span>
+<span class="c1">#:   on that word. Unlike legacy ``user-owned``, it is only ever asserted.</span>
+<span class="c1">#: - ``research-only``: material for research only may not ship in a video:</span>
+<span class="c1">#:   ``private``.</span>
+<span class="n">NAMED_LICENSES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LicenseClass</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sonniss-gdc-2-0"</span><span class="p">:</span> <span class="s2">"free"</span><span class="p">,</span>
+    <span class="s2">"pixabay-content"</span><span class="p">:</span> <span class="s2">"free"</span><span class="p">,</span>
+    <span class="s2">"procedural-free"</span><span class="p">:</span> <span class="s2">"free"</span><span class="p">,</span>
+    <span class="s2">"research-only"</span><span class="p">:</span> <span class="s2">"private"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="c1">#: What a named licence restricts beyond its class, by code: the words a credits</span>
+<span class="c1">#: report prints beside it.</span>
+<span class="n">NAMED_LICENSE_RESTRICTIONS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sonniss-gdc-2-0"</span><span class="p">:</span> <span class="s2">"Sonniss GDC licence 2.0: the sounds may not be sold, "</span>
+    <span class="s2">"published or supplied as sound effects (only inside a finished work; "</span>
+    <span class="s2">"whether a delivered effects stem counts is not settled), nor used to train AI"</span><span class="p">,</span>
+    <span class="s2">"pixabay-content"</span><span class="p">:</span> <span class="s2">"Pixabay Content License: not to be sold or distributed "</span>
+    <span class="s2">"unchanged on its own, used as a trade mark, or used in an immoral, illegal "</span>
+    <span class="s2">"or misleading way (above all with a recognisable person)"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="c1">#: Codes foley exports that stay ``unknown`` on purpose, with the reason</span>
+<span class="c1">#: (an#756), keyed as :data:`NAMED_LICENSES` is. ``unknown`` fails closed: such</span>
+<span class="c1">#: a sound does not ship until its source is recorded under a code that says</span>
+<span class="c1">#: what applies. ``an credits`` prints the reason.</span>
+<span class="n">UNCLASSED_LICENSES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"user-owned"</span><span class="p">:</span> <span class="s2">"foley stamped user-owned on ANY unlicensed folder before "</span>
+    <span class="s2">"foley#55, downloads included, and its export does not say whether the user "</span>
+    <span class="s2">"asserted it (verified_at); record the licence you hold instead"</span><span class="p">,</span>
+    <span class="s2">"sonniss-gdc"</span><span class="p">:</span> <span class="s2">"a Sonniss bundle is governed by the licence version in force "</span>
+    <span class="s2">"when it was downloaded, and only version 2.0 (2026-08-27) was read; foley "</span>
+    <span class="s2">"does not yet record the version (reeleehq/foley#346): record the source "</span>
+    <span class="s2">"outside foley as sonniss-gdc-2.0 for a bundle downloaded under it"</span><span class="p">,</span>
+    <span class="s2">"cc-sampling-plus-1-0"</span><span class="p">:</span> <span class="s2">"CC Sampling Plus 1.0 (retired 2011): mere "</span>
+    <span class="s2">"synchronisation with a moving image is not a substantial transformation, "</span>
+    <span class="s2">"so a film may use a part transformed into something substantially "</span>
+    <span class="s2">"different, or a whole sound only as an insubstantial portion: that depends "</span>
+    <span class="s2">"on the use, which a class cannot say"</span><span class="p">,</span>
+    <span class="s2">"owned-pack"</span><span class="p">:</span> <span class="s2">"a purchased pack's own licence (EULA) decides, and packs differ; "</span>
+    <span class="s2">"record the pack's licence instead"</span><span class="p">,</span>
+    <span class="s2">"elevenlabs-sfx"</span><span class="p">:</span> <span class="s2">"ElevenLabs output is commercial only on a paid plan "</span>
+    <span class="s2">"(elevenlabs.io/sound-effects and the terms of use, read 2026-12-11); "</span>
+    <span class="s2">"record elevenlabs-paid-plan or elevenlabs-free-plan instead"</span><span class="p">,</span>
+    <span class="s2">"remarc"</span><span class="p">:</span> <span class="s2">"the BBC RemArc licence page renders only with JavaScript, and its "</span>
+    <span class="s2">"terms were not read first-hand"</span><span class="p">,</span>
+    <span class="s2">"fal-partner-unverified"</span><span class="p">:</span> <span class="s2">"fal-hosted partner models whose output terms "</span>
+    <span class="s2">"nobody has verified"</span><span class="p">,</span>
+    <span class="s2">"tencent-hunyuan-community"</span><span class="p">:</span> <span class="s2">"the Tencent Hunyuan Community License (read "</span>
+    <span class="s2">"2026-12-11, HunyuanVideo-Foley, released 2025-08-28) claims no rights in "</span>
+    <span class="s2">"outputs but excludes the EU, the UK and South Korea, requires public output "</span>
+    <span class="s2">"to be marked machine-generated, and needs Tencent's licence past 100 million "</span>
+    <span class="s2">"monthly active users: more than a class can carry"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_code_key</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A licence code as :data:`NAMED_LICENSES` keys it: normalised, ``+`` read</span>
+<span class="sd">    as ``plus`` (Sampling Plus is not Sampling).</span>
+
+<span class="sd">    &gt;&gt;&gt; _code_key("CC-Sampling+-1.0"), _code_key("CC-Sampling-1.0")</span>
+<span class="sd">    ('cc-sampling-plus-1-0', 'cc-sampling-1-0')</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">normalise_license</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-plus"</span><span class="p">))</span>
 
 
 <span class="c1">#: Normalised phrases that mean "all rights reserved" ANYWHERE in the code —</span>
@@ -1117,6 +1212,9 @@ window.runMermaid = runMermaid;</script>
     <span class="k">for</span> <span class="n">term</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">terms</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="n">term</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">term</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">cls</span>
+    <span class="n">named</span> <span class="o">=</span> <span class="n">NAMED_LICENSES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_code_key</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">named</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">code</span> <span class="o">==</span> <span class="n">w</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_NOTICE_WORDS</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">"attribution"</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">code</span> <span class="o">==</span> <span class="n">w</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_FREE_WORDS</span><span class="p">):</span>
@@ -1151,13 +1249,22 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    'non-commercial use only '</span>
 <span class="sd">    &gt;&gt;&gt; license_restriction(AssetSource(provider="p", license="cc-by-4.0")) is None</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; license_restriction(AssetSource(provider="user", license="Sonniss-GDC-2.0"))[:24]</span>
+<span class="sd">    'Sonniss GDC licence 2.0:'</span>
+<span class="sd">    &gt;&gt;&gt; license_restriction(AssetSource(provider="bbc", license="RemArc"))[:25]</span>
+<span class="sd">    'left unknown on purpose: '</span>
 <span class="sd">    """</span>
     <span class="n">terms</span> <span class="o">=</span> <span class="n">provider_terms_restriction</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">terms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">terms</span>
-    <span class="k">return</span> <span class="p">(</span>
-        <span class="n">NONCOMMERCIAL_RESTRICTION</span> <span class="k">if</span> <span class="n">license_class</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"noncommercial"</span> <span class="k">else</span> <span class="kc">None</span>
-    <span class="p">)</span></div>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">license_class</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">_code_key</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">license</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">NAMED_LICENSE_RESTRICTIONS</span> <span class="ow">and</span> <span class="bp">cls</span> <span class="o">==</span> <span class="n">NAMED_LICENSES</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">NAMED_LICENSE_RESTRICTIONS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="n">unclassed</span> <span class="o">=</span> <span class="n">UNCLASSED_LICENSES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"unknown"</span> <span class="ow">and</span> <span class="n">unclassed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"left unknown on purpose: </span><span class="si">{</span><span class="n">unclassed</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">NONCOMMERCIAL_RESTRICTION</span> <span class="k">if</span> <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"noncommercial"</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
 
