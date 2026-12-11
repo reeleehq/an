@@ -29,6 +29,7 @@ from an.assemble import (
 )
 from an.build import ShotCache
 from an.build.gc import (
+    CLOCK_SLACK_S,
     CacheGcError,
     cache_info,
     collect_garbage,
@@ -315,7 +316,14 @@ def test_entries_written_during_the_collection_are_left_alone(tmp_path, fake_ren
     v1, _ = _render(root, fake_render)
     _set_shots(root, _shot("a", 11.0))
     _render(root, fake_render)
-    report = collect_garbage(root, engine=ShotCache(environment=_env()), now=time.time())
+    # The collection starts within the slack of the first entry's own write,
+    # read from its record rather than the wall clock: a slow runner spends
+    # more than CLOCK_SLACK_S between the two renders (an#897).
+    rec = load(root).mall["shot_cache"][_keys(v1)[0]]
+    written = float(rec.provenance.generated_at_time.to_seconds())
+    report = collect_garbage(
+        root, engine=ShotCache(environment=_env()), now=written + CLOCK_SLACK_S / 2
+    )
     assert report.deleted == [] and _keys(v1)[0] in report.kept_protected
 
 
