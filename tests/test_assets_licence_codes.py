@@ -13,7 +13,8 @@ from an.ir.assets import (
     license_restriction,
 )
 
-#: foley's codes as it writes them, and the class an gives each.
+#: foley's codes as it writes them (and ``Sonniss-GDC-2.0``, recorded outside
+#: foley), and the class an gives each.
 FOLEY_CODES = {
     "Sonniss-GDC-2.0": "free",
     "Pixabay-Content": "free",

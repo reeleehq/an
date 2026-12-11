@@ -183,8 +183,9 @@ def provider_terms_restriction(source: AssetSource) -> str | None:
     return None
 
 
-#: Licence documents a code names, whatever the ``provider`` (an#756): foley
-#: exports these codes, and the provider beside them is where foley got the
+#: Licence documents a code names, whatever the ``provider`` (an#756). foley
+#: exports most of these codes (not ``sonniss-gdc-2-0``: it writes the
+#: unversioned ``Sonniss-GDC``), and the provider beside them is where foley got the
 #: sound (``sonniss``, or ``user`` for a user's own ingest), which says nothing
 #: about the licence. Keys are codes as :func:`_code_key` folds them (``+`` read
 #: as ``plus``), matched WHOLE: ``user-owned but downloaded`` is not
@@ -198,16 +199,20 @@ def provider_terms_restriction(source: AssetSource) -> str | None:
 #:   the sounds may not be sold or supplied "as sound effects", nor used to
 #:   train AI. So ``free``, with those restrictions named. Only that version:
 #:   a bundle is governed by the version in force when it was downloaded, and
-#:   the earlier ones were not read (plain ``sonniss-gdc`` stays unknown).
+#:   the earlier ones were not read (plain ``sonniss-gdc``, the code foley
+#:   writes, stays unknown). The row is for a source recorded outside foley,
+#:   or by a foley that exports the version (reeleehq/foley#346).
 #: - ``pixabay-content``: the Pixabay Content License (pixabay.com/service/terms,
 #:   last updated 2026-10-20): use "for commercial or non-commercial purposes",
 #:   "You do not need to credit Pixabay or the contributor"; content may not be
 #:   sold or distributed "on a Standalone basis" (unchanged), used as a trade
 #:   mark, or used in an immoral or illegal way, above all one showing a
-#:   recognisable person. So ``free``, with those restrictions named.
-#: - ``procedural-free``: foley's statement that its procedural generator
-#:   (pyfxr) made the sound and attaches no licence (``foley/sources/pyfxr``):
-#:   ``free`` on foley's word.
+#:   recognisable person. So ``free``, with those restrictions named. No
+#:   version is needed: the earlier Pixabay terms granted at least as much.
+#: - ``procedural-free``: the statement, foley's or the user's (it is one of
+#:   foley's assertable codes), that a procedural generator (pyfxr,
+#:   ``foley/sources/pyfxr``) made the sound and attaches no licence: ``free``
+#:   on that word. Unlike legacy ``user-owned``, it is only ever asserted.
 #: - ``research-only``: material for research only may not ship in a video:
 #:   ``private``.
 NAMED_LICENSES: dict[str, LicenseClass] = {
@@ -235,12 +240,14 @@ UNCLASSED_LICENSES: dict[str, str] = {
     "foley#55, downloads included, and its export does not say whether the user "
     "asserted it (verified_at); record the licence you hold instead",
     "sonniss-gdc": "a Sonniss bundle is governed by the licence version in force "
-    "when it was downloaded, and only version 2.0 (2026-08-27) was read; record "
-    "sonniss-gdc-2.0 for a bundle under it",
-    "cc-sampling-plus-1-0": "CC Sampling Plus 1.0 (retired 2011) counts a sound "
-    "synchronised with a moving image as a derivative, allowed only as a highly "
-    "transformative partial use: whether a film may use it depends on how the "
-    "sound is used, which a class cannot say",
+    "when it was downloaded, and only version 2.0 (2026-08-27) was read; foley "
+    "does not yet record the version (reeleehq/foley#346): record the source "
+    "outside foley as sonniss-gdc-2.0 for a bundle downloaded under it",
+    "cc-sampling-plus-1-0": "CC Sampling Plus 1.0 (retired 2011): mere "
+    "synchronisation with a moving image is not a substantial transformation, "
+    "so a film may use a part transformed into something substantially "
+    "different, or a whole sound only as an insubstantial portion: that depends "
+    "on the use, which a class cannot say",
     "owned-pack": "a purchased pack's own licence (EULA) decides, and packs differ; "
     "record the pack's licence instead",
     "elevenlabs-sfx": "ElevenLabs output is commercial only on a paid plan "
