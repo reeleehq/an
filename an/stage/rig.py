@@ -912,14 +912,21 @@ def rig_joint_affordances(
     """
     from pydantic import ValidationError
 
-    if rig_problems(desc):
-        return {}
-    if built is None:
-        built = [_field_of(s, "name") for s in _field_of(desc, "slots") or []]
-    try:
-        structure = rig_structure(desc, built=built)
+    try:  # validate first: rig_problems reads the raw fields (cutan#121 review)
+        view = (
+            desc
+            if isinstance(desc, _RigView)
+            else _RigView.model_validate(
+                desc if isinstance(desc, Mapping) else _dump_rig(desc)
+            )
+        )
     except ValidationError:  # a document the rig model refuses: no hinges to read
         return {}
+    if rig_problems(view):
+        return {}
+    structure = rig_structure(
+        view, built=[s.name for s in view.slots] if built is None else built
+    )
     hinges = [j for j in structure.joints if j.kind == "hinge"]
     if not hinges:
         return {}
