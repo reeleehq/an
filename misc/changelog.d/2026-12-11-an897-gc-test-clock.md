@@ -1,1 +1,0 @@
-- **Shot-cache GC test no longer flaky on a slow runner** (an#897): `test_entries_written_during_the_collection_are_left_alone` collects at a time read from the first entry's own record, within the protection slack, instead of the wall clock.
