@@ -35,6 +35,8 @@ from typing import TYPE_CHECKING, Annotated, Any, Callable, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 from an.capabilities.subjects import RIG_HIERARCHY as _RIG_HIERARCHY_CAPABILITY
+from an.capabilities.subjects import RIG_JOINTS as _RIG_JOINTS_CAPABILITY
+from an.capabilities.subjects import RIG_LIMITS as _RIG_LIMITS_CAPABILITY
 from an.ir.assets import AssetSource
 from an.ir.migrate import (
     KINDS,
@@ -822,6 +824,9 @@ def chain_pose_problems(desc: Any) -> list[str]:
 #: The capability a nested chain affords (ADR 0002 decision 1's name, registered
 #: by the core in :mod:`an.capabilities.subjects`).
 RIG_HIERARCHY: str = _RIG_HIERARCHY_CAPABILITY.name
+#: The capabilities a rig's hinges afford (cutan#121), registered beside it.
+RIG_JOINTS: str = _RIG_JOINTS_CAPABILITY.name
+RIG_LIMITS: str = _RIG_LIMITS_CAPABILITY.name
 
 
 def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
@@ -833,17 +838,62 @@ def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
     deepest chain's number of BONES (``rig.hierarchy>=3`` is "a shoulder, an
     elbow and a hand"), ``chains`` every root-to-leaf chain of slots. Parts on
     one bone (a head with its face) add no depth, and a flat rig affords
-    nothing here: that nesting is a drawing convention, not a joint. The core registers it as the ``prop``
-    analyser; a genre's analyser composes it for its own kinds.
+    nothing here: that nesting is a drawing convention, not a joint.
+
+    ``rig.joints`` and ``rig.limits`` (cutan#121) read the rig's hinges as the
+    ``solve`` pass does (:func:`rig_structure`, in either nesting): ``keys``
+    the parts that turn about a hinge (and, for ``rig.limits``, within a
+    range), ``count`` how many; ``rig.limits`` adds each part's ``ranges``. A
+    hinge is counted whether or not the part's art exists. The core registers
+    this as the ``prop`` analyser; a genre's analyser composes it for its own
+    kinds.
 
     >>> from types import SimpleNamespace as NS
     >>> rig = NS(nesting="bones", bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
     ...          slots=[NS(name="arm", bone="arm"), NS(name="hand", bone="hand"), NS(name="sword", bone="hand")])
     >>> rig_affordances(rig)
     {'rig.hierarchy': {'keys': ['arm', 'hand', 'sword'], 'count': 2, 'chains': [['arm', 'hand', 'sword']]}}
+
+    A flat rig has hinges too, and a range limits one of them:
+
+    >>> flat = {"bones": [{"name": "torso"}, {"name": "arm", "parent": "torso", "limits": [-90, 45]},
+    ...                   {"name": "head", "parent": "torso"}],
+    ...         "slots": [{"name": "torso", "bone": "torso"}, {"name": "arm", "bone": "arm"},
+    ...                   {"name": "head", "bone": "head"}]}
+    >>> rig_affordances(flat)
+    {'rig.joints': {'keys': ['arm', 'head'], 'count': 2}, 'rig.limits': {'keys': ['arm'], 'count': 1, 'ranges': {'arm': [-90.0, 45.0]}}}
     """
-    if nesting_of(desc) != BONES_NESTING or rig_problems(desc):
+    if rig_problems(desc):
         return {}
+    out = _joint_affordances(desc)
+    if nesting_of(desc) == BONES_NESTING:
+        out.update(_hierarchy_affordance(desc))
+    return out
+
+
+def _joint_affordances(desc: Any) -> dict[str, dict[str, Any]]:
+    """``rig.joints`` and ``rig.limits`` from :func:`rig_structure`'s hinges."""
+    if not (isinstance(desc, (Mapping, BaseModel))):
+        return {}  # a duck-typed rig :class:`_RigView` cannot read
+    slots = [_field_of(s, "name") for s in _field_of(desc, "slots") or []]
+    hinges = [j for j in rig_structure(desc, built=slots).joints if j.kind == "hinge"]
+    if not hinges:
+        return {}
+    out: dict[str, dict[str, Any]] = {
+        RIG_JOINTS: {"keys": sorted(j.child for j in hinges), "count": len(hinges)}
+    }
+    ranged = {j.child: list(j.limits) for j in hinges if j.limits is not None}
+    if ranged:
+        out[RIG_LIMITS] = {
+            "keys": sorted(ranged),
+            "count": len(ranged),
+            "ranges": dict(sorted(ranged.items())),
+        }
+    return out
+
+
+def _hierarchy_affordance(desc: Any) -> dict[str, dict[str, Any]]:
+    """``rig.hierarchy`` for a rig nested in ``bones`` mode."""
     parents = slot_parent_chain(desc)
     has_child = {p for p in parents.values() if p is not None}
     chains = []

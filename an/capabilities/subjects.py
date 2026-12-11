@@ -173,6 +173,36 @@ RIG_HIERARCHY = register_capability(
     ),
 )
 
+#: A rig's hinges (cutan#121): ``keys`` the parts that turn about a hinge on
+#: the part they hang from, ``count`` how many hinges, so ``rig.joints:hand_l``
+#: is "a hand that turns at the wrist". Every rig has them where a bone has a
+#: parent, flat or nested (the ``solve`` pass's reading, ``an.stage.rig.rig_structure``);
+#: ``rig.hierarchy`` says whether the parts are also drawn in chains.
+RIG_JOINTS = register_capability(
+    "rig.joints",
+    description=(
+        "the rig hinges its parts on their parents' (`Bone.parent`): keys = the "
+        "parts that turn about a hinge, count = how many hinges"
+    ),
+    remedy=(
+        "parent the part's bone to the bone it hangs from, and give that part a "
+        "slot of its own"
+    ),
+)
+
+#: The hinges with a range (cutan#121): ``keys`` the parts whose turn is
+#: limited (``Bone.limits``), ``count`` how many, ``ranges`` each one's
+#: ``[min, max]`` in degrees about the rest pose. ``rig.limits:forearm_l`` is
+#: "an elbow that cannot bend backwards".
+RIG_LIMITS = register_capability(
+    "rig.limits",
+    description=(
+        "the rig's hinges carry ranges (`Bone.limits`): keys = the parts whose "
+        "turn is limited, count = how many"
+    ),
+    remedy="give the part's bone `limits: [min, max]` in degrees about its rest pose",
+)
+
 #: The paint orders an engine can honour (an#430; G16 of the studio-set genre
 #: review), the keys of ``engine.paint_order``: ``container`` -- it reorders
 #: the items of one container (a far arm behind the torso it nests under,
