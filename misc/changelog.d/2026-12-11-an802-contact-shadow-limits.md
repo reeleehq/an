@@ -1,0 +1,1 @@
+- **Contact shadow limits written down** (an#802): cast shadows, a soft edge, sub-frame samples and a `paint_after` member's shadow are recorded in `misc/docs/sharp_edges.md` as accepted limits.
