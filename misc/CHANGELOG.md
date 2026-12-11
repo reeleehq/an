@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-11
+- **foley licence codes classed** (an#756): `Sonniss-GDC-2.0` and `Pixabay-Content` are `free` with their restrictions named, `procedural-free` is `free` and `research-only` `private`, each from a first-hand reading dated 2026-12-11 and matched whole; `user-owned`, plain `Sonniss-GDC`, `CC-Sampling+-1.0`, `owned-pack`, `ElevenLabs-SFX`, `RemArc`, `fal-partner-unverified` and `Tencent-Hunyuan-Community` stay `unknown`, and `an credits` says why.
 - **Stand-ins solved owner first** (an#890): a chained `stands_in_for` no longer depends on entity order, a cycle is refused by compile and validate, `an validate` finds a stand-in refusal by `StandInError.entity_id` rather than its wording, and the docs say the boxes are measured at the built pose with every visual counted.
 - **Contact shadow limits written down** (an#802): cast shadows, a soft edge, sub-frame samples and a `paint_after` member's shadow are recorded in `misc/docs/sharp_edges.md` as accepted limits.
 
