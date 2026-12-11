@@ -30,6 +30,7 @@ Two layers live here:
 | [`REST_POSE_SINCE`](#an.stage.rig.REST_POSE_SINCE)              | `{rig document kind: the version from which its bones' rest pose is applied}`, filled by [`register_rest_pose_migration()`](#an.stage.rig.register_rest_pose_migration) (an#339).                                                                                                                              |
 | [`NESTINGS`](#an.stage.rig.NESTINGS)                     | The nesting modes ([`RigDocument.nesting`](#an.stage.rig.RigDocument.nesting)); unset means the first.                                                                                                                                                                                                |
 | [`RIG_HIERARCHY`](#an.stage.rig.RIG_HIERARCHY)                | The capability a nested chain affords (ADR 0002 decision 1's name, registered by the core in [`an.capabilities.subjects`](an.capabilities.subjects.html.md#module-an.capabilities.subjects)).                                                                                                        |
+| [`RIG_JOINTS`](#an.stage.rig.RIG_JOINTS)                   | The capabilities a rig's hinges afford (cutan#121), registered beside it.                                                                                                                                                                                                                                       |
 | [`SCENE_PX_PER_VIEW_BOX`](#an.stage.rig.SCENE_PX_PER_VIEW_BOX)        | Scene-graph pixels spanned by a descriptor's full `view_box` height.                                                                                                                                                                                                                                            |
 | [`CONTAIN_FIT`](#an.stage.rig.CONTAIN_FIT)                  | The fit policy every compiled sprite carries.                                                                                                                                                                                                                                                                   |
 | [`CHARACTER_ART_PREFIX`](#an.stage.rig.CHARACTER_ART_PREFIX)         | The `assets.textures` `src` prefix a rig's art is addressed under, which is also the mall store that resolves it (`render.ASSET_SRC_PREFIX_TO_STORE`).                                                                                                                                                          |
@@ -64,6 +65,7 @@ Two layers live here:
 | [`rest_transform`](#an.stage.rig.rest_transform)(bone)                               | The node transform fields a bone's rest pose sets (an#339): its `rotation_deg` in radians and its scales, `-0.0` normalised to `0.0`.                                                                                                                                                                                                              |
 | [`rest_world_transforms`](#an.stage.rig.rest_world_transforms)(desc, \*[, ...])             | The rest transform of every slot's node in the entity's frame: the builder's own rule ([`build_rig_subtree()`](#an.stage.rig.build_rig_subtree), `flat` or `bones` nesting, a bone's rest rotation and scale included, a part nested under another composing through it), for a rig that draws no art yet or whose art is missing too. |
 | [`rig_affordances`](#an.stage.rig.rig_affordances)(desc)                              | What a rig's structure affords, derived from the rig model (an#340).                                                                                                                                                                                                                                                                               |
+| [`rig_joint_affordances`](#an.stage.rig.rig_joint_affordances)(desc, \*[, built])           | What a rig's hinges afford (cutan#121), read as the `solve` pass reads them ([`rig_structure()`](#an.stage.rig.rig_structure)), in either nesting.                                                                                                                                                                                 |
 | [`rig_origin`](#an.stage.rig.rig_origin)(desc)                                   | The point of the rig, in view_box units, that lands at the entity's placement.                                                                                                                                                                                                                                                                     |
 | [`rig_origin_problems`](#an.stage.rig.rig_origin_problems)(desc)                          | What is wrong with a rig's declared origin, as warnings (an#338).                                                                                                                                                                                                                                                                                  |
 | [`rig_problems`](#an.stage.rig.rig_problems)(desc)                                 | What is structurally wrong with a rig's bones and slots (an#340).                                                                                                                                                                                                                                                                                  |
@@ -234,6 +236,10 @@ that never set one reads back, and hashes, as it did before the field existed.
 
 The capability a nested chain affords (ADR 0002 decision 1’s name, registered
 by the core in [`an.capabilities.subjects`](an.capabilities.subjects.html.md#module-an.capabilities.subjects)).
+
+### an.stage.rig.RIG_JOINTS *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'rig.joints'*
+
+The capabilities a rig’s hinges afford (cutan#121), registered beside it.
 
 ### *exception* an.stage.rig.RestPoseWarning
 
@@ -946,7 +952,8 @@ two different bones: `keys` are every slot in such a chain (so
 deepest chain’s number of BONES (`rig.hierarchy>=3` is “a shoulder, an
 elbow and a hand”), `chains` every root-to-leaf chain of slots. Parts on
 one bone (a head with its face) add no depth, and a flat rig affords
-nothing here: that nesting is a drawing convention, not a joint. The core registers it as the `prop`
+nothing here: that nesting is a drawing convention, not a joint. The core
+registers it, with [`rig_joint_affordances()`](#an.stage.rig.rig_joint_affordances), as the `prop`
 analyser; a genre’s analyser composes it for its own kinds.
 
 ```pycon
@@ -955,6 +962,39 @@ analyser; a genre’s analyser composes it for its own kinds.
 ...          slots=[NS(name="arm", bone="arm"), NS(name="hand", bone="hand"), NS(name="sword", bone="hand")])
 >>> rig_affordances(rig)
 {'rig.hierarchy': {'keys': ['arm', 'hand', 'sword'], 'count': 2, 'chains': [['arm', 'hand', 'sword']]}}
+```
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
+
+### an.stage.rig.rig_joint_affordances(desc, , built=None)
+
+What a rig’s hinges afford (cutan#121), read as the `solve` pass reads
+them ([`rig_structure()`](#an.stage.rig.rig_structure)), in either nesting.
+
+`rig.joints`: `keys` the parts that turn about a hinge on the part they
+hang from (`rig.joints:hand_l` is “a hand that turns at the wrist”),
+`count` how many. `rig.limits`: the hinges with a `Bone.limits`
+range, the same way, plus each part’s `ranges` in degrees about the rest
+pose. A second part on one bone is welded, not hinged.
+
+`built` names the slots whose parts exist, as for [`rig_structure()`](#an.stage.rig.rig_structure)
+(an art-aware analyser passes the parts it can draw); `None` counts every
+slot, since a hinge is a fact of the rig whether or not its art is in yet.
+A rig with a problem, or one the rig model cannot read, affords nothing
+here, as in [`rig_affordances()`](#an.stage.rig.rig_affordances).
+
+```pycon
+>>> flat = {"bones": [{"name": "torso"}, {"name": "arm", "parent": "torso", "limits": [-90, 45]},
+...                   {"name": "head", "parent": "torso"}],
+...         "slots": [{"name": "torso", "bone": "torso"}, {"name": "arm", "bone": "arm"},
+...                   {"name": "head", "bone": "head"}]}
+>>> rig_joint_affordances(flat)
+{'rig.joints': {'keys': ['arm', 'head'], 'count': 2}, 'rig.limits': {'keys': ['arm'], 'count': 1, 'ranges': {'arm': [-90.0, 45.0]}}}
+>>> rig_joint_affordances(flat, built=["torso", "head"])
+{'rig.joints': {'keys': ['head'], 'count': 1}}
+>>> rig_joint_affordances({"bones": [{"name": "a", "limits": [0]}], "slots": []})
+{}
 ```
 
 * **Return type:**

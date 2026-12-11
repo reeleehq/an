@@ -106,7 +106,7 @@ genre defined in the same process).
 | [`RegistryError`](#an.genres.RegistryError)                                | A registration is malformed or collides with one already made.         |
 | [`UnregisteredKindError`](#an.genres.UnregisteredKindError)(what, name, \*[, ...]) | A document names a kind no loaded genre registered.                    |
 
-### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 21*
+### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 22*
 
 every hook, registry
 field a genre package may rely on. Bumped by each change a
@@ -206,6 +206,20 @@ an.ir.world.planes_at_infinity(world,
 
 21 = a view’s mirror (an#868): a `set` of the member’s `scale_x` among `view_for`’s
 : actions is a sign the lowering composes with the world’s scale.
+
+22 = a rig’s hinges as capabilities (cutan#121): 
+
+```
+``
+```
+
+an.stage.rig.rig_joint_affordances(desc,
+: ```
+  *
+  ```
+  <br/>
+  , built=None)\`\` and the `rig.joints` / `rig.limits` capabilities
+  (`RIG_JOINTS`, `RIG_LIMITS`), for a genre’s analyser to compose.
 
 * **Type:**
   The level of the genre-facing API this `an` provides

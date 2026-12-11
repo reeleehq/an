@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=3fbe4349"></script>
+    <script src="../../../_static/documentation_options.js?v=9bc6c750"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.458" />
+  <meta name="docsearch:version" content="0.1.459" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -888,6 +888,36 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"declare `nesting: bones` on the rig document and parent each part's "</span>
         <span class="s2">"bone to the bone it hangs from (an elbow's to the shoulder's)"</span>
     <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1">#: A rig's hinges (cutan#121): ``keys`` the parts that turn about a hinge on</span>
+<span class="c1">#: the part they hang from, ``count`` how many hinges, so ``rig.joints:hand_l``</span>
+<span class="c1">#: is "a hand that turns at the wrist". Every rig has them where a bone has a</span>
+<span class="c1">#: parent, flat or nested (the ``solve`` pass's reading, ``an.stage.rig.rig_structure``);</span>
+<span class="c1">#: ``rig.hierarchy`` says whether the parts are also drawn in chains.</span>
+<span class="n">RIG_JOINTS</span> <span class="o">=</span> <span class="n">register_capability</span><span class="p">(</span>
+    <span class="s2">"rig.joints"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"the rig hinges its parts on their parents' (`Bone.parent`): keys = the "</span>
+        <span class="s2">"parts that turn about a hinge, count = how many hinges"</span>
+    <span class="p">),</span>
+    <span class="n">remedy</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"parent the part's bone to the bone it hangs from, and give that part a "</span>
+        <span class="s2">"slot of its own"</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1">#: The hinges with a range (cutan#121): ``keys`` the parts whose turn is</span>
+<span class="c1">#: limited (``Bone.limits``), ``count`` how many, ``ranges`` each one's</span>
+<span class="c1">#: ``[min, max]`` in degrees about the rest pose. ``rig.limits:forearm_l`` is</span>
+<span class="c1">#: "an elbow that cannot bend backwards".</span>
+<span class="n">RIG_LIMITS</span> <span class="o">=</span> <span class="n">register_capability</span><span class="p">(</span>
+    <span class="s2">"rig.limits"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+        <span class="s2">"the rig's hinges carry ranges (`Bone.limits`): keys = the parts whose "</span>
+        <span class="s2">"turn is limited, count = how many"</span>
+    <span class="p">),</span>
+    <span class="n">remedy</span><span class="o">=</span><span class="s2">"give the part's bone `limits: [min, max]` in degrees about its rest pose"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1">#: The paint orders an engine can honour (an#430; G16 of the studio-set genre</span>

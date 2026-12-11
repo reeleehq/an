@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-11T09:46:12Z",
+  "built_at": "2026-12-11T10:24:08Z",
   "package": {
     "name": "an",
-    "version": "0.1.458",
+    "version": "0.1.459",
     "display_name": "an",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "85f79ca783e755d7764f489d4a5de82dbfc22858",
-    "short_commit": "85f79ca",
+    "commit": "c8c7654ee208498dcde5a7928963bdc973c2cce9",
+    "short_commit": "c8c7654",
     "branch": "main",
     "tags": [
-      "0.1.458"
+      "0.1.459"
     ],
     "dirty": false,
     "remote_url": "https://github.com/reeleehq/an",
-    "commit_url": "https://github.com/reeleehq/an/commit/85f79ca783e755d7764f489d4a5de82dbfc22858",
+    "commit_url": "https://github.com/reeleehq/an/commit/c8c7654ee208498dcde5a7928963bdc973c2cce9",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "reeleehq/an",
-    "sha": "94f061a5099935bf99968274cd444a27b2f35664",
+    "sha": "bc5b6817536ea548770a74f02508fced38ed6b72",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "48755567559",
-    "run_url": "https://github.com/reeleehq/an/actions/runs/48755567559",
+    "run_id": "48761574853",
+    "run_url": "https://github.com/reeleehq/an/actions/runs/48761574853",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -58,15 +58,15 @@
   },
   "site": {
     "modules_documented": 244,
-    "objects_documented": 3674
+    "objects_documented": 3676
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.458",
+    "latest": "0.1.459",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/reeleehq/an && cd an\ngit checkout 85f79ca783e755d7764f489d4a5de82dbfc22858\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/reeleehq/an && cd an\ngit checkout c8c7654ee208498dcde5a7928963bdc973c2cce9\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

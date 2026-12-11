@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=3fbe4349"></script>
+    <script src="../_static/documentation_options.js?v=9bc6c750"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.458" />
+  <meta name="docsearch:version" content="0.1.459" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -838,7 +838,7 @@ genre defined in the same process).</p>
 </div>
 <dl class="py data">
 <dt class="sig sig-object py" id="an.genres.API_LEVEL">
-<span class="sig-prename descclassname"><span class="pre">an.genres.</span></span><span class="sig-name descname"><span class="pre">API_LEVEL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">21</span></span><a class="headerlink" href="#an.genres.API_LEVEL" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">an.genres.</span></span><span class="sig-name descname"><span class="pre">API_LEVEL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">22</span></span><a class="headerlink" href="#an.genres.API_LEVEL" title="Link to this definition">#</a></dt>
 <dd><p>every hook, registry
 field a genre package may rely on. Bumped by each change a
 genre needs (the P8 seam PRs and each move to <code class="docutils literal notranslate"><span class="pre">cutan</span></code>, an#225), never
@@ -907,6 +907,9 @@ crop policy (<code class="docutils literal notranslate"><span class="pre">an.ir.
 calls per framed shot with the camera’s yaw relative to the member’s facing.</p>
 </dd>
 <dt>21 = a view’s mirror (an#868): a <code class="docutils literal notranslate"><span class="pre">set</span></code> of the member’s <code class="docutils literal notranslate"><span class="pre">scale_x</span></code> among <code class="docutils literal notranslate"><span class="pre">view_for</span></code>’s</dt><dd><p>actions is a sign the lowering composes with the world’s scale.</p>
+</dd>
+<dt>22 = a rig’s hinges as capabilities (cutan#121): <a href="#id5"><span class="problematic" id="id6">``</span></a>an.stage.rig.rig_joint_affordances(desc,</dt><dd><p><a href="#id7"><span class="problematic" id="id8">*</span></a>, built=None)`` and the <code class="docutils literal notranslate"><span class="pre">rig.joints</span></code> / <code class="docutils literal notranslate"><span class="pre">rig.limits</span></code> capabilities
+(<code class="docutils literal notranslate"><span class="pre">RIG_JOINTS</span></code>, <code class="docutils literal notranslate"><span class="pre">RIG_LIMITS</span></code>), for a genre’s analyser to compose.</p>
 </dd>
 </dl>
 <dl class="field-list simple">

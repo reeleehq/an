@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=3fbe4349"></script>
+    <script src="../../../_static/documentation_options.js?v=9bc6c750"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.458" />
+  <meta name="docsearch:version" content="0.1.459" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -946,7 +946,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="c1">#: The prop analyser's version (an#340): bump when its output can change for the same input.</span>
-<span class="n">PROP_ANALYSER_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.1.0"</span>
+<span class="n">PROP_ANALYSER_VERSION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.2.0"</span>  <span class="c1"># 0.2.0: rig.joints, rig.limits (cutan#121)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">prop_affordances</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">art</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
@@ -961,9 +961,10 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">PROP_DOCUMENT_KIND</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">{}</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.migrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">migrate</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.rig</span><span class="w"> </span><span class="kn">import</span> <span class="n">rig_affordances</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.rig</span><span class="w"> </span><span class="kn">import</span> <span class="n">rig_affordances</span><span class="p">,</span> <span class="n">rig_joint_affordances</span>
 
-    <span class="k">return</span> <span class="n">rig_affordances</span><span class="p">(</span><span class="n">migrate</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="n">PROP_DOCUMENT_KIND</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+    <span class="n">rig</span> <span class="o">=</span> <span class="n">migrate</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="n">PROP_DOCUMENT_KIND</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">rig_joint_affordances</span><span class="p">(</span><span class="n">rig</span><span class="p">),</span> <span class="o">**</span><span class="n">rig_affordances</span><span class="p">(</span><span class="n">rig</span><span class="p">)}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">register_prop_analyser</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
