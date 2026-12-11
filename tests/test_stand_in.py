@@ -251,17 +251,30 @@ def test_a_cycle_of_stand_ins_is_refused_by_compile_and_validate(tmp_path):
 
 
 def test_validate_reads_the_refusal_by_entity_not_by_wording(tmp_path, monkeypatch):
-    """A compile refusal is matched on ``StandInError.entity_id`` (an#890), so a
-    reworded message is still reported at the right field."""
+    """A compile refusal is matched on ``StandInError.entity_id`` (an#890): a
+    message that does not name the entity still lands at its field, and a refusal
+    of another entity is not put on this one."""
     import an.stage.stand_in as stand_in
 
-    real = stand_in.subtree_box
+    def refuse(entity_id):
+        def apply(doc, shot):
+            raise StandInError("reworded", entity_id=entity_id)
 
-    def zero_badge(doc, path):
-        box = real(doc, path)
-        return (box[0], box[1], box[0], box[1]) if path == "badge" and box else box
+        return apply
 
-    monkeypatch.setattr(stand_in, "subtree_box", zero_badge)
-    (issue,) = _issues(tmp_path, SPEC)
-    assert "measured zero" in issue.description
+    monkeypatch.setattr(stand_in, "apply_stand_ins", refuse("badge"))
+    (issue,) = _issues(tmp_path / "a", SPEC)
+    assert issue.description.startswith("reworded")
     assert issue.ir_path.endswith("/entities/1/stage/stands_in_for")
+    monkeypatch.setattr(stand_in, "apply_stand_ins", refuse("someone_else"))
+    assert _issues(tmp_path / "b", SPEC) == []
+
+
+def test_a_malformed_spec_is_not_read_as_a_cycle(tmp_path):
+    """``badge`` for ``badge2/main`` and ``badge2`` for ``"badge"`` (no part):
+    the fault is ``badge2``'s spec, not a loop."""
+    shot = _shot(stands_in_for="badge2/main")
+    shot = shot.model_copy(update={"entities": [*shot.entities, _badge2("badge")]})
+    scene = SceneIR(meta=Meta(title="t"), timeline=[shot])
+    report = validate_semantic(scene, available_props=_mall(tmp_path)["props"])
+    assert not any("cycle" in f.description for f in report.findings)

@@ -359,7 +359,7 @@ class StagePlacement(_IRModel):
     #: every visual below the part, an alpha-0 one and an attached member included;
     #: chained stand-ins are solved owner first, a cycle is refused); an explicit
     #: ``scale`` then MULTIPLIES that (``scale: 1.1`` = 10% larger than the part). So
-    #: the stand-in follows its part whenever the entity's ``scale`` changes, with no probe and
+    #: the stand-in follows its part whenever the owner's ``stage.scale`` changes, with no probe and
     #: no hand-computed number. The scale is a static placement: a ``scale`` the
     #: shot sets or tweens on the prop REPLACES it, as it does ``stage.scale``, and
     #: whatever is built from the prop's scale before the solve (a member attached

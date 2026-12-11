@@ -82,11 +82,12 @@ def target_problem(shot: Any, prop_id: str, spec: str) -> str | None:
 def _chain(entities: Iterable[Any], prop_id: str) -> list[str]:
     """``prop_id``, the entity it stands in for, the one THAT stands in for, ... until
     an entity that is not a stand-in, or one already seen (a cycle)."""
-    owner_of = {
-        e.id: owner
-        for e in _stand_ins(entities)
-        if (owner := e.stage.stands_in_for.partition("/")[0])
-    }
+    owner_of = {}
+    for e in _stand_ins(entities):
+        try:  # a malformed spec is refused on its own entity, never as a link
+            owner_of[e.id] = split_target(e.stage.stands_in_for)[0]
+        except StandInError:
+            continue
     chain = [prop_id]
     while chain[-1] in owner_of:
         owner = owner_of[chain[-1]]

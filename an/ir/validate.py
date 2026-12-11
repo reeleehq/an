@@ -2045,8 +2045,10 @@ def _core_stands_in_for(ctx: ValidationContext) -> None:
                     problem = (
                         f"entity {owner!r} has no drawn part {part!r} in this shot."
                     )
-            elif _refused_stand_in(error, entity.id):
-                problem = str(error)  # the stand-in pass refused it: say so at the field
+            elif (refusal := _stand_in_refusal(error, entity.id)) is not None:
+                problem = str(
+                    refusal
+                )  # the stand-in pass refused it: say so at the field
         if problem is not None:
             report.add(
                 "error",
@@ -2055,17 +2057,19 @@ def _core_stands_in_for(ctx: ValidationContext) -> None:
             )
 
 
-def _refused_stand_in(error: BaseException | None, entity_id: str) -> bool:
-    """Whether ``error`` (a compile failure) is the stand-in pass refusing
-    ``entity_id``: matched on the typed error's ``entity_id``, never its wording
-    (an#890)."""
+def _stand_in_refusal(
+    error: BaseException | None, entity_id: str
+) -> BaseException | None:
+    """The stand-in pass's refusal of ``entity_id`` behind ``error`` (a compile
+    failure), or ``None``: matched on the typed error's ``entity_id``, never its
+    wording (an#890)."""
     from an.stage.stand_in import StandInError
 
     while error is not None:
         if isinstance(error, StandInError):
-            return error.entity_id == entity_id
+            return error if error.entity_id == entity_id else None
         error = error.__cause__
-    return False
+    return None
 
 
 def _core_action_targets(ctx: ValidationContext) -> None:
