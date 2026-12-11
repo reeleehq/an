@@ -26,6 +26,7 @@ from an.stage.rig import (
     RIG_JOINTS,
     RIG_LIMITS,
     rig_affordances,
+    rig_joint_affordances,
     rest_world_transforms,
     rig_problems,
     slot_node_paths,
@@ -60,11 +61,7 @@ def _shot() -> Shot:
         duration=0.5,
         entities=[
             AssetRef(
-                kind="prop",
-                id="lamp",
-                store="props",
-                ref="arm_lamp",
-                stage=StagePlacement(at=(0.0, 0.0)),
+                kind="prop", id="lamp", store="props", ref="arm_lamp", stage=StagePlacement(at=(0.0, 0.0))
             )
         ],
     )
@@ -75,12 +72,7 @@ def test_bones_nesting_builds_the_chain_and_flat_keeps_the_siblings(tmp_path):
     assert {"lamp/base/upper/fore/shade"} <= paths(scene.scene)
     flat = _doc()
     flat.pop("nesting")
-    assert slot_node_paths(flat) == {
-        "base": "base",
-        "upper": "upper",
-        "fore": "fore",
-        "shade": "fore/shade",
-    }
+    assert slot_node_paths(flat) == {"base": "base", "upper": "upper", "fore": "fore", "shade": "fore/shade"}
     assert slot_node_paths(_doc())["shade"] == "base/upper/fore/shade"
 
 
@@ -104,9 +96,7 @@ def test_a_chain_is_forward_kinematics(tmp_path):
 
 def test_a_chain_does_not_inherit_its_parents_attachment_offset(tmp_path):
     doc = _doc()
-    doc["skins"]["default"]["slots"]["upper"]["upper"]["x"] = (
-        40.0  # the drawing, not the joint
-    )
+    doc["skins"]["default"]["slots"]["upper"]["upper"]["x"] = 40.0  # the drawing, not the joint
     scene = compile_shot(_shot(), mall=_mall(tmp_path, doc))
     (lamp,) = [n for n in scene.scene.children if n.name == "lamp"]
     upper = lamp.children[0].children[0]
@@ -122,12 +112,8 @@ def test_a_rest_rotation_composes_through_the_chain(tmp_path):
     fore = upper.children[0]
     shade = fore.children[0]
     assert upper.transform.rotation == pytest.approx(math.radians(30))
-    assert fore.transform.rotation == pytest.approx(
-        math.radians(-70)
-    )  # LOCAL to the upper arm
-    assert (
-        shade.transform.rotation == 0.0
-    )  # on the forearm's bone: it turns WITH the forearm
+    assert fore.transform.rotation == pytest.approx(math.radians(-70))  # LOCAL to the upper arm
+    assert shade.transform.rotation == 0.0  # on the forearm's bone: it turns WITH the forearm
 
 
 def test_a_chain_drawn_around_its_parent_is_painted_from_a_global_order(tmp_path):
@@ -146,14 +132,8 @@ def test_a_chain_drawn_around_its_parent_is_painted_from_a_global_order(tmp_path
     # capability: tests/test_rig_interleave.py).
     scene = compile_shot(_shot(), mall=mall)
     (lamp,) = [n for n in scene.scene.children if n.name == "lamp"]
-    assert lamp.paint_order[:3] == [
-        "base",
-        "base/upper/fore",
-        "base/upper",
-    ]  # forearm under the upper arm
-    report = validate_semantic(
-        SceneIR(meta=Meta(), timeline=[_shot()]), available_props=mall["props"]
-    )
+    assert lamp.paint_order[:3] == ["base", "base/upper/fore", "base/upper"]  # forearm under the upper arm
+    report = validate_semantic(SceneIR(meta=Meta(), timeline=[_shot()]), available_props=mall["props"])
     assert report.passed
 
 
@@ -188,12 +168,7 @@ def test_flat_nesting_is_unchanged():
     primary slot and nothing else, whatever the bone graph says."""
     flat = copy.deepcopy(_doc())
     flat.pop("nesting")
-    assert slot_parent_chain(flat) == {
-        "base": None,
-        "upper": None,
-        "fore": None,
-        "shade": "fore",
-    }
+    assert slot_parent_chain(flat) == {"base": None, "upper": None, "fore": None, "shade": "fore"}
 
 
 def test_the_prop_analyser_derives_rig_hierarchy():
@@ -212,10 +187,12 @@ def test_the_prop_analyser_derives_rig_hierarchy():
     assert missing(profile, ["rig.hierarchy>=4"])
     # Its hinges (cutan#121): the shade is welded to the forearm, not hinged.
     assert profile[RIG_JOINTS] == {"keys": ["fore", "upper"], "count": 2}
+    assert RIG_LIMITS not in profile  # no bone of the lamp carries a range
     flat = _doc()
     flat.pop("nesting")
+    assert rig_affordances(flat) == {}
     # A flat rig draws no chains, but its bones still hinge its parts.
-    assert rig_affordances(flat) == {RIG_JOINTS: profile[RIG_JOINTS]}
+    assert rig_joint_affordances(flat) == {RIG_JOINTS: profile[RIG_JOINTS]}
 
 
 def test_rig_limits_names_each_limited_hinge_and_its_range():
@@ -226,21 +203,20 @@ def test_rig_limits_names_each_limited_hinge_and_its_range():
     for bone in doc["bones"]:
         if bone["name"] == "fore":
             bone["limits"] = [-150, 0]
-    out = rig_affordances(doc)
-    assert out[RIG_LIMITS] == {
-        "keys": ["fore"],
-        "count": 1,
-        "ranges": {"fore": [-150.0, 0.0]},
-    }
+    out = rig_joint_affordances(doc)
+    assert out[RIG_LIMITS] == {"keys": ["fore"], "count": 1, "ranges": {"fore": [-150.0, 0.0]}}
     assert not missing(out, ["rig.limits:fore", "rig.joints>=2"])
     assert missing(out, ["rig.limits:upper"])
-    assert RIG_LIMITS not in rig_affordances(_doc())
 
 
-def test_a_rig_with_a_problem_affords_nothing():
+def test_a_rig_the_model_refuses_or_with_a_problem_affords_no_joints():
+    """A broken document is not a crash in the analyser (cutan#121 review)."""
     doc = _doc()
     doc["slots"].append({"name": "ghost", "bone": "nope", "draw_order": 9})
-    assert rig_affordances(doc) == {}
+    assert rig_joint_affordances(doc) == {}
+    doc = _doc()
+    doc["bones"][-1]["limits"] = [0]  # one number is not a range
+    assert rig_joint_affordances(doc) == {}
 
 
 def test_validate_prop_blocks_a_structural_problem_and_advises_on_order(tmp_path):
@@ -250,20 +226,14 @@ def test_validate_prop_blocks_a_structural_problem_and_advises_on_order(tmp_path
     shutil.copytree(FIXTURE / "arm_lamp", folder)
     assert validate_prop(folder).passed
     doc = _doc()
-    doc["slots"].append(
-        {"name": "ghost", "bone": "nope", "draw_order": 9, "attachment": "x"}
-    )
+    doc["slots"].append({"name": "ghost", "bone": "nope", "draw_order": 9, "attachment": "x"})
     for slot in doc["slots"]:
         if slot["name"] == "fore":
             slot["draw_order"] = 0
     (folder / "prop.json").write_text(json.dumps(doc), encoding="utf-8")
     report = validate_prop(folder)
     assert not report.passed
-    severities = {
-        f.description.split(": ", 1)[1][:20]: f.severity
-        for f in report.findings
-        if "#rig" in f.ir_path
-    }
+    severities = {f.description.split(": ", 1)[1][:20]: f.severity for f in report.findings if "#rig" in f.ir_path}
     assert "error" in severities.values() and "warning" in severities.values()
 
 
@@ -282,25 +252,15 @@ def test_a_chain_straddling_an_unrelated_part_is_painted_from_a_global_order(tmp
 
     doc = _doc()
     doc["bones"].append({"name": "cord", "x": 100, "y": 376})
-    doc["slots"].append(
-        {"name": "cord", "bone": "cord", "draw_order": 2, "attachment": "cord"}
-    )
+    doc["slots"].append({"name": "cord", "bone": "cord", "draw_order": 2, "attachment": "cord"})
     doc["skins"]["default"]["slots"]["cord"] = {"cord": {"path": "parts/base.svg"}}
     for slot in doc["slots"]:  # upper 1, cord 2, fore 3: the chain straddles the cord
-        slot["draw_order"] = {"base": 0, "upper": 1, "fore": 3, "shade": 4}.get(
-            slot["name"], slot["draw_order"]
-        )
+        slot["draw_order"] = {"base": 0, "upper": 1, "fore": 3, "shade": 4}.get(slot["name"], slot["draw_order"])
     assert chain_draw_order_problems(doc)
     # Painted from a global part order since an#430, not refused.
     scene = compile_shot(_shot(), mall=_mall(tmp_path / "a", doc))
     (lamp,) = [n for n in scene.scene.children if n.name == "lamp"]
-    assert lamp.paint_order == [
-        "base",
-        "base/upper",
-        "cord",
-        "base/upper/fore",
-        "base/upper/fore/shade",
-    ]
+    assert lamp.paint_order == ["base", "base/upper", "cord", "base/upper/fore", "base/upper/fore/shade"]
     doc["slots"][-1]["draw_order"] = 5  # after the chain: the tree's own order
     assert not chain_draw_order_problems(doc)
     scene = compile_shot(_shot(), mall=_mall(tmp_path / "b", doc))
@@ -314,9 +274,7 @@ def test_a_posed_bone_with_no_slot_in_a_chain_is_refused(tmp_path):
     for bone in doc["bones"]:
         if bone["name"] == "fore":
             bone["parent"] = "elbow"
-    doc["bones"].append(
-        {"name": "elbow", "parent": "upper", "y": -150, "rotation_deg": -70}
-    )
+    doc["bones"].append({"name": "elbow", "parent": "upper", "y": -150, "rotation_deg": -70})
     with pytest.raises(CutoutCompileError, match="carries no slot"):
         compile_shot(_shot(), mall=_mall(tmp_path, doc))
 
@@ -342,11 +300,7 @@ def test_the_legacy_face_rule_keeps_a_part_on_a_child_bone_of_the_head():
             face_overlay=False,
             nesting=nesting,
             bones=[NS(name="head", parent=None), NS(name="hat", parent="head")],
-            slots=[
-                NS(name="head", bone="head"),
-                NS(name="mouth", bone="head"),
-                NS(name="hat", bone="hat"),
-            ],
+            slots=[NS(name="head", bone="head"), NS(name="mouth", bone="head"), NS(name="hat", bone="hat")],
         )
         assert _legacy_baked_face_slots(desc, slot_parent_chain(desc)) == {"mouth"}
 
@@ -370,18 +324,12 @@ def test_a_chain_behind_the_part_it_hangs_from_is_drawn_in_its_order(tmp_path):
 
     doc = _doc()
     for slot in doc["slots"]:
-        slot["draw_order"] = {"upper": 1, "fore": 2, "shade": 3, "base": 4}[
-            slot["name"]
-        ]
+        slot["draw_order"] = {"upper": 1, "fore": 2, "shade": 3, "base": 4}[slot["name"]]
     assert chain_draw_order_problems(doc) == []
     scene = compile_shot(_shot(), mall=_mall(tmp_path, doc))
     nodes = _nodes(scene.scene)
     assert nodes["base"].visual.z_index == 2 and nodes["upper"].z_index == 1
-    stamped = {
-        n
-        for n, node in nodes.items()
-        if node.z_index is not None or (node.visual and node.visual.z_index is not None)
-    }
+    stamped = {n for n, node in nodes.items() if node.z_index is not None or (node.visual and node.visual.z_index is not None)}
     assert stamped == {"base", "upper"}, stamped
 
 
@@ -396,18 +344,10 @@ def test_equal_draw_orders_are_free_so_a_chain_can_swap_past_its_twin(tmp_path):
 
     rig = NS(
         nesting="bones",
-        bones=[
-            NS(name="torso", parent=None),
-            NS(name="arm_l", parent="torso"),
-            NS(name="arm_r", parent="torso"),
-            NS(name="hand_l", parent="arm_l"),
-        ],
-        slots=[
-            NS(name="torso", bone="torso", draw_order=1),
-            NS(name="arm_l", bone="arm_l", draw_order=2),
-            NS(name="arm_r", bone="arm_r", draw_order=2),
-            NS(name="left_hand", bone="hand_l", draw_order=3),
-        ],
+        bones=[NS(name="torso", parent=None), NS(name="arm_l", parent="torso"),
+               NS(name="arm_r", parent="torso"), NS(name="hand_l", parent="arm_l")],
+        slots=[NS(name="torso", bone="torso", draw_order=1), NS(name="arm_l", bone="arm_l", draw_order=2),
+               NS(name="arm_r", bone="arm_r", draw_order=2), NS(name="left_hand", bone="hand_l", draw_order=3)],
     )
     assert chain_draw_order_problems(rig) == []
     assert _painted(chain_paint_order(rig)) == ["torso", "arm_r", "arm_l", "left_hand"]
@@ -431,9 +371,7 @@ def test_the_runtime_sorts_only_a_container_with_an_index():
     src = (ROOT / "an" / "stage" / "runtime" / "runtime.js").read_text(encoding="utf-8")
     start = src.index("function applyPaintOrder(")
     body = src[start : src.index("\n    }", start) + len("\n    }")]
-    script = (
-        body
-        + """
+    script = body + """
     const mk = (z) => (z === undefined ? {} : {_anZ: z});
     const a = {children: [mk(), mk(2), mk(), mk(1)]};
     applyPaintOrder(a);
@@ -442,14 +380,9 @@ def test_the_runtime_sorts_only_a_container_with_an_index():
     console.log(JSON.stringify([a.sortableChildren, a.children.map(c => c.zIndex),
                                 b.sortableChildren === undefined]));
     """
-    )
     proc = run_node(script)
     assert proc.returncode == 0, proc.stderr
-    assert json.loads(proc.stdout.strip().splitlines()[-1]) == [
-        True,
-        [0, 2, 2, 1],
-        True,
-    ]
+    assert json.loads(proc.stdout.strip().splitlines()[-1]) == [True, [0, 2, 2, 1], True]
 
 
 @pytest.mark.parametrize("nesting", ["bones", "flat"])
@@ -470,14 +403,10 @@ def test_rest_world_transforms_agree_with_the_built_scene_graph(tmp_path, nestin
     for slot, node_path in node_paths.items():
         got = _world(scene, f"lamp/{node_path}")
         want = transforms[slot].apply(0.0, 0.0)
-        assert (got[0] - root[0], got[1] - root[1]) == pytest.approx(want, abs=1e-6), (
-            slot
-        )
+        assert (got[0] - root[0], got[1] - root[1]) == pytest.approx(want, abs=1e-6), slot
         probe = _world(scene, f"lamp/{node_path}", point=(10.0, 5.0))
         expected = transforms[slot].apply(10.0, 5.0)
-        assert (probe[0] - root[0], probe[1] - root[1]) == pytest.approx(
-            expected, abs=1e-6
-        ), slot
+        assert (probe[0] - root[0], probe[1] - root[1]) == pytest.approx(expected, abs=1e-6), slot
     assert all(t.posed for t in transforms.values())
 
 
@@ -490,9 +419,7 @@ def test_a_rig_without_rest_pose_is_not_posed_and_the_flag_turns_it_off():
     assert not any(t.posed for t in rest_world_transforms(doc).values())
     doc["bones"][0]["rotation_deg"] = 30.0
     assert any(t.posed for t in rest_world_transforms(doc).values())
-    assert not any(
-        t.posed for t in rest_world_transforms(doc, apply_rest_pose=False).values()
-    )
+    assert not any(t.posed for t in rest_world_transforms(doc, apply_rest_pose=False).values())
 
 
 def test_a_swap_channel_on_an_early_slot_does_not_break_the_later_slots(tmp_path):
@@ -522,9 +449,7 @@ def test_an_old_document_is_not_posed_by_the_helper_either(tmp_path):
         assert (got[0] - root[0], got[1] - root[1]) == pytest.approx(
             stored[slot].apply(0.0, 0.0), abs=1e-6
         ), slot
-    assert any(
-        t.posed for t in rest_world_transforms(doc).values()
-    )  # unversioned reading: posed
+    assert any(t.posed for t in rest_world_transforms(doc).values())  # unversioned reading: posed
 
 
 def test_rotation_rad_pose_measures_as_rotation(tmp_path):
@@ -533,11 +458,7 @@ def test_rotation_rad_pose_measures_as_rotation(tmp_path):
     scene = compile_shot(_shot(), mall=_mall(tmp_path))
     path, point = "lamp/base/upper", (0.0, -150 * K)
     half_turn = math.pi
-    plain = screen_position(
-        scene, path, point=point, pose={(path, "rotation"): half_turn}
-    )
-    aliased = screen_position(
-        scene, path, point=point, pose={(path, "rotation_rad"): half_turn}
-    )
+    plain = screen_position(scene, path, point=point, pose={(path, "rotation"): half_turn})
+    aliased = screen_position(scene, path, point=point, pose={(path, "rotation_rad"): half_turn})
     assert aliased == pytest.approx(plain)
     assert aliased != pytest.approx(screen_position(scene, path, point=point))

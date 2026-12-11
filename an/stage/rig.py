@@ -838,62 +838,18 @@ def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
     deepest chain's number of BONES (``rig.hierarchy>=3`` is "a shoulder, an
     elbow and a hand"), ``chains`` every root-to-leaf chain of slots. Parts on
     one bone (a head with its face) add no depth, and a flat rig affords
-    nothing here: that nesting is a drawing convention, not a joint.
-
-    ``rig.joints`` and ``rig.limits`` (cutan#121) read the rig's hinges as the
-    ``solve`` pass does (:func:`rig_structure`, in either nesting): ``keys``
-    the parts that turn about a hinge (and, for ``rig.limits``, within a
-    range), ``count`` how many; ``rig.limits`` adds each part's ``ranges``. A
-    hinge is counted whether or not the part's art exists. The core registers
-    this as the ``prop`` analyser; a genre's analyser composes it for its own
-    kinds.
+    nothing here: that nesting is a drawing convention, not a joint. The core
+    registers it, with :func:`rig_joint_affordances`, as the ``prop``
+    analyser; a genre's analyser composes it for its own kinds.
 
     >>> from types import SimpleNamespace as NS
     >>> rig = NS(nesting="bones", bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
     ...          slots=[NS(name="arm", bone="arm"), NS(name="hand", bone="hand"), NS(name="sword", bone="hand")])
     >>> rig_affordances(rig)
     {'rig.hierarchy': {'keys': ['arm', 'hand', 'sword'], 'count': 2, 'chains': [['arm', 'hand', 'sword']]}}
-
-    A flat rig has hinges too, and a range limits one of them:
-
-    >>> flat = {"bones": [{"name": "torso"}, {"name": "arm", "parent": "torso", "limits": [-90, 45]},
-    ...                   {"name": "head", "parent": "torso"}],
-    ...         "slots": [{"name": "torso", "bone": "torso"}, {"name": "arm", "bone": "arm"},
-    ...                   {"name": "head", "bone": "head"}]}
-    >>> rig_affordances(flat)
-    {'rig.joints': {'keys': ['arm', 'head'], 'count': 2}, 'rig.limits': {'keys': ['arm'], 'count': 1, 'ranges': {'arm': [-90.0, 45.0]}}}
     """
-    if rig_problems(desc):
+    if nesting_of(desc) != BONES_NESTING or rig_problems(desc):
         return {}
-    out = _joint_affordances(desc)
-    if nesting_of(desc) == BONES_NESTING:
-        out.update(_hierarchy_affordance(desc))
-    return out
-
-
-def _joint_affordances(desc: Any) -> dict[str, dict[str, Any]]:
-    """``rig.joints`` and ``rig.limits`` from :func:`rig_structure`'s hinges."""
-    if not (isinstance(desc, (Mapping, BaseModel))):
-        return {}  # a duck-typed rig :class:`_RigView` cannot read
-    slots = [_field_of(s, "name") for s in _field_of(desc, "slots") or []]
-    hinges = [j for j in rig_structure(desc, built=slots).joints if j.kind == "hinge"]
-    if not hinges:
-        return {}
-    out: dict[str, dict[str, Any]] = {
-        RIG_JOINTS: {"keys": sorted(j.child for j in hinges), "count": len(hinges)}
-    }
-    ranged = {j.child: list(j.limits) for j in hinges if j.limits is not None}
-    if ranged:
-        out[RIG_LIMITS] = {
-            "keys": sorted(ranged),
-            "count": len(ranged),
-            "ranges": dict(sorted(ranged.items())),
-        }
-    return out
-
-
-def _hierarchy_affordance(desc: Any) -> dict[str, dict[str, Any]]:
-    """``rig.hierarchy`` for a rig nested in ``bones`` mode."""
     parents = slot_parent_chain(desc)
     has_child = {p for p in parents.values() if p is not None}
     chains = []
@@ -923,6 +879,61 @@ def _hierarchy_affordance(desc: Any) -> dict[str, dict[str, Any]]:
             "chains": deep,
         }
     }
+
+
+def rig_joint_affordances(
+    desc: Any, *, built: Collection[str] | None = None
+) -> dict[str, dict[str, Any]]:
+    """What a rig's hinges afford (cutan#121), read as the ``solve`` pass reads
+    them (:func:`rig_structure`), in either nesting.
+
+    ``rig.joints``: ``keys`` the parts that turn about a hinge on the part they
+    hang from (``rig.joints:hand_l`` is "a hand that turns at the wrist"),
+    ``count`` how many. ``rig.limits``: the hinges with a ``Bone.limits``
+    range, the same way, plus each part's ``ranges`` in degrees about the rest
+    pose. A second part on one bone is welded, not hinged.
+
+    ``built`` names the slots whose parts exist, as for :func:`rig_structure`
+    (an art-aware analyser passes the parts it can draw); ``None`` counts every
+    slot, since a hinge is a fact of the rig whether or not its art is in yet.
+    A rig with a problem, or one the rig model cannot read, affords nothing
+    here, as in :func:`rig_affordances`.
+
+    >>> flat = {"bones": [{"name": "torso"}, {"name": "arm", "parent": "torso", "limits": [-90, 45]},
+    ...                   {"name": "head", "parent": "torso"}],
+    ...         "slots": [{"name": "torso", "bone": "torso"}, {"name": "arm", "bone": "arm"},
+    ...                   {"name": "head", "bone": "head"}]}
+    >>> rig_joint_affordances(flat)
+    {'rig.joints': {'keys': ['arm', 'head'], 'count': 2}, 'rig.limits': {'keys': ['arm'], 'count': 1, 'ranges': {'arm': [-90.0, 45.0]}}}
+    >>> rig_joint_affordances(flat, built=["torso", "head"])
+    {'rig.joints': {'keys': ['head'], 'count': 1}}
+    >>> rig_joint_affordances({"bones": [{"name": "a", "limits": [0]}], "slots": []})
+    {}
+    """
+    from pydantic import ValidationError
+
+    if rig_problems(desc):
+        return {}
+    if built is None:
+        built = [_field_of(s, "name") for s in _field_of(desc, "slots") or []]
+    try:
+        structure = rig_structure(desc, built=built)
+    except ValidationError:  # a document the rig model refuses: no hinges to read
+        return {}
+    hinges = [j for j in structure.joints if j.kind == "hinge"]
+    if not hinges:
+        return {}
+    out: dict[str, dict[str, Any]] = {
+        RIG_JOINTS: {"keys": sorted(j.child for j in hinges), "count": len(hinges)}
+    }
+    ranged = {j.child: list(j.limits) for j in hinges if j.limits is not None}
+    if ranged:
+        out[RIG_LIMITS] = {
+            "keys": sorted(ranged),
+            "count": len(ranged),
+            "ranges": dict(sorted(ranged.items())),
+        }
+    return out
 
 
 # -----------------------------------------------------------------------------
