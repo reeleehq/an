@@ -171,7 +171,10 @@ class GenreError(RegistryError):
 #:     calls per framed shot with the camera's yaw relative to the member's facing.
 #: 21 = a view's mirror (an#868): a ``set`` of the member's ``scale_x`` among ``view_for``'s
 #:     actions is a sign the lowering composes with the world's scale.
-API_LEVEL: int = 21
+#: 22 = a rig's hinges as capabilities (cutan#121): ``an.stage.rig.rig_joint_affordances(desc,
+#:     *, built=None)`` and the ``rig.joints`` / ``rig.limits`` capabilities
+#:     (``RIG_JOINTS``, ``RIG_LIMITS``), for a genre's analyser to compose.
+API_LEVEL: int = 22
 
 
 class GenreAPILevelError(GenreError, ImportError):

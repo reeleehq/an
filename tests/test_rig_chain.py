@@ -23,7 +23,10 @@ from an.ir.schema import AssetRef, Meta, SceneIR, Shot, StagePlacement
 from an.stage.compile import CutoutCompileError, compile_shot
 from an.stage.rig import (
     RIG_HIERARCHY,
+    RIG_JOINTS,
+    RIG_LIMITS,
     rig_affordances,
+    rig_joint_affordances,
     rest_world_transforms,
     rig_problems,
     slot_node_paths,
@@ -182,9 +185,48 @@ def test_the_prop_analyser_derives_rig_hierarchy():
     assert "prop" in analysers
     assert not missing(profile, ["rig.hierarchy>=3", "rig.hierarchy:fore"])
     assert missing(profile, ["rig.hierarchy>=4"])
+    # Its hinges (cutan#121): the shade is welded to the forearm, not hinged.
+    assert profile[RIG_JOINTS] == {"keys": ["fore", "upper"], "count": 2}
+    assert RIG_LIMITS not in profile  # no bone of the lamp carries a range
     flat = _doc()
     flat.pop("nesting")
     assert rig_affordances(flat) == {}
+    # A flat rig draws no chains, but its bones still hinge its parts.
+    assert rig_joint_affordances(flat) == {RIG_JOINTS: profile[RIG_JOINTS]}
+
+
+def test_rig_limits_names_each_limited_hinge_and_its_range():
+    """cutan#121: ``rig.limits:fore`` is "an elbow with a range"."""
+    from an.capabilities import missing
+
+    doc = _doc()
+    for bone in doc["bones"]:
+        if bone["name"] == "fore":
+            bone["limits"] = [-150, 0]
+    out = rig_joint_affordances(doc)
+    assert out[RIG_LIMITS] == {"keys": ["fore"], "count": 1, "ranges": {"fore": [-150.0, 0.0]}}
+    assert not missing(out, ["rig.limits:fore", "rig.joints>=2"])
+    assert missing(out, ["rig.limits:upper"])
+
+
+def test_a_rig_the_model_refuses_or_with_a_problem_affords_no_joints():
+    """A broken document is not a crash in the analyser (cutan#121 review)."""
+    doc = _doc()
+    doc["slots"].append({"name": "ghost", "bone": "nope", "draw_order": 9})
+    assert rig_joint_affordances(doc) == {}
+    doc = _doc()
+    doc["bones"][-1]["limits"] = [0]  # one number is not a range
+    assert rig_joint_affordances(doc) == {}
+    for field, value in [("bones", 5), ("slots", 5)]:
+        doc = _doc()
+        doc[field] = value
+        assert rig_joint_affordances(doc) == {}, field
+    doc = _doc()
+    doc["bones"][0]["name"] = ["x"]  # unhashable: refused by the model, not a crash
+    assert rig_joint_affordances(doc) == {}
+    doc = _doc()
+    doc["slots"][0]["bone"] = ["t"]
+    assert rig_joint_affordances(doc) == {}
 
 
 def test_validate_prop_blocks_a_structural_problem_and_advises_on_order(tmp_path):

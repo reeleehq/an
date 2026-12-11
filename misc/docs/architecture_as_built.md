@@ -406,7 +406,7 @@ an/
 │   │                        (register_rest_pose_migration, an#339); `nesting: bones`
 │   │                        chains: slot_parent_chain is the one nesting rule, the
 │   │                        genre passes skip_slots, rig_problems /
-│   │                        chain_draw_order_problems, rig_affordances -> rig.hierarchy
+│   │                        chain_draw_order_problems, rig_affordances -> rig.hierarchy, rig_joint_affordances -> rig.joints, rig.limits
 │   │                        (an#340); free draw order within a container: the
 │   │                        builder stamps z_index where the declared order is not
 │   │                        the tree's (chain_paint_order) and runtime.js sorts that

@@ -217,7 +217,7 @@ class PropDescriptor(RigDocument):
 
 
 #: The prop analyser's version (an#340): bump when its output can change for the same input.
-PROP_ANALYSER_VERSION: str = "0.1.0"
+PROP_ANALYSER_VERSION: str = "0.2.0"  # 0.2.0: rig.joints, rig.limits (cutan#121)
 
 
 def prop_affordances(doc: Any, art: Any = None) -> dict[str, dict[str, Any]]:
@@ -232,9 +232,10 @@ def prop_affordances(doc: Any, art: Any = None) -> dict[str, dict[str, Any]]:
     if not isinstance(doc, dict) or doc.get("kind") != PROP_DOCUMENT_KIND.name:
         return {}
     from an.ir.migrate import migrate
-    from an.stage.rig import rig_affordances
+    from an.stage.rig import rig_affordances, rig_joint_affordances
 
-    return rig_affordances(migrate(dict(doc), kind=PROP_DOCUMENT_KIND.name))
+    rig = migrate(dict(doc), kind=PROP_DOCUMENT_KIND.name)
+    return {**rig_joint_affordances(rig), **rig_affordances(rig)}
 
 
 def register_prop_analyser() -> None:

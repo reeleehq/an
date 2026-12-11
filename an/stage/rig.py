@@ -35,6 +35,8 @@ from typing import TYPE_CHECKING, Annotated, Any, Callable, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 from an.capabilities.subjects import RIG_HIERARCHY as _RIG_HIERARCHY_CAPABILITY
+from an.capabilities.subjects import RIG_JOINTS as _RIG_JOINTS_CAPABILITY
+from an.capabilities.subjects import RIG_LIMITS as _RIG_LIMITS_CAPABILITY
 from an.ir.assets import AssetSource
 from an.ir.migrate import (
     KINDS,
@@ -822,6 +824,9 @@ def chain_pose_problems(desc: Any) -> list[str]:
 #: The capability a nested chain affords (ADR 0002 decision 1's name, registered
 #: by the core in :mod:`an.capabilities.subjects`).
 RIG_HIERARCHY: str = _RIG_HIERARCHY_CAPABILITY.name
+#: The capabilities a rig's hinges afford (cutan#121), registered beside it.
+RIG_JOINTS: str = _RIG_JOINTS_CAPABILITY.name
+RIG_LIMITS: str = _RIG_LIMITS_CAPABILITY.name
 
 
 def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
@@ -833,7 +838,8 @@ def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
     deepest chain's number of BONES (``rig.hierarchy>=3`` is "a shoulder, an
     elbow and a hand"), ``chains`` every root-to-leaf chain of slots. Parts on
     one bone (a head with its face) add no depth, and a flat rig affords
-    nothing here: that nesting is a drawing convention, not a joint. The core registers it as the ``prop``
+    nothing here: that nesting is a drawing convention, not a joint. The core
+    registers it, with :func:`rig_joint_affordances`, as the ``prop``
     analyser; a genre's analyser composes it for its own kinds.
 
     >>> from types import SimpleNamespace as NS
@@ -873,6 +879,68 @@ def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
             "chains": deep,
         }
     }
+
+
+def rig_joint_affordances(
+    desc: Any, *, built: Collection[str] | None = None
+) -> dict[str, dict[str, Any]]:
+    """What a rig's hinges afford (cutan#121), read as the ``solve`` pass reads
+    them (:func:`rig_structure`), in either nesting.
+
+    ``rig.joints``: ``keys`` the parts that turn about a hinge on the part they
+    hang from (``rig.joints:hand_l`` is "a hand that turns at the wrist"),
+    ``count`` how many. ``rig.limits``: the hinges with a ``Bone.limits``
+    range, the same way, plus each part's ``ranges`` in degrees about the rest
+    pose. A second part on one bone is welded, not hinged.
+
+    ``built`` names the slots whose parts exist, as for :func:`rig_structure`
+    (an art-aware analyser passes the parts it can draw); ``None`` counts every
+    slot, since a hinge is a fact of the rig whether or not its art is in yet.
+    A rig with a problem, or one the rig model cannot read, affords nothing
+    here, as in :func:`rig_affordances`.
+
+    >>> flat = {"bones": [{"name": "torso"}, {"name": "arm", "parent": "torso", "limits": [-90, 45]},
+    ...                   {"name": "head", "parent": "torso"}],
+    ...         "slots": [{"name": "torso", "bone": "torso"}, {"name": "arm", "bone": "arm"},
+    ...                   {"name": "head", "bone": "head"}]}
+    >>> rig_joint_affordances(flat)
+    {'rig.joints': {'keys': ['arm', 'head'], 'count': 2}, 'rig.limits': {'keys': ['arm'], 'count': 1, 'ranges': {'arm': [-90.0, 45.0]}}}
+    >>> rig_joint_affordances(flat, built=["torso", "head"])
+    {'rig.joints': {'keys': ['head'], 'count': 1}}
+    >>> rig_joint_affordances({"bones": [{"name": "a", "limits": [0]}], "slots": []})
+    {}
+    """
+    from pydantic import ValidationError
+
+    try:  # validate first: rig_problems reads the raw fields (cutan#121 review)
+        view = (
+            desc
+            if isinstance(desc, _RigView)
+            else _RigView.model_validate(
+                desc if isinstance(desc, Mapping) else _dump_rig(desc)
+            )
+        )
+    except ValidationError:  # a document the rig model refuses: no hinges to read
+        return {}
+    if rig_problems(view):
+        return {}
+    structure = rig_structure(
+        view, built=[s.name for s in view.slots] if built is None else built
+    )
+    hinges = [j for j in structure.joints if j.kind == "hinge"]
+    if not hinges:
+        return {}
+    out: dict[str, dict[str, Any]] = {
+        RIG_JOINTS: {"keys": sorted(j.child for j in hinges), "count": len(hinges)}
+    }
+    ranged = {j.child: list(j.limits) for j in hinges if j.limits is not None}
+    if ranged:
+        out[RIG_LIMITS] = {
+            "keys": sorted(ranged),
+            "count": len(ranged),
+            "ranges": dict(sorted(ranged.items())),
+        }
+    return out
 
 
 # -----------------------------------------------------------------------------
