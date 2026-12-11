@@ -205,3 +205,76 @@ def test_a_stand_in_named_like_a_part_of_its_owner_resizes_itself_not_the_part(
     assert part[2] - part[0] == pytest.approx(
         90 * 345 / 400 * 0.5, abs=PX
     )  # the part untouched
+
+
+def _badge2(stands_in_for="badge/main"):
+    return AssetRef(
+        kind="prop",
+        id="badge2",
+        store="props",
+        ref="badge",
+        stage=StagePlacement(at=(0.0, 200.0), stands_in_for=stands_in_for),
+    )
+
+
+@pytest.mark.parametrize("badge2_first", [True, False])
+def test_a_chained_stand_in_is_solved_owner_first_whatever_the_order(
+    tmp_path, badge2_first
+):
+    """``badge2`` for ``badge/main``, ``badge`` for the lamp's shade (an#890): listed
+    before its owner, ``badge2`` came out four times too large."""
+    shot = _shot(0.5)
+    entities = list(shot.entities)
+    entities.insert(0 if badge2_first else len(entities), _badge2())
+    doc = compile_shot(
+        shot.model_copy(update={"entities": entities}), mall=_mall(tmp_path)
+    )
+    shade, _badge = _sizes(doc)
+    box = subtree_box(doc, "badge2")
+    assert (box[2] - box[0], box[3] - box[1]) == pytest.approx(shade, abs=PX)
+
+
+def test_a_cycle_of_stand_ins_is_refused_by_compile_and_validate(tmp_path):
+    """``badge`` for ``badge2/main`` and ``badge2`` for ``badge/main``: neither has a size."""
+    shot = _shot(stands_in_for="badge2/main")
+    shot = shot.model_copy(update={"entities": [*shot.entities, _badge2()]})
+    mall = _mall(tmp_path)
+    with pytest.raises(CutoutCompileError, match="cycle"):
+        compile_shot(shot, mall=mall)
+    scene = SceneIR(meta=Meta(title="t"), timeline=[shot])
+    report = validate_semantic(scene, available_props=mall["props"])
+    flagged = {f.ir_path for f in report.findings if "cycle" in f.description}
+    assert flagged == {
+        "timeline/0/entities/1/stage/stands_in_for",
+        "timeline/0/entities/2/stage/stands_in_for",
+    }
+
+
+def test_validate_reads_the_refusal_by_entity_not_by_wording(tmp_path, monkeypatch):
+    """A compile refusal is matched on ``StandInError.entity_id`` (an#890): a
+    message that does not name the entity still lands at its field, and a refusal
+    of another entity is not put on this one."""
+    import an.stage.stand_in as stand_in
+
+    def refuse(entity_id):
+        def apply(doc, shot):
+            raise StandInError("reworded", entity_id=entity_id)
+
+        return apply
+
+    monkeypatch.setattr(stand_in, "apply_stand_ins", refuse("badge"))
+    (issue,) = _issues(tmp_path / "a", SPEC)
+    assert issue.description.startswith("reworded")
+    assert issue.ir_path.endswith("/entities/1/stage/stands_in_for")
+    monkeypatch.setattr(stand_in, "apply_stand_ins", refuse("someone_else"))
+    assert _issues(tmp_path / "b", SPEC) == []
+
+
+def test_a_malformed_spec_is_not_read_as_a_cycle(tmp_path):
+    """``badge`` for ``badge2/main`` and ``badge2`` for ``"badge"`` (no part):
+    the fault is ``badge2``'s spec, not a loop."""
+    shot = _shot(stands_in_for="badge2/main")
+    shot = shot.model_copy(update={"entities": [*shot.entities, _badge2("badge")]})
+    scene = SceneIR(meta=Meta(title="t"), timeline=[shot])
+    report = validate_semantic(scene, available_props=_mall(tmp_path)["props"])
+    assert not any("cycle" in f.description for f in report.findings)
