@@ -186,89 +186,86 @@ def provider_terms_restriction(source: AssetSource) -> str | None:
 #: Licence documents a code names, whatever the ``provider`` (an#756): foley
 #: exports these codes, and the provider beside them is where foley got the
 #: sound (``sonniss``, or ``user`` for a user's own ingest), which says nothing
-#: about the licence. Keys are normalised codes (``+`` read as ``plus``), matched
-#: as whole leading words, as :data:`_FREE_WORDS` is. Each row was read
+#: about the licence. Keys are codes as :func:`_code_key` folds them (``+`` read
+#: as ``plus``), matched WHOLE: ``user-owned but downloaded`` is not
+#: ``user-owned``, and a version is part of the code. Each row was read
 #: first-hand on 2026-12-11:
 #:
-#: - ``sonniss-gdc``: the Sonniss GDC bundle licence, version 2.0, effective
+#: - ``sonniss-gdc-2-0``: the Sonniss GDC bundle licence, version 2.0, effective
 #:   2026-08-27 (sonniss.com/gdc-bundle-license): use "for personal and
 #:   commercial projects ... without attribution to the original creator";
 #:   finished projects "may be shared, published and sold in the normal way";
 #:   the sounds may not be sold or supplied "as sound effects", nor used to
-#:   train AI. So ``free``, with those restrictions named.
+#:   train AI. So ``free``, with those restrictions named. Only that version:
+#:   a bundle is governed by the version in force when it was downloaded, and
+#:   the earlier ones were not read (plain ``sonniss-gdc`` stays unknown).
 #: - ``pixabay-content``: the Pixabay Content License (pixabay.com/service/terms,
 #:   last updated 2026-10-20): use "for commercial or non-commercial purposes",
 #:   "You do not need to credit Pixabay or the contributor"; content may not be
 #:   sold or distributed "on a Standalone basis" (unchanged), used as a trade
 #:   mark, or used in an immoral or illegal way, above all one showing a
 #:   recognisable person. So ``free``, with those restrictions named.
-#: - ``cc-sampling-plus``: Creative Commons Sampling Plus 1.0
-#:   (creativecommons.org/licenses/sampling+/1.0/legalcode), retired by Creative
-#:   Commons on 2011-09-12: a sample "highly transformative of the original" may
-#:   be used commercially, with credit, but not to advertise anything other than
-#:   the work made from it; copies of the WHOLE work are for noncommercial
-#:   purposes only. A sound effect used in a film is mostly used whole, so
-#:   ``noncommercial``, the reading that cannot be wrong.
-#: - ``user-owned`` and ``procedural-free`` are statements, not third-party
-#:   terms: the user's, that they own the recording (``foley ingest --license
-#:   user-owned``), and foley's, that its procedural generator (pyfxr) made the
-#:   sound and attaches no licence. ``free``, on the word of whoever made the
-#:   statement, as the ElevenLabs plan codes are the user's word.
-#: - ``research-only``: a model whose weights or outputs are for research only
-#:   may not ship in a video: ``private``.
+#: - ``procedural-free``: foley's statement that its procedural generator
+#:   (pyfxr) made the sound and attaches no licence (``foley/sources/pyfxr``):
+#:   ``free`` on foley's word.
+#: - ``research-only``: material for research only may not ship in a video:
+#:   ``private``.
 NAMED_LICENSES: dict[str, LicenseClass] = {
-    "sonniss-gdc": "free",
+    "sonniss-gdc-2-0": "free",
     "pixabay-content": "free",
-    "cc-sampling-plus": "noncommercial",
-    "user-owned": "free",
     "procedural-free": "free",
     "research-only": "private",
 }
 #: What a named licence restricts beyond its class, by code: the words a credits
 #: report prints beside it.
 NAMED_LICENSE_RESTRICTIONS: dict[str, str] = {
-    "sonniss-gdc": "Sonniss GDC licence: the sounds may not be sold, published or "
-    "supplied as sound effects (only inside a finished work), nor used to train AI",
+    "sonniss-gdc-2-0": "Sonniss GDC licence 2.0: the sounds may not be sold, "
+    "published or supplied as sound effects (only inside a finished work; "
+    "whether a delivered effects stem counts is not settled), nor used to train AI",
     "pixabay-content": "Pixabay Content License: not to be sold or distributed "
     "unchanged on its own, used as a trade mark, or used in an immoral, illegal "
     "or misleading way (above all with a recognisable person)",
-    "cc-sampling-plus": "CC Sampling Plus 1.0 (retired): the whole work only for "
-    "non-commercial use; a highly transformed sample may be used commercially "
-    "but never to advertise anything other than the work made from it; credit owed",
 }
 #: Codes foley exports that stay ``unknown`` on purpose, with the reason
-#: (an#756). ``unknown`` fails closed: such a sound does not ship until its
-#: source is recorded under a code that says what applies.
+#: (an#756), keyed as :data:`NAMED_LICENSES` is. ``unknown`` fails closed: such
+#: a sound does not ship until its source is recorded under a code that says
+#: what applies. ``an credits`` prints the reason.
 UNCLASSED_LICENSES: dict[str, str] = {
+    "user-owned": "foley stamped user-owned on ANY unlicensed folder before "
+    "foley#55, downloads included, and its export does not say whether the user "
+    "asserted it (verified_at); record the licence you hold instead",
+    "sonniss-gdc": "a Sonniss bundle is governed by the licence version in force "
+    "when it was downloaded, and only version 2.0 (2026-08-27) was read; record "
+    "sonniss-gdc-2.0 for a bundle under it",
+    "cc-sampling-plus-1-0": "CC Sampling Plus 1.0 (retired 2011) counts a sound "
+    "synchronised with a moving image as a derivative, allowed only as a highly "
+    "transformative partial use: whether a film may use it depends on how the "
+    "sound is used, which a class cannot say",
     "owned-pack": "a purchased pack's own licence (EULA) decides, and packs differ; "
     "record the pack's licence instead",
     "elevenlabs-sfx": "ElevenLabs output is commercial only on a paid plan "
     "(elevenlabs.io/sound-effects and the terms of use, read 2026-12-11); "
     "record elevenlabs-paid-plan or elevenlabs-free-plan instead",
-    "remarc": "the BBC RemArc licence could not be read first-hand (its site "
-    "refuses automated reads, 2026-12-11)",
+    "remarc": "the BBC RemArc licence page renders only with JavaScript, and its "
+    "terms were not read first-hand",
     "fal-partner-unverified": "fal-hosted partner models whose output terms "
     "nobody has verified",
     "tencent-hunyuan-community": "the Tencent Hunyuan Community License (read "
     "2026-12-11, HunyuanVideo-Foley, released 2025-08-28) claims no rights in "
-    "outputs but does not apply in the EU, the UK or South Korea, and asks that "
-    "public output say it is machine-generated: whether it may ship depends on "
-    "where the user is, which an cannot see",
+    "outputs but excludes the EU, the UK and South Korea, requires public output "
+    "to be marked machine-generated, and needs Tencent's licence past 100 million "
+    "monthly active users: more than a class can carry",
 }
 
 
-def _named_license(raw: str) -> str | None:
-    """The :data:`NAMED_LICENSES` key ``raw`` (a lowercase licence code) names, or ``None``.
+def _code_key(raw: str) -> str:
+    """A licence code as :data:`NAMED_LICENSES` keys it: normalised, ``+`` read
+    as ``plus`` (Sampling Plus is not Sampling).
 
-    >>> _named_license("cc-sampling+-1.0"), _named_license("sonniss-gdc")
-    ('cc-sampling-plus', 'sonniss-gdc')
-    >>> _named_license("cc-sampling-1.0") is None  # Sampling, not Sampling Plus
-    True
+    >>> _code_key("CC-Sampling+-1.0"), _code_key("CC-Sampling-1.0")
+    ('cc-sampling-plus-1-0', 'cc-sampling-1-0')
     """
-    code = normalise_license(raw.replace("+", "-plus"))
-    return next(
-        (k for k in NAMED_LICENSES if code == k or code.startswith(k + "-")), None
-    )
+    return normalise_license(raw.replace("+", "-plus"))
 
 
 #: Normalised phrases that mean "all rights reserved" ANYWHERE in the code —
@@ -483,9 +480,9 @@ def license_class(source: AssetSource) -> LicenseClass:
     for term, cls in terms.items():
         if code == term or code.startswith(term + "-"):
             return cls
-    named = _named_license(raw)
+    named = NAMED_LICENSES.get(_code_key(raw))
     if named is not None:
-        return NAMED_LICENSES[named]
+        return named
     if any(code == w or code.startswith(w + "-") for w in _NOTICE_WORDS):
         return "attribution"
     if any(code == w or code.startswith(w + "-") for w in _FREE_WORDS):
@@ -514,8 +511,8 @@ def license_restriction(source: AssetSource) -> str | None:
     'non-commercial use only '
     >>> license_restriction(AssetSource(provider="p", license="cc-by-4.0")) is None
     True
-    >>> license_restriction(AssetSource(provider="user", license="Sonniss-GDC"))[:22]
-    'Sonniss GDC licence: t'
+    >>> license_restriction(AssetSource(provider="user", license="Sonniss-GDC-2.0"))[:24]
+    'Sonniss GDC licence 2.0:'
     >>> license_restriction(AssetSource(provider="bbc", license="RemArc"))[:25]
     'left unknown on purpose: '
     """
@@ -523,10 +520,10 @@ def license_restriction(source: AssetSource) -> str | None:
     if terms is not None:
         return terms
     cls = license_class(source)
-    named = _named_license((source.license or "").strip().lower())
-    if named in NAMED_LICENSE_RESTRICTIONS and cls == NAMED_LICENSES[named]:
-        return NAMED_LICENSE_RESTRICTIONS[named]
-    unclassed = UNCLASSED_LICENSES.get(normalise_license(source.license or ""))
+    key = _code_key(source.license or "")
+    if key in NAMED_LICENSE_RESTRICTIONS and cls == NAMED_LICENSES[key]:
+        return NAMED_LICENSE_RESTRICTIONS[key]
+    unclassed = UNCLASSED_LICENSES.get(key)
     if cls == "unknown" and unclassed is not None:
         return f"left unknown on purpose: {unclassed}"
     return NONCOMMERCIAL_RESTRICTION if cls == "noncommercial" else None
