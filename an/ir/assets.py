@@ -107,8 +107,8 @@ LicenseClass = Literal["attribution", "free", "noncommercial", "private", "unkno
 #: terms (an#307): the ``source.license`` a voice document declares for the
 #: speech that provider made, by provider. A code counts only on a source
 #: whose ``provider`` is that provider — another provider's terms say nothing
-#: about it — and is matched as whole leading words (``elevenlabs-paid-plan``,
-#: ``elevenlabs-paid-plan-creator``). Which one applies is the user's account,
+#: about it — and is matched WHOLE, a version allowed (an#898): ``elevenlabs-paid-plan-2``
+#: counts, ``elevenlabs-paid-plan-research-only`` does not. Which one applies is the user's account,
 #: which ``an`` cannot see: declaring it is the user's statement.
 #:
 #: - ElevenLabs: on a paid plan the output may be used commercially with no
@@ -176,9 +176,7 @@ def provider_terms_restriction(source: AssetSource) -> str | None:
     code = normalise_license(source.license or "")
     terms = PROVIDER_TERMS.get((source.provider or "").strip().lower(), {})
     for term in terms:
-        if (code == term or code.startswith(term + "-")) and (
-            term in PROVIDER_TERMS_RESTRICTIONS
-        ):
+        if _is_whole_code(code, term) and term in PROVIDER_TERMS_RESTRICTIONS:
             return PROVIDER_TERMS_RESTRICTIONS[term]
     return None
 
@@ -275,18 +273,41 @@ def _code_key(raw: str) -> str:
     return normalise_license(raw.replace("+", "-plus"))
 
 
+#: What may follow a licence code and still be that code: a version, as
+#: normalised (``-4-0`` for ``4.0``). Any other word is an added reservation.
+_VERSION_TAIL_RE = re.compile(r"(?:-\d+)*")
+
+
+def _is_whole_code(code: str, term: str) -> bool:
+    """Whether a normalised ``code`` is ``term``, optionally followed by a version
+    and nothing else (an#898): an extra word is a reservation the class cannot
+    see, so it must not inherit the term's class.
+
+    >>> _is_whole_code("cc0-1-0", "cc0"), _is_whole_code("cc0", "cc0")
+    (True, True)
+    >>> _is_whole_code("cc0-not-for-commercial-use", "cc0")
+    False
+    >>> _is_whole_code("elevenlabs-paid-plan-research-only", "elevenlabs-paid-plan")
+    False
+    """
+    return code.startswith(term) and bool(
+        _VERSION_TAIL_RE.fullmatch(code[len(term) :])
+    )
+
+
 #: Normalised phrases that mean "all rights reserved" ANYWHERE in the code —
 #: "(c) Studio. All rights reserved" is the usual way it is written.
 _PRIVATE_PHRASES: tuple[str, ...] = ("all-rights-reserved", "private-study")
 #: …and whole normalised codes that mean it.
 _PRIVATE_EXACT: frozenset[str] = frozenset({"arr"})
 
-#: Normalised codes that mean "no rights to clear", matched as whole leading
-#: WORDS (``code == w`` or ``code.startswith(w + "-")``), never as bare string
-#: prefixes — ``mitigated`` is not MIT.
+#: Normalised codes that mean "no rights to clear", matched WHOLE, a version
+#: allowed (:func:`_is_whole_code`, an#898): ``cc0-1-0`` is ``cc0``, but
+#: ``cc0-not-for-commercial-use`` is not, and ``mitigated`` is not MIT.
 _FREE_WORDS: tuple[str, ...] = (
     "cc0",
     "pd",
+    "pd-us",  # documented as free (an#211); matched whole like the rest
     "pdm",
     "publicdomain",
     "public-domain",
@@ -296,7 +317,8 @@ _FREE_WORDS: tuple[str, ...] = (
 #: credit is owed: ``attribution``, not ``free`` (an#753, decided 2026-11-09).
 #: MIT: "the above copyright notice and this permission notice shall be included
 #: in all copies"; BSD and Apache-2.0 ask the same of their notices. Matched as
-#: whole leading words, as :data:`_FREE_WORDS` is (``mitigated`` is not MIT).
+#: whole leading words (``mitigated`` is not MIT): ``bsd-3-clause`` must count, so
+#: unlike :data:`_FREE_WORDS` an added word is still taken (follow-up: an#906).
 _NOTICE_WORDS: tuple[str, ...] = ("mit", "apache", "bsd")
 
 #: Licence codes that oblige the *user of the output* to credit someone.
@@ -485,14 +507,14 @@ def license_class(source: AssetSource) -> LicenseClass:
         return "private"
     terms = PROVIDER_TERMS.get((source.provider or "").strip().lower(), {})
     for term, cls in terms.items():
-        if code == term or code.startswith(term + "-"):
+        if _is_whole_code(code, term):
             return cls
     named = NAMED_LICENSES.get(_code_key(raw))
     if named is not None:
         return named
     if any(code == w or code.startswith(w + "-") for w in _NOTICE_WORDS):
         return "attribution"
-    if any(code == w or code.startswith(w + "-") for w in _FREE_WORDS):
+    if any(_is_whole_code(code, w) for w in _FREE_WORDS):
         return "free"
     return "unknown"
 
