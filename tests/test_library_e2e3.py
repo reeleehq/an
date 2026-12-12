@@ -374,7 +374,10 @@ def _speech(declared: dict | None, provider: str = "elevenlabs"):
     "license, cls",
     [
         ("elevenlabs-paid-plan", "free"),
-        ("elevenlabs-paid-plan-commercial", "free"),  # the e2e's own spelling
+        ("elevenlabs-paid-plan-2", "free"),  # a version still counts
+        # an#898: an added word is a reservation the class cannot see
+        ("elevenlabs-paid-plan-commercial", "unknown"),
+        ("elevenlabs-paid-plan-research-only", "unknown"),
         ("elevenlabs-free-plan", "noncommercial"),  # an#373: one class with CC BY-NC
         ("elevenlabs-whatever", "unknown"),
     ],

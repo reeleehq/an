@@ -165,3 +165,22 @@ def test_a_store_that_cannot_be_LISTED_is_a_gap_not_a_clean_bill():
         str(w.message) for w in caught
     ]
     assert any("GAP" in str(w.message) for w in caught)
+
+
+@pytest.mark.parametrize(
+    "provider, code, cls",
+    [
+        # an#898: a code that adds a word is not the code it starts with
+        ("elevenlabs", "elevenlabs-paid-plan-research-only", "unknown"),
+        ("p", "cc0 not for commercial use", "unknown"),
+        ("p", "pd-with-credit-owed", "unknown"),
+        # a version after the code still counts
+        ("elevenlabs", "elevenlabs-paid-plan-2", "free"),
+        ("p", "CC0 1.0", "free"),
+        ("p", "cc0", "free"),
+    ],
+)
+def test_a_code_with_an_added_word_does_not_inherit_the_class(provider, code, cls):
+    from an.ir.assets import AssetSource, license_class
+
+    assert license_class(AssetSource(provider=provider, license=code)) == cls
