@@ -184,3 +184,12 @@ def test_a_code_with_an_added_word_does_not_inherit_the_class(provider, code, cl
     from an.ir.assets import AssetSource, license_class
 
     assert license_class(AssetSource(provider=provider, license=code)) == cls
+
+
+def test_provider_terms_restriction_needs_the_whole_code():
+    from an.ir.assets import provider_terms_restriction
+
+    base = AssetSource(provider="elevenlabs", license="elevenlabs-free-plan")
+    assert provider_terms_restriction(base)
+    extra = AssetSource(provider="elevenlabs", license="elevenlabs-free-plan-extra")
+    assert provider_terms_restriction(extra) is None

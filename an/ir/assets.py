@@ -301,12 +301,13 @@ _PRIVATE_PHRASES: tuple[str, ...] = ("all-rights-reserved", "private-study")
 #: …and whole normalised codes that mean it.
 _PRIVATE_EXACT: frozenset[str] = frozenset({"arr"})
 
-#: Normalised codes that mean "no rights to clear", matched as whole leading
-#: WORDS (``code == w`` or ``code.startswith(w + "-")``), never as bare string
-#: prefixes — ``mitigated`` is not MIT.
+#: Normalised codes that mean "no rights to clear", matched WHOLE, a version
+#: allowed (:func:`_is_whole_code`, an#898): ``cc0-1-0`` is ``cc0``, but
+#: ``cc0-not-for-commercial-use`` is not, and ``mitigated`` is not MIT.
 _FREE_WORDS: tuple[str, ...] = (
     "cc0",
     "pd",
+    "pd-us",  # documented as free (an#211); matched whole like the rest
     "pdm",
     "publicdomain",
     "public-domain",
@@ -316,7 +317,8 @@ _FREE_WORDS: tuple[str, ...] = (
 #: credit is owed: ``attribution``, not ``free`` (an#753, decided 2026-11-09).
 #: MIT: "the above copyright notice and this permission notice shall be included
 #: in all copies"; BSD and Apache-2.0 ask the same of their notices. Matched as
-#: whole leading words, as :data:`_FREE_WORDS` is (``mitigated`` is not MIT).
+#: whole leading words (``mitigated`` is not MIT): ``bsd-3-clause`` must count, so
+#: unlike :data:`_FREE_WORDS` an added word is still taken (follow-up: an#906).
 _NOTICE_WORDS: tuple[str, ...] = ("mit", "apache", "bsd")
 
 #: Licence codes that oblige the *user of the output* to credit someone.
