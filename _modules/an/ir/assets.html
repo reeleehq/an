@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=15058493"></script>
+    <script src="../../../_static/documentation_options.js?v=22fd0ef9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.461" />
+  <meta name="docsearch:version" content="0.1.462" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -821,8 +821,8 @@ window.runMermaid = runMermaid;</script>
 <span class="c1">#: terms (an#307): the ``source.license`` a voice document declares for the</span>
 <span class="c1">#: speech that provider made, by provider. A code counts only on a source</span>
 <span class="c1">#: whose ``provider`` is that provider — another provider's terms say nothing</span>
-<span class="c1">#: about it — and is matched as whole leading words (``elevenlabs-paid-plan``,</span>
-<span class="c1">#: ``elevenlabs-paid-plan-creator``). Which one applies is the user's account,</span>
+<span class="c1">#: about it — and is matched WHOLE, a version allowed (an#898): ``elevenlabs-paid-plan-2``</span>
+<span class="c1">#: counts, ``elevenlabs-paid-plan-research-only`` does not. Which one applies is the user's account,</span>
 <span class="c1">#: which ``an`` cannot see: declaring it is the user's statement.</span>
 <span class="c1">#:</span>
 <span class="c1">#: - ElevenLabs: on a paid plan the output may be used commercially with no</span>
@@ -892,9 +892,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">code</span> <span class="o">=</span> <span class="n">normalise_license</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">license</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
     <span class="n">terms</span> <span class="o">=</span> <span class="n">PROVIDER_TERMS</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">source</span><span class="o">.</span><span class="n">provider</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="p">{})</span>
     <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">code</span> <span class="o">==</span> <span class="n">term</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">term</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">))</span> <span class="ow">and</span> <span class="p">(</span>
-            <span class="n">term</span> <span class="ow">in</span> <span class="n">PROVIDER_TERMS_RESTRICTIONS</span>
-        <span class="p">):</span>
+        <span class="k">if</span> <span class="n">_is_whole_code</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">term</span><span class="p">)</span> <span class="ow">and</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">PROVIDER_TERMS_RESTRICTIONS</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">PROVIDER_TERMS_RESTRICTIONS</span><span class="p">[</span><span class="n">term</span><span class="p">]</span>
     <span class="k">return</span> <span class="kc">None</span></div>
 
@@ -992,18 +990,39 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">normalise_license</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-plus"</span><span class="p">))</span>
 
 
+<span class="c1">#: What may follow a licence code and still be that code: a version, as</span>
+<span class="c1">#: normalised (``-4-0`` for ``4.0``). Any other word is an added reservation.</span>
+<span class="n">_VERSION_TAIL_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:-\d+)*"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_whole_code</span><span class="p">(</span><span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">term</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a normalised ``code`` is ``term``, optionally followed by a version</span>
+<span class="sd">    and nothing else (an#898): an extra word is a reservation the class cannot</span>
+<span class="sd">    see, so it must not inherit the term's class.</span>
+
+<span class="sd">    &gt;&gt;&gt; _is_whole_code("cc0-1-0", "cc0"), _is_whole_code("cc0", "cc0")</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    &gt;&gt;&gt; _is_whole_code("cc0-not-for-commercial-use", "cc0")</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; _is_whole_code("elevenlabs-paid-plan-research-only", "elevenlabs-paid-plan")</span>
+<span class="sd">    False</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_VERSION_TAIL_RE</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">code</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="p">:]))</span>
+
+
 <span class="c1">#: Normalised phrases that mean "all rights reserved" ANYWHERE in the code —</span>
 <span class="c1">#: "(c) Studio. All rights reserved" is the usual way it is written.</span>
 <span class="n">_PRIVATE_PHRASES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"all-rights-reserved"</span><span class="p">,</span> <span class="s2">"private-study"</span><span class="p">)</span>
 <span class="c1">#: …and whole normalised codes that mean it.</span>
 <span class="n">_PRIVATE_EXACT</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"arr"</span><span class="p">})</span>
 
-<span class="c1">#: Normalised codes that mean "no rights to clear", matched as whole leading</span>
-<span class="c1">#: WORDS (``code == w`` or ``code.startswith(w + "-")``), never as bare string</span>
-<span class="c1">#: prefixes — ``mitigated`` is not MIT.</span>
+<span class="c1">#: Normalised codes that mean "no rights to clear", matched WHOLE, a version</span>
+<span class="c1">#: allowed (:func:`_is_whole_code`, an#898): ``cc0-1-0`` is ``cc0``, but</span>
+<span class="c1">#: ``cc0-not-for-commercial-use`` is not, and ``mitigated`` is not MIT.</span>
 <span class="n">_FREE_WORDS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
     <span class="s2">"cc0"</span><span class="p">,</span>
     <span class="s2">"pd"</span><span class="p">,</span>
+    <span class="s2">"pd-us"</span><span class="p">,</span>  <span class="c1"># documented as free (an#211); matched whole like the rest</span>
     <span class="s2">"pdm"</span><span class="p">,</span>
     <span class="s2">"publicdomain"</span><span class="p">,</span>
     <span class="s2">"public-domain"</span><span class="p">,</span>
@@ -1013,7 +1032,8 @@ window.runMermaid = runMermaid;</script>
 <span class="c1">#: credit is owed: ``attribution``, not ``free`` (an#753, decided 2026-11-09).</span>
 <span class="c1">#: MIT: "the above copyright notice and this permission notice shall be included</span>
 <span class="c1">#: in all copies"; BSD and Apache-2.0 ask the same of their notices. Matched as</span>
-<span class="c1">#: whole leading words, as :data:`_FREE_WORDS` is (``mitigated`` is not MIT).</span>
+<span class="c1">#: whole leading words (``mitigated`` is not MIT): ``bsd-3-clause`` must count, so</span>
+<span class="c1">#: unlike :data:`_FREE_WORDS` an added word is still taken (follow-up: an#906).</span>
 <span class="n">_NOTICE_WORDS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"mit"</span><span class="p">,</span> <span class="s2">"apache"</span><span class="p">,</span> <span class="s2">"bsd"</span><span class="p">)</span>
 
 <span class="c1">#: Licence codes that oblige the *user of the output* to credit someone.</span>
@@ -1210,14 +1230,14 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="s2">"private"</span>
     <span class="n">terms</span> <span class="o">=</span> <span class="n">PROVIDER_TERMS</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">source</span><span class="o">.</span><span class="n">provider</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="p">{})</span>
     <span class="k">for</span> <span class="n">term</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">terms</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="n">term</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">term</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">_is_whole_code</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">term</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">cls</span>
     <span class="n">named</span> <span class="o">=</span> <span class="n">NAMED_LICENSES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_code_key</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">named</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">code</span> <span class="o">==</span> <span class="n">w</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_NOTICE_WORDS</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">"attribution"</span>
-    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">code</span> <span class="o">==</span> <span class="n">w</span> <span class="ow">or</span> <span class="n">code</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_FREE_WORDS</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">_is_whole_code</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">_FREE_WORDS</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">"free"</span>
     <span class="k">return</span> <span class="s2">"unknown"</span></div>
 
