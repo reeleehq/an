@@ -848,6 +848,16 @@ def rig_affordances(desc: Any) -> dict[str, dict[str, Any]]:
     >>> rig_affordances(rig)
     {'rig.hierarchy': {'keys': ['arm', 'hand', 'sword'], 'count': 2, 'chains': [['arm', 'hand', 'sword']]}}
     """
+    if isinstance(desc, Mapping):
+        # A raw document: validate first, the checks below read its fields as
+        # given and a malformed one would raise (an#901). A model is already
+        # valid, and a duck-typed rig (the doctest's namespace) is the caller's.
+        from pydantic import ValidationError
+
+        try:
+            desc = _RigView.model_validate(desc)
+        except ValidationError:  # a document the rig model refuses affords nothing
+            return {}
     if nesting_of(desc) != BONES_NESTING or rig_problems(desc):
         return {}
     parents = slot_parent_chain(desc)

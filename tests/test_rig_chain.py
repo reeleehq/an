@@ -472,3 +472,21 @@ def test_rotation_rad_pose_measures_as_rotation(tmp_path):
     aliased = screen_position(scene, path, point=point, pose={(path, "rotation_rad"): half_turn})
     assert aliased == pytest.approx(plain)
     assert aliased != pytest.approx(screen_position(scene, path, point=point))
+
+
+@pytest.mark.parametrize(
+    "doc",
+    [
+        {"nesting": "bones", "bones": 5, "slots": []},
+        {"nesting": "bones", "bones": [], "slots": 5},
+        {"nesting": "bones", "bones": [{"name": ["x"]}], "slots": []},
+        {
+            "nesting": "bones",
+            "bones": [{"name": "t"}],
+            "slots": [{"name": "s", "bone": ["t"]}],
+        },
+    ],
+)
+def test_a_malformed_rig_document_affords_nothing(doc):
+    """an#901: it used to raise TypeError out of publish and every find."""
+    assert rig_affordances(doc) == {}
