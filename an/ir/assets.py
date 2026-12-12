@@ -290,9 +290,7 @@ def _is_whole_code(code: str, term: str) -> bool:
     >>> _is_whole_code("elevenlabs-paid-plan-research-only", "elevenlabs-paid-plan")
     False
     """
-    return code.startswith(term) and bool(
-        _VERSION_TAIL_RE.fullmatch(code[len(term) :])
-    )
+    return code.startswith(term) and bool(_VERSION_TAIL_RE.fullmatch(code[len(term) :]))
 
 
 #: Normalised phrases that mean "all rights reserved" ANYWHERE in the code —
