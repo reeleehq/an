@@ -64,7 +64,10 @@ def test_unknown_cost_is_none_not_zero():
         ("cc0-1.0", False), ("CC0-1.0", False),
         # an#753: MIT, BSD and Apache-2.0 require their notice with every copy.
         ("mit", True), ("MIT", True), ("bsd-3-clause", True), ("apache-2.0", True),
-        ("mitigated", None),
+        ("mitigated", None), ("isc", True), ("BSD-2-Clause", True), ("apache-2-0", True),
+        # an#906: an added word is a reservation the class cannot see
+        ("mit-not-for-commercial-use", None), ("apache-2.0-research-only", None),
+        ("bsd-3-clause-clear", None), ("mit-0", None), ("bsdnot", None),
         ("cc-by-4.0", True), ("CC-BY-4.0", True), ("by-sa", True),
         (None, None), ("some-bespoke-thing", None),
     ],

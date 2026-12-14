@@ -314,10 +314,22 @@ _FREE_WORDS: tuple[str, ...] = (
 #: Permissive software licences whose notice must travel with every copy, so a
 #: credit is owed: ``attribution``, not ``free`` (an#753, decided 2026-11-09).
 #: MIT: "the above copyright notice and this permission notice shall be included
-#: in all copies"; BSD and Apache-2.0 ask the same of their notices. Matched as
-#: whole leading words (``mitigated`` is not MIT): ``bsd-3-clause`` must count, so
-#: unlike :data:`_FREE_WORDS` an added word is still taken (follow-up: an#906).
-_NOTICE_WORDS: tuple[str, ...] = ("mit", "apache", "bsd")
+#: in all copies"; BSD, ISC and Apache-2.0 ask the same of their notices. A known
+#: list matched whole (a version may follow, as :func:`_is_whole_code` allows), like
+#: :data:`_FREE_WORDS`: a word added to a notice code is a reservation the class cannot
+#: see (``mit-not-for-commercial-use`` is not MIT; an#906), and ``mitigated`` is not MIT.
+_NOTICE_CODES: tuple[str, ...] = (
+    "mit",
+    "isc",
+    "bsd",
+    "bsd-2-clause",
+    "bsd-3-clause",
+    "bsd-4-clause",
+    "apache",
+)
+#: Codes that look like a notice code with a version but grant more: ``mit-0`` asks for
+#: no notice at all, so it is not ``attribution`` (it stays unclassed).
+_NOTICE_EXCEPTIONS: frozenset[str] = frozenset({"mit-0"})
 
 #: Licence codes that oblige the *user of the output* to credit someone.
 #:
@@ -510,7 +522,9 @@ def license_class(source: AssetSource) -> LicenseClass:
     named = NAMED_LICENSES.get(_code_key(raw))
     if named is not None:
         return named
-    if any(code == w or code.startswith(w + "-") for w in _NOTICE_WORDS):
+    if code not in _NOTICE_EXCEPTIONS and any(
+        _is_whole_code(code, w) for w in _NOTICE_CODES
+    ):
         return "attribution"
     if any(_is_whole_code(code, w) for w in _FREE_WORDS):
         return "free"
