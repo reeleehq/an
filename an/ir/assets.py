@@ -373,6 +373,7 @@ def _owes_notice(code: str) -> bool:
     parts = code.split("-or-")
     return len(parts) > 1 and all(_owes_notice(part) for part in parts)
 
+
 #: Licence codes that oblige the *user of the output* to credit someone.
 #:
 #: Matched case-insensitively against the licence code. Deliberately a small,
