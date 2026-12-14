@@ -325,11 +325,43 @@ _NOTICE_CODES: tuple[str, ...] = (
     "bsd-2-clause",
     "bsd-3-clause",
     "bsd-4-clause",
+    "bsd-2-clause-patent",
+    "bsd-3-clause-clear",
+    "bsd-3-clause-new-or-revised",
+    "bsd-2-clause-simplified",
+    "bsd-2-clause-freebsd",
     "apache",
+    "mit-x11",
+    "x11",
 )
 #: Codes that look like a notice code with a version but grant more: ``mit-0`` asks for
-#: no notice at all, so it is not ``attribution`` (it stays unclassed).
+#: no notice at all, so it is not ``attribution``; it stays unclassed (``free`` would be
+#: right, but nobody has read it first-hand here).
 _NOTICE_EXCEPTIONS: frozenset[str] = frozenset({"mit-0"})
+_NOTICE_FRAME_RE = re.compile(r"^the-|-licen[cs]e(?=-|$)")
+
+
+def _owes_notice(code: str) -> bool:
+    """Whether a normalised licence ``code`` is a notice licence, a ``with-<exception>``
+    variant of one (which only loosens it), or an ``X-or-Y`` choice of them: how people
+    write "MIT License", "Apache-2.0 WITH LLVM-exception" and "MIT OR Apache-2.0"
+    (an#906).
+
+    >>> _owes_notice("apache-2-0-with-llvm-exception"), _owes_notice("mit-or-apache-2-0")
+    (True, True)
+    >>> _owes_notice("mit-license"), _owes_notice("mit-not-for-commercial-use")
+    (True, False)
+    """
+    code = _NOTICE_FRAME_RE.sub("", code)
+    if code in _NOTICE_EXCEPTIONS:
+        return False
+    if any(_is_whole_code(code, w) for w in _NOTICE_CODES):
+        return True
+    head, with_, tail = code.partition("-with-")
+    if with_ and "exception" in tail:  # an SPDX exception id: it only loosens the licence
+        return _owes_notice(head)
+    parts = code.split("-or-")
+    return len(parts) > 1 and all(_owes_notice(part) for part in parts)
 
 #: Licence codes that oblige the *user of the output* to credit someone.
 #:
@@ -522,9 +554,7 @@ def license_class(source: AssetSource) -> LicenseClass:
     named = NAMED_LICENSES.get(_code_key(raw))
     if named is not None:
         return named
-    if code not in _NOTICE_EXCEPTIONS and any(
-        _is_whole_code(code, w) for w in _NOTICE_CODES
-    ):
+    if _owes_notice(code):
         return "attribution"
     if any(_is_whole_code(code, w) for w in _FREE_WORDS):
         return "free"
