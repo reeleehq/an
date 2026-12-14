@@ -99,7 +99,7 @@ The override variable for `package`’s root.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.library.root.library_root(root=None, , package='an', environ=None, platform=None)
+### an.library.root.library_root(root=None, `*`, package='an', environ=None, platform=None)
 
 The data root of `package` — its library and its projects live under it.
 
@@ -119,7 +119,7 @@ platform: `sys.platform` value to resolve for (default: this one)
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.library.root.project_dir(project_id, root=None, , package='an', environ=None)
+### an.library.root.project_dir(project_id, root=None, `*`, package='an', environ=None)
 
 The default directory of the agent-made project `project_id` (design §7.5).
 
@@ -141,7 +141,7 @@ ValueError: ...
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.library.root.projects_root(root=None, , package='an', environ=None)
+### an.library.root.projects_root(root=None, `*`, package='an', environ=None)
 
 Where agent-made projects go by default: `<root>/projects/`.
 

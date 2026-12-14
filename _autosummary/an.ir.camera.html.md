@@ -91,7 +91,7 @@ same fraction of the height). A third of the frame is a legible move at any
 resolution and is the one number a named pan has to choose; an author who
 wants a different distance writes `keys` and says so.
 
-### an.ir.camera.camera_keys(shot, , width, height)
+### an.ir.camera.camera_keys(shot, `*`, width, height)
 
 The shot’s camera as an explicit key list — the ONE resolver.
 
@@ -113,7 +113,7 @@ cannot then raise” true by construction rather than by two tables agreeing
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CameraKey`](an.ir.schema.html.md#an.ir.schema.CameraKey)]
 
-### an.ir.camera.camera_shake_offsets(shot, , width, height)
+### an.ir.camera.camera_shake_offsets(shot, `*`, width, height)
 
 The shot’s camera shakes as `(time, dx, dy)` screen offsets — the ONE resolver (an#429).
 
@@ -134,7 +134,7 @@ this, so a shake that validates cannot then raise (as with
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.ir.camera.dolly_frames(keys, , duration, fps, step_hz=None, frame_samples=None, sample_fps=None)
+### an.ir.camera.dolly_frames(keys, `*`, duration, fps, step_hz=None, frame_samples=None, sample_fps=None)
 
 `keys` as one key per instant of the camera sampler when any of them
 dollies (an#478), else `keys` unchanged (and a single key, which is no
@@ -190,7 +190,7 @@ each field by the keys’ own easings; `(1.0, 0.0)` with no overlay.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.ir.camera.frame_times(duration, , fps)
+### an.ir.camera.frame_times(duration, `*`, fps)
 
 The time of every frame a `duration` render draws, the end included
 (`k / fps`, the renderer’s own expression, capped at `duration`).
@@ -234,7 +234,7 @@ True
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.ir.camera.plane_dolly_scale(factor, dolly, , plane='')
+### an.ir.camera.plane_dolly_scale(factor, dolly, `*`, plane='')
 
 The scale a plane of parallax `factor` takes ON TOP of the root’s zoom
 when the camera has travelled `dolly` (an#478): its growth over the

@@ -380,14 +380,14 @@ an.timing.kinds.FieldKindError: unknown field kind 'points'; known: ['number', '
 * **Return type:**
   [`FieldKind`](#an.timing.kinds.FieldKind)
 
-### an.timing.kinds.kind_names(, owner=None)
+### an.timing.kinds.kind_names(`*`, owner=None)
 
 The registered kind names in registration order; only `owner`’s when given.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.timing.kinds.register_kind(name, factory, , replace=False, owner=None)
+### an.timing.kinds.register_kind(name, factory, `*`, replace=False, owner=None)
 
 Register a field kind under `name` (how a genre adds one).
 

@@ -213,7 +213,7 @@ observed.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.keys.every_asset_digest(mall, , project_root=None)
+### an.build.keys.every_asset_digest(mall, `*`, project_root=None)
 
 Every asset in the project (decision 3’s fallback), without the root
 files — those are [`project_dependencies()`](#an.build.keys.project_dependencies)’. The `assets` part of a
@@ -241,7 +241,7 @@ every render; on the golden corpus the whole project digest is under 10 ms.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.keys.project_assets_digest(mall, , stores=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'), project_root=None, root_files=('assets.lock.json',))
+### an.build.keys.project_assets_digest(mall, `*`, stores=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'), project_root=None, root_files=('assets.lock.json',))
 
 One digest over every asset store of the project (ADR 0004 decision 3).
 
@@ -264,7 +264,7 @@ False
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.keys.project_dependencies(mall, , project_root=None)
+### an.build.keys.project_dependencies(mall, `*`, project_root=None)
 
 What every shot depends on project-wide: the project-root files
 ([`PROJECT_ROOT_FILES`](#an.build.keys.PROJECT_ROOT_FILES), the library lockfile), read by path. A re-pin
@@ -278,7 +278,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.keys.project_root_files_digest(project_root, , files=('assets.lock.json',))
+### an.build.keys.project_root_files_digest(project_root, `*`, files=('assets.lock.json',))
 
 `{name: sha256 or ABSENT}` for the project-root files every shot depends on.
 
@@ -309,7 +309,7 @@ key part at install (`cutan`, P8) needs no prior lookup.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.build.keys.register_shot_keyer(renderer_name, keyer, , environment=None, renderer_type=None, records_reads=False, replace=False)
+### an.build.keys.register_shot_keyer(renderer_name, keyer, `*`, environment=None, renderer_type=None, records_reads=False, replace=False)
 
 Declare how shots of `renderer_name` are keyed, and how its machine is probed.
 

@@ -505,7 +505,7 @@ view space’s field states ([`an.semantic.views`](an.semantic.views.html.md#mod
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.timing.apply_easing(spec, t, , names=None, calls=())
+### an.timing.apply_easing(spec, t, `*`, names=None, calls=())
 
 Apply an easing spec to a normalised parameter `t` in `[0, 1]`.
 
@@ -536,7 +536,7 @@ Why `channel`’s keyframe values do not fit `kind` (empty if they do).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.timing.clip_from_json(anim, , name=None)
+### an.timing.clip_from_json(anim, `*`, name=None)
 
 One compiled animation (`compiled.schema.json`’s `animation`) as a [`Clip`](#an.timing.Clip).
 
@@ -551,7 +551,7 @@ exactly what the runtime will.
 * **Return type:**
   [`Clip`](an.timing.clip.html.md#an.timing.clip.Clip)
 
-### an.timing.easing_entries(, owner=None)
+### an.timing.easing_entries(`*`, owner=None)
 
 Every registered entry in registration order; only `owner`’s when given.
 
@@ -570,14 +570,14 @@ The registered entry called `name`.
 * **Return type:**
   [`EasingEntry`](an.timing.easing.html.md#an.timing.easing.EasingEntry)
 
-### an.timing.evaluate_channel(channel, t, , kind=None)
+### an.timing.evaluate_channel(channel, t, `*`, kind=None)
 
 Evaluate `channel` at time `t` (see the module docstring for `kind`).
 
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.timing.evaluate_clip(clip, t, , kind_of=None)
+### an.timing.evaluate_clip(clip, t, `*`, kind_of=None)
 
 Evaluate `clip` at time `t`, returning a `Pose`.
 
@@ -587,7 +587,7 @@ value type, as `runtime.js` does (see [`an.timing.channel`](an.timing.channel.ht
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.timing.evaluate_timeline(timeline, t, , space=None)
+### an.timing.evaluate_timeline(timeline, t, `*`, space=None)
 
 Evaluate `timeline` at time `t`, merging poses across tracks/clips.
 
@@ -676,7 +676,7 @@ an.timing.kinds.FieldKindError: unknown field kind 'points'; known: ['number', '
 * **Return type:**
   [`FieldKind`](an.timing.kinds.html.md#an.timing.kinds.FieldKind)
 
-### an.timing.kind_names(, owner=None)
+### an.timing.kind_names(`*`, owner=None)
 
 The registered kind names in registration order; only `owner`’s when given.
 
@@ -713,7 +713,7 @@ an.timing.address.AddressError: 'a::b': an address has exactly one ':', found 2
 * **Return type:**
   [`Address`](an.timing.address.html.md#an.timing.address.Address)
 
-### an.timing.register_easing(entry, , replace=False, owner=None)
+### an.timing.register_easing(entry, `*`, replace=False, owner=None)
 
 Add `entry` to the registry (a genre’s own curves register here).
 
@@ -726,7 +726,7 @@ deliberate and visible. `owner` names who registered it (core entries:
 * **Return type:**
   [`EasingEntry`](an.timing.easing.html.md#an.timing.easing.EasingEntry)
 
-### an.timing.register_kind(name, factory, , replace=False, owner=None)
+### an.timing.register_kind(name, factory, `*`, replace=False, owner=None)
 
 Register a field kind under `name` (how a genre adds one).
 
@@ -741,7 +741,7 @@ Register a field kind under `name` (how a genre adds one).
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis), [`FieldKind`](an.timing.kinds.html.md#an.timing.kinds.FieldKind)]
 
-### an.timing.register_space(space, , replace=False, owner=None)
+### an.timing.register_space(space, `*`, replace=False, owner=None)
 
 Register `space` under its name (how an entity kind declares its properties).
 
@@ -772,7 +772,7 @@ A space from its JSON form (what `PropertySpace.to_json()` writes).
 * **Return type:**
   [`PropertySpace`](an.timing.spaces.html.md#an.timing.spaces.PropertySpace)
 
-### an.timing.space_names(, owner=None)
+### an.timing.space_names(`*`, owner=None)
 
 The registered space names in registration order; only `owner`’s when given.
 

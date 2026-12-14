@@ -61,7 +61,7 @@ The vocabulary export’s file name, beside the timing contract’s files.
 
 The shape of the file (not of its entries, which carry their own versions).
 
-### an.semantic.export.build_vocabulary(, owners=('an',))
+### an.semantic.export.build_vocabulary(`*`, owners=('an',))
 
 The export document: every entry `owners` registered, as data, sorted by id.
 

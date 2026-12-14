@@ -57,7 +57,7 @@ A named, reusable animation clip.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.adapters.cutout.AssetJSON(, src, width=None, height=None, duration=None, \*\*extra_data)
+### *class* an.adapters.cutout.AssetJSON(`*`, src, width=None, height=None, duration=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -67,7 +67,7 @@ A single asset (texture / audio file).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.adapters.cutout.AssetResolutionJSON(, id, kind, store, ref, resolved, fallback=False, detail='', \*\*extra_data)
+### *class* an.adapters.cutout.AssetResolutionJSON(`*`, id, kind, store, ref, resolved, fallback=False, detail='', \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -210,7 +210,7 @@ has no overlay, and then omitted from the serialized document.
 * **Type:**
   The camera-immune layer (an#155)
 
-### *class* an.adapters.cutout.KeyframeJSON(, time, value, easing=None, \*\*extra_data)
+### *class* an.adapters.cutout.KeyframeJSON(`*`, time, value, easing=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -256,7 +256,7 @@ This node’s place among its siblings when its parent sorts them
 (an#403): a nested chain whose declared draw order is not the tree’s
 (a far arm behind the torso it nests under). `None` = insertion order.
 
-### *class* an.adapters.cutout.PlacedClipJSON(, animation_id, start_time=0.0, duration=None, speed=1.0, blend_in=0.0, blend_out=0.0, \*\*extra_data)
+### *class* an.adapters.cutout.PlacedClipJSON(`*`, animation_id, start_time=0.0, duration=None, speed=1.0, blend_in=0.0, blend_out=0.0, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -286,7 +286,7 @@ A sequence of placed clips with optional target-prefix metadata.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.adapters.cutout.VisualJSON(, kind='rect', fit='stretch', texture_id=None, asset_id=None, asset_sets=None, width=50.0, height=50.0, anchor_x=0.5, anchor_y=0.5, color='#888888', path=None, underlays=None, blend=None, asset_geometry=None, z_index=None, \*\*extra_data)
+### *class* an.adapters.cutout.VisualJSON(`*`, kind='rect', fit='stretch', texture_id=None, asset_id=None, asset_sets=None, width=50.0, height=50.0, anchor_x=0.5, anchor_y=0.5, color='#888888', path=None, underlays=None, blend=None, asset_geometry=None, z_index=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -364,7 +364,7 @@ take them; the runtime refuses any other kind.
 The visual’s place among its node’s children when the node sorts them
 (an#403): a part drawn over the chain nested under it.
 
-### an.adapters.cutout.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None, px_per_metre=None)
+### an.adapters.cutout.compile_shot(shot, mall=None, `*`, fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None, px_per_metre=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 

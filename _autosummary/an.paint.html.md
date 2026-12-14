@@ -66,7 +66,7 @@ top to bottom.
 * **Type:**
   CSS’s default gradient direction
 
-### *class* an.paint.Gradient(, type='linear', stops, angle=180.0, center=(0.5, 0.5), radius=0.5)
+### *class* an.paint.Gradient(`*`, type='linear', stops, angle=180.0, center=(0.5, 0.5), radius=0.5)
 
 Bases: `BaseModel`
 
@@ -98,7 +98,7 @@ non-square box).
 * **Type:**
   Radial only
 
-### *class* an.paint.GradientStop(, offset, color)
+### *class* an.paint.GradientStop(`*`, offset, color)
 
 Bases: `BaseModel`
 

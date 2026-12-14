@@ -152,7 +152,7 @@ The prosody scorer’s own version (its distance and tie-break); the
 estimator’s version ([`an.verify.prosody.ESTIMATOR_VERSION`](an.verify.prosody.html.md#an.verify.prosody.ESTIMATOR_VERSION)) is joined to it.
 2 (an#404): a short line is scored only on the targets it can show.
 
-### *class* an.audio.takes.ProsodyTakeScorer(targets, , reference_hz=None, sr=16000)
+### *class* an.audio.takes.ProsodyTakeScorer(targets, `*`, reference_hz=None, sr=16000)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -312,7 +312,7 @@ The index of the best take: the lowest score, ties to the lower index.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.audio.takes.decode_for_scoring(audio, , sr=16000)
+### an.audio.takes.decode_for_scoring(audio, `*`, sr=16000)
 
 `audio` as mono float samples at `sr` Hz, decoded by ffmpeg — the decoder
 the targets were measured with, and the only one, so the same bytes score the
@@ -417,7 +417,7 @@ chose, and says so ([`REROLL_HINT`](#an.audio.takes.REROLL_HINT)).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.audio.takes.takes_spec(raw, , direction=None)
+### an.audio.takes.takes_spec(raw, `*`, direction=None)
 
 The takes a line with `direction` gets from a voice’s `takes`, or `None` for one take.
 
@@ -427,7 +427,7 @@ than one take with nothing to choose by.
 * **Return type:**
   [`TakesSpec`](#an.audio.takes.TakesSpec) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.takes.voice_takes(mall, voice_id, , direction=None, tts_name=None, repeatable=False)
+### an.audio.takes.voice_takes(mall, voice_id, `*`, direction=None, tts_name=None, repeatable=False)
 
 The takes `mall["voices"][voice_id]` declares for a line with `direction`.
 

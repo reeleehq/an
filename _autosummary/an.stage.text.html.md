@@ -104,7 +104,7 @@ The unit that typesets the whole string as ONE node, `block_0` (an#341):
 what a replacement set swaps, since per-word units of different strings do
 not line up.
 
-### *class* an.stage.text.Counter(, format='{d}', start=None)
+### *class* an.stage.text.Counter(`*`, format='{d}', start=None)
 
 Bases: `BaseModel`
 
@@ -472,7 +472,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.text.halo_paint(halo, , em, ink)
+### an.stage.text.halo_paint(halo, `*`, em, ink)
 
 `halo` (a `tituli.Halo`) at a type size of `em` pixels, under
 glyphs drawn in `ink`: its em sizes in pixels, its colour (unset = the
@@ -490,7 +490,7 @@ opposite of the ink, `tituli.color.ink_for`) and its final alpha.
 * **Return type:**
   [`HaloPaint`](#an.stage.text.HaloPaint)
 
-### an.stage.text.layout_text(desc, , width, height, base_dir=None)
+### an.stage.text.layout_text(desc, `*`, width, height, base_dir=None)
 
 Set `desc` on a `width` x `height` frame and take each unit’s contours.
 
@@ -513,7 +513,7 @@ with its rest string ([`layout_text_set()`](#an.stage.text.layout_text_set) sets
 * **Return type:**
   [`TextLayout`](#an.stage.text.TextLayout)
 
-### an.stage.text.layout_text_set(desc, , width, height, base_dir=None)
+### an.stage.text.layout_text_set(desc, `*`, width, height, base_dir=None)
 
 Every string of a block’s replacement set, set once: `{key: layout}`.
 
@@ -547,7 +547,7 @@ style with no `text` of its own, and each entity supplies the words:
 * **Return type:**
   [`TextDescriptor`](#an.stage.text.TextDescriptor)
 
-### an.stage.text.reveal_units(entity_id, count, property, , to, from_, duration, step, start=0.0, unit='word', easing='ease_out')
+### an.stage.text.reveal_units(entity_id, count, property, `*`, to, from_, duration, step, start=0.0, unit='word', easing='ease_out')
 
 Tween `property` from `from_` to `to` on units `0..count-1` of a
 text block, each `step` seconds after the last — a word-by-word (or
@@ -603,7 +603,7 @@ swap declaration states it (`{}` for a single-string block).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.text.unit_names(desc, , width, height, base_dir=None)
+### an.stage.text.unit_names(desc, `*`, width, height, base_dir=None)
 
 The node names a block builds — what `<id>/<name>` targets may address.
 

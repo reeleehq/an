@@ -103,7 +103,7 @@ Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
 The type of [`UNSTATED`](#an.sound_fetch.UNSTATED), `license=` left out.
 
-### an.sound_fetch.add_sound_from_url(store, key, url, , license=Unstated.UNSTATED, fetcher=None, start=None, duration=None, fade_out=None, provider=None, author=None, description='')
+### an.sound_fetch.add_sound_from_url(store, key, url, `*`, license=Unstated.UNSTATED, fetcher=None, start=None, duration=None, fade_out=None, provider=None, author=None, description='')
 
 Fetch `url`, cut it, and put it in the sounds `store` under `key` with its provenance.
 
@@ -155,7 +155,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.sound_fetch.cut_to_wav(audio, , start=None, duration=None, fade_out=None)
+### an.sound_fetch.cut_to_wav(audio, `*`, start=None, duration=None, fade_out=None)
 
 `audio` (any container ffmpeg reads) cut to `[start, start + duration]`, as 16-bit WAV.
 
@@ -202,7 +202,7 @@ True
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.sound_fetch.foley_asset_source(rights, provenance, , url=None)
+### an.sound_fetch.foley_asset_source(rights, provenance, `*`, url=None)
 
 foley’s `(rights, provenance)` (`foley.export_sound`) as an `AssetSource`.
 
@@ -226,7 +226,7 @@ bytes came from (`foley:<sound_id>`).
 * **Return type:**
   [`AssetSource`](an.ir.assets.html.md#an.ir.assets.AssetSource)
 
-### an.sound_fetch.foley_fetcher(ref, , export=None)
+### an.sound_fetch.foley_fetcher(ref, `*`, export=None)
 
 Fetch `foley:<sound_id>` from a foley library, with the rights foley records.
 

@@ -65,7 +65,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.stage.gradients.gradient_svg(gradient, , box, frame, raster_max=1024)
+### an.stage.gradients.gradient_svg(gradient, `*`, box, frame, raster_max=1024)
 
 The SVG that paints `gradient` over `box`, laid out on the centred `frame`.
 

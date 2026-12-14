@@ -79,7 +79,7 @@ count once: the registered one shadows). Empty when one name is one thing.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.semantic.registry.entries(, kind=None, owner=None)
+### an.semantic.registry.entries(`*`, kind=None, owner=None)
 
 Every entry (registered and viewed), filtered by `kind`/`owner`, in a stable order.
 
@@ -93,7 +93,7 @@ The entry with this id; [`UnknownEntryError`](#an.semantic.registry.UnknownEntry
 * **Return type:**
   [`Entry`](an.semantic.html.md#an.semantic.Entry)
 
-### an.semantic.registry.lookup(kind, name, , aspect=None)
+### an.semantic.registry.lookup(kind, name, `*`, aspect=None)
 
 The entry of `kind` a document spells `name` (for methods, within `aspect`).
 
@@ -107,7 +107,7 @@ Every registered method of an aspect: its chain first, in order, then the rest.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Method`](an.semantic.html.md#an.semantic.Method), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.semantic.registry.register_aspect(a, , owner='an', replace=False)
+### an.semantic.registry.register_aspect(a, `*`, owner='an', replace=False)
 
 Register an aspect and its default chain. Checked as a whole by
 [`an.semantic.check_registry()`](an.semantic.html.md#an.semantic.check_registry) (a chain may name methods registered
@@ -116,7 +116,7 @@ after it, within the same genre).
 * **Return type:**
   [`Aspect`](an.semantic.html.md#an.semantic.Aspect)
 
-### an.semantic.registry.register_entry(e, , owner='an', replace=False)
+### an.semantic.registry.register_entry(e, `*`, owner='an', replace=False)
 
 Register a vocabulary entry under `owner`: ONE entry per id, and per spelling.
 

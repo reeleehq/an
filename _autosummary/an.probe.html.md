@@ -51,7 +51,7 @@ PNG bytes of shot `shot`’s film frame at `t` seconds (see [`frames()`](#an.pro
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.probe.frames(project, shot, times, , supersample=1)
+### an.probe.frames(project, shot, times, `*`, supersample=1)
 
 PNG bytes of shot `shot`’s film frame at each of `times` (seconds into the shot).
 
@@ -62,7 +62,7 @@ supersample: as `an render --supersample` (the frame is the film’s only
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)]
 
-### an.probe.probe(project_dir, shot, at, , out=None, columns=None, supersample=1, allow_private_here=False, scene_file='scene.md')
+### an.probe.probe(project_dir, shot, at, `*`, out=None, columns=None, supersample=1, allow_private_here=False, scene_file='scene.md')
 
 Write shot `shot`’s frames at `at` to one PNG (a grid for several instants).
 

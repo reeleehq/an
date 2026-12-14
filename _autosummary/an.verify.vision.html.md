@@ -103,7 +103,7 @@ An `an`-owned type on purpose. Narrowing the catch site to
 dead model id would still be swallowed into a pass — and it would put a
 vendor class at a catch site in this package’s own control flow.
 
-### *class* an.verify.vision.VisionLMVerifier(, model='claude-haiku-4-5-20251001', frame_count=4, max_tokens=800, api_key=None, judge=None)
+### *class* an.verify.vision.VisionLMVerifier(`*`, model='claude-haiku-4-5-20251001', frame_count=4, max_tokens=800, api_key=None, judge=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -129,7 +129,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.verify.vision.judge_emotion(frames, , labels=None, judge=None, model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
+### an.verify.vision.judge_emotion(frames, `*`, labels=None, judge=None, model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
 
 Name the emotion a frame (or short strip) shows, or `None` if the
 reply named nothing in `labels` (an#98).
@@ -141,7 +141,7 @@ the `judge_frames`-shaped seam; parsing stays outside the recording.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.verify.vision.judge_envelope(frames, , prompt='You are reviewing frames from a short animated cartoon. The character\\nart is intentionally simple (placeholder geometry: ellipse heads, rect\\ntorsos/limbs, curved bezier mouths, eyes drawn as white-sclera + dark\\npupils). DO NOT comment on the simplicity of the art itself — that is by\\ndesign. DO comment on:\\n\\n- Characters that are clipped off-screen or overlap badly.\\n- Faces that are missing parts (no eyes, mouth not visible, head occluded).\\n- Motion that looks broken (limbs detached, character flying off-canvas).\\n- Mouth shape that obviously doesn\\'t match active speech (e.g. closed lips\\n  during a long word).\\n- Background obscuring a character.\\n\\nReply in JSON only, with this shape:\\n\\n{\\n  "issues": [\\n    {"severity": "warning"|"error", "where": "<short location hint>", "what": "<one sentence>"}\\n  ]\\n}\\n\\nIf everything looks fine, return \`\`{"issues": []}\`\`.\\n', model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
+### an.verify.vision.judge_envelope(frames, `*`, prompt='You are reviewing frames from a short animated cartoon. The character\\nart is intentionally simple (placeholder geometry: ellipse heads, rect\\ntorsos/limbs, curved bezier mouths, eyes drawn as white-sclera + dark\\npupils). DO NOT comment on the simplicity of the art itself — that is by\\ndesign. DO comment on:\\n\\n- Characters that are clipped off-screen or overlap badly.\\n- Faces that are missing parts (no eyes, mouth not visible, head occluded).\\n- Motion that looks broken (limbs detached, character flying off-canvas).\\n- Mouth shape that obviously doesn\\'t match active speech (e.g. closed lips\\n  during a long word).\\n- Background obscuring a character.\\n\\nReply in JSON only, with this shape:\\n\\n{\\n  "issues": [\\n    {"severity": "warning"|"error", "where": "<short location hint>", "what": "<one sentence>"}\\n  ]\\n}\\n\\nIf everything looks fine, return \`\`{"issues": []}\`\`.\\n', model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
 
 Call the vision model and return a recordable envelope.
 
@@ -153,7 +153,7 @@ cassette auditable would be unwritable.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.verify.vision.judge_frames(frames, , prompt='You are reviewing frames from a short animated cartoon. The character\\nart is intentionally simple (placeholder geometry: ellipse heads, rect\\ntorsos/limbs, curved bezier mouths, eyes drawn as white-sclera + dark\\npupils). DO NOT comment on the simplicity of the art itself — that is by\\ndesign. DO comment on:\\n\\n- Characters that are clipped off-screen or overlap badly.\\n- Faces that are missing parts (no eyes, mouth not visible, head occluded).\\n- Motion that looks broken (limbs detached, character flying off-canvas).\\n- Mouth shape that obviously doesn\\'t match active speech (e.g. closed lips\\n  during a long word).\\n- Background obscuring a character.\\n\\nReply in JSON only, with this shape:\\n\\n{\\n  "issues": [\\n    {"severity": "warning"|"error", "where": "<short location hint>", "what": "<one sentence>"}\\n  ]\\n}\\n\\nIf everything looks fine, return \`\`{"issues": []}\`\`.\\n', model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
+### an.verify.vision.judge_frames(frames, `*`, prompt='You are reviewing frames from a short animated cartoon. The character\\nart is intentionally simple (placeholder geometry: ellipse heads, rect\\ntorsos/limbs, curved bezier mouths, eyes drawn as white-sclera + dark\\npupils). DO NOT comment on the simplicity of the art itself — that is by\\ndesign. DO comment on:\\n\\n- Characters that are clipped off-screen or overlap badly.\\n- Faces that are missing parts (no eyes, mouth not visible, head occluded).\\n- Motion that looks broken (limbs detached, character flying off-canvas).\\n- Mouth shape that obviously doesn\\'t match active speech (e.g. closed lips\\n  during a long word).\\n- Background obscuring a character.\\n\\nReply in JSON only, with this shape:\\n\\n{\\n  "issues": [\\n    {"severity": "warning"|"error", "where": "<short location hint>", "what": "<one sentence>"}\\n  ]\\n}\\n\\nIf everything looks fine, return \`\`{"issues": []}\`\`.\\n', model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
 
 The paid seam: frame bytes in, the model’s raw text reply out.
 
@@ -192,7 +192,7 @@ False
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.verify.vision.judge_legibility(frames, text, , judge=None, model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
+### an.verify.vision.judge_legibility(frames, text, `*`, judge=None, model='claude-haiku-4-5-20251001', max_tokens=800, api_key=None)
 
 Score a dense in-line frame strip for lip-sync legibility (an#97).
 

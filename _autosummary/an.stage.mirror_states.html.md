@@ -153,7 +153,7 @@ Whether the art says it carries lettering (`metadata.lettering: true`).
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.stage.mirror_states.drawing_states(doc, entity_id, times, , swap_sets_only=True)
+### an.stage.mirror_states.drawing_states(doc, entity_id, times, `*`, swap_sets_only=True)
 
 Each drawing of `entity_id` in the compiled (or assembled) document
 `doc` at each of `times`: the swap set and key in force (the timeline’s,
@@ -180,7 +180,7 @@ channel for in the compiled `doc`.
 * **Return type:**
   [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.stage.mirror_states.mirror_channels(doc, entity_id, states, times, , shot_id='')
+### an.stage.mirror_states.mirror_channels(doc, entity_id, states, times, `*`, shot_id='')
 
 `{(node path, swap set): [(t, key), ...]}`: for each drawing of
 `entity_id` that is ever mirrored showing a key with a mirror state its

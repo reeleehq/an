@@ -12,7 +12,7 @@ one path serves every format the stage loads.
 | [`rasterise`](#an.stage.snapshot.rasterise)(files, \*, size)   | PNG bytes of each `(path, data)` art file, fitted into a `size` square, transparent behind.   |
 |-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
 
-### an.stage.snapshot.rasterise(files, , size)
+### an.stage.snapshot.rasterise(files, `*`, size)
 
 PNG bytes of each `(path, data)` art file, fitted into a `size` square, transparent behind.
 

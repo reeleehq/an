@@ -57,7 +57,7 @@ the core).
 * **Type:**
   The core’s IR-field entries, registered on import (owner
 
-### an.semantic.seeds.schema_of_callable(fn, , skip=(), positional=False)
+### an.semantic.seeds.schema_of_callable(fn, `*`, skip=(), positional=False)
 
 A JSON Schema object for `fn`’s keyword parameters, defaults included.
 

@@ -143,7 +143,7 @@ A render used material that is all rights reserved, private study only.
 Raised as a warning at the END of a render (an#211), so the last thing the
 author reads about the mp4 is that it must not be published.
 
-### an.credits.collect_credits(mall, , only=None)
+### an.credits.collect_credits(mall, `*`, only=None)
 
 Walk a project mall and gather every recorded `AssetSource`.
 
@@ -166,7 +166,7 @@ record from `metadata.dicebear_*`, which no other store has ever written.
 * **Return type:**
   [`CreditsReport`](#an.credits.CreditsReport)
 
-### an.credits.credits_for_project(project_dir, , scene_file='scene.md', use=None)
+### an.credits.credits_for_project(project_dir, `*`, scene_file='scene.md', use=None)
 
 Credits for the project at `project_dir`: its assets, and the speech
 of its scene (`scene_file`: another scene of the project,
@@ -257,7 +257,7 @@ which provider spoke it is not recorded anywhere.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[`CreditEntry`]
 
-### an.credits.warn_if_private_study(report, , output=None)
+### an.credits.warn_if_private_study(report, `*`, output=None)
 
 Warn, loudly, when `report` holds private-study material.
 

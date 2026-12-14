@@ -59,7 +59,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A cue’s anchor cannot be resolved: the message says which and why.
 
-### an.sound_anchors.anchor_in_document(doc, anchor, , shot_id, fps, duration, where, shot=None, mall=None)
+### an.sound_anchors.anchor_in_document(doc, anchor, `*`, shot_id, fps, duration, where, shot=None, mall=None)
 
 Shot-local seconds of `anchor` (an event, an authored change of
 `shot`, or a crossing), before its `offset`.
@@ -67,7 +67,7 @@ Shot-local seconds of `anchor` (an event, an authored change of
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.sound_anchors.change_in_shot(shot, anchor, , where, play_extent=None)
+### an.sound_anchors.change_in_shot(shot, anchor, `*`, where, play_extent=None)
 
 Shot-local seconds of `anchor`’s authored change: the start of the
 `nth` `set` or `tween` of `shot` whose target is `anchor.when`
@@ -92,14 +92,14 @@ where the picture has it.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.sound_anchors.crossing_in_document(doc, anchor, , shot_id, fps, duration, where)
+### an.sound_anchors.crossing_in_document(doc, anchor, `*`, shot_id, fps, duration, where)
 
 Shot-local seconds at which `anchor.when`’s centre first reaches `anchor.reaches`, in a compiled stage document.
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.sound_anchors.event_in_document(doc, anchor, , shot_id, where)
+### an.sound_anchors.event_in_document(doc, anchor, `*`, shot_id, where)
 
 Shot-local seconds of `anchor`’s hold event (the `nth` `event` of
 item `when`) in a compiled stage document.
@@ -107,7 +107,7 @@ item `when`) in a compiled stage document.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.sound_anchors.resolve_cue_anchors(scene, ctx, renderers, , film_starts)
+### an.sound_anchors.resolve_cue_anchors(scene, ctx, renderers, `*`, film_starts)
 
 `scene` (a copy) with every anchored `at` resolved to seconds and every `until` to a duration.
 

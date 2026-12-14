@@ -37,7 +37,7 @@ to that line, and `ir_path` still names the shot that runs it.
 'assets/sources/chart.py:14'
 ```
 
-### *class* an.verify.HumanInTheLoopVerifier(, prompt='Approve render? [y/N/r=reject]: ')
+### *class* an.verify.HumanInTheLoopVerifier(`*`, prompt='Approve render? [y/N/r=reject]: ')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -49,7 +49,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Cheap IR-only verifier. Implements `Verifier`.
 
-### *class* an.verify.MediaQualityVerifier(, max_db_floor=-75.0, dialogue_silence_ratio=0.7, frozen_ssim_threshold=0.999, frame_sample_fps=4.0)
+### *class* an.verify.MediaQualityVerifier(`*`, max_db_floor=-75.0, dialogue_silence_ratio=0.7, frozen_ssim_threshold=0.999, frame_sample_fps=4.0)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -75,7 +75,7 @@ for pre-render lint passes.
 * **Return type:**
   [`VerificationReport`](#an.verify.VerificationReport)
 
-### *class* an.verify.VisionLMVerifier(, model='claude-haiku-4-5-20251001', frame_count=4, max_tokens=800, api_key=None, judge=None)
+### *class* an.verify.VisionLMVerifier(`*`, model='claude-haiku-4-5-20251001', frame_count=4, max_tokens=800, api_key=None, judge=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

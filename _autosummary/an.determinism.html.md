@@ -59,7 +59,7 @@ The page the capture path must be on. `render.py` stages `preview.html`
 into every work dir and it carries seven clock calls, so “which page did the
 browser actually load” is a real question with a wrong answer available.
 
-### an.determinism.capture_violations(report, , capture_page='index.html')
+### an.determinism.capture_violations(report, `*`, capture_page='index.html')
 
 Return one sentence per breach of the perimeter; empty means clean.
 

@@ -158,7 +158,7 @@ real row.
 Row schema versions this comparer understands. A row it cannot read is
 refused rather than guessed at — the whole point of the version field.
 
-### an.bench.compare.compare(before, after, , mutation=None)
+### an.bench.compare.compare(before, after, `*`, mutation=None)
 
 Compare two ledger rows. Returns a report; raises only on an unreadable row.
 
@@ -195,7 +195,7 @@ The human-readable digest. Refusals first, because they are the verdict.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.bench.compare.latest_rows(, root=None, count=2)
+### an.bench.compare.latest_rows(`*`, root=None, count=2)
 
 The most recent committed ledger rows, newest last — \*\*by 
 
@@ -251,7 +251,7 @@ True
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.bench.compare.sweep_verdict(before, after, , shipped=None)
+### an.bench.compare.sweep_verdict(before, after, `*`, shipped=None)
 
 Does a threshold counter’s direction survive its own parameter grid?
 

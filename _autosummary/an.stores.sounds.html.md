@@ -14,7 +14,7 @@ caller builds a path by hand (pillar 7). `an.sounds` is the typed front door.
 | [`SoundsStore`](#an.stores.sounds.SoundsStore)(root_dir, \*[, ensure])   | Per-sound directory store.   |
 |----------------------------------------------------------------------------------------|------------------------------|
 
-### *class* an.stores.sounds.SoundsStore(root_dir, , ensure=False)
+### *class* an.stores.sounds.SoundsStore(root_dir, `*`, ensure=False)
 
 Bases: `AudioSidecarStore`
 

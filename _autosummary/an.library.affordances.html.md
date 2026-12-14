@@ -112,7 +112,7 @@ analyser — an honest empty answer, not a guess.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### an.library.affordances.current_affordances(kind, doc, art, , stored, stored_analysers)
+### an.library.affordances.current_affordances(kind, doc, art, `*`, stored, stored_analysers)
 
 The stored snapshot when its analyser version is current, else a fresh derivation.
 
@@ -144,7 +144,7 @@ THE matcher (ADR 0002 decision 4): `why_not`, `applicable`,
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.library.affordances.register_analyser(kind, , version='', subject='asset', owner='an')
+### an.library.affordances.register_analyser(kind, `*`, version='', subject='asset', owner='an')
 
 Register an analyser. Two forms.
 
@@ -156,7 +156,7 @@ registers the decorated derivation.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.library.affordances.register_capability(name, , description='', remedy='', subject='asset', command=None, version='1', owner='an')
+### an.library.affordances.register_capability(name, `*`, description='', remedy='', subject='asset', command=None, version='1', owner='an')
 
 Register a capability (or a [`Capability`](#an.library.affordances.Capability)). Returns it.
 

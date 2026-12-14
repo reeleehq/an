@@ -79,7 +79,7 @@ Bases: [`MeasurementError`](#an.measurements.MeasurementError)
 A clock-owned shot was never measured, so its length (and every later
 shot’s start) is a placeholder, and the caller did not accept that.
 
-### an.measurements.accept_measured(project_dir, , scene_file='scene.md')
+### an.measurements.accept_measured(project_dir, `*`, scene_file='scene.md')
 
 Write each clock-owned shot’s MEASURED length into the authored scene.
 
@@ -123,7 +123,7 @@ length is a placeholder: its renderer decides it and never measured it.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.measurements.settle_durations(scene, ctx, , render, force=False, strict=False, registry=None)
+### an.measurements.settle_durations(scene, ctx, `*`, render, force=False, strict=False, registry=None)
 
 A COPY of `scene` whose clock-owned shots carry their settled length,
 and the findings about them. `scene` itself is never modified.
@@ -136,7 +136,7 @@ stored; `force` measures everything afresh.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Finding`](an.verify.html.md#an.verify.Finding)]]
 
-### an.measurements.warn_findings(findings, , stacklevel=3)
+### an.measurements.warn_findings(findings, `*`, stacklevel=3)
 
 Warn each finding as a [`ShotFindingWarning`](#an.measurements.ShotFindingWarning) (`location: …`).
 

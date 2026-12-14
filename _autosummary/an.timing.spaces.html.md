@@ -187,7 +187,7 @@ Pass as `space=` to ask for the value-typed rule `runtime.js` implements
 (interpolate by the value’s runtime type, the [`DFLT_VALUE_TYPED_SPACE`](#an.timing.spaces.DFLT_VALUE_TYPED_SPACE)
 write groups) — what the contract’s parity lane holds the stage runtime to.
 
-### an.timing.spaces.register_space(space, , replace=False, owner=None)
+### an.timing.spaces.register_space(space, `*`, replace=False, owner=None)
 
 Register `space` under its name (how an entity kind declares its properties).
 
@@ -204,7 +204,7 @@ A space from its JSON form (what `PropertySpace.to_json()` writes).
 * **Return type:**
   [`PropertySpace`](#an.timing.spaces.PropertySpace)
 
-### an.timing.spaces.space_names(, owner=None)
+### an.timing.spaces.space_names(`*`, owner=None)
 
 The registered space names in registration order; only `owner`’s when given.
 

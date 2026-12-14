@@ -151,7 +151,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.verify.staging.backward_runs(entity, times, xs, facings, , min_speed=20.0, min_duration=0.2, min_distance=30.0, max_gap=3)
+### an.verify.staging.backward_runs(entity, times, xs, facings, `*`, min_speed=20.0, min_duration=0.2, min_distance=30.0, max_gap=3)
 
 The stretches where an entity whose own travel has brought it to set x
 `xs[i]` at `times[i]`, facing `facings[i]` on the set (`None`: not
@@ -189,7 +189,7 @@ True
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.verify.staging.depth_inversions(doc, entities, on_floor, , duration, carried=frozenset({}), candidates=None, depth_sorted=frozenset({}), min_speed=20.0, margin_share=0.05, tolerance=0.25)
+### an.verify.staging.depth_inversions(doc, entities, on_floor, `*`, duration, carried=frozenset({}), candidates=None, depth_sorted=frozenset({}), min_speed=20.0, margin_share=0.05, tolerance=0.25)
 
 Every walker among `entities` painted under a floor prop that stands
 behind it ([`stands_behind()`](#an.verify.staging.stands_behind)), one record per pair and stretch of
@@ -250,7 +250,7 @@ False
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.verify.staging.stands_behind(walker_box, prop_box, , margin_share=0.05, tolerance=0.25)
+### an.verify.staging.stands_behind(walker_box, prop_box, `*`, margin_share=0.05, tolerance=0.25)
 
 How many px the prop’s foot stands above the walker’s feet when it reads
 as farther back and the two overlap: its foot (`prop_box`’s bottom, boxes

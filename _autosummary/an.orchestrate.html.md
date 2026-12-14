@@ -74,7 +74,7 @@ Apply a free-text edit instruction. Returns an IterateResult.
 Thin re-export for consistency with the rest of the orchestrator surface;
 the real implementation lives in `an.iterate`.
 
-### an.orchestrate.orchestrate(project_dir, , output_name=None, scene_file='scene.md', verifiers=None, skip_render=False, tts=None, lipsync='offline', parallel=None, language='en')
+### an.orchestrate.orchestrate(project_dir, `*`, output_name=None, scene_file='scene.md', verifiers=None, skip_render=False, tts=None, lipsync='offline', parallel=None, language='en')
 
 Run the full pipeline. Returns a structured outcome.
 
@@ -121,7 +121,7 @@ rather than the leaf (an#98 review). A pass-through cannot drift.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.orchestrate.validate_project(project_dir, , fps=None, strict_assets=False, scene_file='scene.md')
+### an.orchestrate.validate_project(project_dir, `*`, fps=None, strict_assets=False, scene_file='scene.md')
 
 Schema + semantic validation of the scene at `project_dir` (`scene.md`,
 or the project’s other `scene_file`, an#539).

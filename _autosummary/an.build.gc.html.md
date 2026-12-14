@@ -195,7 +195,7 @@ is not cached under it — an#306), whose roots keep what they recorded.
 The renderers’ derived-store entries the current scene reads, by store
 (a Manim picture, its measurement and contact sheet; an#299).
 
-### an.build.gc.cache_info(project_dir, , reachability=True, engine=None, now=None)
+### an.build.gc.cache_info(project_dir, `*`, reachability=True, engine=None, now=None)
 
 What `project_dir`’s shot cache holds; never fails on reachability
 (it says why it is unknown instead).
@@ -203,7 +203,7 @@ What `project_dir`’s shot cache holds; never fails on reachability
 * **Return type:**
   [`CacheInfo`](#an.build.gc.CacheInfo)
 
-### an.build.gc.collect_garbage(project_dir, , dry_run=False, max_size=None, max_age=None, engine=None, now=None, force=False, interrupted_write_min_age=3600.0)
+### an.build.gc.collect_garbage(project_dir, `*`, dry_run=False, max_size=None, max_age=None, engine=None, now=None, force=False, interrupted_write_min_age=3600.0)
 
 Delete the shot-cache entries of `project_dir` that nothing reaches.
 
@@ -255,7 +255,7 @@ listed with role `"unreadable"` and, on disk, its file’s mtime.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.build.gc.reachable_entries(project, store, , entries=None, engine=None, root_max_age=None, now=None, force=False, others=())
+### an.build.gc.reachable_entries(project, store, `*`, entries=None, engine=None, root_max_age=None, now=None, force=False, others=())
 
 What the project’s current scene and its recorded roots reach.
 

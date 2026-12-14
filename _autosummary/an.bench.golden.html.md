@@ -112,7 +112,7 @@ when the corpus had no goldens for ANY build — which is this module’s
 `GATE_ABSENT`, not its `GATE_UNDECLARED` (the fixtures did declare no times,
 but the gate was not distinguishing the two).
 
-### an.bench.golden.bless_scene(capture, , times, chromium_build, reason, git, scene_contract_sha256, golden_note='', root=None)
+### an.bench.golden.bless_scene(capture, `*`, times, chromium_build, reason, git, scene_contract_sha256, golden_note='', root=None)
 
 Write one scene’s golden frames and its bless record. Refuses, loudly.
 
@@ -144,7 +144,7 @@ exception, and must not be confused with “nobody has blessed this scene”.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.bench.golden.compare_scene(capture, , times, chromium_build, root=None)
+### an.bench.golden.compare_scene(capture, `*`, times, chromium_build, root=None)
 
 Compare today’s render against the committed goldens for one scene.
 
@@ -158,7 +158,7 @@ mean lets one clean frame hide a broken one, and this metric’s own name is
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.bench.golden.frame_index_for(time, , fps, n_frames)
+### an.bench.golden.frame_index_for(time, `*`, fps, n_frames)
 
 The frame a pinned time names, snapped to the nearest one.
 
@@ -199,21 +199,21 @@ Where the renderer left the PNG for one resolved frame.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.bench.golden.iter_committed(scene, chromium_build, , root=None)
+### an.bench.golden.iter_committed(scene, chromium_build, `*`, root=None)
 
 Every committed golden PNG for one scene and build, in sorted order.
 
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]
 
-### an.bench.golden.load_manifest(scene, chromium_build, , root=None)
+### an.bench.golden.load_manifest(scene, chromium_build, `*`, root=None)
 
 The committed bless record, or `None` when this scene has never been blessed.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.bench.golden.manifest_path(scene, chromium_build, , root=None)
+### an.bench.golden.manifest_path(scene, chromium_build, `*`, root=None)
 
 Where one scene’s bless record for one Chromium build lives.
 

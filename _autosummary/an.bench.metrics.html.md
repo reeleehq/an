@@ -226,7 +226,7 @@ An empty mask is not a colour count of zero:
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### an.bench.metrics.edge_transition_width(rgb, , tol=4, trim=0.1)
+### an.bench.metrics.edge_transition_width(rgb, `*`, tol=4, trim=0.1)
 
 Average thickness, in pixels, of the fuzzy band between two flat areas.
 
@@ -248,7 +248,7 @@ Returns `(trimmed_mean, median)`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.bench.metrics.encode_flicker_on_held_pixels(src_rgb, dec_rgb, , tol=2)
+### an.bench.metrics.encode_flicker_on_held_pixels(src_rgb, dec_rgb, `*`, tol=2)
 
 Fraction of perfectly-held pixels that moved in the delivered video.
 
@@ -267,7 +267,7 @@ three held pixels does not weigh as much as one with seventy thousand.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.bench.metrics.encode_flicker_sweep(src_rgb, dec_rgb, , tols=(1, 2, 3, 4))
+### an.bench.metrics.encode_flicker_sweep(src_rgb, dec_rgb, `*`, tols=(1, 2, 3, 4))
 
 `encode_flicker_on_held_pixels`’ count at every `tol` of its sweep.
 
@@ -312,7 +312,7 @@ ledger rather than by nobody.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.bench.metrics.flat_field_deviation(src_rgb, dec_rgb, flat, , tol=6)
+### an.bench.metrics.flat_field_deviation(src_rgb, dec_rgb, flat, `*`, tol=6)
 
 Fraction of flat-field pixels the encoder moved by more than `tol`.
 
@@ -333,7 +333,7 @@ Returns `(fraction_over_tol, p99_of_the_deviation)`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.bench.metrics.flat_field_deviation_sweep(src_rgb, dec_rgb, , mask_rgb, tols=(4, 5, 6, 7, 8), ks=(1, 3, 5))
+### an.bench.metrics.flat_field_deviation_sweep(src_rgb, dec_rgb, `*`, mask_rgb, tols=(4, 5, 6, 7, 8), ks=(1, 3, 5))
 
 `flat_field_deviation`’s count at every `(dilate_k, tol)` of its sweep.
 
@@ -470,7 +470,7 @@ Fraction of the frame whose colour is not one the compiler declared.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.bench.metrics.off_palette_top_colours(packed, palette, , top=10)
+### an.bench.metrics.off_palette_top_colours(packed, palette, `*`, top=10)
 
 The most frequent off-palette colours, as `[{"hex", "count"}]`.
 
@@ -518,7 +518,7 @@ Mean positive excursion above the source, over the ring band.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.bench.metrics.ssim_map(a, b, , r=3)
+### an.bench.metrics.ssim_map(a, b, `*`, r=3)
 
 Windowed SSIM at stride 1, as a per-pixel map.
 

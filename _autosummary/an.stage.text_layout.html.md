@@ -69,7 +69,7 @@ Texels per scene pixel in a unit’s texture. See the module docstring.
 
 What a text texture’s alias starts with — `text.<entity>.<unit>.<digest>`.
 
-### an.stage.text_layout.build_text_subtree(entity, document, , width, height, base_dir, textures, resolutions)
+### an.stage.text_layout.build_text_subtree(entity, document, `*`, width, height, base_dir, textures, resolutions)
 
 The block’s node and its unit children, plus what it resolved to.
 
@@ -135,7 +135,7 @@ on it, naming why.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.stage.text_layout.unit_svg(d, box, , color, stroke_width=0.0, stroke_color=None, halo=None)
+### an.stage.text_layout.unit_svg(d, box, `*`, color, stroke_width=0.0, stroke_color=None, halo=None)
 
 One unit’s texture: its contours in a viewBox equal to its frame-pixel box.
 

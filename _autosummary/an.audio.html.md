@@ -101,7 +101,7 @@ what may never run in memory).
 * **Type:**
   Every request is charged (an#311
 
-#### billed_characters(text, , audio_tags=None, model_id=None, \*\*\_options)
+#### billed_characters(text, `*`, audio_tags=None, model_id=None, \*\*\_options)
 
 Characters one request bills: the text as sent, audio tags included.
 
@@ -134,7 +134,7 @@ how a model takes direction (voxy’s registry).
 * **Type:**
   `model_id -> Dialect`
 
-#### list_voices(, search=None)
+#### list_voices(`*`, search=None)
 
 The account’s voices (its own plus the ones it saved), newest API.
 
@@ -152,7 +152,7 @@ the longest SSML break a model renders (voxy’s table).
 * **Type:**
   `model_id -> seconds`
 
-#### synthesis_options(voice, , emotion=None, direction=None)
+#### synthesis_options(voice, `*`, emotion=None, direction=None)
 
 The `synthesize` keyword arguments a voice document and a line imply.
 
@@ -168,7 +168,7 @@ and the emotion stays a face-only cue, as before.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### synthesize(text, voice_id=None, , model_id=None, voice_settings=None, seed=None, audio_tags=None, \*\*kw)
+#### synthesize(text, voice_id=None, `*`, model_id=None, voice_settings=None, seed=None, audio_tags=None, \*\*kw)
 
 Speak `text`. The clip’s `transcript` is `text` WITHOUT the tags,
 so alignment and captions never read a cue.
@@ -212,7 +212,7 @@ Produce a viseme track for `audio` given its `transcript`.
 * **Return type:**
   [`VisemeTrack`](an.audio.lipsync.html.md#an.audio.lipsync.VisemeTrack)
 
-### *class* an.audio.MacSayTTS(, default_voice_id='Samantha', sample_rate=22050, rate_wpm=None)
+### *class* an.audio.MacSayTTS(`*`, default_voice_id='Samantha', sample_rate=22050, rate_wpm=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -256,7 +256,7 @@ of the cache keys may run it in memory (an#311).
 * **Type:**
   The same request gives the same track, and nothing is billed
 
-### *class* an.audio.OfflineTTS(, sample_rate=22050, channels=1, seconds_per_char=0.06)
+### *class* an.audio.OfflineTTS(`*`, sample_rate=22050, channels=1, seconds_per_char=0.06)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -284,7 +284,7 @@ provider is a stand-in the render says so loudly (an#305).
 * **Type:**
   Its audio is silence
 
-### *class* an.audio.RecordedTTS(, recordings=None)
+### *class* an.audio.RecordedTTS(`*`, recordings=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -315,7 +315,7 @@ One entry per voice that has takes in the store.
 
 The same request gives the same bytes, and nothing is billed (an#311).
 
-#### synthesis_options(voice_doc, , emotion=None, direction=None, text=None, voice_id=None)
+#### synthesis_options(voice_doc, `*`, emotion=None, direction=None, text=None, voice_id=None)
 
 `{"recording": <digest>}` of the take this line has — the audio key
 follows the take, so a re-recorded line is new audio. A take with
@@ -333,7 +333,7 @@ produced for a recorded voice that is missing a take. Without a line
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### synthesize(text, voice_id='default', , recording=None, \*\*kw)
+#### synthesize(text, voice_id='default', `*`, recording=None, \*\*kw)
 
 The take of `text` in `voice_id` (by `recording` digest when given), with its words.
 
@@ -447,7 +447,7 @@ pre-computed timings (`muvid`’s lacing store). Returned tuples are
 expected to be in ascending start-time order; gaps between words are
 fine and represent silence the lipsync provider should rest through.
 
-#### words_for(audio, , transcript='')
+#### words_for(audio, `*`, transcript='')
 
 Return the word timings for `audio`.
 
@@ -490,7 +490,7 @@ The default TTS provider: `OfflineTTS`.
 * **Return type:**
   [`TTSProvider`](an.audio.tts.html.md#an.audio.tts.TTSProvider)
 
-### an.audio.import_recordings(project, audio, , transcript=None, speaker=None, speakers=None, shot=None, voice=None, denoise=None, license=None, recorded_by=None, transcribe=None, transcriber=None, diarize=False, align=None, rough_timing=True, overlap_tolerance_s=0.05, match_threshold=0.75, write=True, scene_file='scene.md')
+### an.audio.import_recordings(project, audio, `*`, transcript=None, speaker=None, speakers=None, shot=None, voice=None, denoise=None, license=None, recorded_by=None, transcribe=None, transcriber=None, diarize=False, align=None, rough_timing=True, overlap_tolerance_s=0.05, match_threshold=0.75, write=True, scene_file='scene.md')
 
 Import a performer’s recording(s) as the voice of their lines (an#490).
 
@@ -585,7 +585,7 @@ answering `[]`, so an empty listing means “no voices”. `search` and
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`VoiceRow`](an.audio.voice_listing.html.md#an.audio.voice_listing.VoiceRow)]
 
-### an.audio.make_lipsync(name, , language='en')
+### an.audio.make_lipsync(name, `*`, language='en')
 
 Instantiate a LipSync provider by name.
 
@@ -604,7 +604,7 @@ True
 * **Return type:**
   [`LipSyncProvider`](an.audio.lipsync.html.md#an.audio.lipsync.LipSyncProvider)
 
-### an.audio.make_tts(name, , mall=None, api_key=None)
+### an.audio.make_tts(name, `*`, mall=None, api_key=None)
 
 Instantiate a TTS provider by name.
 
@@ -641,7 +641,7 @@ it cannot tell; this lip-sync reads that as IPA.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.phone_viseme(phone, , alphabet='arpabet')
+### an.audio.phone_viseme(phone, `*`, alphabet='arpabet')
 
 The Rhubarb shape of one phone in `alphabet`; `REST_VISEME` for a
 silence; `None` for a phone the table does not know.
@@ -791,7 +791,7 @@ line is never billed and never counted.
 * **Return type:**
   [`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR)
 
-### an.audio.speech_quote(scene, mall, , tts=None)
+### an.audio.speech_quote(scene, mall, `*`, tts=None)
 
 What speaking `scene`’s dialogue would bill in dollars: `0.0` when every
 line is spoken by a provider that declares `billed = False` (offline,
@@ -819,7 +819,7 @@ True
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.word_timings_to_visemes(words, , total_duration, char_to_viseme, rest_viseme='X', min_gap_for_rest=0.2)
+### an.audio.word_timings_to_visemes(words, `*`, total_duration, char_to_viseme, rest_viseme='X', min_gap_for_rest=0.2)
 
 Distribute viseme keyframes across word boundaries.
 

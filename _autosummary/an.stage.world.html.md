@@ -25,7 +25,7 @@ extents, film starts, then [`an.ir.world.lower_world()`](an.ir.world.html.md#an.
 | [`native_box`](#an.stage.world.native_box)(ref, mall, \*, width, height)           | The box `ref`'s art occupies at `stage.scale` 1, `(x0, y0, x1, y1)` in scene pixels relative to its placement point; `None` when it draws nothing that can be measured (an unknown ref drawn as a placeholder is still measured: that is what the shot would show).                                                                                                                         |
 | [`world_report`](#an.stage.world.world_report)(lowered, \*[, mall, width, height])   | What `an world show` prints: per framed shot, its entities as the compiler sees them (id, kind, at, scale, after, and the floor the world's `ground` puts under it) and the lowering's notes.                                                                                                                                                                                               |
 
-### an.stage.world.lower_scene(scene, mall, , fps=None, film_starts=None, project_dir=None, continues=True)
+### an.stage.world.lower_scene(scene, mall, `*`, fps=None, film_starts=None, project_dir=None, continues=True)
 
 `scene` as the compiler should see it: every framed shot’s placements
 derived from the world ([`an.ir.world.lower_world()`](an.ir.world.html.md#an.ir.world.lower_world)), with the
@@ -48,7 +48,7 @@ resolved; `an validate` reports the same error instead of raising.
 * **Return type:**
   [`Lowered`](an.ir.world.html.md#an.ir.world.Lowered)
 
-### an.stage.world.lowered_or_same(scene, mall, , fps=None)
+### an.stage.world.lowered_or_same(scene, mall, `*`, fps=None)
 
 The lowered scene, or `scene` itself when it has no world or its
 world cannot be lowered: for the walks that must see what a framed shot
@@ -58,7 +58,7 @@ reported (validate is).
 * **Return type:**
   [`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR)
 
-### an.stage.world.member_extents(world, mall, , width, height, problems=None)
+### an.stage.world.member_extents(world, mall, `*`, width, height, problems=None)
 
 `{id: native box}` for every positioned or attached member and every
 stream of `world` (environments draw plates, not a box, and are left
@@ -70,7 +70,7 @@ lowering can say it instead of a traceback (ADR 0009: validate reports).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### an.stage.world.native_box(ref, mall, , width, height)
+### an.stage.world.native_box(ref, mall, `*`, width, height)
 
 The box `ref`’s art occupies at `stage.scale` 1, `(x0, y0, x1, y1)`
 in scene pixels relative to its placement point; `None` when it draws
@@ -86,7 +86,7 @@ True
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.world.seed_world(scene, mall, shot_id, , focal=None, depth=None)
+### an.stage.world.seed_world(scene, mall, shot_id, `*`, focal=None, depth=None)
 
 `scene` with a world derived from its hand-placed shot `shot_id`
 ([`an.ir.world_from_shot.seed_members()`](an.ir.world_from_shot.html.md#an.ir.world_from_shot.seed_members), an#514): the members, and one
@@ -111,7 +111,7 @@ ValueError: no shot 'a' in the scene (its shots: [])
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR), [`SeededMembers`](an.ir.world_from_shot.html.md#an.ir.world_from_shot.SeededMembers)]
 
-### an.stage.world.world_report(lowered, , mall=None, width=1920, height=1080)
+### an.stage.world.world_report(lowered, `*`, mall=None, width=1920, height=1080)
 
 What `an world show` prints: per framed shot, its entities as the
 compiler sees them (id, kind, at, scale, after, and the floor the world’s

@@ -163,7 +163,7 @@ Traceback (most recent call last):
 VersionExistsError: ...
 ```
 
-### an.library.stores.build_library_mall(root=None, , package='an', \*\*overrides)
+### an.library.stores.build_library_mall(root=None, `*`, package='an', \*\*overrides)
 
 The library mall of `package`: `records`, `versions` (write-once), `blobs` (CAS).
 
@@ -184,7 +184,7 @@ one on a search path) leaves the disk as it was.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)]
 
-### an.library.stores.canonical_json(obj, , indent=None)
+### an.library.stores.canonical_json(obj, `*`, indent=None)
 
 JSON with sorted keys and no locale or platform dependence.
 

@@ -113,7 +113,7 @@ An empty span that consumes time. Useful inside `sequence`.
 * **Return type:**
   [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction)
 
-### an.ir.compose.duration_of(action, , play_extent=None)
+### an.ir.compose.duration_of(action, `*`, play_extent=None)
 
 Compute the total duration of an action tree without evaluating it.
 
@@ -135,7 +135,7 @@ Compute the total duration of an action tree without evaluating it.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.ir.compose.flatten(action, , start=0.0, play_extent=None)
+### an.ir.compose.flatten(action, `*`, start=0.0, play_extent=None)
 
 Walk a composition tree, emitting leaf actions with absolute times.
 
@@ -233,7 +233,7 @@ Run children one after the other. Total duration = sum of child durations.
 * **Return type:**
   [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction)
 
-### an.ir.compose.set_(target, property, value, , at=0.0)
+### an.ir.compose.set_(target, property, value, `*`, at=0.0)
 
 Discrete property set at time `at` (relative to its enclosing scope).
 
@@ -273,7 +273,7 @@ ValueError: stagger lag must be >= 0, got -1.0
 * **Return type:**
   [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction)
 
-### an.ir.compose.tween(target, property, to, duration, , from_=None, easing=INHERIT)
+### an.ir.compose.tween(target, property, to, duration, `*`, from_=None, easing=INHERIT)
 
 Animate a property from `from_` (or its current value) to `to`.
 

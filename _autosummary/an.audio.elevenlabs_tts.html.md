@@ -83,7 +83,7 @@ what may never run in memory).
 * **Type:**
   Every request is charged (an#311
 
-#### billed_characters(text, , audio_tags=None, model_id=None, \*\*\_options)
+#### billed_characters(text, `*`, audio_tags=None, model_id=None, \*\*\_options)
 
 Characters one request bills: the text as sent, audio tags included.
 
@@ -116,7 +116,7 @@ how a model takes direction (voxy’s registry).
 * **Type:**
   `model_id -> Dialect`
 
-#### list_voices(, search=None)
+#### list_voices(`*`, search=None)
 
 The account’s voices (its own plus the ones it saved), newest API.
 
@@ -134,7 +134,7 @@ the longest SSML break a model renders (voxy’s table).
 * **Type:**
   `model_id -> seconds`
 
-#### synthesis_options(voice, , emotion=None, direction=None)
+#### synthesis_options(voice, `*`, emotion=None, direction=None)
 
 The `synthesize` keyword arguments a voice document and a line imply.
 
@@ -150,7 +150,7 @@ and the emotion stays a face-only cue, as before.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### synthesize(text, voice_id=None, , model_id=None, voice_settings=None, seed=None, audio_tags=None, \*\*kw)
+#### synthesize(text, voice_id=None, `*`, model_id=None, voice_settings=None, seed=None, audio_tags=None, \*\*kw)
 
 Speak `text`. The clip’s `transcript` is `text` WITHOUT the tags,
 so alignment and captions never read a cue.
@@ -192,7 +192,7 @@ A voice document declares ElevenLabs settings that are malformed.
 The `voice_settings` keys the API takes, with the range each accepts
 (`None` = a boolean). `speed` is the API’s documented 0.7–1.2.
 
-### an.audio.elevenlabs_tts.model_dialect(model_id, , backend='elevenlabs')
+### an.audio.elevenlabs_tts.model_dialect(model_id, `*`, backend='elevenlabs')
 
 How `backend`’s model `model_id` takes delivery direction: voxy’s answer.
 
@@ -244,7 +244,7 @@ an.audio.elevenlabs_tts.ElevenLabsVoiceError: unknown voice_settings key(s) ['st
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.elevenlabs_tts.takes_audio_tags(model_id, , backend='elevenlabs')
+### an.audio.elevenlabs_tts.takes_audio_tags(model_id, `*`, backend='elevenlabs')
 
 Whether `model_id` reads inline audio tags.
 

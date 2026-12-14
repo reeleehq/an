@@ -22,14 +22,14 @@ True
 |--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
 | [`vocabulary_prompt`](#an.semantic.prompt.vocabulary_prompt)(\*[, kinds])            | The IR fields and every registered name, as prompt text.                           |
 
-### an.semantic.prompt.iterate_prompt(, preamble, postamble)
+### an.semantic.prompt.iterate_prompt(`*`, preamble, postamble)
 
 `preamble` + the generated vocabulary + `postamble` (the `an iterate` protocol).
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.semantic.prompt.vocabulary_prompt(, kinds=(('action', "Action kinds (an action's \`kind\`)"), ('entity', "Entity kinds (an entity's \`kind\`)"), ('motion_preset', 'Motion presets (\`play\` by name; \`args\` are the parameters shown)'), ('expression_preset', "Expression presets (an \`expression\`'s \`preset\`, a dialogue line's \`emotion\`)"), ('camera_move', 'Camera moves (\`camera: {move: …}\`)'), ('easing', "Easings (a tween's \`easing\`)")))
+### an.semantic.prompt.vocabulary_prompt(`*`, kinds=(('action', "Action kinds (an action's \`kind\`)"), ('entity', "Entity kinds (an entity's \`kind\`)"), ('motion_preset', 'Motion presets (\`play\` by name; \`args\` are the parameters shown)'), ('expression_preset', "Expression presets (an \`expression\`'s \`preset\`, a dialogue line's \`emotion\`)"), ('camera_move', 'Camera moves (\`camera: {move: …}\`)'), ('easing', "Easings (a tween's \`easing\`)")))
 
 The IR fields and every registered name, as prompt text.
 

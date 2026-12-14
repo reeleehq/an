@@ -10,7 +10,7 @@ display name, optional cloning source ref, and emotion presets.
 | [`VoicesStore`](#an.stores.voices.VoicesStore)(root_dir, \*[, ensure])   | JSON-only voice descriptors.   |
 |----------------------------------------------------------------------------------------|--------------------------------|
 
-### *class* an.stores.voices.VoicesStore(root_dir, , ensure=False)
+### *class* an.stores.voices.VoicesStore(root_dir, `*`, ensure=False)
 
 Bases: [`JsonDirStore`](an.stores.html.md#an.stores.JsonDirStore)
 

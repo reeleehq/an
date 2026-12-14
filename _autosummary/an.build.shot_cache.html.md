@@ -195,7 +195,7 @@ the engine that need every frame; `an cache gc` collects old frames.
 
 After a render, `report` holds what happened to each shot.
 
-#### entry_ids(shot, renderer, ctx, , window=None)
+#### entry_ids(shot, renderer, ctx, `*`, window=None)
 
 The catalog ids a [`plan()`](#an.build.shot_cache.ShotCache.plan) of this shot would read — computed by
 the same code, looking nothing up and rendering nothing. What
@@ -204,7 +204,7 @@ the same code, looking nothing up and rendering nothing. What
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-#### plan(shot, renderer, ctx, , needs_frames=False, window=None, force=False)
+#### plan(shot, renderer, ctx, `*`, needs_frames=False, window=None, force=False)
 
 `window` is what an assembled film needs from this shot
 (`an.assemble.ShotWindow`; `None` for a plain concat): a shot whose
@@ -222,7 +222,7 @@ A failed write never fails the render (the next render renders it).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### record_root(output_name, , profile, output)
+#### record_root(output_name, `*`, profile, output)
 
 Record what this render used, as a ROOT for `an.build.gc`; return its id.
 
@@ -294,7 +294,7 @@ renderer with no probe has the empty environment.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.shot_cache.explain_change(before, before_reads, after, after_reads, , before_code=None, after_code=None)
+### an.build.shot_cache.explain_change(before, before_reads, after, after_reads, `*`, before_code=None, after_code=None)
 
 Why a shot keyed `after` is not the entry keyed `before`, in words.
 
@@ -411,7 +411,7 @@ True
 
 The record type (`lacing.Artifact` subclass), built on first use.
 
-### an.build.shot_cache.shot_cache_store(root, , ensure=False)
+### an.build.shot_cache.shot_cache_store(root, `*`, ensure=False)
 
 A filesystem shot cache under `root`: `catalog/` + `blobs/` (lacing’s layout).
 

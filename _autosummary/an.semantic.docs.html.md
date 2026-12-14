@@ -37,7 +37,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.semantic.docs.skill_vocabulary_section(, owner='an')
+### an.semantic.docs.skill_vocabulary_section(`*`, owner='an')
 
 The markdown between the markers: one table per kind, then the methods by aspect.
 

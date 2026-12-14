@@ -244,7 +244,7 @@ index: the index to read (default: a scan of the stores)
 * **Return type:**
   [`FindResult`](#an.library.api.FindResult)
 
-### an.library.api.promote(libraries, ref, , to=None, as_id=None, allow_restricted=False, strict_assets=False)
+### an.library.api.promote(libraries, ref, `*`, to=None, as_id=None, allow_restricted=False, strict_assets=False)
 
 Copy one version into another library — by default the core `an` library.
 
@@ -383,7 +383,7 @@ its file is called (review-288 S2). Keyword arguments go to [`publish()`](#an.li
 * **Return type:**
   [`PublishResult`](#an.library.api.PublishResult)
 
-### an.library.api.reindex(library, , search=None)
+### an.library.api.reindex(library, `*`, search=None)
 
 Rebuild `library`’s floor index from its versions. Returns the number of blobs indexed.
 
@@ -406,7 +406,7 @@ R4-N4).
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.library.api.retire(library, asset_id, , by, reason)
+### an.library.api.retire(library, asset_id, `*`, by, reason)
 
 Retire an asset id: recorded, hidden from `find` by default, never deleted.
 
@@ -438,7 +438,7 @@ search.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`IndexEntry`](#an.library.api.IndexEntry)]
 
-### an.library.api.set_status(library, asset_id, status, , by, reason)
+### an.library.api.set_status(library, asset_id, status, `*`, by, reason)
 
 Set an asset’s curation status, recording who and why; return the record.
 

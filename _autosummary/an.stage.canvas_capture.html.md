@@ -79,7 +79,7 @@ What `HTMLCanvasElement.toDataURL('image/png')` returns. Anything else —
 `"data:,"` for a zero-size canvas, or a JPEG a browser fell back to — is
 refused rather than decoded as whatever it happens to be.
 
-### an.stage.canvas_capture.canvas_frame_png(samples, , frame, factor=1, size=None, compress_level=None)
+### an.stage.canvas_capture.canvas_frame_png(samples, `*`, frame, factor=1, size=None, compress_level=None)
 
 One output frame’s canvas PNGs -> the RGB PNG the screenshot path writes.
 
@@ -111,7 +111,7 @@ an.stage.canvas_capture.CanvasCaptureError: frame 9: resolved to 6x4, declared 3
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.stage.canvas_capture.decode_data_url(url, , frame)
+### an.stage.canvas_capture.decode_data_url(url, `*`, frame)
 
 A `toDataURL('image/png')` result -> the PNG’s bytes, or refuse.
 
@@ -127,7 +127,7 @@ an.stage.canvas_capture.CanvasCaptureError: frame 3: the canvas returned 'data:,
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.stage.canvas_capture.opaque_rgb(png, , frame)
+### an.stage.canvas_capture.opaque_rgb(png, `*`, frame)
 
 Decode a canvas PNG to an RGB `PIL.Image`, refusing any transparency.
 

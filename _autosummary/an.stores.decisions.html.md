@@ -12,7 +12,7 @@ by integer index (as a string) for uniformity with the other stores, plus an
 | [`DecisionLogStore`](#an.stores.decisions.DecisionLogStore)(log_path, \*[, ensure])   | Append-only JSONL log keyed by ordinal index (as string).   |
 |---------------------------------------------------------------------------------------------|-------------------------------------------------------------|
 
-### *class* an.stores.decisions.DecisionLogStore(log_path, , ensure=False)
+### *class* an.stores.decisions.DecisionLogStore(log_path, `*`, ensure=False)
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -32,7 +32,7 @@ forbidden; the log is append-only by design.
 (1, 2)
 ```
 
-#### append(, kind, body, \*\*extra)
+#### append(`*`, kind, body, \*\*extra)
 
 Append one decision; returns its ordinal index.
 

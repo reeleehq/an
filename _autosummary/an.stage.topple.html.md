@@ -124,7 +124,7 @@ the top edge of the convex `hull` where `x` is over it, else `floor`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.topple.sweeps_into(hull, dx, other, , slack=1.0)
+### an.stage.topple.sweeps_into(hull, dx, other, `*`, slack=1.0)
 
 Whether convex `hull`, slid `dx` px along the floor, runs into `other`.
 

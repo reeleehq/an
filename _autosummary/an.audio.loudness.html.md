@@ -212,7 +212,7 @@ voice it had to cap or could not bring within [`MISS_WARNING_DB`](#an.audio.loud
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`VoiceLevel`](#an.audio.loudness.VoiceLevel)]
 
-### an.audio.loudness.leveled_audio(audio, , gain_db, peak_db)
+### an.audio.loudness.leveled_audio(audio, `*`, gain_db, peak_db)
 
 `audio` at `gain_db`, its peaks held at `peak_db` dBFS, as a 16-bit
 PCM WAV of exactly the length of the decoded source (an MP3 source is
@@ -221,7 +221,7 @@ stored decoded, as the mux would decode it).
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.audio.loudness.leveled_key(source, , gain_db, peak_db)
+### an.audio.loudness.leveled_key(source, `*`, gain_db, peak_db)
 
 The content key of a leveled line: the sha256 of its source audio’s
 BYTES (not the request that made them: a take re-synthesised under the
@@ -236,7 +236,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.loudness.limit_peaks(samples, , ceiling, window=1)
+### an.audio.loudness.limit_peaks(samples, `*`, ceiling, window=1)
 
 `samples` with no sample above `ceiling` (absolute, full scale 1.0):
 `mixing.loudness.limit_peaks()` (sample peak), the lookahead limiter

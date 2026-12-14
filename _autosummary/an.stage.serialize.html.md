@@ -73,7 +73,7 @@ A named, reusable animation clip.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.stage.serialize.AssetJSON(, src, width=None, height=None, duration=None, \*\*extra_data)
+### *class* an.stage.serialize.AssetJSON(`*`, src, width=None, height=None, duration=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -83,7 +83,7 @@ A single asset (texture / audio file).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.stage.serialize.AssetResolutionJSON(, id, kind, store, ref, resolved, fallback=False, detail='', \*\*extra_data)
+### *class* an.stage.serialize.AssetResolutionJSON(`*`, id, kind, store, ref, resolved, fallback=False, detail='', \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -264,7 +264,7 @@ the pack’s COLOURS are already resolved into the nodes, so this is
 provenance rather than an instruction. Omitted from the serialized
 document when unset (see the wrap serializer below).
 
-### *class* an.stage.serialize.KeyframeJSON(, time, value, easing=None, \*\*extra_data)
+### *class* an.stage.serialize.KeyframeJSON(`*`, time, value, easing=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -310,7 +310,7 @@ This node’s place among its siblings when its parent sorts them
 (an#403): a nested chain whose declared draw order is not the tree’s
 (a far arm behind the torso it nests under). `None` = insertion order.
 
-### *class* an.stage.serialize.PathJSON(, points, stroke_width, color, cap='round', join='round', trim_start=0.0, trim_end=1.0, head_length=0.0, head_width=0.0, dash=0.0, gap=0.0, dash_offset=0.0, tail_head_length=0.0, tail_head_width=0.0, closed=False, fill=None, fill_alpha=1.0, width_profile=None, drawings=None, \*\*extra_data)
+### *class* an.stage.serialize.PathJSON(`*`, points, stroke_width, color, cap='round', join='round', trim_start=0.0, trim_end=1.0, head_length=0.0, head_width=0.0, dash=0.0, gap=0.0, dash_offset=0.0, tail_head_length=0.0, tail_head_width=0.0, closed=False, fill=None, fill_alpha=1.0, width_profile=None, drawings=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -371,7 +371,7 @@ Omitted when unset.
 * **Type:**
   A variable-width stroke (an#161)
 
-### *class* an.stage.serialize.PlacedClipJSON(, animation_id, start_time=0.0, duration=None, speed=1.0, blend_in=0.0, blend_out=0.0, \*\*extra_data)
+### *class* an.stage.serialize.PlacedClipJSON(`*`, animation_id, start_time=0.0, duration=None, speed=1.0, blend_in=0.0, blend_out=0.0, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -401,7 +401,7 @@ A sequence of placed clips with optional target-prefix metadata.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.stage.serialize.TransformJSON(, x=0.0, y=0.0, rotation=0.0, scale_x=1.0, scale_y=1.0, skew_x=0.0, skew_y=0.0, pivot_x=0.0, pivot_y=0.0, alpha=1.0, \*\*extra_data)
+### *class* an.stage.serialize.TransformJSON(`*`, x=0.0, y=0.0, rotation=0.0, scale_x=1.0, scale_y=1.0, skew_x=0.0, skew_y=0.0, pivot_x=0.0, pivot_y=0.0, alpha=1.0, \*\*extra_data)
 
 Bases: `_JSONModel`
 
@@ -447,7 +447,7 @@ and the `tint` (a multiply) of a sprite copy. Compiled by
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.stage.serialize.VisualJSON(, kind='rect', fit='stretch', texture_id=None, asset_id=None, asset_sets=None, width=50.0, height=50.0, anchor_x=0.5, anchor_y=0.5, color='#888888', path=None, underlays=None, blend=None, asset_geometry=None, z_index=None, \*\*extra_data)
+### *class* an.stage.serialize.VisualJSON(`*`, kind='rect', fit='stretch', texture_id=None, asset_id=None, asset_sets=None, width=50.0, height=50.0, anchor_x=0.5, anchor_y=0.5, color='#888888', path=None, underlays=None, blend=None, asset_geometry=None, z_index=None, \*\*extra_data)
 
 Bases: `_JSONModel`
 

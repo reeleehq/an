@@ -140,7 +140,7 @@ rod’s `L²/12`, a square’s `a²/6`).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.rigid.pivot_fall(centre, pivot, , gravity, omega=0.0, inertia_cm=1.0, stop=None, cap=4.0)
+### an.stage.rigid.pivot_fall(centre, pivot, `*`, gravity, omega=0.0, inertia_cm=1.0, stop=None, cap=4.0)
 
 A body whose centre is at `centre` turning about `pivot` under
 `gravity` (px/s², down), from angular velocity `omega` (rad/s,

@@ -96,7 +96,7 @@ compares. Alpha is dropped at the boundary (see [`to_rgb()`](#an.bench.png.to_rg
 Bit depth. 16-bit PNGs are refused rather than truncated — a silently
 halved code value is exactly the class of bug this corpus exists to catch.
 
-### an.bench.png.decode_png(data, , decoder='auto')
+### an.bench.png.decode_png(data, `*`, decoder='auto')
 
 Decode an 8-bit truecolour PNG to `(H, W, C)` uint8, `C` in `{3, 4}`.
 
@@ -118,7 +118,7 @@ True
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.bench.png.encode_png(rgb, , level=9)
+### an.bench.png.encode_png(rgb, `*`, level=9)
 
 Encode `(H, W, 3)` uint8 as an 8-bit truecolour PNG, every row filter 0.
 
@@ -156,7 +156,7 @@ frame size changed partway through — is exactly the one sampling misses.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### an.bench.png.read_png(path, , decoder='auto')
+### an.bench.png.read_png(path, `*`, decoder='auto')
 
 `(H, W, 3)` uint8 for a PNG on disk, alpha dropped only if opaque.
 
@@ -192,7 +192,7 @@ changes, so a non-opaque alpha is an error rather than a silent narrowing.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.bench.png.write_png(path, rgb, , level=9)
+### an.bench.png.write_png(path, rgb, `*`, level=9)
 
 Write `rgb` as a filter-0 PNG and **verify the round trip** before returning.
 

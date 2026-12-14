@@ -186,7 +186,7 @@ A declaration names a body, a point or a joint the shot does not have.
 the shot (`joints/0`, `actions/2`): what `an validate`’s
 `unknown_body` check reports.
 
-### an.stage.solve.build_puppet(doc, shot, mall, decl, , vocab=None)
+### an.stage.solve.build_puppet(doc, shot, mall, decl, `*`, vocab=None)
 
 The bodies and joints of `shot` as built in `doc`; raises
 [`UnknownBodyError`](#an.stage.solve.UnknownBodyError) naming every reference it cannot resolve.
@@ -211,7 +211,7 @@ the `support` check measures for that contact.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.solve.declarations(shot, mall, , verbs=True, play_extent=None)
+### an.stage.solve.declarations(shot, mall, `*`, verbs=True, play_extent=None)
 
 The joints `shot` declares (its entities’ descriptors’, its entities’,
 its own, in that order) and its verbs, flattened to shot time.
@@ -219,7 +219,7 @@ its own, in that order) and its verbs, flattened to shot time.
 * **Return type:**
   [`Declarations`](#an.stage.solve.Declarations)
 
-### an.stage.solve.joint_residuals(doc, shot, mall, , times=None)
+### an.stage.solve.joint_residuals(doc, shot, mall, `*`, times=None)
 
 How far each joined joint of `shot` is from holding in `doc`, at
 every frame: `(puppet, times, gaps[k][j], range_excess[k][j])` (px; and
@@ -248,7 +248,7 @@ solver cannot hold, and the part would drift off its joint. A small drawing
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.solve.locate_point(ref, scope, , side)
+### an.stage.solve.locate_point(ref, scope, `*`, side)
 
 A body reference as the point it names: a [`NodePoint`](#an.stage.solve.NodePoint), a world
 `Point` (`world@x,y` or `[x, y]`), or the message saying why it

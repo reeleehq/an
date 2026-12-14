@@ -26,7 +26,7 @@ audio pipeline (which prefers WAV) can read frames + duration directly.
 | [`MacSayTTSError`](#an.audio.mac_say_tts.MacSayTTSError)   | Raised when the `say` subprocess fails.   |
 |-------------------------------------------------------------------|-------------------------------------------|
 
-### *class* an.audio.mac_say_tts.MacSayTTS(, default_voice_id='Samantha', sample_rate=22050, rate_wpm=None)
+### *class* an.audio.mac_say_tts.MacSayTTS(`*`, default_voice_id='Samantha', sample_rate=22050, rate_wpm=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

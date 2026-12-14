@@ -202,7 +202,7 @@ Bases: [`LibraryError`](an.library.api.html.md#an.library.api.LibraryError)
 
 Stored bytes, paths or a stored manifest do not match what was recorded.
 
-### *class* an.library.Kit(, kind='Kit', schema_version='0.1.0', name, members, note=None, \*\*extra_data)
+### *class* an.library.Kit(`*`, kind='Kit', schema_version='0.1.0', name, members, note=None, \*\*extra_data)
 
 Bases: `BaseModel`
 
@@ -212,7 +212,7 @@ The kit document: a name, its pinned members, and a note saying what it is for.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.library.KitMember(, ref, key=None, \*\*extra_data)
+### *class* an.library.KitMember(`*`, ref, key=None, \*\*extra_data)
 
 Bases: `BaseModel`
 
@@ -394,7 +394,7 @@ analyser — an honest empty answer, not a guess.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]], [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.library.build_library_mall(root=None, , package='an', \*\*overrides)
+### an.library.build_library_mall(root=None, `*`, package='an', \*\*overrides)
 
 The library mall of `package`: `records`, `versions` (write-once), `blobs` (CAS).
 
@@ -428,7 +428,7 @@ validate` runs this on every project (an#240). Each disagreement, and each
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.library.checkout(libraries, project_dir, ref, , key=None, mall=None, lock=None, overwrite=False, upgrade=False, for_kit=False)
+### an.library.checkout(libraries, project_dir, ref, `*`, key=None, mall=None, lock=None, overwrite=False, upgrade=False, for_kit=False)
 
 Materialise a library version into a project, carry its rights, pin it.
 
@@ -468,7 +468,7 @@ sends it back as a new version derived from this one.
 * **Return type:**
   [`CheckoutResult`](#an.library.CheckoutResult)
 
-### an.library.checkout_kit(libraries, project_dir, ref, , overwrite=False, upgrade=False, only=None, skip=(), mall=None, lock=None)
+### an.library.checkout_kit(libraries, project_dir, ref, `*`, overwrite=False, upgrade=False, only=None, skip=(), mall=None, lock=None)
 
 Check the members of a kit out into a project, pin each, and record the kit.
 
@@ -507,7 +507,7 @@ and the project is untouched.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CheckoutResult`](#an.library.CheckoutResult)]
 
-### an.library.drift_findings(project_dir=None, , mall=None, lock=None, libraries=None)
+### an.library.drift_findings(project_dir=None, `*`, mall=None, lock=None, libraries=None)
 
 One `info` Finding per checked-out entry that is no longer — or cannot be shown to be — its pinned version.
 
@@ -580,7 +580,7 @@ index: the index to read (default: a scan of the stores)
 * **Return type:**
   [`FindResult`](an.library.api.html.md#an.library.api.FindResult)
 
-### an.library.library_root(root=None, , package='an', environ=None, platform=None)
+### an.library.library_root(root=None, `*`, package='an', environ=None, platform=None)
 
 The data root of `package` — its library and its projects live under it.
 
@@ -616,7 +616,7 @@ overrides: stores to inject (`records`, `versions`, `blobs`), as in
 * **Return type:**
   [`Library`](an.library.federation.html.md#an.library.federation.Library)
 
-### an.library.parse_ref(text, , require_version=False, require_pin=False)
+### an.library.parse_ref(text, `*`, require_version=False, require_pin=False)
 
 Parse a library reference.
 
@@ -638,7 +638,7 @@ AssetIdError: ...
 * **Return type:**
   [`LibraryRef`](an.library.ids.html.md#an.library.ids.LibraryRef)
 
-### an.library.project_dir(project_id, root=None, , package='an', environ=None)
+### an.library.project_dir(project_id, root=None, `*`, package='an', environ=None)
 
 The default directory of the agent-made project `project_id` (design §7.5).
 
@@ -660,7 +660,7 @@ ValueError: ...
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.library.projects_root(root=None, , package='an', environ=None)
+### an.library.projects_root(root=None, `*`, package='an', environ=None)
 
 Where agent-made projects go by default: `<root>/projects/`.
 
@@ -672,7 +672,7 @@ Where agent-made projects go by default: `<root>/projects/`.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.library.promote(libraries, ref, , to=None, as_id=None, allow_restricted=False, strict_assets=False)
+### an.library.promote(libraries, ref, `*`, to=None, as_id=None, allow_restricted=False, strict_assets=False)
 
 Copy one version into another library — by default the core `an` library.
 
@@ -811,7 +811,7 @@ its file is called (review-288 S2). Keyword arguments go to [`publish()`](#an.li
 * **Return type:**
   [`PublishResult`](an.library.api.html.md#an.library.api.PublishResult)
 
-### an.library.publish_kit(library, asset_id, members, , search=None, name=None, note=None, \*\*curation)
+### an.library.publish_kit(library, asset_id, members, `*`, search=None, name=None, note=None, \*\*curation)
 
 Publish a kit — a pinned set of assets — as the next version of `asset_id` in `library`.
 
@@ -848,7 +848,7 @@ itself a kit, one with no project store, or two members landing in one
 * **Return type:**
   [`PublishResult`](an.library.api.html.md#an.library.api.PublishResult)
 
-### an.library.register_analyser(kind, , version='', subject='asset', owner='an')
+### an.library.register_analyser(kind, `*`, version='', subject='asset', owner='an')
 
 Register an analyser. Two forms.
 
@@ -860,14 +860,14 @@ registers the decorated derivation.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.library.register_asset_kind(name, , store=None, descriptor=None, credits_store=None)
+### an.library.register_asset_kind(name, `*`, store=None, descriptor=None, credits_store=None)
 
 Register (or re-register) an asset kind. Returns it.
 
 * **Return type:**
   [`AssetKind`](an.library.kinds.html.md#an.library.kinds.AssetKind)
 
-### an.library.register_capability(name, , description='', remedy='', subject='asset', command=None, version='1', owner='an')
+### an.library.register_capability(name, `*`, description='', remedy='', subject='asset', command=None, version='1', owner='an')
 
 Register a capability (or a [`Capability`](#an.library.Capability)). Returns it.
 
@@ -885,7 +885,7 @@ True
 * **Return type:**
   [`Capability`](an.capabilities.html.md#an.capabilities.Capability)
 
-### an.library.register_root(package, root, , registry=None)
+### an.library.register_root(package, root, `*`, registry=None)
 
 Record `root` (`package`’s library root) in the registry; `True` if it was new.
 
@@ -895,7 +895,7 @@ or written: a library the floor cannot find later must not be written to.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.library.registered_roots(, registry=None)
+### an.library.registered_roots(`*`, registry=None)
 
 `(package, root)` for every root ever registered, oldest first, each once.
 
@@ -906,7 +906,7 @@ caller’s to check. A registry that exists but cannot be read raises
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]]
 
-### an.library.reindex(library, , search=None)
+### an.library.reindex(library, `*`, search=None)
 
 Rebuild `library`’s floor index from its versions. Returns the number of blobs indexed.
 
@@ -942,7 +942,7 @@ it resolved in.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Library`](an.library.federation.html.md#an.library.federation.Library), [`LibraryRef`](an.library.ids.html.md#an.library.ids.LibraryRef), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.library.retire(library, asset_id, , by, reason)
+### an.library.retire(library, asset_id, `*`, by, reason)
 
 Retire an asset id: recorded, hidden from `find` by default, never deleted.
 
@@ -962,7 +962,7 @@ into it is refused unless it passes `status=` to revive it.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.library.roll_up(sources, , inherited=())
+### an.library.roll_up(sources, `*`, inherited=())
 
 Roll labelled sources (and parents’ rights) up to one [`Rights`](#an.library.Rights).
 
@@ -992,7 +992,7 @@ search.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`IndexEntry`](an.library.api.html.md#an.library.api.IndexEntry)]
 
-### an.library.search_path(package='an', , extra=(), roots=None)
+### an.library.search_path(package='an', `*`, extra=(), roots=None)
 
 The ordered libraries `package` reads: its own, then the core `an`, then `extra`.
 
@@ -1007,7 +1007,7 @@ A name appears once, at its first position.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Library`](an.library.federation.html.md#an.library.federation.Library)]
 
-### an.library.set_status(library, asset_id, status, , by, reason)
+### an.library.set_status(library, asset_id, status, `*`, by, reason)
 
 Set an asset’s curation status, recording who and why; return the record.
 
@@ -1024,7 +1024,7 @@ version is touched: a project pinned to one keeps reading it.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.library.sheet(refs, , libraries=None, package=None, out=None, cell=256, columns=None, parts=False, allow_private_here=False)
+### an.library.sheet(refs, `*`, libraries=None, package=None, out=None, cell=256, columns=None, parts=False, allow_private_here=False)
 
 Write a contact sheet of `refs` (`[<library>:]<id>[@<version>]`) to one PNG.
 
@@ -1052,7 +1052,7 @@ The record, the resolved version, its recomputed rights and the list of versions
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.library.verify_checkout(libraries, project_dir, , mall=None, lock=None)
+### an.library.verify_checkout(libraries, project_dir, `*`, mall=None, lock=None)
 
 `{<store>/<key>: differences}` for every pinned entry; empty lists are intact copies.
 

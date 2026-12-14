@@ -139,7 +139,7 @@ One clip’s delivery, in the units [`METRICS`](#an.verify.prosody.METRICS) desc
 `nan` means “not measurable on this clip” (no text for a rate, no pause
 for a pause length, no voiced phrase for a contour).
 
-#### as_dict(, ndigits=3)
+#### as_dict(`*`, ndigits=3)
 
 The stats as a plain dict, floats rounded (`nan` becomes `None`).
 
@@ -152,7 +152,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A prosody target names no metric, or is not a `[low, high]` range.
 
-### an.verify.prosody.check_prosody(stats, targets, , miss_severity='warning', path_prefix='<prosody>')
+### an.verify.prosody.check_prosody(stats, targets, `*`, miss_severity='warning', path_prefix='<prosody>')
 
 One finding per target `stats` misses (an `info` for one it cannot measure).
 
@@ -176,14 +176,14 @@ Bracketed audio tags (`[sighs]`) are not words and are skipped.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.verify.prosody.decode_audio(path, , sr=16000, ffmpeg='ffmpeg')
+### an.verify.prosody.decode_audio(path, `*`, sr=16000, ffmpeg='ffmpeg')
 
 Any audio file ffmpeg reads, as mono float32 samples at `sr` Hz.
 
 * **Return type:**
   `ndarray`
 
-### an.verify.prosody.join_speech(clips, sr, , gap_s=0.0, speech_floor_db=30.0, hop_s=0.01, window_s=0.025)
+### an.verify.prosody.join_speech(clips, sr, `*`, gap_s=0.0, speech_floor_db=30.0, hop_s=0.01, window_s=0.025)
 
 Clips with their leading and trailing silence trimmed, joined with `gap_s`
 of silence — so a set of lines measures as one performance without the
@@ -199,7 +199,7 @@ True
 * **Return type:**
   `ndarray`
 
-### an.verify.prosody.measure_lines(paths, , texts=None, sr=16000, \*\*knobs)
+### an.verify.prosody.measure_lines(paths, `*`, texts=None, sr=16000, \*\*knobs)
 
 Measure each file on its own (with its own text) and return the
 [`median_stats()`](#an.verify.prosody.median_stats) — the comparison for targets measured per sentence.
@@ -207,7 +207,7 @@ Measure each file on its own (with its own text) and return the
 * **Return type:**
   [`ProsodyStats`](#an.verify.prosody.ProsodyStats)
 
-### an.verify.prosody.measure_prosody(samples, sr, , text=None, hop_s=0.01, window_s=0.025, fmin=60.0, fmax=500.0, speech_floor_db=30.0, min_pause_s=0.12, phrase_pause_s=0.25, emphasis_db=6.0, emphasis_st=3.0, peak_gap_s=0.12, final_share=0.25, reference_hz=None)
+### an.verify.prosody.measure_prosody(samples, sr, `*`, text=None, hop_s=0.01, window_s=0.025, fmin=60.0, fmax=500.0, speech_floor_db=30.0, min_pause_s=0.12, phrase_pause_s=0.25, emphasis_db=6.0, emphasis_st=3.0, peak_gap_s=0.12, final_share=0.25, reference_hz=None)
 
 Measure one clip’s delivery (see the module docstring for each metric).
 
@@ -218,7 +218,7 @@ used only to count syllables for the two rates; `reference_hz` is the pitch
 * **Return type:**
   [`ProsodyStats`](#an.verify.prosody.ProsodyStats)
 
-### an.verify.prosody.measure_prosody_file(paths, , text=None, sr=16000, \*\*knobs)
+### an.verify.prosody.measure_prosody_file(paths, `*`, text=None, sr=16000, \*\*knobs)
 
 Measure one audio file, or several joined by [`join_speech()`](#an.verify.prosody.join_speech) (one
 performance). `text` is the words of all of them together.
@@ -247,7 +247,7 @@ measured per sentence.
 * **Return type:**
   [`ProsodyStats`](#an.verify.prosody.ProsodyStats)
 
-### an.verify.prosody.pitch_track(samples, sr, , fmin=60.0, fmax=500.0, hop_s=0.01, window_s=0.025, threshold=0.1, voicing_threshold=0.35, chunk=4096)
+### an.verify.prosody.pitch_track(samples, sr, `*`, fmin=60.0, fmax=500.0, hop_s=0.01, window_s=0.025, threshold=0.1, voicing_threshold=0.35, chunk=4096)
 
 A YIN pitch track: Hz per hop, `nan` where no period is found.
 
@@ -264,7 +264,7 @@ True
 * **Return type:**
   `ndarray`
 
-### an.verify.prosody.prosody_lint(audio, targets, , text=None, miss_severity='warning')
+### an.verify.prosody.prosody_lint(audio, targets, `*`, text=None, miss_severity='warning')
 
 Measure `audio` (a path, several paths, or stats already measured) and
 report each target it misses. Passes unless `miss_severity` is `error`.
@@ -272,7 +272,7 @@ report each target it misses. Passes unless `miss_severity` is `error`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`ProsodyStats`](#an.verify.prosody.ProsodyStats), [`VerificationReport`](an.verify.html.md#an.verify.VerificationReport)]
 
-### an.verify.prosody.target_distance(stats, targets, , unmeasurable=1.0)
+### an.verify.prosody.target_distance(stats, targets, `*`, unmeasurable=1.0)
 
 How far `stats` sits from `targets`: `(outside, off_centre)`, lower is closer.
 

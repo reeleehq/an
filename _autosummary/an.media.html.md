@@ -65,7 +65,7 @@ The registry name, and the format’s usual name.
 
 The deliverable’s suffix (`".mp4"`), or `""` for a directory.
 
-#### write(frames_dir, output, , fps)
+#### write(frames_dir, output, `*`, fps)
 
 Write `frames_dir` (rendered at `fps`) to `output`; return it.
 
@@ -154,7 +154,7 @@ an.media.supersample.SupersampleError: supersample must be >= 1, got 0
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.media.check_frame_samples(frame_samples, , total_frames, duration)
+### an.media.check_frame_samples(frame_samples, `*`, total_frames, duration)
 
 Validate `frame_samples` against the render it is for; normalise to tuples.
 
@@ -189,7 +189,7 @@ A sink by name, built with `knobs`; the error lists what exists.
 * **Return type:**
   [`FrameSink`](an.media.sinks.html.md#an.media.sinks.FrameSink)
 
-### an.media.mean_png_bytes(shots, , factor)
+### an.media.mean_png_bytes(shots, `*`, factor)
 
 Spatially resolve each screenshot by `factor`, then average them in time.
 
@@ -217,7 +217,7 @@ mux reads the directory: the directory is what must hold every frame.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### an.media.register_sink(name, factory, , replace=False)
+### an.media.register_sink(name, factory, `*`, replace=False)
 
 Register a sink factory under `name`; refuse a silent replacement.
 

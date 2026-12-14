@@ -37,7 +37,7 @@ Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](h
 
 How a clip behaves past its natural duration.
 
-### an.adapters.cutout.clip.evaluate(clip, t, , kind_of=None)
+### an.adapters.cutout.clip.evaluate(clip, t, `*`, kind_of=None)
 
 Evaluate `clip` at time `t`, returning a `Pose`.
 

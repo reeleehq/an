@@ -111,7 +111,7 @@ an.media.supersample.SupersampleError: supersample must be >= 1, got 0
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.media.supersample.resolve_png_bytes(data, , factor)
+### an.media.supersample.resolve_png_bytes(data, `*`, factor)
 
 Decode a screenshot, block-mean it down by `factor`, re-encode.
 

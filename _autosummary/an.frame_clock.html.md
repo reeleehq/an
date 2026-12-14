@@ -214,7 +214,7 @@ femtosecond apart would only divide by that femtosecond).
 * **Type:**
   Two camera key instants closer than this (s) are one key
 
-### an.frame_clock.camera_grid(duration, , fps, step_hz=None, frame_samples=None, sample_fps=None, merge_eps=1e-09)
+### an.frame_clock.camera_grid(duration, `*`, fps, step_hz=None, frame_samples=None, sample_fps=None, merge_eps=1e-09)
 
 The ONE sampler for a non-affine camera — a follow, a dolly, anything
 the runtime cannot evaluate from a few eased keys (an#626).
@@ -269,7 +269,7 @@ Frames in a render of `duration` seconds — the renderer’s own rule.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.frame_clock.frame_times(duration, , fps)
+### an.frame_clock.frame_times(duration, `*`, fps)
 
 The time of every frame a `duration` render draws, the end included
 (`k / fps`, the renderer’s own expression, capped at `duration`).
@@ -286,7 +286,7 @@ over [`grid_times()`](#an.frame_clock.grid_times); neither restates it.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.frame_clock.grid_times(duration, , fps, step_hz=None)
+### an.frame_clock.grid_times(duration, `*`, fps, step_hz=None)
 
 A shot’s own grid: every frame ([`frame_times()`](#an.frame_clock.frame_times)), or its step grid
 ([`step_times()`](#an.frame_clock.step_times)) under `step_hz`. What the solve runs at.

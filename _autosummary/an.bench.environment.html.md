@@ -74,7 +74,7 @@ fails on any suffix that lands in neither this set nor
 `RUNTIME_DIGEST_SUFFIXES`, so a future runtime asset (an `.svg`, `.woff`,
 `.wasm`, `.mjs`) cannot silently fall outside what the digest sees (an#141).
 
-### an.bench.environment.environment_record(, pix_fmt, x264_sei=None, browser=None)
+### an.bench.environment.environment_record(`*`, pix_fmt, x264_sei=None, browser=None)
 
 Everything about this machine that could plausibly move a number.
 
@@ -102,7 +102,7 @@ The ffmpeg build banner. Informational — the `x264_sei` is the key.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.bench.environment.home_relative(path, , home=None)
+### an.bench.environment.home_relative(path, `*`, home=None)
 
 `path` with the user’s home directory spelled `~`.
 

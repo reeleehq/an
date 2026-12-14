@@ -170,7 +170,7 @@ first that does not — the same frames the picture shows it on.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Cue`](#an.captions.Cue)]
 
-### an.captions.caption_pages(scene, , fps, captions=None)
+### an.captions.caption_pages(scene, `*`, fps, captions=None)
 
 Every caption page of `scene`, shot by shot, in the order shown.
 
@@ -187,7 +187,7 @@ rest of the picture, while the sidecar’s cue is simply on.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CaptionPage`](#an.captions.CaptionPage)]
 
-### an.captions.captioned_shot(shot, pages, captions, , fps, mall, shot_index=None, base_dir=None, resolution=None)
+### an.captions.captioned_shot(shot, pages, captions, `*`, fps, mall, shot_index=None, base_dir=None, resolution=None)
 
 `shot` with its caption pages burned in, and the mall to compile it with.
 
@@ -221,7 +221,7 @@ there
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.captions.paginate(words, , max_chars, max_lines)
+### an.captions.paginate(words, `*`, max_chars, max_lines)
 
 Split `words` into pages of at most `max_lines` wrapped lines, a new
 page starting after each sentence end. Returns index ranges.
@@ -246,7 +246,7 @@ page starting after each sentence end. Returns index ranges.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.captions.srt_for_scene(scene, , fps, pages=None)
+### an.captions.srt_for_scene(scene, `*`, fps, pages=None)
 
 The SubRip sidecar of `scene` rendered at `fps`.
 

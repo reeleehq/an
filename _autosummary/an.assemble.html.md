@@ -174,7 +174,7 @@ the shot-local frames taken as one encoded span.
 
 The shot-local frames the film needs as PNGs.
 
-### an.assemble.assemble_film(scene, shot_results, output, , fps, mall, work_dir, pix_fmt=None, parts=None)
+### an.assemble.assemble_film(scene, shot_results, output, `*`, fps, mall, work_dir, pix_fmt=None, parts=None)
 
 Assemble rendered shots into `output`: the picture as a concat of
 segments (transitions composed in), then the mix.
@@ -195,7 +195,7 @@ its own segment decodes to.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.assemble.duck_gain(t, spans, , duck_db, attack, release)
+### an.assemble.duck_gain(t, spans, `*`, duck_db, attack, release)
 
 The linear gain a ducked cue plays at, at film time `t` — the spec the
 ffmpeg expressions (`_duck_expressions()`) are written from.
@@ -214,7 +214,7 @@ already clear) and `release` seconds after.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.assemble.film_duration(scene, , fps=None)
+### an.assemble.film_duration(scene, `*`, fps=None)
 
 Seconds the delivered film runs: the shots’ durations, minus each
 dissolve’s overlap. Exactly `sum(durations)` for a scene without one, so
@@ -230,7 +230,7 @@ every existing document’s arithmetic is unchanged.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.assemble.film_timeline(shots, , fps, closing=None)
+### an.assemble.film_timeline(shots, `*`, fps, closing=None)
 
 Lay `shots` end to end, overlapping each dissolve, the last fading out
 by `closing` (the film’s closing fade, an#389). Raises
@@ -239,7 +239,7 @@ by `closing` (the film’s closing fade, an#389). Raises
 * **Return type:**
   [`FilmTimeline`](#an.assemble.FilmTimeline)
 
-### an.assemble.needs_assembly(scene, , fps=None)
+### an.assemble.needs_assembly(scene, `*`, fps=None)
 
 True when the scene asks for anything beyond hard cuts and shot audio.
 
@@ -278,7 +278,7 @@ fade, or a frame a window was widened over) is composed from PNGs.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Segment`](#an.assemble.Segment)]
 
-### an.assemble.shot_parts(frames, window, , fps, work_dir, pix_fmt=None)
+### an.assemble.shot_parts(frames, window, `*`, fps, work_dir, pix_fmt=None)
 
 A rendered shot’s [`ShotParts`](#an.assemble.ShotParts) for `window`, from its frames.
 
@@ -289,7 +289,7 @@ encoder and argv — from the body’s PNGs, renumbered from zero in
 * **Return type:**
   [`ShotParts`](#an.assemble.ShotParts)
 
-### an.assemble.shot_windows(timeline, , min_segment_frames=3)
+### an.assemble.shot_windows(timeline, `*`, min_segment_frames=3)
 
 Each shot’s [`ShotWindow`](#an.assemble.ShotWindow): the frames its transitions touch,
 widened until every segment of the picture has `min_segment_frames`.
@@ -310,7 +310,7 @@ picture of one segment has no minimum (there is nothing to concatenate).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`ShotWindow`](#an.assemble.ShotWindow), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.assemble.transition_problems(shots, fps, , closing=None)
+### an.assemble.transition_problems(shots, fps, `*`, closing=None)
 
 Every reason these shots’ transitions cannot be assembled, as
 `(shot index, message)`. The ONE list `an validate` reports and
@@ -325,7 +325,7 @@ Every reason these shots’ transitions cannot be assembled, as
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.assemble.write_film_frames(timeline, frame_of, out_dir, , pattern=None)
+### an.assemble.write_film_frames(timeline, frame_of, out_dir, `*`, pattern=None)
 
 Every frame of the film as a PNG, in `out_dir` — what the delivered
 picture shows, frame for frame, BEFORE it is encoded.

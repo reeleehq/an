@@ -199,7 +199,7 @@ The inverse of [`project()`](#an.stage.timeline.Transform2D.project).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.timeline.clip_from_json(anim, , name=None)
+### an.stage.timeline.clip_from_json(anim, `*`, name=None)
 
 One compiled animation (`compiled.schema.json`’s `animation`) as a [`Clip`](#an.stage.timeline.Clip).
 
@@ -214,7 +214,7 @@ exactly what the runtime will.
 * **Return type:**
   [`Clip`](an.timing.clip.html.md#an.timing.clip.Clip)
 
-### an.stage.timeline.evaluate_timeline(timeline, t, , space=None)
+### an.stage.timeline.evaluate_timeline(timeline, t, `*`, space=None)
 
 Evaluate `timeline` at time `t`, merging poses across tracks/clips.
 
@@ -292,7 +292,7 @@ Used by the timeline to combine concurrent clips on the same target.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.stage.timeline.node_box(scene, path, , pose=None)
+### an.stage.timeline.node_box(scene, path, `*`, pose=None)
 
 The canvas rectangle `(x0, y0, x1, y1)` the visual at `path` occupies (an#445).
 
@@ -326,7 +326,7 @@ is its polyline’s, grown by half the stroke.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.timeline.screen_position(scene, path, , pose=None, point=(0.0, 0.0), camera=True)
+### an.stage.timeline.screen_position(scene, path, `*`, pose=None, point=(0.0, 0.0), camera=True)
 
 Where `point` in `path`’s local space lands on the canvas.
 
@@ -391,7 +391,7 @@ kernel’s ([`an.timing.timeline.timeline_from_compiled()`](an.timing.timeline.h
 * **Return type:**
   [`Timeline`](an.timing.timeline.html.md#an.timing.timeline.Timeline)
 
-### an.stage.timeline.transform_of(node, pose=None, , frame_height=1080.0)
+### an.stage.timeline.transform_of(node, pose=None, `*`, frame_height=1080.0)
 
 A node’s transform, with `pose` overriding what the document declares.
 

@@ -72,7 +72,7 @@ applier, which structurally could not apply swap or alpha values).
 
 alias of [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.timing.clip.evaluate(clip, t, , kind_of=None)
+### an.timing.clip.evaluate(clip, t, `*`, kind_of=None)
 
 Evaluate `clip` at time `t`, returning a `Pose`.
 

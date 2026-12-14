@@ -11,7 +11,7 @@ informational finding.
 | [`HumanInTheLoopVerifier`](#an.verify.human.HumanInTheLoopVerifier)(\*[, prompt])   | Open the mp4, prompt the user to approve.   |
 |-----------------------------------------------------------------------------------------|---------------------------------------------|
 
-### *class* an.verify.human.HumanInTheLoopVerifier(, prompt='Approve render? [y/N/r=reject]: ')
+### *class* an.verify.human.HumanInTheLoopVerifier(`*`, prompt='Approve render? [y/N/r=reject]: ')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

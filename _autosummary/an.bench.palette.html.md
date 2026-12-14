@@ -88,7 +88,7 @@ lip, fill, teeth, tongue. The mouth node’s own
 * **Type:**
   Painted by `drawMouthShape`
 
-### an.bench.palette.palette_for_scene(scene_json, , runtime_dir)
+### an.bench.palette.palette_for_scene(scene_json, `*`, runtime_dir)
 
 The declared palette of one staged shot.
 

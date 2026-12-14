@@ -59,7 +59,7 @@ Alias for field number 1
 
 Alias for field number 2
 
-### an.ir.dialogue.dialogue_layout(shot, , tempo_of=None)
+### an.ir.dialogue.dialogue_layout(shot, `*`, tempo_of=None)
 
 A [`LinePlacement`](#an.ir.dialogue.LinePlacement) for each dialogue line of `shot`, in order.
 

@@ -85,7 +85,7 @@ its normal (negative: sunk into it). On the ground, `ground - lowest`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.surface_line.body_surface(doc, nodes, mall, , rig, entity, node, frame=None, to_frame=None)
+### an.stage.surface_line.body_surface(doc, nodes, mall, `*`, rig, entity, node, frame=None, to_frame=None)
 
 `<body>@surface`’s segment (an#536): its two ends in node `frame`’s
 own coordinates (default: `node`’s), from the rig’s [`SURFACE_BONES`](#an.stage.surface_line.SURFACE_BONES)

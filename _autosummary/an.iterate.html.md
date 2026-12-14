@@ -70,7 +70,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Outcome of an iterate() call.
 
-### *class* an.iterate.Patch(, op, path, value=None)
+### *class* an.iterate.Patch(`*`, op, path, value=None)
 
 Bases: `BaseModel`
 
@@ -80,7 +80,7 @@ A single mutation against the SceneIR JSON tree.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.iterate.iterate(project_dir, instruction, , apply=True, model='claude-opus-4-7', max_tokens=4096, scene_file='scene.md')
+### an.iterate.iterate(project_dir, instruction, `*`, apply=True, model='claude-opus-4-7', max_tokens=4096, scene_file='scene.md')
 
 Apply a free-text instruction to the scene at `project_dir`.
 

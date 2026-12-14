@@ -118,7 +118,7 @@ The kinds that move a hand (a reach and a retract), as flattened leaves.
 
 The name of the floor in a target (`ground`, `ground@x`).
 
-### *class* an.ir.holds.GraspAction(, name=None, kind='grasp', by, item, reach=0.4, retract=0.35, lean=60.0, align=True, carry=None, \*\*extra_data)
+### *class* an.ir.holds.GraspAction(`*`, name=None, kind='grasp', by, item, reach=0.4, retract=0.35, lean=60.0, align=True, carry=None, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -150,7 +150,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 The kinds’ names.
 
-### *class* an.ir.holds.HandoverAction(, name=None, kind='handover', item, to, by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True, \*\*extra_data)
+### *class* an.ir.holds.HandoverAction(`*`, name=None, kind='handover', item, to, by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -171,7 +171,7 @@ as a `grasp` does, `align`).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.holds.PlaceAction(, name=None, kind='place', item, onto, by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0, \*\*extra_data)
+### *class* an.ir.holds.PlaceAction(`*`, name=None, kind='place', item, onto, by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -201,7 +201,7 @@ True
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.holds.ReleaseAction(, name=None, kind='release', item, at=0.0, anchor=None, onto=None, arc=0.0, rotation=None, bounce=None, \*\*extra_data)
+### *class* an.ir.holds.ReleaseAction(`*`, name=None, kind='release', item, at=0.0, anchor=None, onto=None, arc=0.0, rotation=None, bounce=None, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -232,7 +232,7 @@ The point name of a body’s supporting surface in a target (an#536):
 `crate@surface` (below the hand), `crate@surface@0.3` (that fraction of
 the way along it), as on the ground but on the body’s top, following it.
 
-### *class* an.ir.holds.SwapAction(, name=None, kind='swap', holder, take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True, \*\*extra_data)
+### *class* an.ir.holds.SwapAction(`*`, name=None, kind='swap', holder, take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -250,7 +250,7 @@ True
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.ir.holds.grasp(by, item, , reach=0.4, retract=0.35, lean=60.0, align=True, carry=None)
+### an.ir.holds.grasp(by, item, `*`, reach=0.4, retract=0.35, lean=60.0, align=True, carry=None)
 
 `by` takes `item`.
 
@@ -262,7 +262,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 * **Return type:**
   [`GraspAction`](#an.ir.holds.GraspAction)
 
-### an.ir.holds.handover(item, to, , by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True)
+### an.ir.holds.handover(item, to, `*`, by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True)
 
 Give `item` to `to`.
 
@@ -274,7 +274,7 @@ Give `item` to `to`.
 * **Return type:**
   [`HandoverAction`](#an.ir.holds.HandoverAction)
 
-### an.ir.holds.place(item, onto, , by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0)
+### an.ir.holds.place(item, onto, `*`, by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0)
 
 The hand holding `item` puts it `onto` a target.
 
@@ -286,7 +286,7 @@ The hand holding `item` puts it `onto` a target.
 * **Return type:**
   [`PlaceAction`](#an.ir.holds.PlaceAction)
 
-### an.ir.holds.release(item, , at=0.0, onto=None, arc=0.0, rotation=None, bounce=None)
+### an.ir.holds.release(item, `*`, at=0.0, onto=None, arc=0.0, rotation=None, bounce=None)
 
 Let `item` go at `at` (a drop; `onto: ground@x` to land there; `arc` > 0 to throw it up first).
 
@@ -300,7 +300,7 @@ Let `item` go at `at` (a drop; `onto: ground@x` to land there; `arc` > 0 to thro
 * **Return type:**
   [`ReleaseAction`](#an.ir.holds.ReleaseAction)
 
-### an.ir.holds.swap(holder, , take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True)
+### an.ir.holds.swap(holder, `*`, take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True)
 
 `by` takes `take` from `holder`; `give` goes there in its place.
 

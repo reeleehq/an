@@ -220,7 +220,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 The item of weld `index` is `distance` px from where it is held, at `at` s.
 
-### an.verify.constraints.airborne_faults(ys, dt, , strength=None)
+### an.verify.constraints.airborne_faults(ys, dt, `*`, strength=None)
 
 What is wrong with a flight sampled as `ys` (screen y, down is positive)
 every `dt` s: `hover` (level for more than `HOVER_FRAMES`),
@@ -310,14 +310,14 @@ that it could not ([`check_not_compiled()`](#an.verify.constraints.check_not_com
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.verify.constraints.continuity_findings(doc, , duration, fps, path='')
+### an.verify.constraints.continuity_findings(doc, `*`, duration, fps, path='')
 
 `[(severity, ir path, message)]` for a compiled shot’s jumps and short holds.
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.verify.constraints.discontinuities(timeline, , rest, duration)
+### an.verify.constraints.discontinuities(timeline, `*`, rest, duration)
 
 Every instant in `(0, duration]` where a numeric value of `timeline`
 jumps: the pose read just before the instant and just after it differ
@@ -378,7 +378,7 @@ True
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.verify.constraints.shape_drifts(entity, samples, , quantity, tolerance=None)
+### an.verify.constraints.shape_drifts(entity, samples, `*`, quantity, tolerance=None)
 
 The first of `samples` `(t, scale_x, scale_y)` whose `quantity` has left
 its starting value by more than `tolerance` (a fraction), as one drift
@@ -397,7 +397,7 @@ carrying the worst ratio seen from then on.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`ShapeDrift`](#an.verify.constraints.ShapeDrift)]
 
-### an.verify.constraints.short_holds(timeline, , fps)
+### an.verify.constraints.short_holds(timeline, `*`, fps)
 
 Step-held values shown for less than a frame: two `set``s of one property
 closer than ``1/fps`, so the first may never land on a frame.
@@ -415,7 +415,7 @@ closer than ``1/fps`, so the first may never land on a frame.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`ShortHold`](#an.verify.constraints.ShortHold)]
 
-### an.verify.constraints.unanticipated(moves, , min_move, frames, fps)
+### an.verify.constraints.unanticipated(moves, `*`, min_move, frames, fps)
 
 The moves of at least `min_move` with no anticipation: a move of the same
 channel, the other way, at most half as far, lasting `frames` frames, that
@@ -457,7 +457,7 @@ into any shot from the first absent one to the returning one, or by an entrance.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Vanishing`](#an.verify.constraints.Vanishing)]
 
-### an.verify.constraints.weld_drifts(samples, , index=0, offset=None, tolerance=4.0)
+### an.verify.constraints.weld_drifts(samples, `*`, index=0, offset=None, tolerance=4.0)
 
 The first instant of `samples` `(t, carrier centre, item centre)` at which
 the item is more than `tolerance` from its `offset` to the carrier (the

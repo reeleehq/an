@@ -65,7 +65,7 @@ the whole kit and leaves the project as it was.
 
 Schema version of the kit document (its own document kind).
 
-### *class* an.library.kits.Kit(, kind='Kit', schema_version='0.1.0', name, members, note=None, \*\*extra_data)
+### *class* an.library.kits.Kit(`*`, kind='Kit', schema_version='0.1.0', name, members, note=None, \*\*extra_data)
 
 Bases: `BaseModel`
 
@@ -75,7 +75,7 @@ The kit document: a name, its pinned members, and a note saying what it is for.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.library.kits.KitMember(, ref, key=None, \*\*extra_data)
+### *class* an.library.kits.KitMember(`*`, ref, key=None, \*\*extra_data)
 
 Bases: `BaseModel`
 
@@ -87,7 +87,7 @@ One member of a kit: a pinned reference and the project key it lands under.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.library.kits.checkout_kit(libraries, project_dir, ref, , overwrite=False, upgrade=False, only=None, skip=(), mall=None, lock=None)
+### an.library.kits.checkout_kit(libraries, project_dir, ref, `*`, overwrite=False, upgrade=False, only=None, skip=(), mall=None, lock=None)
 
 Check the members of a kit out into a project, pin each, and record the kit.
 
@@ -126,7 +126,7 @@ and the project is untouched.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CheckoutResult`](an.library.html.md#an.library.CheckoutResult)]
 
-### an.library.kits.publish_kit(library, asset_id, members, , search=None, name=None, note=None, \*\*curation)
+### an.library.kits.publish_kit(library, asset_id, members, `*`, search=None, name=None, note=None, \*\*curation)
 
 Publish a kit — a pinned set of assets — as the next version of `asset_id` in `library`.
 

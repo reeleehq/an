@@ -206,7 +206,7 @@ convenience.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]]
 
-### an.bench.mutants.run_mutants(names=None, , root=None)
+### an.bench.mutants.run_mutants(names=None, `*`, root=None)
 
 Apply each mutant, run its whole guard file, restore, and report.
 

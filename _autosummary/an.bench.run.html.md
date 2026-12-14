@@ -83,7 +83,7 @@ comment said 0.75, which is the same measurement taken against the
 `depth == 1` plane — a reference the pixel half cannot see, which is why
 `_reference` is now always the largest mover.)
 
-### an.bench.run.conversion_distance(frames_dir, lossless_mp4, , height, width, frames)
+### an.bench.run.conversion_distance(frames_dir, lossless_mp4, `*`, height, width, frames)
 
 How far this build’s PNG->YUV conversion sits from the encoder’s own.
 
@@ -103,7 +103,7 @@ A human-readable digest of a row — the thing `an bench` prints.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.bench.run.lossless_reference(frames_dir, fps, out, , delivered)
+### an.bench.run.lossless_reference(frames_dir, fps, out, `*`, delivered)
 
 Encode the frames losslessly and return the decode — the encoder’s input.
 
@@ -126,7 +126,7 @@ invisible (a 4:2:0 reference silently measuring a 4:4:4 delivery). Passing
 module default; that is right for a caller building a reference for its own
 sake and wrong for the bench, which always has the file in hand.
 
-### an.bench.run.naming_git_state(git, , blessed, root)
+### an.bench.run.naming_git_state(git, `*`, blessed, root)
 
 Which git state NAMES the row: the tree the run **left**, not the one it read.
 
@@ -161,7 +161,7 @@ single frame, which the fixture rule forbids.
 * **Return type:**
   [`Value`](an.bench.ledger.html.md#an.bench.ledger.Value)
 
-### an.bench.run.run_bench(, scenes=None, out=None, keep_render=None, write=True, bless='', golden_root=None, lossless_scratch_root=None, root=None)
+### an.bench.run.run_bench(`*`, scenes=None, out=None, keep_render=None, write=True, bless='', golden_root=None, lossless_scratch_root=None, root=None)
 
 Render the corpus, compute the panel, and (by default) write the row.
 

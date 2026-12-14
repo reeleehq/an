@@ -278,7 +278,7 @@ Bases: [`TypeError`](https://docs.python.org/3/builtins/exceptions.html#TypeErro
 
 A session that the frame stage cannot drive; the message says what to add.
 
-### an.engines.capture_frames(session, requests, frames_dir, , factor=1, size=None, batch=None, workers=None, max_inflight=None, batch_pixels=None)
+### an.engines.capture_frames(session, requests, frames_dir, `*`, factor=1, size=None, batch=None, workers=None, max_inflight=None, batch_pixels=None)
 
 Write one PNG per request into `frames_dir`, resolved to the declared size.
 

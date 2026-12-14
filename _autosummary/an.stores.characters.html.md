@@ -12,7 +12,7 @@ sidecars under the same directory at e.g. `parts/head.svg`,
 | [`CharactersStore`](#an.stores.characters.CharactersStore)(root_dir, \*[, ensure])   | Per-character directory store.   |
 |--------------------------------------------------------------------------------------------|----------------------------------|
 
-### *class* an.stores.characters.CharactersStore(root_dir, , ensure=False)
+### *class* an.stores.characters.CharactersStore(root_dir, `*`, ensure=False)
 
 Bases: `JsonSidecarStore`
 

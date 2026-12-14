@@ -307,7 +307,7 @@ the shot’s entities.
 * **Type:**
   Where a finding on it points
 
-### an.ir.world.fit_channel(g, a, b, , tolerance, min_step)
+### an.ir.world.fit_channel(g, a, b, `*`, tolerance, min_step)
 
 One channel’s motion `g` on `[a, b]` as tweens: `[(t0, t1, v0, v1,
 easing)]`, each a cubic-Bézier easing whose end slopes match `g`’s (a
@@ -327,7 +327,7 @@ True
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.ir.world.focal_length(viewpoint, , width)
+### an.ir.world.focal_length(viewpoint, `*`, width)
 
 The lens in pixels: `focal` as given, else from `fov` (horizontal,
 degrees; `DFLT_FOV_DEG` when unset) and the frame width. A wider frame at
@@ -344,7 +344,7 @@ same at any resolution.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.ir.world.frame_moving_members(scene, index, , film_start=None)
+### an.ir.world.frame_moving_members(scene, index, `*`, film_start=None)
 
 The positioned members of shot `index`’s world that stand in a frame
 moving relative to the viewpoint’s over the shot (the rule
@@ -364,7 +364,7 @@ frozenset()
 * **Return type:**
   [`frozenset`](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.ir.world.frame_poses(scene, , film_starts=None)
+### an.ir.world.frame_poses(scene, `*`, film_starts=None)
 
 Per framed shot, where each frame stands in the world as the shot opens
 and as it closes (after the shot’s own `<frame>:at_*` actions): what
@@ -383,7 +383,7 @@ and as it closes (after the shot’s own `<frame>:at_*` actions): what
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.ir.world.ground_scale(projection, at, , floor_y, unit)
+### an.ir.world.ground_scale(projection, at, `*`, floor_y, unit)
 
 The `stage.scale` of a member standing on the horizontal plane `y = floor_y` whose feet are drawn at screen `at` (px from the frame centre), or `None` at or above the horizon or when the plane is not below the eye.
 
@@ -417,7 +417,7 @@ False
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.ir.world.lower_world(scene, , extents, film_starts=None, fps=None, extent_problems=None, plane_geometry=None, bands=None, band_problems=None, view_for=None)
+### an.ir.world.lower_world(scene, `*`, extents, film_starts=None, fps=None, extent_problems=None, plane_geometry=None, bands=None, band_problems=None, view_for=None)
 
 The scene with every framed shot’s placements derived from the world.
 
@@ -480,7 +480,7 @@ and `entity_of()` gives a member none.
 * **Return type:**
   [`WorldMember`](an.ir.schema.html.md#an.ir.schema.WorldMember)
 
-### an.ir.world.member_placements(world, projection, , extents, width, height, hide=(), hand=None, extent_problems=None, member_at=None, fixed=None)
+### an.ir.world.member_placements(world, projection, `*`, extents, width, height, hide=(), hand=None, extent_problems=None, member_at=None, fixed=None)
 
 Every member’s placement under `projection`: `{id: Placed}`.
 
@@ -534,7 +534,7 @@ The `(yaw, pitch)` in degrees a pose faces.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.ir.world.resolve_viewpoint(world, viewpoint, , extents, width, height, member_at=None, bands=None)
+### an.ir.world.resolve_viewpoint(world, viewpoint, `*`, extents, width, height, member_at=None, bands=None)
 
 The camera a viewpoint is, as a [`Projection`](#an.ir.world.Projection), in its own frame’s
 units. `member_at` overrides a subject’s `at` with where it stands in
@@ -572,7 +572,7 @@ every subject’s band fits the frame’s height and width.
 * **Return type:**
   [`Projection`](#an.ir.world.Projection)
 
-### an.ir.world.stream_instances(stream, travel, , s_min, s_max)
+### an.ir.world.stream_instances(stream, travel, `*`, s_min, s_max)
 
 The instances of `stream` whose position along the travel lies in
 `[s_min, s_max]`: `[(k, world position)]`, `k` the instance index.

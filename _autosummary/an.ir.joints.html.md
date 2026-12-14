@@ -67,7 +67,7 @@ it pulls (a compliance, px per unit of pull).
 
 The verbs’ kind names.
 
-### *class* an.ir.joints.JoinAction(, name=None, kind='join', joint, at=0.0, \*\*extra_data)
+### *class* an.ir.joints.JoinAction(`*`, name=None, kind='join', joint, at=0.0, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -82,7 +82,7 @@ The declared joint named `joint` is enforced from `at` on.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.joints.PinAction(, name=None, kind='pin', point, to, duration=None, \*\*extra_data)
+### *class* an.ir.joints.PinAction(`*`, name=None, kind='pin', point, to, duration=None, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -99,7 +99,7 @@ for the span: a pinned cup goes to the hand, wherever it was staged.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.joints.PullAction(, name=None, kind='pull', point, to, over=None, give=0.0, \*\*extra_data)
+### *class* an.ir.joints.PullAction(`*`, name=None, kind='pull', point, to, over=None, give=0.0, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -117,7 +117,7 @@ softness (compliance, px per unit of pull).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.joints.UnjoinAction(, name=None, kind='unjoin', joint, at=0.0, \*\*extra_data)
+### *class* an.ir.joints.UnjoinAction(`*`, name=None, kind='unjoin', joint, at=0.0, \*\*extra_data)
 
 Bases: [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)
 
@@ -132,7 +132,7 @@ The declared joint named `joint` lets go from `at` on.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.ir.joints.join(joint, , at=0.0)
+### an.ir.joints.join(joint, `*`, at=0.0)
 
 Rejoin the joint named `joint` at `at`.
 
@@ -144,7 +144,7 @@ Rejoin the joint named `joint` at `at`.
 * **Return type:**
   [`JoinAction`](#an.ir.joints.JoinAction)
 
-### an.ir.joints.pin(point, to, , duration=None)
+### an.ir.joints.pin(point, to, `*`, duration=None)
 
 `point` held at `to`. `to` is `body[@point]` or `(x, y)`.
 
@@ -156,7 +156,7 @@ Rejoin the joint named `joint` at `at`.
 * **Return type:**
   [`PinAction`](#an.ir.joints.PinAction)
 
-### an.ir.joints.pull(point, to, , over=None, give=0.0)
+### an.ir.joints.pull(point, to, `*`, over=None, give=0.0)
 
 `point` drawn toward `to` (a point, a body point, or a path).
 
@@ -168,7 +168,7 @@ True
 * **Return type:**
   [`PullAction`](#an.ir.joints.PullAction)
 
-### an.ir.joints.unjoin(joint, , at=0.0)
+### an.ir.joints.unjoin(joint, `*`, at=0.0)
 
 Let go of the joint named `joint` at `at`.
 

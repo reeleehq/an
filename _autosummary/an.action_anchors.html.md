@@ -67,7 +67,7 @@ The key of the report `compile_with_anchors` leaves in `meta.extensions`.
 How far (in frames) an event may move between the probe and the final
 compile before the anchored actions are said to feed back into it.
 
-### an.action_anchors.compile_with_anchors(shot, compile_shot, , fps)
+### an.action_anchors.compile_with_anchors(shot, compile_shot, `*`, fps)
 
 Compile `shot` whose actions are timed by events: read the events from the shot
 compiled without those actions (`_resolve()`), compile it with their seconds,

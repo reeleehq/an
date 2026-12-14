@@ -172,7 +172,7 @@ spec of that rule refuses what the browser would refuse.
 * **Type:**
   The easings the value-typed rule accepts
 
-### an.timing.easing.apply_easing(spec, t, , names=None, calls=())
+### an.timing.easing.apply_easing(spec, t, `*`, names=None, calls=())
 
 Apply an easing spec to a normalised parameter `t` in `[0, 1]`.
 
@@ -231,7 +231,7 @@ CSS `steps(n, position)`, following the CSS Easing Level 1 algorithm.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`float`](https://docs.python.org/3/builtins/functions.html#float)], [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.timing.easing.easing_entries(, owner=None)
+### an.timing.easing.easing_entries(`*`, owner=None)
 
 Every registered entry in registration order; only `owner`’s when given.
 
@@ -311,7 +311,7 @@ an.timing.easing.UnknownEasingError: projective(k) takes a depth ratio k > 0, go
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`float`](https://docs.python.org/3/builtins/functions.html#float)], [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.timing.easing.register_easing(entry, , replace=False, owner=None)
+### an.timing.easing.register_easing(entry, `*`, replace=False, owner=None)
 
 Add `entry` to the registry (a genre’s own curves register here).
 
@@ -324,14 +324,14 @@ deliberate and visible. `owner` names who registered it (core entries:
 * **Return type:**
   [`EasingEntry`](#an.timing.easing.EasingEntry)
 
-### an.timing.easing.register_family(name, , owner=None)
+### an.timing.easing.register_family(name, `*`, owner=None)
 
 Open a new easing family (refused if it exists).
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.timing.easing.register_solver(name, description, , owner=None)
+### an.timing.easing.register_solver(name, description, `*`, owner=None)
 
 Name a new solver, with the description another language implements it from.
 
@@ -352,7 +352,7 @@ a malformed sequence, `TypeError` for any other type.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`float`](https://docs.python.org/3/builtins/functions.html#float)], [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.timing.easing.solvers(, owner=None)
+### an.timing.easing.solvers(`*`, owner=None)
 
 The registered solvers; only `owner`’s when given.
 

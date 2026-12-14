@@ -85,7 +85,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A frame tree that cannot be built or evaluated (an unknown frame).
 
-### *class* an.ir.frames.FrameTree(frames, , tracks=None)
+### *class* an.ir.frames.FrameTree(frames, `*`, tracks=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -111,7 +111,7 @@ Traceback (most recent call last):
 an.ir.frames.FrameError: frames form a cycle through 'a'
 ```
 
-#### acceleration(name, t, , film_start=0.0, dt=0.01, within=None)
+#### acceleration(name, t, `*`, film_start=0.0, dt=0.01, within=None)
 
 The world acceleration of `name`’s origin at shot time `t`
 (second difference of step `dt`, units/s²): zero for a frame at rest
@@ -159,7 +159,7 @@ solved for in closed form.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### is_static(name, to, duration, , film_start=0.0, samples=33)
+#### is_static(name, to, duration, `*`, film_start=0.0, samples=33)
 
 Whether `name` stands still in `to` through a shot of `duration`
 seconds: the same frame, two frames that move together, or two still
@@ -199,14 +199,14 @@ starts from an explicit `from_` (it snaps there first).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-#### local_pose(name, t, , film_start=0.0)
+#### local_pose(name, t, `*`, film_start=0.0)
 
 `name`’s pose in its parent’s units at shot time `t`.
 
 * **Return type:**
   [`Pose`](#an.ir.frames.Pose)
 
-#### relative_pose(name, to, t, , film_start=0.0)
+#### relative_pose(name, to, t, `*`, film_start=0.0)
 
 `name`’s pose expressed in `to`’s coordinates: what takes a point
 in `name` to the same point in `to`.
@@ -222,7 +222,7 @@ up the chain that declares it, else `None`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### world_pose(name, t, , film_start=0.0)
+#### world_pose(name, t, `*`, film_start=0.0)
 
 `name`’s pose in the world at shot time `t`: the poses up the
 chain composed; a `far` edge keeps its parent’s rotation and none of
@@ -323,7 +323,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 One `set` (`start == end`) or `tween` of a channel, in shot time.
 
-### an.ir.frames.lag_filter(values, , lag, dt)
+### an.ir.frames.lag_filter(values, `*`, lag, dt)
 
 `values` seen through a first-order filter of time constant `lag`
 (s), sampled every `dt`: it starts on the first value and closes
@@ -351,7 +351,7 @@ ValueError: lag_filter: the sample step `dt` must be positive (got 0.0).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.ir.frames.lag_resample(times, values, filtered, at, , lag)
+### an.ir.frames.lag_resample(times, values, filtered, at, `*`, lag)
 
 The lagging track [`lag_filter()`](#an.ir.frames.lag_filter) made over `times` (its input
 `values`, its output `filtered`), read at the instants `at` (an#626).

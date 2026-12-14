@@ -129,7 +129,7 @@ pre-computed timings (`muvid`’s lacing store). Returned tuples are
 expected to be in ascending start-time order; gaps between words are
 fine and represent silence the lipsync provider should rest through.
 
-#### words_for(audio, , transcript='')
+#### words_for(audio, `*`, transcript='')
 
 Return the word timings for `audio`.
 
@@ -155,7 +155,7 @@ What a provider puts in a viseme track’s content key
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.lipsync.word_timings_to_visemes(words, , total_duration, char_to_viseme, rest_viseme='X', min_gap_for_rest=0.2)
+### an.audio.lipsync.word_timings_to_visemes(words, `*`, total_duration, char_to_viseme, rest_viseme='X', min_gap_for_rest=0.2)
 
 Distribute viseme keyframes across word boundaries.
 

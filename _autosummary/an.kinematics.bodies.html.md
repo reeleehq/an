@@ -63,7 +63,7 @@ extent, so a limb whose pose point is at its end still swings about it.
 (8.0, 13.333)
 ```
 
-#### posed(, x=None, y=None, rotation=None, vx=None, vy=None, omega=None)
+#### posed(`*`, x=None, y=None, rotation=None, vx=None, vy=None, omega=None)
 
 This body with the given pose channels (and velocities) replaced.
 

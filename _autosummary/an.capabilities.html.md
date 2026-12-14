@@ -229,7 +229,7 @@ One human sentence saying what happened.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.capabilities.affordances(asset, art=None, , kind='character')
+### an.capabilities.affordances(asset, art=None, `*`, kind='character')
 
 `affordances(asset)` (ADR 0002 decision 2): what `asset` affords, derived.
 
@@ -255,7 +255,7 @@ analyser — an honest empty answer, not a guess.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]], [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.capabilities.art_in_dir(directory, , exclude=())
+### an.capabilities.art_in_dir(directory, `*`, exclude=())
 
 The art an asset folder holds, as an analyser reads it: `{relative path: True}`.
 
@@ -272,7 +272,7 @@ The art an asset folder holds, as an analyser reads it: `{relative path: True}`.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`bool`](https://docs.python.org/3/builtins/functions.html#bool)]
 
-### an.capabilities.capability_names(, subject=None, owner=None)
+### an.capabilities.capability_names(`*`, subject=None, owner=None)
 
 The registered capability names, sorted; filtered by `subject`/`owner`.
 
@@ -291,7 +291,7 @@ The registered capability names, sorted; filtered by `subject`/`owner`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### an.capabilities.current_affordances(kind, doc, art, , stored, stored_analysers)
+### an.capabilities.current_affordances(kind, doc, art, `*`, stored, stored_analysers)
 
 The stored snapshot when its analyser version is current, else a fresh derivation.
 
@@ -339,7 +339,7 @@ an.capabilities.CapabilityError: requirement 'limbs.legs(hips)': ...
 * **Return type:**
   [`Requirement`](#an.capabilities.Requirement)
 
-### an.capabilities.register_analyser(kind, , version='', subject='asset', owner='an')
+### an.capabilities.register_analyser(kind, `*`, version='', subject='asset', owner='an')
 
 Register an analyser. Two forms.
 
@@ -351,7 +351,7 @@ registers the decorated derivation.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.capabilities.register_capability(name, , description='', remedy='', subject='asset', command=None, version='1', owner='an')
+### an.capabilities.register_capability(name, `*`, description='', remedy='', subject='asset', command=None, version='1', owner='an')
 
 Register a capability (or a [`Capability`](#an.capabilities.Capability)). Returns it.
 

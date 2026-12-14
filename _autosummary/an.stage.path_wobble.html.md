@@ -69,14 +69,14 @@ How many samples a wobble of `wavelength` puts along `length` px.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.stage.path_wobble.wobble_polyline(points, , amplitude, wavelength, seed)
+### an.stage.path_wobble.wobble_polyline(points, `*`, amplitude, wavelength, seed)
 
 `points` resampled and wobbled; see [`wobble_with_vertices()`](#an.stage.path_wobble.wobble_with_vertices).
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.stage.path_wobble.wobble_with_vertices(points, , amplitude, wavelength, seed)
+### an.stage.path_wobble.wobble_with_vertices(points, `*`, amplitude, wavelength, seed)
 
 `points` resampled every `wavelength / 8` px and each sample moved
 up to `amplitude` px along the path’s normal by seeded smooth noise.

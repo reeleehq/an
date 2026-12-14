@@ -97,7 +97,7 @@ The frame stage could not produce a frame directory it can vouch for.
 A renderer built by `frame_stage_renderer(..., error=...)` re-raises it as
 its own typed error at its boundary.
 
-### an.engines.capture.capture_frames(session, requests, frames_dir, , factor=1, size=None, batch=None, workers=None, max_inflight=None, batch_pixels=None)
+### an.engines.capture.capture_frames(session, requests, frames_dir, `*`, factor=1, size=None, batch=None, workers=None, max_inflight=None, batch_pixels=None)
 
 Write one PNG per request into `frames_dir`, resolved to the declared size.
 
@@ -110,7 +110,7 @@ tunable reads the module default at call time.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.engines.capture.default_resolve(samples, , frame, factor, size)
+### an.engines.capture.default_resolve(samples, `*`, frame, factor, size)
 
 The core’s resolve: spatially by `factor`, then the instants in time.
 

@@ -53,7 +53,7 @@ The registry name, and the format’s usual name.
 
 The deliverable’s suffix (`".mp4"`), or `""` for a directory.
 
-#### write(frames_dir, output, , fps)
+#### write(frames_dir, output, `*`, fps)
 
 Write `frames_dir` (rendered at `fps`) to `output`; return it.
 
@@ -95,7 +95,7 @@ A sink by name, built with `knobs`; the error lists what exists.
 * **Return type:**
   [`FrameSink`](#an.media.sinks.FrameSink)
 
-### an.media.sinks.register_sink(name, factory, , replace=False)
+### an.media.sinks.register_sink(name, factory, `*`, replace=False)
 
 Register a sink factory under `name`; refuse a silent replacement.
 

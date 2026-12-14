@@ -157,7 +157,7 @@ The `synthesize` keyword (and audio-key option) naming the take by digest.
 
 The shape of a record in the store; raised when a field changes meaning.
 
-### *class* an.audio.recorded.RecordedTTS(, recordings=None)
+### *class* an.audio.recorded.RecordedTTS(`*`, recordings=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -188,7 +188,7 @@ One entry per voice that has takes in the store.
 
 The same request gives the same bytes, and nothing is billed (an#311).
 
-#### synthesis_options(voice_doc, , emotion=None, direction=None, text=None, voice_id=None)
+#### synthesis_options(voice_doc, `*`, emotion=None, direction=None, text=None, voice_id=None)
 
 `{"recording": <digest>}` of the take this line has — the audio key
 follows the take, so a re-recorded line is new audio. A take with
@@ -206,7 +206,7 @@ produced for a recorded voice that is missing a take. Without a line
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### synthesize(text, voice_id='default', , recording=None, \*\*kw)
+#### synthesize(text, voice_id='default', `*`, recording=None, \*\*kw)
 
 The take of `text` in `voice_id` (by `recording` digest when given), with its words.
 
@@ -248,7 +248,7 @@ Bases: [`RecordedVoicesError`](#an.audio.recorded.RecordedVoicesError)
 
 A take needs transcribing and no transcriber can run here.
 
-### an.audio.recorded.add_recording(store, , voice, speaker, text, audio, source, words=None, imported_at=None, phones=None, phone_alphabet=None)
+### an.audio.recorded.add_recording(store, `*`, voice, speaker, text, audio, source, words=None, imported_at=None, phones=None, phone_alphabet=None)
 
 Put a take (WAV `audio` of `speaker` saying `text`, spoken for
 `voice`) in `store` with its provenance; `(key, record)`.
@@ -299,7 +299,7 @@ added in `scene.md` does not orphan the take.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.recorded.import_recordings(project, audio, , transcript=None, speaker=None, speakers=None, shot=None, voice=None, denoise=None, license=None, recorded_by=None, transcribe=None, transcriber=None, diarize=False, align=None, rough_timing=True, overlap_tolerance_s=0.05, match_threshold=0.75, write=True, scene_file='scene.md')
+### an.audio.recorded.import_recordings(project, audio, `*`, transcript=None, speaker=None, speakers=None, shot=None, voice=None, denoise=None, license=None, recorded_by=None, transcribe=None, transcriber=None, diarize=False, align=None, rough_timing=True, overlap_tolerance_s=0.05, match_threshold=0.75, write=True, scene_file='scene.md')
 
 Import a performer’s recording(s) as the voice of their lines (an#490).
 
@@ -342,7 +342,7 @@ cut apart.
 * **Return type:**
   [`ImportReport`](#an.audio.recorded.ImportReport)
 
-### an.audio.recorded.load_wav(path, , denoise=None)
+### an.audio.recorded.load_wav(path, `*`, denoise=None)
 
 `path` as 16-bit PCM WAV bytes: a PCM WAV is taken as it is; anything
 else (MP3, M4A, a video’s audio) is decoded with ffmpeg to mono at
@@ -369,7 +369,7 @@ take nobody vouched for, and are refused.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)]
 
-### an.audio.recorded.recording_by_digest(store, sha256, , text=None)
+### an.audio.recorded.recording_by_digest(store, sha256, `*`, text=None)
 
 The take whose audio has `sha256`, as `(key, record)`; `None` if none.
 
@@ -392,7 +392,7 @@ A readable, unique store key: `<speaker>--<words>--<digest prefix>`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.recorded.scribed_transcriber(backend=None, , diarize=False)
+### an.audio.recorded.scribed_transcriber(backend=None, `*`, diarize=False)
 
 The default transcriber: scribed’s facade with word timestamps (and
 speaker labels when `diarize` and the backend has them). The import is

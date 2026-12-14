@@ -112,7 +112,7 @@ What a renderer (or a registered renderer’s name) affords, from its members.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.capabilities.subjects.environment_affordances(, probe=None)
+### an.capabilities.subjects.environment_affordances(`*`, probe=None)
 
 What this machine affords: tools on PATH, a browser, API keys set.
 

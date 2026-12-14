@@ -64,7 +64,7 @@ existed, is registered by its next write or by [`an.library.api.reindex()`](an.l
 | [`BlobFloor`](#an.library.floor.BlobFloor)([libraries, discover])   | The strictest statements about a blob, over every library on the machine, memoised.   |
 |-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 
-### *class* an.library.floor.BlobFloor(libraries=None, , discover=True)
+### *class* an.library.floor.BlobFloor(libraries=None, `*`, discover=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -83,7 +83,7 @@ caller can tell a version it read itself from a same-named library’s.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]]
 
-#### statements(digest, , exclude=())
+#### statements(digest, `*`, exclude=())
 
 `{asset_key: statement}` about `digest` from every library.
 
@@ -117,7 +117,7 @@ root tells their statements apart.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.library.floor.machine_libraries(libraries=None, , environ=None, platform=None)
+### an.library.floor.machine_libraries(libraries=None, `*`, environ=None, platform=None)
 
 `libraries` (first, as given) plus every other library root on this machine.
 

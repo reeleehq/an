@@ -95,7 +95,7 @@ name, `page_url` the library’s own address for the title; `credited_by` the
 videos that credit it and `metadata` a titles file’s other fields (`feel`,
 `genre`, …).
 
-#### *classmethod* from_row(row, , libraries=None)
+#### *classmethod* from_row(row, `*`, libraries=None)
 
 The track a tracks-table `row` records: the inverse of [`row()`](#an.music_library.AcquiredTrack.row).
 
@@ -179,7 +179,7 @@ The library’s attribution for `title`, from its template.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-#### file_name(, suffix='.mp3')
+#### file_name(`*`, suffix='.mp3')
 
 `title` as a file name: NFC, path separators as `-`, no leading dot.
 
@@ -220,7 +220,7 @@ Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#Runti
 
 A tool every title needs is missing: the batch stops before it starts.
 
-### an.music_library.acquire(library, titles, , out, pause=2.0, config=None, \*\*kwargs)
+### an.music_library.acquire(library, titles, `*`, out, pause=2.0, config=None, \*\*kwargs)
 
 foley’s `acquire()`, paced by `pause`.
 
@@ -236,7 +236,7 @@ other keyword (`fetch`, `mirrors`, `verify`, `kept`, `intended_use`,
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`AcquiredTrack`](#an.music_library.AcquiredTrack)]
 
-### an.music_library.add_track_to_sounds(store, key, track, files, , start=None, duration=None, fade_out=None, description='')
+### an.music_library.add_track_to_sounds(store, key, track, files, `*`, start=None, duration=None, fade_out=None, description='')
 
 Put one acquired track in the sounds `store` under `key` (an#623).
 
@@ -341,7 +341,7 @@ one mapping (an#729), imported on first use.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.music_library.probe_verify(data, , probe=None, has_audio=None, suffix='.mp3')
+### an.music_library.probe_verify(data, `*`, probe=None, has_audio=None, suffix='.mp3')
 
 The duration of the audio `data`, in seconds.
 
@@ -387,7 +387,7 @@ byte-order mark an editor added (Excel does) is not part of the first column.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.music_library.register_music_library(library, , replace=False)
+### an.music_library.register_music_library(library, `*`, replace=False)
 
 Add `library` to `MUSIC_LIBRARIES` (`replace` to redefine one).
 
@@ -410,7 +410,7 @@ never become one.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.music_library.titles_by_library(description, , libraries=None)
+### an.music_library.titles_by_library(description, `*`, libraries=None)
 
 The titles a video description credits, by library (default: the registered ones).
 

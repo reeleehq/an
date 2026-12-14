@@ -144,7 +144,7 @@ starts here (an#248).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.motion.as_leaves(action, , start=0.0)
+### an.motion.as_leaves(action, `*`, start=0.0)
 
 `action` as top-level leaves that `scene.md` can round-trip.
 
@@ -167,7 +167,7 @@ A `set` keeps its absolute time in `at` instead of a wrapper.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]]
 
-### an.motion.crawl(target, , distance=2400.0, duration=30.0, start=None, tilt=0.96, perspective=1.0, fade=(700.0, 1500.0), y=None, easing='linear', rest=None)
+### an.motion.crawl(target, `*`, distance=2400.0, duration=30.0, start=None, tilt=0.96, perspective=1.0, fade=(700.0, 1500.0), y=None, easing='linear', rest=None)
 
 An opening crawl: lay `target` on a plane tilted away, and slide it up and away.
 
@@ -194,7 +194,7 @@ enter from below. `fade=None` draws the plane to the horizon.
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.hop(target, , height=40.0, duration=0.5, rest=None)
+### an.motion.hop(target, `*`, height=40.0, duration=0.5, rest=None)
 
 Jump up by `height` scene pixels and land back where it started.
 
@@ -206,7 +206,7 @@ Jump up by `height` scene pixels and land back where it started.
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.pop_in(target, , duration=0.45, easing=(0.34, 1.56, 0.64, 1.0), rest=None)
+### an.motion.pop_in(target, `*`, duration=0.45, easing=(0.34, 1.56, 0.64, 1.0), rest=None)
 
 Grow from nothing to full size, overshooting and settling (an entrance).
 
@@ -239,7 +239,7 @@ ValueError: hold must be positive, got 0
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.motion.rest_pose(shot, target, , mall=None)
+### an.motion.rest_pose(shot, target, `*`, mall=None)
 
 The rest values of `target`’s node as the compiler builds `shot`.
 
@@ -292,7 +292,7 @@ tween on the same property, so it lands the move exactly.
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.shake(target, , amplitude=8.0, duration=0.4, cycles=3, rest=None)
+### an.motion.shake(target, `*`, amplitude=8.0, duration=0.4, cycles=3, rest=None)
 
 Tremble side to side `cycles` times and come back to rest (on `x`).
 
@@ -318,7 +318,7 @@ Tremble side to side `cycles` times and come back to rest (on `x`).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.motion.slide_in(target, , from_side='left', distance=600.0, duration=0.35, easing=(0.34, 1.56, 0.64, 1.0), rest=None)
+### an.motion.slide_in(target, `*`, from_side='left', distance=600.0, duration=0.35, easing=(0.34, 1.56, 0.64, 1.0), rest=None)
 
 Whip in from `distance` pixels off to one side, overshoot, and settle.
 
@@ -330,7 +330,7 @@ Whip in from `distance` pixels off to one side, overshoot, and settle.
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.slide_out(target, , to_side='right', distance=600.0, duration=0.35, easing='ease_in', rest=None)
+### an.motion.slide_out(target, `*`, to_side='right', distance=600.0, duration=0.35, easing='ease_in', rest=None)
 
 Exit `distance` pixels off to one side, accelerating (an exit).
 
@@ -342,7 +342,7 @@ Exit `distance` pixels off to one side, accelerating (an exit).
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.squash_stretch(target, , amount=0.2, duration=0.36, rest=None)
+### an.motion.squash_stretch(target, `*`, amount=0.2, duration=0.36, rest=None)
 
 Squash (wide and short), stretch (narrow and tall), then settle.
 
@@ -358,7 +358,7 @@ centre). Volume is roughly kept: one axis grows by what the other loses.
 * **Return type:**
   [`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`SetAction`](an.ir.schema.html.md#an.ir.schema.SetAction), [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction), [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction), [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction), [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction), [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction), [`ExtensionAction`](an.ir.schema.html.md#an.ir.schema.ExtensionAction)]
 
-### an.motion.stage_poses(shot, , mall=None, width=None, height=None)
+### an.motion.stage_poses(shot, `*`, mall=None, width=None, height=None)
 
 `{node path: rest pose}` for every node the compiler builds for
 `shot`’s stage — what [`rest_pose()`](#an.motion.rest_pose) reads one entry of, and what
@@ -379,7 +379,7 @@ compiler’s) matter to text, whose line breaks depend on the frame.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.motion.through(target, prop, values, , durations, easings)
+### an.motion.through(target, prop, values, `*`, durations, easings)
 
 Tweens from `values[i]` to `values[i+1]`, one after the other.
 

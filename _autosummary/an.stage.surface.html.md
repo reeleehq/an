@@ -70,7 +70,7 @@ The visual kinds a copy can be drawn for. `runtime.js` refuses any other.
 An eye already draws its own rim, a procedural mouth is a redraw function,
 and a path is already a line.
 
-### an.stage.surface.apply_surface(node, surface, , textures)
+### an.stage.surface.apply_surface(node, surface, `*`, textures)
 
 Expand `surface` into `node` (an entity’s subtree), in place.
 
@@ -126,7 +126,7 @@ node only fades the glow, which is fine.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.surface.glow_svg(width, height, , color, intensity, core)
+### an.stage.surface.glow_svg(width, height, `*`, color, intensity, core)
 
 The glow’s texture: an elliptical radial gradient filling its box.
 
@@ -168,7 +168,7 @@ True
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### an.stage.surface.grain_node(grain, , width, height, textures)
+### an.stage.surface.grain_node(grain, `*`, width, height, textures)
 
 The grain layer: one tile texture, tiled over the frame in frame pixels.
 
@@ -181,7 +181,7 @@ wire (an#110’s rule: wire it fully or not at all).
 * **Return type:**
   [`NodeJSON`](an.stage.serialize.html.md#an.stage.serialize.NodeJSON)
 
-### an.stage.surface.grain_png(, seed, amount, tile)
+### an.stage.surface.grain_png(`*`, seed, amount, tile)
 
 The grain tile as a 4-bit palette PNG: opaque and lossless.
 

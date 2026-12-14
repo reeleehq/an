@@ -143,7 +143,7 @@ which for characters is the evenly-spaced row the compiler computes.
 contract hashes the COMPILED document, and an `AssetRef` never reaches
 it. So this field can grow without retiring a single ledger row.
 
-### *class* an.ir.Attachment(, to, at=None, scale=1.0, \*\*extra_data)
+### *class* an.ir.Attachment(`*`, to, at=None, scale=1.0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -165,7 +165,7 @@ from the host’s bones).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.Camera(, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
+### *class* an.ir.Camera(`*`, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
 
 Bases: `_CameraShakes`
 
@@ -207,7 +207,7 @@ A named preset — sugar for `keys`. The cutout renderer’s vocabulary is
 pinned to the same table by test, because a move that validates and then
 raises is the failure `_check_renderable` exists to prevent.
 
-### *class* an.ir.Dialogue(, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
+### *class* an.ir.Dialogue(`*`, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -372,7 +372,7 @@ palm, a shelf’s slot).
 
 Lean of the members riding in it when it accelerates (off when unset).
 
-### *class* an.ir.FrameMoving(, direction=(0.0, 0.0, 1.0), speed, \*\*extra_data)
+### *class* an.ir.FrameMoving(`*`, direction=(0.0, 0.0, 1.0), speed, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -519,7 +519,7 @@ cannot reach is WARNED about by name at compile.
 One loudness for every voice (`VoiceLoudness`, an#315); `None`
 — the default — levels nothing, and is omitted from JSON.
 
-### *class* an.ir.Resolution(, width=1920, height=1080, \*\*extra_data)
+### *class* an.ir.Resolution(`*`, width=1920, height=1080, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -648,7 +648,7 @@ when unset, like `policy`.
 
 Items held by something for a span (`Weld`); omitted when empty.
 
-### *class* an.ir.Stream(, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
+### *class* an.ir.Stream(`*`, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -882,7 +882,7 @@ cabin plate and a sky plate).
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.ir.crowd(id, , ref, count, kind='prop', store=None, layout='grid', area=(-480.0, -60.0, 480.0, 240.0), scale=1.0, scale_jitter=0.0, jitter=0.0, seed=0)
+### an.ir.crowd(id, `*`, ref, count, kind='prop', store=None, layout='grid', area=(-480.0, -60.0, 480.0, 240.0), scale=1.0, scale_jitter=0.0, jitter=0.0, seed=0)
 
 `count` entities of one asset (`kind`/`store`/`ref`) placed in `area`.
 
@@ -920,7 +920,7 @@ An empty span that consumes time. Useful inside `sequence`.
 * **Return type:**
   [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction)
 
-### an.ir.dialogue_layout(shot, , tempo_of=None)
+### an.ir.dialogue_layout(shot, `*`, tempo_of=None)
 
 A [`LinePlacement`](#an.ir.LinePlacement) for each dialogue line of `shot`, in order.
 
@@ -932,7 +932,7 @@ applies under every provider; default 1).
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`LinePlacement`](an.ir.dialogue.html.md#an.ir.dialogue.LinePlacement)]
 
-### an.ir.fan_out(action, members, , crowd_id=None)
+### an.ir.fan_out(action, members, `*`, crowd_id=None)
 
 A copy of `action` per member, its targets moved from the crowd to the member.
 
@@ -956,7 +956,7 @@ or [`parallel()`](an.ir.compose.html.md#an.ir.compose.parallel) for the crowd mo
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.ir.flatten(action, , start=0.0, play_extent=None)
+### an.ir.flatten(action, `*`, start=0.0, play_extent=None)
 
 Walk a composition tree, emitting leaf actions with absolute times.
 
@@ -977,7 +977,7 @@ loaded is validated by the registered model on the way through.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`FlatAction`](an.ir.compose.html.md#an.ir.compose.FlatAction)]
 
-### an.ir.grasp(by, item, , reach=0.4, retract=0.35, lean=60.0, align=True, carry=None)
+### an.ir.grasp(by, item, `*`, reach=0.4, retract=0.35, lean=60.0, align=True, carry=None)
 
 `by` takes `item`.
 
@@ -989,7 +989,7 @@ loaded is validated by the registered model on the way through.
 * **Return type:**
   [`GraspAction`](an.ir.holds.html.md#an.ir.holds.GraspAction)
 
-### an.ir.handover(item, to, , by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True)
+### an.ir.handover(item, to, `*`, by=None, meet=1.0, reach=0.4, retract=0.35, lean=60.0, align=True)
 
 Give `item` to `to`.
 
@@ -1024,7 +1024,7 @@ did not change.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.ir.join(joint, , at=0.0)
+### an.ir.join(joint, `*`, at=0.0)
 
 Rejoin the joint named `joint` at `at`.
 
@@ -1036,7 +1036,7 @@ Rejoin the joint named `joint` at `at`.
 * **Return type:**
   [`JoinAction`](an.ir.joints.html.md#an.ir.joints.JoinAction)
 
-### an.ir.kind_of(doc, , kind=None)
+### an.ir.kind_of(doc, `*`, kind=None)
 
 Resolve a document’s kind, by explicit name or from its `kind` tag.
 
@@ -1054,7 +1054,7 @@ Repeat `action` `count` times.
 * **Return type:**
   [`LoopAction`](an.ir.schema.html.md#an.ir.schema.LoopAction)
 
-### an.ir.lower_world(scene, , extents, film_starts=None, fps=None, extent_problems=None, plane_geometry=None, bands=None, band_problems=None, view_for=None)
+### an.ir.lower_world(scene, `*`, extents, film_starts=None, fps=None, extent_problems=None, plane_geometry=None, bands=None, band_problems=None, view_for=None)
 
 The scene with every framed shot’s placements derived from the world.
 
@@ -1131,7 +1131,7 @@ Parse the structured Markdown form of a scene into a SceneIR.
 * **Return type:**
   [`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR)
 
-### an.ir.migrate(doc, target_version=None, , kind=None)
+### an.ir.migrate(doc, target_version=None, `*`, kind=None)
 
 Migrate a document to `target_version` (default: its kind’s current).
 
@@ -1157,7 +1157,7 @@ Run all children at once. Total duration = max of child durations.
 * **Return type:**
   [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction)
 
-### an.ir.pin(point, to, , duration=None)
+### an.ir.pin(point, to, `*`, duration=None)
 
 `point` held at `to`. `to` is `body[@point]` or `(x, y)`.
 
@@ -1169,7 +1169,7 @@ Run all children at once. Total duration = max of child durations.
 * **Return type:**
   [`PinAction`](an.ir.joints.html.md#an.ir.joints.PinAction)
 
-### an.ir.place(item, onto, , by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0)
+### an.ir.place(item, onto, `*`, by=None, rotation=None, reach=0.4, retract=0.35, lean=60.0)
 
 The hand holding `item` puts it `onto` a target.
 
@@ -1181,7 +1181,7 @@ The hand holding `item` puts it `onto` a target.
 * **Return type:**
   [`PlaceAction`](an.ir.holds.html.md#an.ir.holds.PlaceAction)
 
-### an.ir.pull(point, to, , over=None, give=0.0)
+### an.ir.pull(point, to, `*`, over=None, give=0.0)
 
 `point` drawn toward `to` (a point, a body point, or a path).
 
@@ -1193,7 +1193,7 @@ True
 * **Return type:**
   [`PullAction`](an.ir.joints.html.md#an.ir.joints.PullAction)
 
-### an.ir.reframe(target, , to, at=0.0, keep='world', snap=None, inherit=None, motion=None, velocity=(0.0, 0.0, 0.0), gravity=9.81)
+### an.ir.reframe(target, `*`, to, at=0.0, keep='world', snap=None, inherit=None, motion=None, velocity=(0.0, 0.0, 0.0), gravity=9.81)
 
 `target` changes to frame `to` at `at` seconds into the action.
 
@@ -1234,7 +1234,7 @@ True
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]], [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]], [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]], [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]]
 
-### an.ir.release(item, , at=0.0, onto=None, arc=0.0, rotation=None, bounce=None)
+### an.ir.release(item, `*`, at=0.0, onto=None, arc=0.0, rotation=None, bounce=None)
 
 Let `item` go at `at` (a drop; `onto: ground@x` to land there; `arc` > 0 to throw it up first).
 
@@ -1255,7 +1255,7 @@ Run children one after the other. Total duration = sum of child durations.
 * **Return type:**
   [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction)
 
-### an.ir.set_(target, property, value, , at=0.0)
+### an.ir.set_(target, property, value, `*`, at=0.0)
 
 Discrete property set at time `at` (relative to its enclosing scope).
 
@@ -1295,7 +1295,7 @@ ValueError: stagger lag must be >= 0, got -1.0
 * **Return type:**
   [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction)
 
-### an.ir.swap(holder, , take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True)
+### an.ir.swap(holder, `*`, take, give, by, lag=0.25, rotation=None, reach=0.4, retract=0.35, lean=60.0, align=True)
 
 `by` takes `take` from `holder`; `give` goes there in its place.
 
@@ -1336,7 +1336,7 @@ does not flip.
 * **Return type:**
   `ToppleAction`
 
-### an.ir.tween(target, property, to, duration, , from_=None, easing=INHERIT)
+### an.ir.tween(target, property, to, duration, `*`, from_=None, easing=INHERIT)
 
 Animate a property from `from_` (or its current value) to `to`.
 
@@ -1353,7 +1353,7 @@ False
 * **Return type:**
   [`TweenAction`](an.ir.schema.html.md#an.ir.schema.TweenAction)
 
-### an.ir.unjoin(joint, , at=0.0)
+### an.ir.unjoin(joint, `*`, at=0.0)
 
 Let go of the joint named `joint` at `at`.
 
@@ -1380,7 +1380,7 @@ False
 * **Return type:**
   [`ValidationReport`](an.ir.validate.html.md#an.ir.validate.ValidationReport)
 
-### an.ir.validate_semantic(scene, , available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
+### an.ir.validate_semantic(scene, `*`, available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
 
 Cross-field semantic checks. Pass live stores in for cross-store checks.
 

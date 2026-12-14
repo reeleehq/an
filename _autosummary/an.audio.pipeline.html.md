@@ -211,7 +211,7 @@ Bases: [`UserWarning`](https://docs.python.org/3/builtins/exceptions.html#UserWa
 A line is spoken by another provider than its voice document declares —
 an override for every line, or a provider `an` has no TTS for (an#305).
 
-### an.audio.pipeline.audio_key(text, voice_id, tts_name, effects=None, , provider_voice=None, options=None, takes=None, take=None, roll=None)
+### an.audio.pipeline.audio_key(text, voice_id, tts_name, effects=None, `*`, provider_voice=None, options=None, takes=None, take=None, roll=None)
 
 Content key of a line’s audio: text, voice, provider, and — only when the
 voice declares them — its effects, the provider voice it names (an#194),
@@ -254,7 +254,7 @@ The default TTS provider: `OfflineTTS`.
 * **Return type:**
   [`TTSProvider`](an.audio.tts.html.md#an.audio.tts.TTSProvider)
 
-### an.audio.pipeline.dialogue_overruns(scene, , tolerance_s=0.016666666666666666, mall=None)
+### an.audio.pipeline.dialogue_overruns(scene, `*`, tolerance_s=0.016666666666666666, mall=None)
 
 One message per synthesized line that ends past its shot’s end.
 
@@ -443,7 +443,7 @@ This is the only way a recorded take is replaced (ADR 0003).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`LineRetake`](#an.audio.pipeline.LineRetake)]
 
-### an.audio.pipeline.retime_dialogue(scene, , timed_shots_only=False)
+### an.audio.pipeline.retime_dialogue(scene, `*`, timed_shots_only=False)
 
 Stamp every synthesized line’s `start` from its `pause` / `at`.
 
@@ -473,7 +473,7 @@ without the pipeline there is no authority to say that stamp is stale.
 * **Return type:**
   [`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR)
 
-### an.audio.pipeline.speech_quote(scene, mall, , tts=None)
+### an.audio.pipeline.speech_quote(scene, mall, `*`, tts=None)
 
 What speaking `scene`’s dialogue would bill in dollars: `0.0` when every
 line is spoken by a provider that declares `billed = False` (offline,
@@ -501,7 +501,7 @@ True
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.pipeline.stamp_from_stores(scene, mall, , tts=None, lipsync, tts_factory=None, free_in_memory=False)
+### an.audio.pipeline.stamp_from_stores(scene, mall, `*`, tts=None, lipsync, tts_factory=None, free_in_memory=False)
 
 Stamp `scene`’s dialogue exactly as [`produce_audio_for_scene()`](#an.audio.pipeline.produce_audio_for_scene)
 would with these providers — `tts` as it takes it: `None` for each
@@ -551,7 +551,7 @@ characters, and the message says so.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.pipeline.tts_chooser(tts, mall, , make=None)
+### an.audio.pipeline.tts_chooser(tts, mall, `*`, make=None)
 
 `voice_id -> provider`: who speaks a line in that voice (an#305).
 
@@ -581,7 +581,7 @@ Content key of a line’s viseme track (a function of the audio HEARD).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.pipeline.voice_stand_ins(lines, mall, , overridden)
+### an.audio.pipeline.voice_stand_ins(lines, mall, `*`, overridden)
 
 One message per voice whose lines are spoken by another provider than its
 document declares; `lines` is `(voice_id, provider)` per line, and

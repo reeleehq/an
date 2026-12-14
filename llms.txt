@@ -2,48 +2,47 @@
 
 > AI-driven structured animation in Python: scene.md to rendered video.
 
-
 ## Pages
 
-- [an](index.html.md): AI-driven structured animation in Python. The user is the &#42;&#42;director&#42;&#42;; an AI agent (Claude Opus 4.7...
-- [API reference](api.html.md): | &#96;an&#96;   | an — AI-driven structured animation.   |
+- [an](index.html.md): AI-driven structured animation in Python. The user is the director; an AI agent (Claude Opus 4.7) is...
+- [API reference](api.html.md): | an | an — AI-driven structured animation. |
 - [an](_autosummary/an.html.md): an — AI-driven structured animation.
-- [an.action_anchors](_autosummary/an.action_anchors.html.md): Actions timed by a hold or topple event (an#814): &#96;at: {when: nap, event: pin, offset: 0}&#96;.
+- [an.action_anchors](_autosummary/an.action_anchors.html.md): Actions timed by a hold or topple event (an#814): at: {when: nap, event: pin, offset: 0}.
 - [an.adapters](_autosummary/an.adapters.html.md): Renderer adapters — facades over backends (the stage, Manim, Remotion, whiteboard).
-- [an.adapters.cutout](_autosummary/an.adapters.cutout.html.md): The cut-out backend’s old package: the stage moved to &#96;an.stage&#96; (an#247).
-- [an.adapters.cutout.cache_key](_autosummary/an.adapters.cutout.cache_key.html.md): Moved to &#96;an.stage.cache_key&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.canvas_capture](_autosummary/an.adapters.cutout.canvas_capture.html.md): Moved to &#96;an.stage.canvas_capture&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.channel](_autosummary/an.adapters.cutout.channel.html.md): Channel evaluation — moved to &#96;an.timing.channel&#96; (the timing kernel).
-- [an.adapters.cutout.clip](_autosummary/an.adapters.cutout.clip.html.md): Clips, loop modes and poses — moved to &#96;an.timing.clip&#96; (the timing kernel).
-- [an.adapters.cutout.compile](_autosummary/an.adapters.cutout.compile.html.md): Moved to &#96;an.stage.compile&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.easing](_autosummary/an.adapters.cutout.easing.html.md): Moved to &#96;an.stage.easing&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.fidelity](_autosummary/an.adapters.cutout.fidelity.html.md): Moved to &#96;an.stage.fidelity&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.path](_autosummary/an.adapters.cutout.path.html.md): Moved to &#96;an.stage.path_geometry&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.render](_autosummary/an.adapters.cutout.render.html.md): Moved to &#96;an.stage.render&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.runtime_files](_autosummary/an.adapters.cutout.runtime_files.html.md): Moved to &#96;an.stage.runtime_files&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.serialize](_autosummary/an.adapters.cutout.serialize.html.md): Moved to &#96;an.stage.serialize&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.shutter](_autosummary/an.adapters.cutout.shutter.html.md): Moved to &#96;an.media.shutter&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.supersample](_autosummary/an.adapters.cutout.supersample.html.md): Moved to &#96;an.media.supersample&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.surface](_autosummary/an.adapters.cutout.surface.html.md): Moved to &#96;an.stage.surface&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.text](_autosummary/an.adapters.cutout.text.html.md): Moved to &#96;an.stage.text_layout&#96; (an#247); this path is a LIVE alias of it.
-- [an.adapters.cutout.timeline](_autosummary/an.adapters.cutout.timeline.html.md): Moved to &#96;an.stage.timeline&#96; (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout](_autosummary/an.adapters.cutout.html.md): The cut-out backend’s old package: the stage moved to an.stage (an#247).
+- [an.adapters.cutout.cache_key](_autosummary/an.adapters.cutout.cache_key.html.md): Moved to an.stage.cache_key (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.canvas_capture](_autosummary/an.adapters.cutout.canvas_capture.html.md): Moved to an.stage.canvas_capture (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.channel](_autosummary/an.adapters.cutout.channel.html.md): Channel evaluation — moved to an.timing.channel (the timing kernel).
+- [an.adapters.cutout.clip](_autosummary/an.adapters.cutout.clip.html.md): Clips, loop modes and poses — moved to an.timing.clip (the timing kernel).
+- [an.adapters.cutout.compile](_autosummary/an.adapters.cutout.compile.html.md): Moved to an.stage.compile (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.easing](_autosummary/an.adapters.cutout.easing.html.md): Moved to an.stage.easing (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.fidelity](_autosummary/an.adapters.cutout.fidelity.html.md): Moved to an.stage.fidelity (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.path](_autosummary/an.adapters.cutout.path.html.md): Moved to an.stage.path_geometry (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.render](_autosummary/an.adapters.cutout.render.html.md): Moved to an.stage.render (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.runtime_files](_autosummary/an.adapters.cutout.runtime_files.html.md): Moved to an.stage.runtime_files (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.serialize](_autosummary/an.adapters.cutout.serialize.html.md): Moved to an.stage.serialize (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.shutter](_autosummary/an.adapters.cutout.shutter.html.md): Moved to an.media.shutter (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.supersample](_autosummary/an.adapters.cutout.supersample.html.md): Moved to an.media.supersample (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.surface](_autosummary/an.adapters.cutout.surface.html.md): Moved to an.stage.surface (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.text](_autosummary/an.adapters.cutout.text.html.md): Moved to an.stage.text_layout (an#247); this path is a LIVE alias of it.
+- [an.adapters.cutout.timeline](_autosummary/an.adapters.cutout.timeline.html.md): Moved to an.stage.timeline (an#247); this path is a LIVE alias of it.
 - [an.adapters.manim_adapter](_autosummary/an.adapters.manim_adapter.html.md): ManimRenderer — a whole-shot renderer for opaque Manim scene files (an#279).
-- [an.adapters.remotion_adapter](_autosummary/an.adapters.remotion_adapter.html.md): RemotionRenderer — invoke &#96;npx remotion render&#96; against a generated TSX project.
+- [an.adapters.remotion_adapter](_autosummary/an.adapters.remotion_adapter.html.md): RemotionRenderer — invoke npx remotion render against a generated TSX project.
 - [an.adapters.whiteboard](_autosummary/an.adapters.whiteboard.html.md): WhiteboardRenderer — stub for hand-drawn / chalkboard-style animation.
 - [an.assemble](_autosummary/an.assemble.html.md): Film assembly: rendered shots → one film, with transitions and a sound layer.
 - [an.audio](_autosummary/an.audio.html.md): Audio pipeline — TTS and lip-sync providers + orchestration.
-- [an.audio.cli](_autosummary/an.audio.cli.html.md): &#96;an voices ...&#96; — browse a TTS provider’s voices from the shell (an#209).
+- [an.audio.cli](_autosummary/an.audio.cli.html.md): an voices ... — browse a TTS provider’s voices from the shell (an#209).
 - [an.audio.effects](_autosummary/an.audio.effects.html.md): Voice effects: a deterministic transform applied to a synthesized line (an#163).
 - [an.audio.elevenlabs_tts](_autosummary/an.audio.elevenlabs_tts.html.md): ElevenLabsTTS — real speech via the ElevenLabs API. Requires ELEVEN_API_KEY.
 - [an.audio.lipsync](_autosummary/an.audio.lipsync.html.md): Lip-sync provider protocol + viseme dataclasses.
 - [an.audio.loudness](_autosummary/an.audio.loudness.html.md): Voice loudness: one integrated loudness for every voice of a film (an#315).
-- [an.audio.mac_say_tts](_autosummary/an.audio.mac_say_tts.html.md): MacSayTTS — audible offline speech via macOS’s built-in &#96;say&#96; command.
+- [an.audio.mac_say_tts](_autosummary/an.audio.mac_say_tts.html.md): MacSayTTS — audible offline speech via macOS’s built-in say command.
 - [an.audio.offline_tts](_autosummary/an.audio.offline_tts.html.md): OfflineTTS — produces silent audio of plausible duration. No network, no keys.
 - [an.audio.phones](_autosummary/an.audio.phones.html.md): Phones to mouth shapes: an aligner’s phone timings as a Rhubarb viseme track (an#727).
 - [an.audio.pipeline](_autosummary/an.audio.pipeline.html.md): Audio pipeline orchestration: dialogue → audio → visemes → IR mutation.
 - [an.audio.providers](_autosummary/an.audio.providers.html.md): Provider factory: name → concrete TTS/LipSync provider instance.
 - [an.audio.recorded](_autosummary/an.audio.recorded.html.md): Recorded voices: a performer’s takes as the voice of a character (an#490).
-- [an.audio.shared_mixing](_autosummary/an.audio.shared_mixing.html.md): The fleet’s shared audio component, &#96;mixing&#96;, as &#96;an&#96; imports it.
+- [an.audio.shared_mixing](_autosummary/an.audio.shared_mixing.html.md): The fleet’s shared audio component, mixing, as an imports it.
 - [an.audio.takes](_autosummary/an.audio.takes.html.md): Best-of-N takes: re-roll a line, score every take, keep the best, record the choice.
 - [an.audio.transcripts](_autosummary/an.audio.transcripts.html.md): Transcripts as INPUT: SRT, WebVTT, Praat TextGrid, word-timed JSON and plain
 - [an.audio.tts](_autosummary/an.audio.tts.html.md): TTS provider protocol + supporting dataclasses.
@@ -51,14 +50,14 @@
 - [an.audio.voice_listing](_autosummary/an.audio.voice_listing.html.md): The voices a TTS provider offers, as rows a host can show and filter (an#712).
 - [an.audio.voices](_autosummary/an.audio.voices.html.md): Which voice speaks a dialogue line: the character → voice binding (an#194).
 - [an.base](_autosummary/an.base.html.md): Core types, constants, and re-exports for an.
-- [an.bench](_autosummary/an.bench.html.md): &#96;an bench&#96; — render a fixed corpus, compute a metrics panel, write one ledger row.
+- [an.bench](_autosummary/an.bench.html.md): an bench — render a fixed corpus, compute a metrics panel, write one ledger row.
 - [an.bench.capture](_autosummary/an.bench.capture.html.md): Render one corpus fixture into a throwaway copy, and hand back its artifacts.
-- [an.bench.compare](_autosummary/an.bench.compare.html.md): &#96;an bench --compare&#96;: read two ledger rows, and &#42;&#42;refuse when they are not comparable&#42;&#42;.
-- [an.bench.contract](_autosummary/an.bench.contract.html.md): &#96;scene_contract_sha256&#96;: the fact that decides whether two rows are comparable.
-- [an.bench.core_corpus](_autosummary/an.bench.core_corpus.html.md): The core corpus: what &#96;an&#96; renders with no character and no genre (ADR 0001 decision 7).
+- [an.bench.compare](_autosummary/an.bench.compare.html.md): an bench --compare: read two ledger rows, and refuse when they are not comparable.
+- [an.bench.contract](_autosummary/an.bench.contract.html.md): scene_contract_sha256: the fact that decides whether two rows are comparable.
+- [an.bench.core_corpus](_autosummary/an.bench.core_corpus.html.md): The core corpus: what an renders with no character and no genre (ADR 0001 decision 7).
 - [an.bench.corpus](_autosummary/an.bench.corpus.html.md): The bench corpus: which projects are measured, and what each must actually render.
 - [an.bench.environment](_autosummary/an.bench.environment.html.md): The environment tuple — the fields that decide whether two rows may be compared.
-- [an.bench.golden](_autosummary/an.bench.golden.html.md): The golden gate: committed frames, compared on &#42;&#42;decoded pixels&#42;&#42;.
+- [an.bench.golden](_autosummary/an.bench.golden.html.md): The golden gate: committed frames, compared on decoded pixels.
 - [an.bench.imageio](_autosummary/an.bench.imageio.html.md): The pinned ffmpeg decodes, and the lossless leg every encode-side metric
 - [an.bench.ledger](_autosummary/an.bench.ledger.html.md): The ledger: three blocks that must never be mixed, and the guards that keep them apart.
 - [an.bench.masks](_autosummary/an.bench.masks.html.md): Every mask the panel is computed over, and the recorded operator for each.
@@ -69,15 +68,15 @@
 - [an.bench.paths](_autosummary/an.bench.paths.html.md): Where the bench reads its corpus from and writes its ledger to.
 - [an.bench.png](_autosummary/an.bench.png.html.md): A filter-0 PNG writer and a full-filter reader — numpy and stdlib only.
 - [an.bench.registry](_autosummary/an.bench.registry.html.md): The metric declaration table — what each number is, and which way it should move.
-- [an.bench.run](_autosummary/an.bench.run.html.md): &#96;run_bench&#96;: render the corpus, compute the panel, write one ledger row.
+- [an.bench.run](_autosummary/an.bench.run.html.md): run_bench: render the corpus, compute the panel, write one ledger row.
 - [an.bench.stage](_autosummary/an.bench.stage.html.md): Measuring a pan: does the stage move as planes, or as one rigid image?
 - [an.build](_autosummary/an.build.html.md): Incremental re-processing: content-addressed build stages (ADR 0004).
-- [an.build.cli](_autosummary/an.build.cli.html.md): &#96;an cache …&#96; — the shot cache from the shell (an#274).
-- [an.build.derived](_autosummary/an.build.derived.html.md): A renderer’s derived stores, as &#96;an cache gc&#96; collects them (an#299).
-- [an.build.gc](_autosummary/an.build.gc.html.md): Garbage collection of the shot cache: &#96;an cache gc&#96; and &#96;an cache info&#96; (an#274).
+- [an.build.cli](_autosummary/an.build.cli.html.md): an cache … — the shot cache from the shell (an#274).
+- [an.build.derived](_autosummary/an.build.derived.html.md): A renderer’s derived stores, as an cache gc collects them (an#299).
+- [an.build.gc](_autosummary/an.build.gc.html.md): Garbage collection of the shot cache: an cache gc and an cache info (an#274).
 - [an.build.keys](_autosummary/an.build.keys.html.md): Cache keys for build stages: canonical digests, the project fallback, keyers.
 - [an.build.reads](_autosummary/an.build.reads.html.md): What a shot read: a read-recording view of the mall, and the digests of what it saw.
-- [an.build.shot_cache](_autosummary/an.build.shot_cache.html.md): The content-keyed shot cache: ADR 0004’s first slice, behind the &#96;incremental=&#96; seam.
+- [an.build.shot_cache](_autosummary/an.build.shot_cache.html.md): The content-keyed shot cache: ADR 0004’s first slice, behind the incremental= seam.
 - [an.capabilities](_autosummary/an.capabilities.html.md): Capabilities: what an asset, an engine or the environment affords, and the one matcher.
 - [an.capabilities.subjects](_autosummary/an.capabilities.subjects.html.md): The core’s two non-asset subjects: the engine (a renderer) and the environment.
 - [an.captions](_autosummary/an.captions.html.md): Captions from the word timings the audio pipeline already computes (an#175).
@@ -86,14 +85,14 @@
 - [an.continuity](_autosummary/an.continuity.html.md): Open a shot from another shot’s end state (an#542).
 - [an.credits](_autosummary/an.credits.html.md): What a rendered video owes, and to whom.
 - [an.data](_autosummary/an.data.html.md): Bundled non-Python resources (cutout JS runtime, etc.).
-- [an.data.cutout_runtime](_autosummary/an.data.cutout_runtime.html.md): Moved to &#96;an.stage.runtime&#96; (an#247); this path is a LIVE alias of it.
+- [an.data.cutout_runtime](_autosummary/an.data.cutout_runtime.html.md): Moved to an.stage.runtime (an#247); this path is a LIVE alias of it.
 - [an.determinism](_autosummary/an.determinism.html.md): The determinism perimeter: what must stay true for a render to be reproducible.
 - [an.engines](_autosummary/an.engines.html.md): Engines: seekable things the core drives frame by frame, and the renderer that drives them.
 - [an.engines.capture](_autosummary/an.engines.capture.html.md): The capture loop: drive a session through every frame, resolve, write – for ANY engine.
 - [an.engines.conformance](_autosummary/an.engines.conformance.html.md): Conformance of a TIME-driven engine against the timing kernel’s golden vectors.
-- [an.engines.frame_stage](_autosummary/an.engines.frame_stage.html.md): &#96;frame_stage_renderer(engine)&#96;: any seekable engine becomes a &#96;Renderer&#96;.
-- [an.engines.protocol](_autosummary/an.engines.protocol.html.md): The &#96;Engine&#96; protocol: a seekable thing that turns a time, or a state, into a frame.
-- [an.environments](_autosummary/an.environments.html.md): Moved to &#96;an.stage.environments&#96; (an#247); this path is a LIVE alias of it.
+- [an.engines.frame_stage](_autosummary/an.engines.frame_stage.html.md): frame_stage_renderer(engine): any seekable engine becomes a Renderer.
+- [an.engines.protocol](_autosummary/an.engines.protocol.html.md): The Engine protocol: a seekable thing that turns a time, or a state, into a frame.
+- [an.environments](_autosummary/an.environments.html.md): Moved to an.stage.environments (an#247); this path is a LIVE alias of it.
 - [an.formats](_autosummary/an.formats.html.md): Numbers as text: a declared subset of d3-format, for counters (an#342).
 - [an.frame_clock](_autosummary/an.frame_clock.html.md): The frame clock: WHEN each output frame samples scene time.
 - [an.genres](_autosummary/an.genres.html.md): Genres: what a kind of animation adds to the core, declared as one object.
@@ -102,11 +101,11 @@
 - [an.ir.assets](_autosummary/an.ir.assets.html.md): Where a third-party asset came from, and what its licence obliges.
 - [an.ir.camera](_autosummary/an.ir.camera.html.md): Camera semantics: the named moves, and the one resolver that expands them.
 - [an.ir.compose](_autosummary/an.ir.compose.html.md): Composition combinators for authoring action trees, plus a flattener.
-- [an.ir.dialogue](_autosummary/an.ir.dialogue.html.md): Where each dialogue line of a shot will play (an#767): the layout &#96;an validate&#96; and the genres’ chec...
-- [an.ir.events](_autosummary/an.ir.events.html.md): The visible events a compiled shot records, by name: what a sound cue’s &#96;event&#96; may say (an#804).
+- [an.ir.dialogue](_autosummary/an.ir.dialogue.html.md): Where each dialogue line of a shot will play (an#767): the layout an validate and the genres’ checks...
+- [an.ir.events](_autosummary/an.ir.events.html.md): The visible events a compiled shot records, by name: what a sound cue’s event may say (an#804).
 - [an.ir.frames](_autosummary/an.ir.frames.html.md): Frames of reference: a tree of named poses over film time (ADR 0009 amendment, an#501).
-- [an.ir.holds](_autosummary/an.ir.holds.html.md): Holding things: &#96;grasp&#96;, &#96;place&#96;, &#96;release&#96;, &#96;handover&#96; and &#96;swap&#96; (an#502, catalogue A4).
-- [an.ir.joints](_autosummary/an.ir.joints.html.md): The constraint layer’s verbs: &#96;pin&#96;, &#96;pull&#96;, &#96;join&#96; and &#96;unjoin&#96; (ADR 0008, an#512).
+- [an.ir.holds](_autosummary/an.ir.holds.html.md): Holding things: grasp, place, release, handover and swap (an#502, catalogue A4).
+- [an.ir.joints](_autosummary/an.ir.joints.html.md): The constraint layer’s verbs: pin, pull, join and unjoin (ADR 0008, an#512).
 - [an.ir.schema](_autosummary/an.ir.schema.html.md): Pydantic v2 models for the Scene IR.
 - [an.ir.validate](_autosummary/an.ir.validate.html.md): Schema and semantic validation for SceneIR documents.
 - [an.ir.world](_autosummary/an.ir.world.html.md): One world, many shots: the scene world’s geometry and its lowering (ADR 0009).
@@ -118,79 +117,79 @@
 - [an.kinematics.joints](_autosummary/an.kinematics.joints.html.md): Joints: declared relations between two bodies, or a body and the world.
 - [an.kinematics.solver](_autosummary/an.kinematics.solver.html.md): The solve: bodies joined at points, driven at a few, settled by gravity.
 - [an.library](_autosummary/an.library.html.md): The asset library: reusable assets that outlive their videos (ADR 0005).
-- [an.library.affordances](_autosummary/an.library.affordances.html.md): Affordances for the library: the capability registry, re-exported from &#96;an.capabilities&#96;.
-- [an.library.api](_autosummary/an.library.api.html.md): The library’s verbs: &#96;publish&#96;, &#96;find&#96;, &#96;vocabulary&#96;, &#96;show&#96;, &#96;promote&#96;, &#96;retire&#96;.
-- [an.library.cli](_autosummary/an.library.cli.html.md): &#96;an library …&#96; — the asset library from the shell, over the same functions as Python.
+- [an.library.affordances](_autosummary/an.library.affordances.html.md): Affordances for the library: the capability registry, re-exported from an.capabilities.
+- [an.library.api](_autosummary/an.library.api.html.md): The library’s verbs: publish, find, vocabulary, show, promote, retire.
+- [an.library.cli](_autosummary/an.library.cli.html.md): an library … — the asset library from the shell, over the same functions as Python.
 - [an.library.federation](_autosummary/an.library.federation.html.md): Libraries federated by a search path: one read view, writes to the owner (plan §1 decision 7).
 - [an.library.floor](_autosummary/an.library.floor.html.md): The rights floor of a blob: the strictest statement any library on this machine makes about its byte...
 - [an.library.ids](_autosummary/an.library.ids.html.md): Asset ids, version labels and library references — the library’s persisted names.
-- [an.library.kinds](_autosummary/an.library.kinds.html.md): Asset kinds: the &#96;kind&#96; facet’s vocabulary, and where each kind lives in a project.
+- [an.library.kinds](_autosummary/an.library.kinds.html.md): Asset kinds: the kind facet’s vocabulary, and where each kind lives in a project.
 - [an.library.kits](_autosummary/an.library.kits.html.md): Kits: a curated, versioned set of library assets that a project checks out in one call.
-- [an.library.lock](_autosummary/an.library.lock.html.md): The project lockfile, as the asset library sees it (re-exported from &#96;an.stores.library_lock&#96;).
+- [an.library.lock](_autosummary/an.library.lock.html.md): The project lockfile, as the asset library sees it (re-exported from an.stores.library_lock).
 - [an.library.registry](_autosummary/an.library.registry.html.md): The machine’s memory of its libraries: every root ever written, and every statement ever made (an#24...
 - [an.library.rights](_autosummary/an.library.rights.html.md): Rights on every version: the most restrictive licence class wins (ADR 0005 decision 10, design §9).
 - [an.library.root](_autosummary/an.library.root.html.md): Where a package’s library lives on disk: one root per package (ADR 0005 §2, plan §1 decisions 7–8).
-- [an.library.sheets](_autosummary/an.library.sheets.html.md): &#96;an library sheet&#96;: a contact sheet of library versions, one specimen frame each (an#347).
-- [an.library.stores](_autosummary/an.library.stores.html.md): The library mall: &#96;records&#96;, &#96;versions&#96; and &#96;blobs&#96;, each an injected &#96;MutableMapping&#96;.
+- [an.library.sheets](_autosummary/an.library.sheets.html.md): an library sheet: a contact sheet of library versions, one specimen frame each (an#347).
+- [an.library.stores](_autosummary/an.library.stores.html.md): The library mall: records, versions and blobs, each an injected MutableMapping.
 - [an.live_api](_autosummary/an.live_api.html.md): The one switch that says “yes, this run may spend money”.
-- [an.mcp](_autosummary/an.mcp.html.md): The &#96;an&#96; MCP server: a curated, generated surface over the vocabulary and the capability registry.
-- [an.mcp.server](_autosummary/an.mcp.server.html.md): Build and serve the &#96;an&#96; MCP server with &#96;py2mcp&#96; (the &#96;an&#91;mcp&#93;&#96; extra).
+- [an.mcp](_autosummary/an.mcp.html.md): The an MCP server: a curated, generated surface over the vocabulary and the capability registry.
+- [an.mcp.server](_autosummary/an.mcp.server.html.md): Build and serve the an MCP server with py2mcp (the an&#91;mcp&#93; extra).
 - [an.mcp.tools](_autosummary/an.mcp.tools.html.md): The curated MCP tools: plain functions over the vocabulary, the capability registry and a project.
 - [an.measurements](_autosummary/an.measurements.html.md): Measured durations: shots whose renderer, not their author, decides their length.
 - [an.media](_autosummary/an.media.html.md): Frames to deliverables, engine-independent: the frame stage’s resolves and the sinks.
 - [an.media.frames](_autosummary/an.media.frames.html.md): The frame directory every engine writes and every sink reads.
 - [an.media.gif](_autosummary/an.media.gif.html.md): The GIF sink: ONE palette recipe, for flat 2D art.
-- [an.media.grid](_autosummary/an.media.grid.html.md): Tile images into one contact sheet: &#96;tile()&#96; (an#347).
+- [an.media.grid](_autosummary/an.media.grid.html.md): Tile images into one contact sheet: tile() (an#347).
 - [an.media.mp4](_autosummary/an.media.mp4.html.md): The MP4 sink: PNG frames -&gt; the delivered H.264 mp4, with the pinned argv.
 - [an.media.shutter](_autosummary/an.media.shutter.html.md): The temporal half of the frame stage: average several instants into one frame.
 - [an.media.sinks](_autosummary/an.media.sinks.html.md): Frame sinks: a frame directory in, one deliverable out – one sink per format.
 - [an.media.supersample](_autosummary/an.media.supersample.html.md): Render bigger, then resolve back exactly — the supersample knob’s two halves.
 - [an.motion](_autosummary/an.motion.html.md): Motion presets: a named vocabulary of moves, as authoring macros.
-- [an.music_cli](_autosummary/an.music_cli.html.md): &#96;an music …&#96;: acquire a licensed music library from the shell (an#470).
+- [an.music_cli](_autosummary/an.music_cli.html.md): an music …: acquire a licensed music library from the shell (an#470).
 - [an.music_library](_autosummary/an.music_library.html.md): Acquire a licensed music library, with provenance: an’s bridge to foley (an#470, an#656).
 - [an.orchestrate](_autosummary/an.orchestrate.html.md): Orchestrator: validate → audio → render → verify.
 - [an.paint](_autosummary/an.paint.html.md): Paint: what fills a shape when one flat colour is not enough – a gradient.
-- [an.paths](_autosummary/an.paths.html.md): Moved to &#96;an.stage.paths&#96; (an#247); this path is a LIVE alias of it.
-- [an.preview](_autosummary/an.preview.html.md): Moved to &#96;an.stage.preview&#96; (an#247); this path is a LIVE alias of it.
-- [an.probe](_autosummary/an.probe.html.md): &#96;an probe&#96;: a shot’s frame at chosen instants, through the very path &#96;render&#96; draws it (an#347).
+- [an.paths](_autosummary/an.paths.html.md): Moved to an.stage.paths (an#247); this path is a LIVE alias of it.
+- [an.preview](_autosummary/an.preview.html.md): Moved to an.stage.preview (an#247); this path is a LIVE alias of it.
+- [an.probe](_autosummary/an.probe.html.md): an probe: a shot’s frame at chosen instants, through the very path render draws it (an#347).
 - [an.project](_autosummary/an.project.html.md): Project init/load/save — the on-disk anatomy of an an project.
-- [an.props](_autosummary/an.props.html.md): Moved to &#96;an.stage.props&#96; (an#247); this path is a LIVE alias of it.
-- [an.props_cli](_autosummary/an.props_cli.html.md): &#96;an props …&#96; — a prop’s asset folder from the shell (an#340).
-- [an.raster](_autosummary/an.raster.html.md): Moved to &#96;an.stage.raster&#96; (an#247); this path is a LIVE alias of it.
+- [an.props](_autosummary/an.props.html.md): Moved to an.stage.props (an#247); this path is a LIVE alias of it.
+- [an.props_cli](_autosummary/an.props_cli.html.md): an props … — a prop’s asset folder from the shell (an#340).
+- [an.raster](_autosummary/an.raster.html.md): Moved to an.stage.raster (an#247); this path is a LIVE alias of it.
 - [an.render](_autosummary/an.render.html.md): Project-level rendering: per-shot mp4 → final composited mp4 via ffmpeg concat.
 - [an.semantic](_autosummary/an.semantic.html.md): The semantic layer: one versioned vocabulary registry, methods, aspects and the matcher.
 - [an.semantic.describe](_autosummary/an.semantic.describe.html.md): Describe an asset: what it affords, and per aspect what applies and what is missing.
 - [an.semantic.digest](_autosummary/an.semantic.digest.html.md): Which vocabulary entries a shot names, at which versions: the shot’s vocabulary digest.
-- [an.semantic.docs](_autosummary/an.semantic.docs.html.md): The vocabulary section of the downstream &#96;an&#96; skill, generated from the registry.
-- [an.semantic.export](_autosummary/an.semantic.export.html.md): The vocabulary as a published, code-free contract file: &#96;an/data/timing/vocabulary.json&#96;.
-- [an.semantic.matcher](_autosummary/an.semantic.matcher.html.md): The three queries and the policy (ADR 0002 decision 4): &#96;applicable&#96;, &#96;why_not&#96;, &#96;resolve&#96;.
-- [an.semantic.prompt](_autosummary/an.semantic.prompt.html.md): The &#96;an iterate&#96; system prompt, generated from the vocabulary registry.
+- [an.semantic.docs](_autosummary/an.semantic.docs.html.md): The vocabulary section of the downstream an skill, generated from the registry.
+- [an.semantic.export](_autosummary/an.semantic.export.html.md): The vocabulary as a published, code-free contract file: an/data/timing/vocabulary.json.
+- [an.semantic.matcher](_autosummary/an.semantic.matcher.html.md): The three queries and the policy (ADR 0002 decision 4): applicable, why_not, resolve.
+- [an.semantic.prompt](_autosummary/an.semantic.prompt.html.md): The an iterate system prompt, generated from the vocabulary registry.
 - [an.semantic.registry](_autosummary/an.semantic.registry.html.md): The one vocabulary registry (ADR 0003 decision 6): entries and aspects, by owner.
 - [an.semantic.seeds](_autosummary/an.semantic.seeds.html.md): The core’s vocabulary: views over the kind and easing registries, camera moves, IR fields.
 - [an.semantic.views](_autosummary/an.semantic.views.html.md): View spaces: what a camera move moves through, defined once for every engine (an#257).
-- [an.sound_anchors](_autosummary/an.sound_anchors.html.md): Sound cues timed by the picture (an#317): &#96;at: {when: &lt;node&gt;, reaches: {y: px}}&#96; and &#96;until:&#96;.
+- [an.sound_anchors](_autosummary/an.sound_anchors.html.md): Sound cues timed by the picture (an#317): at: {when: &lt;node&gt;, reaches: {y: px}} and until:.
 - [an.sound_fetch](_autosummary/an.sound_fetch.html.md): Add a sound from a URL, with its provenance and the cut taken (an#318).
 - [an.sounds](_autosummary/an.sounds.html.md): Sound assets: what the sound layer plays, where it came from, and a synthesizer.
-- [an.sounds_cli](_autosummary/an.sounds_cli.html.md): &#96;an sounds …&#96;: the project’s sounds store from the shell (an#318).
-- [an.stage](_autosummary/an.stage.html.md): The 2D stage: the default engine, shipped with &#96;an&#96; but outside the core (an#247).
+- [an.sounds_cli](_autosummary/an.sounds_cli.html.md): an sounds …: the project’s sounds store from the shell (an#318).
+- [an.stage](_autosummary/an.stage.html.md): The 2D stage: the default engine, shipped with an but outside the core (an#247).
 - [an.stage.cache_key](_autosummary/an.stage.cache_key.html.md): What a cut-out shot render reads: the keyer behind its shot-cache key (ADR 0004).
 - [an.stage.canvas_capture](_autosummary/an.stage.canvas_capture.html.md): The canvas capture path: frames read from the page, not photographed off the screen.
-- [an.stage.compile](_autosummary/an.stage.compile.html.md): Compile a top-level &#96;Shot&#96; (renderer=”cutout”) into a &#96;CutoutSceneJSON&#96;.
+- [an.stage.compile](_autosummary/an.stage.compile.html.md): Compile a top-level Shot (renderer=”cutout”) into a CutoutSceneJSON.
 - [an.stage.counters](_autosummary/an.stage.counters.html.md): A counter, lowered at compile: a number that reads as text (an#342, T2 of an#331).
-- [an.stage.easing](_autosummary/an.stage.easing.html.md): The stage engine’s easing vocabulary — a view of &#96;an.timing.easing&#96;.
+- [an.stage.easing](_autosummary/an.stage.easing.html.md): The stage engine’s easing vocabulary — a view of an.timing.easing.
 - [an.stage.environments](_autosummary/an.stage.environments.html.md): Environments: a stage made of planes, at declared depths.
 - [an.stage.fidelity](_autosummary/an.stage.fidelity.html.md): How faithfully a compiled scene reproduces the art it was built from.
-- [an.stage.gradients](_autosummary/an.stage.gradients.html.md): Gradient fills on the stage: a &#96;Gradient&#96; drawn as an inline SVG texture.
+- [an.stage.gradients](_autosummary/an.stage.gradients.html.md): Gradient fills on the stage: a Gradient drawn as an inline SVG texture.
 - [an.stage.hold](_autosummary/an.stage.hold.html.md): The hold layer: what carries each item, frame by frame, and the hands that move it (an#502, catalogu...
 - [an.stage.mirror_states](_autosummary/an.stage.mirror_states.html.md): Mirror states (an#819): the drawing art uses when it is drawn mirrored.
-- [an.stage.path_geometry](_autosummary/an.stage.path_geometry.html.md): Stroked-path geometry — the executable spec of &#96;runtime.js::pathGeometry&#96;.
+- [an.stage.path_geometry](_autosummary/an.stage.path_geometry.html.md): Stroked-path geometry — the executable spec of runtime.js::pathGeometry.
 - [an.stage.path_wobble](_autosummary/an.stage.path_wobble.html.md): A hand-drawn wobble for stroked paths, applied at compile time (an#161).
 - [an.stage.paths](_autosummary/an.stage.paths.html.md): Stroked paths: routes, invasion arrows, borders, timelines, connectors.
 - [an.stage.preview](_autosummary/an.stage.preview.html.md): Live preview server: render a project’s current scene in a browser, reloading on edit.
 - [an.stage.prop_validate](_autosummary/an.stage.prop_validate.html.md): Check a prop’s asset folder offline, and say what a prop must be (an#340).
 - [an.stage.props](_autosummary/an.stage.props.html.md): Props: a rig whose art is not a person.
 - [an.stage.raster](_autosummary/an.stage.raster.html.md): Raster art: what a PNG, JPEG or WebP is, read from its header (an#211).
-- [an.stage.render](_autosummary/an.stage.render.html.md): The 2D stage engine (&#96;runtime.js&#96; in headless Chromium), and the cut-out renderer built on it.
+- [an.stage.render](_autosummary/an.stage.render.html.md): The 2D stage engine (runtime.js in headless Chromium), and the cut-out renderer built on it.
 - [an.stage.rig](_autosummary/an.stage.rig.html.md): The rig model the stage draws: bones, slots, skins and attachments.
 - [an.stage.rigid](_autosummary/an.stage.rigid.html.md): Rigid falls in the stage plane: a let-go item’s flight, landing, tip and bounce; a body toppling abo...
 - [an.stage.runtime](_autosummary/an.stage.runtime.html.md): Cutout JS runtime — see README.md in this directory.
@@ -198,40 +197,40 @@
 - [an.stage.serialize](_autosummary/an.stage.serialize.html.md): JSON contract between the Python compiler and the (future) JS runtime.
 - [an.stage.shadow](_autosummary/an.stage.shadow.html.md): Contact shadows: an ellipse where a supported member meets its surface (an#519 rank 16, catalogue D2...
 - [an.stage.snapshot](_autosummary/an.stage.snapshot.html.md): Rasterise art files to PNG in the browser the stage already uses (an#347).
-- [an.stage.solve](_autosummary/an.stage.solve.html.md): The &#96;solve&#96; compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).
+- [an.stage.solve](_autosummary/an.stage.solve.html.md): The solve compile pass: joints kept at every frame (ADR 0008 decision 6, an#512).
 - [an.stage.stand_in](_autosummary/an.stage.stand_in.html.md): A prop that stands in for a part of another entity keeps that part’s size (an#810).
 - [an.stage.support](_autosummary/an.stage.support.html.md): Supports: what a body rests on, and how far it is from resting there (an#519, catalogue A1).
 - [an.stage.surface](_autosummary/an.stage.surface.html.md): Surface treatments, compiled (an#163 gap 5): outline, paper-gap shadow, glow, grain.
 - [an.stage.surface_line](_autosummary/an.stage.surface_line.html.md): Surface lines: what a thing stands on, as a line on the stage (an#519).
 - [an.stage.text](_autosummary/an.stage.text.html.md): Words on screen: title cards, labels, and text you can animate word by word.
 - [an.stage.text_layout](_autosummary/an.stage.text_layout.html.md): A text block, compiled: one node per unit, each an SVG sprite (an#155).
-- [an.stage.timeline](_autosummary/an.stage.timeline.html.md): Stage timeline helpers: the compiled scene as a &#96;Timeline&#96;, and screen space.
-- [an.stage.topple](_autosummary/an.stage.topple.html.md): The &#96;topple&#96; compile pass: rigid bodies falling over, one knocking the next (&#96;an.ir.topple&#96;).
-- [an.stage.tree](_autosummary/an.stage.tree.html.md): The scene tree’s paths: the ONE Python statement of how &#96;runtime.js&#96; indexes nodes (an#343).
+- [an.stage.timeline](_autosummary/an.stage.timeline.html.md): Stage timeline helpers: the compiled scene as a Timeline, and screen space.
+- [an.stage.topple](_autosummary/an.stage.topple.html.md): The topple compile pass: rigid bodies falling over, one knocking the next (an.ir.topple).
+- [an.stage.tree](_autosummary/an.stage.tree.html.md): The scene tree’s paths: the ONE Python statement of how runtime.js indexes nodes (an#343).
 - [an.stage.world](_autosummary/an.stage.world.html.md): The stage’s side of the scene world (ADR 0009): measuring a member’s
-- [an.stores](_autosummary/an.stores.html.md): Project mall: a dict of dol-backed &#96;MutableMapping&#96; stores.
+- [an.stores](_autosummary/an.stores.html.md): Project mall: a dict of dol-backed MutableMapping stores.
 - [an.stores.artifacts](_autosummary/an.stores.artifacts.html.md): Artifact stores — derived, regeneratable products of the pipeline.
 - [an.stores.characters](_autosummary/an.stores.characters.html.md): Characters store — descriptor + sidecar folder per character.
 - [an.stores.decisions](_autosummary/an.stores.decisions.html.md): Decision log — append-only JSONL of agent decisions and user approvals.
 - [an.stores.environments](_autosummary/an.stores.environments.html.md): Environments store — backgrounds, set pieces, and prop bundles.
 - [an.stores.library_lock](_autosummary/an.stores.library_lock.html.md): The project lockfile: which library version each checked-out asset came from.
 - [an.stores.props](_autosummary/an.stores.props.html.md): Props store — descriptor + sidecar folder per prop.
-- [an.stores.recordings](_autosummary/an.stores.recordings.html.md): Recordings store — one directory per recorded take: &#96;recording.json&#96; beside &#96;audio.wav&#96;.
-- [an.stores.scenes](_autosummary/an.stores.scenes.html.md): Scenes store — wraps the project’s &#96;scene.md&#96; + &#96;ir/scene.json&#96; pair.
-- [an.stores.sounds](_autosummary/an.stores.sounds.html.md): Sounds store — one directory per sound: &#96;sound.json&#96; beside &#96;audio.wav&#96;.
+- [an.stores.recordings](_autosummary/an.stores.recordings.html.md): Recordings store — one directory per recorded take: recording.json beside audio.wav.
+- [an.stores.scenes](_autosummary/an.stores.scenes.html.md): Scenes store — wraps the project’s scene.md + ir/scene.json pair.
+- [an.stores.sounds](_autosummary/an.stores.sounds.html.md): Sounds store — one directory per sound: sound.json beside audio.wav.
 - [an.stores.sources](_autosummary/an.stores.sources.html.md): The project’s opaque scene sources: files a whole-shot renderer runs as they are.
 - [an.stores.styles](_autosummary/an.stores.styles.html.md): Styles store — visual style presets (color palette, line weight, fonts).
 - [an.stores.transcripts](_autosummary/an.stores.transcripts.html.md): Transcripts as linked artifacts in the project store (an#493).
 - [an.stores.voices](_autosummary/an.stores.voices.html.md): Voices store — pure JSON; one entry per voice.
 - [an.styles](_autosummary/an.styles.html.md): StylePack: art direction as a document, and the first reader the styles store has had.
-- [an.text](_autosummary/an.text.html.md): Moved to &#96;an.stage.text&#96; (an#247); this path is a LIVE alias of it.
-- [an.timing](_autosummary/an.timing.html.md): The timing kernel: what is on screen at time &#96;t&#96;, as a pure function.
+- [an.text](_autosummary/an.text.html.md): Moved to an.stage.text (an#247); this path is a LIVE alias of it.
+- [an.timing](_autosummary/an.timing.html.md): The timing kernel: what is on screen at time t, as a pure function.
 - [an.timing.address](_autosummary/an.timing.address.html.md): The address grammar: one way to name an animatable value, in every genre.
 - [an.timing.channel](_autosummary/an.timing.channel.html.md): Channel: keyframes for a single (target, property) pair, evaluated at time t.
 - [an.timing.clip](_autosummary/an.timing.clip.html.md): Clip: a named bundle of channels with a duration and loop mode.
 - [an.timing.contract](_autosummary/an.timing.contract.html.md): The timing kernel’s cross-language contract: five JSON files, generated from the registries.
 - [an.timing.easing](_autosummary/an.timing.easing.html.md): The easing registry: every named timing curve, each with the solver that computes it.
-- [an.timing.flat](_autosummary/an.timing.flat.html.md): The authored flat timeline: &#96;(start, end, address, change)&#96; rows.
+- [an.timing.flat](_autosummary/an.timing.flat.html.md): The authored flat timeline: (start, end, address, change) rows.
 - [an.timing.grid](_autosummary/an.timing.grid.html.md): The step grid: the instants a stepped tween updates its pose, as a pure rule (an#89, an#784).
 - [an.timing.kinds](_autosummary/an.timing.kinds.html.md): Field kinds: the declared interpolator of each animatable property.
 - [an.timing.spaces](_autosummary/an.timing.spaces.html.md): Property spaces: what an entity kind’s properties ARE, declared once.
@@ -240,19 +239,19 @@
 - [an.util](_autosummary/an.util.html.md): Internal helpers: file I/O, hashing, time arithmetic, light path utilities.
 - [an.verify](_autosummary/an.verify.html.md): Verification protocol — same interface for human, lint, vision-LM, MoVer.
 - [an.verify.constraints](_autosummary/an.verify.constraints.html.md): Constraints: declarative statements a lint checks and a solver may enforce (an#497).
-- [an.verify.holds](_autosummary/an.verify.holds.html.md): The hold checks: what &#96;an validate&#96; says about a shot’s holds (an#502, catalogue A1 and A4).
+- [an.verify.holds](_autosummary/an.verify.holds.html.md): The hold checks: what an validate says about a shot’s holds (an#502, catalogue A1 and A4).
 - [an.verify.human](_autosummary/an.verify.human.html.md): HumanInTheLoopVerifier — opens the rendered mp4 and asks for approval.
-- [an.verify.joints](_autosummary/an.verify.joints.html.md): The joint checks: what &#96;an validate&#96; says about a shot’s joints (ADR 0008, an#512).
+- [an.verify.joints](_autosummary/an.verify.joints.html.md): The joint checks: what an validate says about a shot’s joints (ADR 0008, an#512).
 - [an.verify.layout](_autosummary/an.verify.layout.html.md): LayoutLintVerifier — cheap pre-render checks on the IR.
 - [an.verify.media](_autosummary/an.verify.media.html.md): Media verification helpers — audio + frame quality checks for rendered mp4s.
 - [an.verify.media_quality](_autosummary/an.verify.media_quality.html.md): MediaQualityVerifier — post-render quality checks on the actual mp4.
 - [an.verify.prosody](_autosummary/an.verify.prosody.html.md): Prosody measurement: how a recorded voice delivers its words, as numbers a target can check.
 - [an.verify.staging](_autosummary/an.verify.staging.html.md): Staging checks: a figure faces the way it goes, and is painted in front of what stands behind it.
-- [an.verify.support](_autosummary/an.verify.support.html.md): The &#96;support&#96; and &#96;skate&#96; checks: a body declared to rest on a surface does, and its feet do not sli...
+- [an.verify.support](_autosummary/an.verify.support.html.md): The support and skate checks: a body declared to rest on a surface does, and its feet do not slide o...
 - [an.verify.vision](_autosummary/an.verify.vision.html.md): VisionLMVerifier — Claude vision looks at sampled frames and reports issues.
-- [an.world_cli](_autosummary/an.world_cli.html.md): &#96;an world …&#96;: the scene’s world from the shell (ADR 0009).
-- [For AI agents](ai-agents.html.md): &#96;an&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-12 11:04 UTC&#42;&#42; from commit &lt;a href="https://github.com/ree...
+- [an.world_cli](_autosummary/an.world_cli.html.md): an world …: the scene’s world from the shell (ADR 0009).
+- [For AI agents](ai-agents.html.md): an ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-14 17:22 UTC from commit 6922fa0 on branch main, for an 0.1....
 
 ## Optional
 

@@ -90,7 +90,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A record’s bytes cannot be read (half written, damaged).
 
-### an.build.derived.register_derived_stores(renderer_name, spec, , replace=False)
+### an.build.derived.register_derived_stores(renderer_name, spec, `*`, replace=False)
 
 Declare `renderer_name`’s derived stores for `an cache gc`.
 

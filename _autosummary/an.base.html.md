@@ -496,7 +496,7 @@ sorts; `None` for an entity’s own key.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.base.rider_key(host_key, , side, n)
+### an.base.rider_key(host_key, `*`, side, n)
 
 The paint key of a rider of `host_key` (an#648, an#678): the host’s
 plus `[side, n]`, `n` ordering riders on one side.

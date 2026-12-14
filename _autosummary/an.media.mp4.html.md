@@ -191,7 +191,7 @@ environment, and the two cannot disagree.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.media.mp4.mux_shot(frames_dir, shot, ctx, work_dir, output_mp4, , n_frames, pix_fmt=None)
+### an.media.mp4.mux_shot(frames_dir, shot, ctx, work_dir, output_mp4, `*`, n_frames, pix_fmt=None)
 
 Frames → the delivered per-shot mp4: a silent mux, then the audio mux.
 Returns how many dialogue audio tracks were laid under the picture.

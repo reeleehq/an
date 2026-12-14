@@ -140,7 +140,7 @@ an.semantic.registry.VocabularyError: ...
 With `aspect_name`, a method of ANOTHER aspect is refused: a typo in a
 style’s `policy:` block must not realise one aspect with another’s method.
 
-### an.semantic.matcher.resolve(aspect_name, subjects, requested=None, , declared=None, policy=None, entity='', entity_kind=None)
+### an.semantic.matcher.resolve(aspect_name, subjects, requested=None, `*`, declared=None, policy=None, entity='', entity_kind=None)
 
 Choose the method that realises `aspect_name` on `subjects`.
 

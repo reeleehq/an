@@ -49,7 +49,7 @@ a relative font) — so a sidecar edited behind the mapping still moves it.
 |----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | [`RecordingStore`](#an.build.reads.RecordingStore)(store, name, reads)    | One store of a [`RecordingMall`](#an.build.reads.RecordingMall): reads are noted, writes pass through. |
 
-### *class* an.build.reads.RecordingMall(mall, , recorded=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'))
+### *class* an.build.reads.RecordingMall(mall, `*`, recorded=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'))
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 

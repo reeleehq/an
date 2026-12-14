@@ -267,7 +267,7 @@ trim (part of [`CHAIN_VERSION`](#an.audio.effects.CHAIN_VERSION)).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.effects.ffmpeg_argv(chain, out_path, , source_path=None)
+### an.audio.effects.ffmpeg_argv(chain, out_path, `*`, source_path=None)
 
 The argv that runs `chain` over audio on stdin into a bit-exact 16-bit
 PCM WAV at `out_path` (part of [`CHAIN_VERSION`](#an.audio.effects.CHAIN_VERSION)).
@@ -306,7 +306,7 @@ Unknown keys raise — an effect that silently does nothing is worse than none.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.audio.effects.speech_end(audio, , threshold_db=-20.0, window_s=0.02)
+### an.audio.effects.speech_end(audio, `*`, threshold_db=-20.0, window_s=0.02)
 
 Seconds into `audio` at which its audible speech ends (an#397); `None` when silent or unreadable.
 
@@ -338,7 +338,7 @@ read from the comment it wrote; `None` for audio it did not write.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.effects.trim_silence(wav, , threshold_db=-20.0, keep_lead_s=0.1, keep_tail_s=0.2, window_s=0.02)
+### an.audio.effects.trim_silence(wav, `*`, threshold_db=-20.0, keep_lead_s=0.1, keep_tail_s=0.2, window_s=0.02)
 
 `wav` (16-bit PCM) cut to its speech, plus `keep_lead_s` before it and
 `keep_tail_s` after it, and the cut recorded in the WAV it returns.

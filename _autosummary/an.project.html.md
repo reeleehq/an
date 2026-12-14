@@ -95,7 +95,7 @@ same files local as git.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`bool`](https://docs.python.org/3/builtins/functions.html#bool)]
 
-### an.project.gitignored(rel, , lines=('artifacts/render_reports/', 'artifacts/probes/', 'artifacts/voice_options/\*.lock'))
+### an.project.gitignored(rel, `*`, lines=('artifacts/render_reports/', 'artifacts/probes/', 'artifacts/voice_options/\*.lock'))
 
 Whether a project’s `.gitignore` keeps `rel` (a project-relative
 POSIX path) local: [`PROJECT_GITIGNORE`](#an.project.PROJECT_GITIGNORE), or `lines`, read by git’s
@@ -111,7 +111,7 @@ True
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.project.init(project_dir, , name=None, force=False)
+### an.project.init(project_dir, `*`, name=None, force=False)
 
 Create a fresh an project at `project_dir`.
 
@@ -142,7 +142,7 @@ the first time a render writes a report (an#309), by [`keep_out_of_git()`](#an.p
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.project.load(project_dir, , check_kinds=True, scene_file='scene.md', sync=True)
+### an.project.load(project_dir, `*`, check_kinds=True, scene_file='scene.md', sync=True)
 
 Load an existing project. Reconciles scene.md / ir/scene.json first
 (unless `sync=False`).

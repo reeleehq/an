@@ -69,7 +69,7 @@ the rig’s own pixels, so a treatment scales with the character like paper woul
 | [`Grain`](#an.styles.Grain)(\*[, amount, seed, tile])                     | One static paper-grain texture over the whole frame.                     |
 | [`SurfaceTreatment`](#an.styles.SurfaceTreatment)(\*[, outline, shadow, glow])       | Which treatments an entity gets.                                         |
 
-### *class* an.styles.Glow(, color='#fff4c2', radius=60.0, intensity=0.5)
+### *class* an.styles.Glow(`*`, color='#fff4c2', radius=60.0, intensity=0.5)
 
 Bases: `_Treatment`
 
@@ -87,7 +87,7 @@ entity and lights the background around it, not the entity itself.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.styles.Grain(, amount=0.06, seed=0, tile=256)
+### *class* an.styles.Grain(`*`, amount=0.06, seed=0, tile=256)
 
 Bases: `_Treatment`
 
@@ -103,7 +103,7 @@ time.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.styles.Outline(, width=3.0, color='#1a1a1a', nested=False)
+### *class* an.styles.Outline(`*`, width=3.0, color='#1a1a1a', nested=False)
 
 Bases: `_Treatment`
 
@@ -134,7 +134,7 @@ when an `alpha` channel reaches a treated part.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.styles.PaperShadow(, dx=4.0, dy=4.0, color='#000000', alpha=0.35, nested=False)
+### *class* an.styles.PaperShadow(`*`, dx=4.0, dy=4.0, color='#000000', alpha=0.35, nested=False)
 
 Bases: `_Treatment`
 
@@ -210,7 +210,7 @@ Traceback (most recent call last):
 pydantic_core._pydantic_core.ValidationError: ...
 ```
 
-#### colour_for(role, , entity=None)
+#### colour_for(role, `*`, entity=None)
 
 The colour for `role`, or `None` when the pack does not set it.
 
@@ -286,7 +286,7 @@ docstring for why a second representation is a liability here.
 Surface treatments for every drawable entity (characters and props);
 `None` = none. See [`SurfaceTreatment`](#an.styles.SurfaceTreatment) and [`surface_for()`](#an.styles.surface_for).
 
-### *class* an.styles.SurfaceTreatment(, outline=None, shadow=None, glow=None)
+### *class* an.styles.SurfaceTreatment(`*`, outline=None, shadow=None, glow=None)
 
 Bases: `_Treatment`
 

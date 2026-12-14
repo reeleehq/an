@@ -360,7 +360,7 @@ entity’s subtree to `children` (or `overlay`, or `in_front`) and
 records its textures and resolutions here, exactly as the scene pass did
 by hand.
 
-### an.stage.compile.after_problems(shot, mall, , planes_known=True)
+### an.stage.compile.after_problems(shot, mall, `*`, planes_known=True)
 
 `[(entity index, why)]` for every `stage.after` the compiler would
 refuse (an#344): an anchor the shot does not have, the entity itself, a
@@ -407,7 +407,7 @@ shutter sample sees where the lagging camera really is.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CameraKey`](an.ir.schema.html.md#an.ir.schema.CameraKey)]
 
-### an.stage.compile.camera_keys(shot, , width, height)
+### an.stage.compile.camera_keys(shot, `*`, width, height)
 
 [`an.ir.camera.camera_keys()`](an.ir.camera.html.md#an.ir.camera.camera_keys), with its refusal typed for this adapter.
 
@@ -419,7 +419,7 @@ own boundary contract: every failure out of `compile_shot` is one type.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`CameraKey`](an.ir.schema.html.md#an.ir.schema.CameraKey)]
 
-### an.stage.compile.compile_args(shot, , mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None, light=None, px_per_metre=None)
+### an.stage.compile.compile_args(shot, `*`, mall, fps, width, height, strict_assets=False, scene_step_hz=None, style_pack=None, default_easing=None, frame_samples=None, light=None, px_per_metre=None)
 
 [`compile_shot()`](#an.stage.compile.compile_shot)’s keywords for `shot` from settled values: the
 ONE place they are spelled out (an#713). The render path calls it with its
@@ -442,7 +442,7 @@ follow or a dolly is keyed at too (an#626); `None`, a frame each.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.stage.compile.compile_as_rendered(shot, scene, mall, , fps)
+### an.stage.compile.compile_as_rendered(shot, scene, mall, `*`, fps)
 
 `shot` compiled as `an render` compiles it: `(document, None)`,
 `(None, the compile error)`, or `(None, None)` for a shot the stage
@@ -467,7 +467,7 @@ The stage’s passes and every registered one, in run order (stable by name).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`CompilePass`](an.genres.registry.html.md#an.genres.registry.CompilePass), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.stage.compile.compile_shot(shot, mall=None, , fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None, px_per_metre=None)
+### an.stage.compile.compile_shot(shot, mall=None, `*`, fps=30, width=1920, height=1080, background='#ffffff', strict_assets=False, step_hz=None, expression_provider=None, style_pack=None, default_easing=None, frame_samples=None, sample_fps=None, light=None, px_per_metre=None)
 
 Compile a single cutout-style `Shot` to its JS-runtime JSON form.
 
@@ -573,7 +573,7 @@ The node name an environment’s foreground planes live under.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.stage.compile.node_path_suggestions(target, paths, , n=3)
+### an.stage.compile.node_path_suggestions(target, paths, `*`, n=3)
 
 The built node paths a mistyped `target` most plausibly meant.
 
@@ -618,7 +618,7 @@ first) at each time any key changes.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]]
 
-### an.stage.compile.parse_tint(value, , where)
+### an.stage.compile.parse_tint(value, `*`, where)
 
 A `#rrggbb` string to three multipliers in 0..1.
 
@@ -656,7 +656,7 @@ depends on where the environment was cut:
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.compile.play_extent_of(doc, shot, mall=None, , products=None)
+### an.stage.compile.play_extent_of(doc, shot, mall=None, `*`, products=None)
 
 The play-extent resolver `doc` (`shot` compiled) was compiled with,
 rebuilt from its node tree: what a check reading `doc` passes to

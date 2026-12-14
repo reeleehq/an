@@ -49,7 +49,7 @@ Why `channel`’s keyframe values do not fit `kind` (empty if they do).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.adapters.cutout.channel.evaluate(channel, t, , kind=None)
+### an.adapters.cutout.channel.evaluate(channel, t, `*`, kind=None)
 
 Evaluate `channel` at time `t` (see the module docstring for `kind`).
 

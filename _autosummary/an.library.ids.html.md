@@ -145,7 +145,7 @@ Return `label` if it is `vNNN`, else raise [`AssetIdError`](#an.library.ids.Asse
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.library.ids.parse_ref(text, , require_version=False, require_pin=False)
+### an.library.ids.parse_ref(text, `*`, require_version=False, require_pin=False)
 
 Parse a library reference.
 

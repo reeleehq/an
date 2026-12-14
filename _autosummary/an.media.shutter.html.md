@@ -35,7 +35,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 Frame samples a render cannot honour.
 
-### an.media.shutter.check_frame_samples(frame_samples, , total_frames, duration)
+### an.media.shutter.check_frame_samples(frame_samples, `*`, total_frames, duration)
 
 Validate `frame_samples` against the render it is for; normalise to tuples.
 
@@ -56,7 +56,7 @@ an.media.shutter.ShutterError: frame_samples has 1 frame(s) but this render has 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.media.shutter.mean_png_bytes(shots, , factor)
+### an.media.shutter.mean_png_bytes(shots, `*`, factor)
 
 Spatially resolve each screenshot by `factor`, then average them in time.
 

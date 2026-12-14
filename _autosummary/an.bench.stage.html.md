@@ -129,7 +129,7 @@ Refused rather than reported. The measurement’s whole job is to exclude a
 camera move that mimics depth; silently reporting one is the failure it
 exists to prevent, pointed the other way.
 
-### an.bench.stage.measure_pan_json(scene, plane_paths, times, , depths=None)
+### an.bench.stage.measure_pan_json(scene, plane_paths, times, `*`, depths=None)
 
 Measurement (a): composed screen displacement, probed at `x = 0`.
 
@@ -139,7 +139,7 @@ tracks are keyed by the LAST segment, which is the plane’s own name.
 * **Return type:**
   [`PanMeasurement`](#an.bench.stage.PanMeasurement)
 
-### an.bench.stage.measure_pan_pixels(frames, colours, , depths=None)
+### an.bench.stage.measure_pan_pixels(frames, colours, `*`, depths=None)
 
 Measurement (b): per-plane centroid displacement between two frames.
 

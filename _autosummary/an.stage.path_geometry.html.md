@@ -99,7 +99,7 @@ window afterwards, so moving `a` or `b` never moves a dash. Only IEEE
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.stage.path_geometry.flatten_curve(points, , curve='polyline', samples=24, sampling='parameter')
+### an.stage.path_geometry.flatten_curve(points, `*`, curve='polyline', samples=24, sampling='parameter')
 
 The polyline the runtime draws for `points`.
 
@@ -121,7 +121,7 @@ points are evenly spaced (a smoother bend for the same count).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.stage.path_geometry.path_geometry(points, trim_start, trim_end, , head_length=0.0, head_width=0.0, dash=0.0, gap=0.0, dash_offset=0.0, tail_head_length=0.0, tail_head_width=0.0, width=0.0, width_profile=None)
+### an.stage.path_geometry.path_geometry(points, trim_start, trim_end, `*`, head_length=0.0, head_width=0.0, dash=0.0, gap=0.0, dash_offset=0.0, tail_head_length=0.0, tail_head_width=0.0, width=0.0, width_profile=None)
 
 What the runtime draws: `{"stroke": [points], "head": [3 points] | None}`.
 

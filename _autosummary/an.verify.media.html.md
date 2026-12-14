@@ -56,7 +56,7 @@ Return dict with mean_db and max_db of the media’s audio stream.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.verify.media.detect_silence(media_path, , noise_db=-30.0, min_duration_s=0.3)
+### an.verify.media.detect_silence(media_path, `*`, noise_db=-30.0, min_duration_s=0.3)
 
 Return `SilenceSpan``s in the audio of ``media_path` via ffmpeg.
 
@@ -67,7 +67,7 @@ Wraps `ffmpeg -af silencedetect=...` and parses the stderr “silence_start”
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`SilenceSpan`](#an.verify.media.SilenceSpan)]
 
-### an.verify.media.extract_frames(media_path, out_dir, , fps=4.0, pattern='frame_%04d.png')
+### an.verify.media.extract_frames(media_path, out_dir, `*`, fps=4.0, pattern='frame_%04d.png')
 
 Extract frames from `media_path` at `fps` to `out_dir`.
 
@@ -113,7 +113,7 @@ SSIM between two image files (any format Pillow can read).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.verify.media.transcribe(media_path, , model_size='tiny')
+### an.verify.media.transcribe(media_path, `*`, model_size='tiny')
 
 Return the transcribed speech in `media_path`.
 

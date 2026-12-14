@@ -72,7 +72,7 @@ A sequence of placed clips that share a common purpose / target prefix.
 `target_root` is informational metadata for downstream tools (the JS
 runtime can use it to scope rendering); evaluation does not filter by it.
 
-### an.timing.timeline.clip_from_json(anim, , name=None)
+### an.timing.timeline.clip_from_json(anim, `*`, name=None)
 
 One compiled animation (`compiled.schema.json`’s `animation`) as a `Clip`.
 
@@ -109,7 +109,7 @@ many instants (an#719).
 * **Return type:**
   [`Timeline`](#an.timing.timeline.Timeline)
 
-### an.timing.timeline.evaluate_timeline(timeline, t, , space=None)
+### an.timing.timeline.evaluate_timeline(timeline, t, `*`, space=None)
 
 Evaluate `timeline` at time `t`, merging poses across tracks/clips.
 

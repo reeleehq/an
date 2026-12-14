@@ -98,7 +98,7 @@ Compared with the contract’s own rule ([`an.timing.contract.values_close()`](a
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.engines.conformance.vector_cases(, space=None)
+### an.engines.conformance.vector_cases(`*`, space=None)
 
 The golden cases, optionally only those of one property space.
 

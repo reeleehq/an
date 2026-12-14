@@ -133,7 +133,7 @@ The params’ defaults (`properties.*.default`).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-#### *classmethod* from_json(data, , expand=None)
+#### *classmethod* from_json(data, `*`, expand=None)
 
 An entry from its JSON form (what [`to_json()`](#an.semantic.Entry.to_json) writes, or another
 package exports — previz’s formulas): the explicit loader, a `method`
@@ -256,7 +256,7 @@ The registered aspect `name`; [`UnknownEntryError`](#an.semantic.UnknownEntryErr
 * **Return type:**
   [`Aspect`](#an.semantic.Aspect)
 
-### an.semantic.check_registry(, owner=None, capabilities=True)
+### an.semantic.check_registry(`*`, owner=None, capabilities=True)
 
 The problems with the registered aspects and methods (empty: sound).
 
@@ -271,7 +271,7 @@ a genre needing another’s capability does not depend on load order.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.semantic.entries(, kind=None, owner=None)
+### an.semantic.entries(`*`, kind=None, owner=None)
 
 Every entry (registered and viewed), filtered by `kind`/`owner`, in a stable order.
 
@@ -285,7 +285,7 @@ The entry with this id; [`UnknownEntryError`](#an.semantic.UnknownEntryError) na
 * **Return type:**
   [`Entry`](#an.semantic.Entry)
 
-### an.semantic.lookup(kind, name, , aspect=None)
+### an.semantic.lookup(kind, name, `*`, aspect=None)
 
 The entry of `kind` a document spells `name` (for methods, within `aspect`).
 
@@ -299,7 +299,7 @@ Every registered method of an aspect: its chain first, in order, then the rest.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Method`](#an.semantic.Method), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.semantic.register_aspect(a, , owner='an', replace=False)
+### an.semantic.register_aspect(a, `*`, owner='an', replace=False)
 
 Register an aspect and its default chain. Checked as a whole by
 [`an.semantic.check_registry()`](#an.semantic.check_registry) (a chain may name methods registered
@@ -308,7 +308,7 @@ after it, within the same genre).
 * **Return type:**
   [`Aspect`](#an.semantic.Aspect)
 
-### an.semantic.register_entry(e, , owner='an', replace=False)
+### an.semantic.register_entry(e, `*`, owner='an', replace=False)
 
 Register a vocabulary entry under `owner`: ONE entry per id, and per spelling.
 
@@ -329,7 +329,7 @@ an.semantic.entries.VocabularyError: camera_move 'push_in' is already defined by
 * **Return type:**
   [`Entry`](#an.semantic.Entry)
 
-### an.semantic.resolve(aspect_name, subjects, requested=None, , declared=None, policy=None, entity='', entity_kind=None)
+### an.semantic.resolve(aspect_name, subjects, requested=None, `*`, declared=None, policy=None, entity='', entity_kind=None)
 
 Choose the method that realises `aspect_name` on `subjects`.
 
@@ -345,7 +345,7 @@ does not apply: it falls back and records why.
 * **Return type:**
   [`Resolution`](an.semantic.matcher.html.md#an.semantic.matcher.Resolution)
 
-### an.semantic.vocabulary(, kind=None, owner=None)
+### an.semantic.vocabulary(`*`, kind=None, owner=None)
 
 Every entry as data (what the MCP surface returns), filtered by `kind`/`owner`.
 

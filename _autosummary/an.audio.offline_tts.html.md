@@ -28,7 +28,7 @@ True
 | [`OfflineTTS`](#an.audio.offline_tts.OfflineTTS)(\*[, sample_rate, channels, ...])   | Default TTS provider: silent WAV of length proportional to text.   |
 |-------------------------------------------------------------------------------------------------|--------------------------------------------------------------------|
 
-### *class* an.audio.offline_tts.OfflineTTS(, sample_rate=22050, channels=1, seconds_per_char=0.06)
+### *class* an.audio.offline_tts.OfflineTTS(`*`, sample_rate=22050, channels=1, seconds_per_char=0.06)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -56,7 +56,7 @@ provider is a stand-in the render says so loudly (an#305).
 * **Type:**
   Its audio is silence
 
-### an.audio.offline_tts.estimate_speech_duration(text, , seconds_per_char=0.06)
+### an.audio.offline_tts.estimate_speech_duration(text, `*`, seconds_per_char=0.06)
 
 Seconds the offline voice takes to say `text` — a leading pad plus a
 per-character rate over the non-space characters, clamped.

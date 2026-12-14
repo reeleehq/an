@@ -131,7 +131,7 @@ them): `record_parts(plan, parts)` once per rendered shot whose film
 window is not whole (an#260), and `record_root(output_name, profile=...,
 output=...)` once the film is delivered (what the garbage collector keeps).
 
-### *class* an.build.RecordingMall(mall, , recorded=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'))
+### *class* an.build.RecordingMall(mall, `*`, recorded=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'))
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
@@ -177,7 +177,7 @@ the engine that need every frame; `an cache gc` collects old frames.
 
 After a render, `report` holds what happened to each shot.
 
-#### entry_ids(shot, renderer, ctx, , window=None)
+#### entry_ids(shot, renderer, ctx, `*`, window=None)
 
 The catalog ids a [`plan()`](#an.build.ShotCache.plan) of this shot would read — computed by
 the same code, looking nothing up and rendering nothing. What
@@ -186,7 +186,7 @@ the same code, looking nothing up and rendering nothing. What
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-#### plan(shot, renderer, ctx, , needs_frames=False, window=None, force=False)
+#### plan(shot, renderer, ctx, `*`, needs_frames=False, window=None, force=False)
 
 `window` is what an assembled film needs from this shot
 (`an.assemble.ShotWindow`; `None` for a plain concat): a shot whose
@@ -204,7 +204,7 @@ A failed write never fails the render (the next render renders it).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### record_root(output_name, , profile, output)
+#### record_root(output_name, `*`, profile, output)
 
 Record what this render used, as a ROOT for `an.build.gc`; return its id.
 
@@ -278,7 +278,7 @@ The asset entries the shot read, digested (`{"store/key": digest}`).
 What an assembled film needs from this shot (`an.assemble.ShotWindow`);
 `None` for a film that is a plain concat of shot mp4s.
 
-### an.build.cache_info(project_dir, , reachability=True, engine=None, now=None)
+### an.build.cache_info(project_dir, `*`, reachability=True, engine=None, now=None)
 
 What `project_dir`’s shot cache holds; never fails on reachability
 (it says why it is unknown instead).
@@ -293,7 +293,7 @@ The hex sha256 of `canonical_json()` of `obj`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.collect_garbage(project_dir, , dry_run=False, max_size=None, max_age=None, engine=None, now=None, force=False, interrupted_write_min_age=3600.0)
+### an.build.collect_garbage(project_dir, `*`, dry_run=False, max_size=None, max_age=None, engine=None, now=None, force=False, interrupted_write_min_age=3600.0)
 
 Delete the shot-cache entries of `project_dir` that nothing reaches.
 
@@ -338,7 +338,7 @@ renderer with no probe has the empty environment.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.every_asset_digest(mall, , project_root=None)
+### an.build.every_asset_digest(mall, `*`, project_root=None)
 
 Every asset in the project (decision 3’s fallback), without the root
 files — those are [`project_dependencies()`](#an.build.project_dependencies)’. The `assets` part of a
@@ -359,7 +359,7 @@ A shot cache held in dicts — for tests, and for a mall with no disk.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.build.project_assets_digest(mall, , stores=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'), project_root=None, root_files=('assets.lock.json',))
+### an.build.project_assets_digest(mall, `*`, stores=('characters', 'environments', 'props', 'styles', 'voices', 'sounds'), project_root=None, root_files=('assets.lock.json',))
 
 One digest over every asset store of the project (ADR 0004 decision 3).
 
@@ -382,7 +382,7 @@ False
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.build.project_dependencies(mall, , project_root=None)
+### an.build.project_dependencies(mall, `*`, project_root=None)
 
 What every shot depends on project-wide: the project-root files
 (`PROJECT_ROOT_FILES`, the library lockfile), read by path. A re-pin
@@ -411,7 +411,7 @@ the day the store appears the key moves.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.build.register_shot_keyer(renderer_name, keyer, , environment=None, renderer_type=None, records_reads=False, replace=False)
+### an.build.register_shot_keyer(renderer_name, keyer, `*`, environment=None, renderer_type=None, records_reads=False, replace=False)
 
 Declare how shots of `renderer_name` are keyed, and how its machine is probed.
 
@@ -465,7 +465,7 @@ True
 
 The record type (`lacing.Artifact` subclass), built on first use.
 
-### an.build.shot_cache_store(root, , ensure=False)
+### an.build.shot_cache_store(root, `*`, ensure=False)
 
 A filesystem shot cache under `root`: `catalog/` + `blobs/` (lacing’s layout).
 

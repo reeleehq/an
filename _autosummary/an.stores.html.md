@@ -66,13 +66,13 @@ True
 | [`DecisionLogStore`](#an.stores.DecisionLogStore)(log_path, \*[, ensure])     | Append-only JSONL log keyed by ordinal index (as string).                                                                                                                                                         |
 | [`ProjectLock`](#an.stores.ProjectLock)(project_dir)                     | `<store>/<key> -> pin` over a project's `assets.lock.json`.                                                                                                                                                       |
 
-### *class* an.stores.AudioArtifactStore(root_dir, , ensure=False)
+### *class* an.stores.AudioArtifactStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
 TTS-rendered audio clips (.wav).
 
-### *class* an.stores.CharactersStore(root_dir, , ensure=False)
+### *class* an.stores.CharactersStore(root_dir, `*`, ensure=False)
 
 Bases: `JsonSidecarStore`
 
@@ -87,7 +87,7 @@ Per-character directory store.
 'Maya'
 ```
 
-### *class* an.stores.ContactSheetStore(root_dir, , ensure=False)
+### *class* an.stores.ContactSheetStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -98,7 +98,7 @@ Content-addressed — the key is the sha256 of the PNG bytes — so a shot whose
 render is reused from the shot cache still points at its sheet through the
 cached provenance, and two shots with one picture share one file.
 
-### *class* an.stores.DecisionLogStore(log_path, , ensure=False)
+### *class* an.stores.DecisionLogStore(log_path, `*`, ensure=False)
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -118,20 +118,20 @@ forbidden; the log is append-only by design.
 (1, 2)
 ```
 
-#### append(, kind, body, \*\*extra)
+#### append(`*`, kind, body, \*\*extra)
 
 Append one decision; returns its ordinal index.
 
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### *class* an.stores.EnvironmentsStore(root_dir, , ensure=False)
+### *class* an.stores.EnvironmentsStore(root_dir, `*`, ensure=False)
 
 Bases: `JsonSidecarStore`
 
 Per-environment directory store (meta + sidecar art).
 
-### *class* an.stores.JsonDirStore(root_dir, , ensure=False)
+### *class* an.stores.JsonDirStore(root_dir, `*`, ensure=False)
 
 Bases: `LazyFolder`, [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -184,7 +184,7 @@ keys.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### *class* an.stores.MeasurementStore(root_dir, , ensure=False)
+### *class* an.stores.MeasurementStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -192,13 +192,13 @@ Measurements a clock-owning renderer made of its content (.json bytes),
 keyed by that content’s key — DERIVED data, never the author’s (an#279):
 a Manim shot’s length, its timeline of beats, its findings.
 
-### *class* an.stores.OutputStore(root_dir, , ensure=False)
+### *class* an.stores.OutputStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
 Final composited renders.
 
-### *class* an.stores.PictureStore(root_dir, , ensure=False)
+### *class* an.stores.PictureStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -209,7 +209,7 @@ Content-addressed (the key is the sha256 of the mp4): the measurement
 record under the picture key names it, so a record and its picture are
 written as one (an#291).
 
-### *class* an.stores.PreviewArtifactStore(root_dir, , ensure=False)
+### *class* an.stores.PreviewArtifactStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -229,7 +229,7 @@ cleanly under version control. The mapping is the `assets` section;
 
 `kit asset id -> record` of the kits checked out into the project.
 
-### *class* an.stores.PropsStore(root_dir, , ensure=False)
+### *class* an.stores.PropsStore(root_dir, `*`, ensure=False)
 
 Bases: `JsonSidecarStore`
 
@@ -244,7 +244,7 @@ Per-prop directory store.
 'Desk lamp'
 ```
 
-### *class* an.stores.RecordingsStore(root_dir, , ensure=False)
+### *class* an.stores.RecordingsStore(root_dir, `*`, ensure=False)
 
 Bases: `AudioSidecarStore`
 
@@ -254,7 +254,7 @@ Per-take directory store: `<key>/recording.json` + `<key>/audio.wav`.
 
 What an entry is called in error messages.
 
-### *class* an.stores.RenderReportStore(root_dir, , ensure=False)
+### *class* an.stores.RenderReportStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -296,13 +296,13 @@ the authored scene (an#279).
 The project folder this store’s scene file is in (its sibling scene
 files are there too: a `continue:` reads them, an#542).
 
-### *class* an.stores.ShotArtifactStore(root_dir, , ensure=False)
+### *class* an.stores.ShotArtifactStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
 Per-shot rendered mp4s.
 
-### *class* an.stores.SoundsStore(root_dir, , ensure=False)
+### *class* an.stores.SoundsStore(root_dir, `*`, ensure=False)
 
 Bases: `AudioSidecarStore`
 
@@ -330,19 +330,19 @@ its header for the duration a fade-out needs, deterministically.
 
 What an entry is called in error messages.
 
-### *class* an.stores.SourcesStore(root_dir, , ensure=False)
+### *class* an.stores.SourcesStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
 Python scene sources (`.py` bytes) — a Manim scene file per key.
 
-### *class* an.stores.StylesStore(root_dir, , ensure=False)
+### *class* an.stores.StylesStore(root_dir, `*`, ensure=False)
 
 Bases: [`JsonDirStore`](#an.stores.JsonDirStore)
 
 Pure-JSON style descriptors.
 
-### *class* an.stores.TakesArtifactStore(root_dir, , ensure=False)
+### *class* an.stores.TakesArtifactStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
@@ -355,13 +355,13 @@ The folders of a project’s tree that no store owns, which `ensure=True`
 lays out beside the stores’ own: `ir/`, where the scene store writes the
 default scene’s IR (the store’s root is the project folder itself).
 
-### *class* an.stores.VisemeArtifactStore(root_dir, , ensure=False)
+### *class* an.stores.VisemeArtifactStore(root_dir, `*`, ensure=False)
 
 Bases: `_BlobStore`
 
 Lip-sync viseme tracks (.json) — stored as bytes for cache uniformity.
 
-### *class* an.stores.VoicesStore(root_dir, , ensure=False)
+### *class* an.stores.VoicesStore(root_dir, `*`, ensure=False)
 
 Bases: [`JsonDirStore`](#an.stores.JsonDirStore)
 
@@ -405,7 +405,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stores.asset_ref_problems(doc, folder=None, , file_problems=None)
+### an.stores.asset_ref_problems(doc, folder=None, `*`, file_problems=None)
 
 `(label, message)` for every reference in `doc`
 ([`asset_references()`](#an.stores.asset_references)) that breaks the asset-reference rule (an#483,
@@ -474,7 +474,7 @@ check reports it), rather than raising:
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.stores.build_project_mall(project_dir, , ensure=False, scene_file='scene.md', \*\*overrides)
+### an.stores.build_project_mall(project_dir, `*`, ensure=False, scene_file='scene.md', \*\*overrides)
 
 Build the standard project mall over `project_dir`.
 

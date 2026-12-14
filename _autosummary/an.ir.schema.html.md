@@ -211,7 +211,7 @@ which for characters is the evenly-spaced row the compiler computes.
 contract hashes the COMPILED document, and an `AssetRef` never reaches
 it. So this field can grow without retiring a single ledger row.
 
-### *class* an.ir.schema.Attachment(, to, at=None, scale=1.0, \*\*extra_data)
+### *class* an.ir.schema.Attachment(`*`, to, at=None, scale=1.0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -237,7 +237,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 
 The `kind` of every action the core defines (the static union members).
 
-### *class* an.ir.schema.Camera(, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
+### *class* an.ir.schema.Camera(`*`, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
 
 Bases: `_CameraShakes`
 
@@ -279,7 +279,7 @@ A named preset — sugar for `keys`. The cutout renderer’s vocabulary is
 pinned to the same table by test, because a move that validates and then
 raises is the failure `_check_renderable` exists to prevent.
 
-### *class* an.ir.schema.CameraFollow(, target, axes='x', lag=0.0, \*\*extra_data)
+### *class* an.ir.schema.CameraFollow(`*`, target, axes='x', lag=0.0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -311,7 +311,7 @@ a first-order filter, so after `lag` seconds of a step it has covered
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.CameraKey(, at=0.0, x=0.0, y=0.0, zoom=1.0, rotation=0.0, dolly=0.0, easing=None, \*\*extra_data)
+### *class* an.ir.schema.CameraKey(`*`, at=0.0, x=0.0, y=0.0, zoom=1.0, rotation=0.0, dolly=0.0, easing=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -360,7 +360,7 @@ Camera position in scene pixels. `+x` moves the camera right.
 On-screen magnification. Must be > 0 — a zero or negative zoom is not a
 camera, and the compiler would emit a degenerate root scale.
 
-### *class* an.ir.schema.CameraShake(, at=0.0, duration=0.4, amplitude=0.015, frequency=24.0, decay=True, seed=0, \*\*extra_data)
+### *class* an.ir.schema.CameraShake(`*`, at=0.0, duration=0.4, amplitude=0.015, frequency=24.0, decay=True, seed=0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -409,7 +409,7 @@ the same seed draws the same jolt on every machine.
 * **Type:**
   Which jitter
 
-### *class* an.ir.schema.Captions(, burn=True, sidecar=True, max_chars=42, max_lines=2, size=0.05, color='#1a1a1a', highlight=None, anchor='bottom', font=None, strict=False, \*\*extra_data)
+### *class* an.ir.schema.Captions(`*`, burn=True, sidecar=True, max_chars=42, max_lines=2, size=0.05, color='#1a1a1a', highlight=None, anchor='bottom', font=None, strict=False, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -467,7 +467,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 A line with no word timings is captioned with its words spread evenly
 over its duration, with a warning; `strict` makes that an error.
 
-### *class* an.ir.schema.CueAnchor(, when, reaches=None, event=None, changes=None, to=None, nth=1, offset=0.0, shot=None, \*\*extra_data)
+### *class* an.ir.schema.CueAnchor(`*`, when, reaches=None, event=None, changes=None, to=None, nth=1, offset=0.0, shot=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -539,7 +539,7 @@ only a change to this value counts.
 * **Type:**
   With `changes`
 
-### *class* an.ir.schema.CueUntil(, cue, offset=0.0, \*\*extra_data)
+### *class* an.ir.schema.CueUntil(`*`, cue, offset=0.0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -621,7 +621,7 @@ metres): Earth’s. A `motion: ballistic` reframe falls with it
 
 How a distance holds its length; `string` and `rod` imply one.
 
-### *class* an.ir.schema.DelayAction(, name=None, kind='delay', duration, anchor=None, \*\*extra_data)
+### *class* an.ir.schema.DelayAction(`*`, name=None, kind='delay', duration, anchor=None, \*\*extra_data)
 
 Bases: `_ActionBase`
 
@@ -637,7 +637,7 @@ the delay is the event’s time, resolved by the compiler. See
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.Dialogue(, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
+### *class* an.ir.schema.Dialogue(`*`, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -741,7 +741,7 @@ has none (offline, Rhubarb) or the line was stamped before an#96.
 
 The union tag of the open member.
 
-### *class* an.ir.schema.ExtensionAction(, name=None, kind, \*\*extra_data)
+### *class* an.ir.schema.ExtensionAction(`*`, name=None, kind, \*\*extra_data)
 
 Bases: `_ActionBase`
 
@@ -768,7 +768,7 @@ instance sit in the union and serialize with its own fields.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-#### resolved(, strict=True)
+#### resolved(`*`, strict=True)
 
 This action as its registered model.
 
@@ -840,7 +840,7 @@ palm, a shelf’s slot).
 
 Lean of the members riding in it when it accelerates (off when unset).
 
-### *class* an.ir.schema.FrameMoving(, direction=(0.0, 0.0, 1.0), speed, \*\*extra_data)
+### *class* an.ir.schema.FrameMoving(`*`, direction=(0.0, 0.0, 1.0), speed, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -856,7 +856,7 @@ A frame translating at a constant velocity: sugar for a frame whose
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.FrameSway(, gain=1.0, settle=0.0, gravity=9.81, limit=75.0, \*\*extra_data)
+### *class* an.ir.schema.FrameSway(`*`, gain=1.0, settle=0.0, gravity=9.81, limit=75.0, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -923,7 +923,7 @@ Two views of one subject whose apparent sizes differ by less than this ratio
 medium). The jump-cut check ([`an.verify.constraints`](an.verify.constraints.html.md#module-an.verify.constraints)) and the framing’s
 crop policy ([`an.ir.world.resolve_viewpoint()`](an.ir.world.html.md#an.ir.world.resolve_viewpoint)) both read it.
 
-### *class* an.ir.schema.JointSpec(, type, a, b=None, end=None, limits=None, length=None, mode=None, give=0.0, name=None, \*\*extra_data)
+### *class* an.ir.schema.JointSpec(`*`, type, a, b=None, end=None, limits=None, length=None, mode=None, give=0.0, name=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -993,7 +993,7 @@ the scene’s
 * **Type:**
   Where a named light comes FROM, on screen (x right, y down)
 
-### *class* an.ir.schema.LoopAction(, name=None, kind='loop', child, count=1, \*\*extra_data)
+### *class* an.ir.schema.LoopAction(`*`, name=None, kind='loop', child, count=1, \*\*extra_data)
 
 Bases: `_ActionBase`
 
@@ -1109,7 +1109,7 @@ One loudness for every voice ([`VoiceLoudness`](#an.ir.schema.VoiceLoudness), an
 
 The spellings of no gravity.
 
-### *class* an.ir.schema.Narration(, text, voice_ref=None, start=None, duration=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, \*\*extra_data)
+### *class* an.ir.schema.Narration(`*`, text, voice_ref=None, start=None, duration=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1146,7 +1146,7 @@ right, `y` DOWN, `z` away from the viewer. The unit is the author’s.
 
 alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[`Annotated`[[`float`](https://docs.python.org/3/builtins/functions.html#float), FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False)])], `Annotated`[[`float`](https://docs.python.org/3/builtins/functions.html#float), FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False)])], `Annotated`[[`float`](https://docs.python.org/3/builtins/functions.html#float), FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False)])]]
 
-### *class* an.ir.schema.Resolution(, width=1920, height=1080, \*\*extra_data)
+### *class* an.ir.schema.Resolution(`*`, width=1920, height=1080, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1221,7 +1221,7 @@ stored scene and no schema version moves.
 * **Type:**
   The scene’s **world** (ADR 0009)
 
-### *class* an.ir.schema.SceneLight(, direction=None, key=None, elevation=None, \*\*extra_data)
+### *class* an.ir.schema.SceneLight(`*`, direction=None, key=None, elevation=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1256,7 +1256,7 @@ Composition: run children one after the other.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.SetAction(, name=None, kind='set', target, property, value, at=0.0, anchor=None, \*\*extra_data)
+### *class* an.ir.schema.SetAction(`*`, name=None, kind='set', target, property, value, at=0.0, anchor=None, \*\*extra_data)
 
 Bases: `_ActionBase`
 
@@ -1358,7 +1358,7 @@ when unset, like `policy`.
 
 Items held by something for a span ([`Weld`](#an.ir.schema.Weld)); omitted when empty.
 
-### *class* an.ir.schema.SolveSettings(, mode=None, gravity=None, fall_gravity=None, px_per_metre=None, damping=None, iterations=None, substeps=None, ground=None, \*\*extra_data)
+### *class* an.ir.schema.SolveSettings(`*`, mode=None, gravity=None, fall_gravity=None, px_per_metre=None, damping=None, iterations=None, substeps=None, ground=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1421,7 +1421,7 @@ This shot’s scale, scene px to a metre; falls derive their pull from it
 ([`gravity_from_scale()`](#an.ir.schema.gravity_from_scale)) when no gravity is named. Overrides the
 scene’s `meta.px_per_metre`.
 
-### *class* an.ir.schema.SoundCue(, sound, at=0.0, until=None, cause=None, duration=None, gain_db=0.0, loop=False, fade_in=0.0, fade_out=0.0, duck_db=None, duck_attack=0.08, duck_release=0.3, \*\*extra_data)
+### *class* an.ir.schema.SoundCue(`*`, sound, at=0.0, until=None, cause=None, duration=None, gain_db=0.0, loop=False, fade_in=0.0, fade_out=0.0, duck_db=None, duck_attack=0.08, duck_release=0.3, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1476,7 +1476,7 @@ Configuration for the model, should be a dictionary conforming to [`ConfigDict`]
 Ends the cue at another cue’s start ([`CueUntil`](#an.ir.schema.CueUntil)), instead of a
 fixed `duration`.
 
-### *class* an.ir.schema.StagePlacement(, at=None, scale=1.0, after=None, stands_in_for=None, \*\*extra_data)
+### *class* an.ir.schema.StagePlacement(`*`, at=None, scale=1.0, after=None, stands_in_for=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1585,7 +1585,7 @@ stand-in (its part already carries it). `an validate` flags an
 entity or part the shot does not have. (`an world show` prints the box of
 the placement as written, before this is solved.)
 
-### *class* an.ir.schema.Stream(, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
+### *class* an.ir.schema.Stream(`*`, id, ref, kind='prop', store='props', height=None, width=None, units_per_px=None, every, lane=0.0, y=0.0, after=None, seed=0, frame=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1613,7 +1613,7 @@ the world.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.Transition(, kind='cut', duration=0.5, color='#000000', direction='left', time_jump=False, \*\*extra_data)
+### *class* an.ir.schema.Transition(`*`, kind='cut', duration=0.5, color='#000000', direction='left', time_jump=False, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1687,7 +1687,7 @@ still while the streams move.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.TweenAction(, name=None, kind='tween', target, property, to_value, from_value=None, duration=1.0, easing='ease_in_out', \*\*extra_data)
+### *class* an.ir.schema.TweenAction(`*`, name=None, kind='tween', target, property, to_value, from_value=None, duration=1.0, easing='ease_in_out', \*\*extra_data)
 
 Bases: `_ActionBase`
 
@@ -1794,7 +1794,7 @@ The frame this camera is mounted in (document key `in`); its `at` and
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.VisemeKeyframe(, time, viseme, \*\*extra_data)
+### *class* an.ir.schema.VisemeKeyframe(`*`, time, viseme, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1814,7 +1814,7 @@ Aligned viseme track produced by the lip-sync stage. Optional in P1.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.VoiceLoudness(, target_lufs=-16.0, peak_db=-1.5, \*\*extra_data)
+### *class* an.ir.schema.VoiceLoudness(`*`, target_lufs=-16.0, peak_db=-1.5, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1857,7 +1857,7 @@ the world itself. Always present, never declared.
 * **Type:**
   The root of the frame tree
 
-### *class* an.ir.schema.Weld(, item, by, start=0.0, until=None, offset=None, \*\*extra_data)
+### *class* an.ir.schema.Weld(`*`, item, by, start=0.0, until=None, offset=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -1879,7 +1879,7 @@ only: a lint reads it, nothing is composed from it.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.ir.schema.WordTimingIR(, text, start, end, \*\*extra_data)
+### *class* an.ir.schema.WordTimingIR(`*`, text, start, end, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -2090,7 +2090,7 @@ A short shot showing the one stage entity `ref` casts, on its own (an#347).
 * **Return type:**
   [`Shot`](#an.ir.schema.Shot)
 
-### an.ir.schema.unregistered_action_kind(kind, , where='')
+### an.ir.schema.unregistered_action_kind(kind, `*`, where='')
 
 The error for an action `kind` no loaded genre registered.
 

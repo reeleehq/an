@@ -48,14 +48,14 @@ Palette size. Flat art holds few colours; more buys nothing visible.
 
 Output width in pixels; the height follows the aspect ratio.
 
-### an.media.gif.gif_filter(, crop='', fps=12, width=480, max_colours=128)
+### an.media.gif.gif_filter(`*`, crop='', fps=12, width=480, max_colours=128)
 
 The ffmpeg filter graph of the recipe. `crop` is an ffmpeg `crop` expression.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.media.gif.to_gif(source, gif, , crop='', source_fps=None, fps=12, width=480, max_colours=128)
+### an.media.gif.to_gif(source, gif, `*`, crop='', source_fps=None, fps=12, width=480, max_colours=128)
 
 `source` -> GIF with a palette generated from the clip’s own colours.
 

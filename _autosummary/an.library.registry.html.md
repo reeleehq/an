@@ -156,7 +156,7 @@ Where this machine’s registry of library roots lives.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.library.registry.register_root(package, root, , registry=None)
+### an.library.registry.register_root(package, root, `*`, registry=None)
 
 Record `root` (`package`’s library root) in the registry; `True` if it was new.
 
@@ -166,7 +166,7 @@ or written: a library the floor cannot find later must not be written to.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.library.registry.registered_roots(, registry=None)
+### an.library.registry.registered_roots(`*`, registry=None)
 
 `(package, root)` for every root ever registered, oldest first, each once.
 

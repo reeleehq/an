@@ -104,7 +104,7 @@ independent half of a pair whose other half — `SceneCapture.resolution`
 — comes from the staged scene’s `meta` and never from a file. Empty
 only when the shot wrote no frames.
 
-### an.bench.capture.capture_fixture(name, fixture, , repo_root, keep_render=None)
+### an.bench.capture.capture_fixture(name, fixture, `*`, repo_root, keep_render=None)
 
 Render `fixture` in a throwaway copy and return its artifacts.
 

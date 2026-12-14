@@ -118,7 +118,7 @@ Bases: [`PermissionError`](https://docs.python.org/3/builtins/exceptions.html#Pe
 
 A private or unknown version would leave the user’s library without an override.
 
-### an.library.rights.descriptor_source(doc, , store)
+### an.library.rights.descriptor_source(doc, `*`, store)
 
 The source the descriptor itself declares (or `an credits` reconstructs), if any.
 
@@ -137,7 +137,7 @@ The most restrictive of `classes`; `free` for none.
 * **Return type:**
   [`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'attribution'`, `'free'`, `'noncommercial'`, `'private'`, `'unknown'`]
 
-### an.library.rights.roll_up(sources, , inherited=())
+### an.library.rights.roll_up(sources, `*`, inherited=())
 
 Roll labelled sources (and parents’ rights) up to one [`Rights`](#an.library.rights.Rights).
 
@@ -155,7 +155,7 @@ winning class, so a reader sees *why* a version is restricted.
 * **Return type:**
   [`Rights`](#an.library.rights.Rights)
 
-### an.library.rights.sources_in(doc, , store, source=None, files=None, read=None)
+### an.library.rights.sources_in(doc, `*`, store, source=None, files=None, read=None)
 
 Every labelled source one version holds: the asset’s, the descriptor’s, each part’s.
 

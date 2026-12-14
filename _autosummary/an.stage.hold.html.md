@@ -210,7 +210,7 @@ True
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.stage.hold.hold_declarations(shot, , play_extent=None)
+### an.stage.hold.hold_declarations(shot, `*`, play_extent=None)
 
 The hold verbs of `shot` flattened to shot time, its `held_by` overrides,
 the holder points they name and who moves a hand.
@@ -260,7 +260,7 @@ turned any way is the lowest painted pixel, not a corner of its margin).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.stage.hold.paint_hosts(holders, times, , lead=1e-06)
+### an.stage.hold.paint_hosts(holders, times, `*`, lead=1e-06)
 
 The keys of an item’s `paint_after` channel (an#537) from its holders
 `[(frame, holder)]` in the order they changed: the part it paints just

@@ -29,7 +29,7 @@ system deps still register but their `render()` raises a clear error;
 | [`RemotionRenderer`](#an.adapters.RemotionRenderer)()                                 | Remotion-based renderer (skeleton).                                          |
 | [`WhiteboardRenderer`](#an.adapters.WhiteboardRenderer)()                               | Whiteboard-style renderer (stub).                                            |
 
-### *class* an.adapters.ManimRenderer(, render_check=None, source_resolver=None)
+### *class* an.adapters.ManimRenderer(`*`, render_check=None, source_resolver=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -43,7 +43,7 @@ Implements [`Renderer`](#an.adapters.Renderer) and
 REGISTERED instance’s resolver; a subclass registers its own keyer
 (`register_shot_keyer(name, manim_shot_inputs, renderer_type=Sub)`).
 
-#### measure_duration(shot, ctx, , render=True, force=False)
+#### measure_duration(shot, ctx, `*`, render=True, force=False)
 
 Manim’s length of this shot’s scene, from the `measurements` store,
 or rendered now (and stored) when there is none — or when `force`.
@@ -259,7 +259,7 @@ renderer and accept another. an#106 renamed this from
 because `Renderer` is `@runtime_checkable` and 3.12 checks data
 members, so `isinstance(old_adapter, Renderer)` is now False.
 
-### *class* an.adapters.RendererRegistry(, entry_point_group=None)
+### *class* an.adapters.RendererRegistry(`*`, entry_point_group=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

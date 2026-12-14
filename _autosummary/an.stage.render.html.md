@@ -267,7 +267,7 @@ Refuse an unknown capture path before anything launches.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### open_document(document, , workspace, size=(64, 48), capture=None)
+#### open_document(document, `*`, workspace, size=(64, 48), capture=None)
 
 A session over an already COMPILED document (a mapping in the wire
 shape), with no shot and no stores: what the conformance check against

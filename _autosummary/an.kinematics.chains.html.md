@@ -26,7 +26,7 @@ True
 | [`reach`](#an.kinematics.chains.reach)(l1, l2)                                  | The `(nearest, farthest)` distance from the root a two-link chain of lengths `l1` and `l2` can put its tip.                                                                                                                                           |
 | [`two_bone`](#an.kinematics.chains.two_bone)(root, target, lengths, \*[, bend])    | Absolute angles `(theta1, theta2)` of two links of `lengths` `(l1, l2)` hinged at `root` so that the tip meets `target`; `None` when the target is out of [`reach()`](#an.kinematics.chains.reach).                                   |
 
-### an.kinematics.chains.arc_chain(root, target, lengths, , bend=1)
+### an.kinematics.chains.arc_chain(root, target, lengths, `*`, bend=1)
 
 Absolute angles of links of `lengths`, end to end from `root`, laid
 on one circular arc whose ends are `root` and `target`: the slack pose
@@ -62,7 +62,7 @@ lengths `l1` and `l2` can put its tip.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.kinematics.chains.two_bone(root, target, lengths, , bend=1)
+### an.kinematics.chains.two_bone(root, target, lengths, `*`, bend=1)
 
 Absolute angles `(theta1, theta2)` of two links of `lengths`
 `(l1, l2)` hinged at `root` so that the tip meets `target`; `None`

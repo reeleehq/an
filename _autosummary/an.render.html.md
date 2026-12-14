@@ -152,7 +152,7 @@ keeps of the shot cache, an#274).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.render.cache_reach(project, engine, , fps=None, resolution=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, tts=None, lipsync='offline', language='en')
+### an.render.cache_reach(project, engine, `*`, fps=None, resolution=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, tts=None, lipsync='offline', language='en')
 
 What a render of `project`’s CURRENT scene under these knobs would
 read — the shot-cache entry ids, and the record-store entries of the
@@ -176,7 +176,7 @@ not guess.
 * **Return type:**
   [`CacheReach`](#an.render.CacheReach)
 
-### an.render.format_render_findings(project, output_name='main', , max_per_group=5)
+### an.render.format_render_findings(project, output_name='main', `*`, max_per_group=5)
 
 `an render`’s summary of what the render found: one heading per kind
 ([`FINDING_GROUPS`](#an.render.FINDING_GROUPS)) with its count, then each finding’s IR path and
@@ -208,7 +208,7 @@ started (its live marker’s mtime): what `an cache gc` must not race.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.render.portable_text(text, , root=None, home=None, tmp=None)
+### an.render.portable_text(text, `*`, root=None, home=None, tmp=None)
 
 `text` with this machine’s absolute paths taken out: a path under the
 project `root` becomes project-relative, the root itself `.`, a temp
@@ -236,7 +236,7 @@ separator and in any case.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.render.prepared_shots(project, , fps=None, resolution=None, supersample=1, measure=False, allow_unmeasured=False, work_dir=None)
+### an.render.prepared_shots(project, `*`, fps=None, resolution=None, supersample=1, measure=False, allow_unmeasured=False, work_dir=None)
 
 Every shot of `project` prepared exactly as [`render()`](#an.render.render) prepares
 it, without drawing (an#733): the preparation `render` and `an probe`
@@ -264,7 +264,7 @@ draws through `ctx` (a probe stages there); preparing without
 * **Return type:**
   [`PreparedShots`](#an.render.PreparedShots)
 
-### an.render.render(project, , output_name='main', fps=None, resolution=None, auto_audio=True, tts=None, lipsync='offline', parallel=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, language='en', incremental=False, force_render=False, echo_warnings=True)
+### an.render.render(project, `*`, output_name='main', fps=None, resolution=None, auto_audio=True, tts=None, lipsync='offline', parallel=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, language='en', incremental=False, force_render=False, echo_warnings=True)
 
 Lower-level: render a loaded `Project` to mp4.
 
@@ -351,7 +351,7 @@ from `render_reports/<output_name>.json`; `[]` before any render.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### an.render.render_project(project_dir, , output_name=None, scene_file='scene.md', fps=None, resolution=None, tts=None, lipsync='offline', parallel=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, language='en', incremental=True, force_render=False, echo_warnings=True)
+### an.render.render_project(project_dir, `*`, output_name=None, scene_file='scene.md', fps=None, resolution=None, tts=None, lipsync='offline', parallel=None, strict_assets=False, supersample=1, pix_fmt=None, capture=None, step_hz=None, language='en', incremental=True, force_render=False, echo_warnings=True)
 
 Render every shot in `project_dir`’s scene and concatenate to one mp4.
 

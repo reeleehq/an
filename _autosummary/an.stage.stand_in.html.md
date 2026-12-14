@@ -47,7 +47,7 @@ A box `(x0, y0, x1, y1)` on the canvas.
 
 alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### *exception* an.stage.stand_in.StandInError(message, , entity_id=None)
+### *exception* an.stage.stand_in.StandInError(message, `*`, entity_id=None)
 
 Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError)
 

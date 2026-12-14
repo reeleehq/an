@@ -127,7 +127,7 @@ later migration will touch. So it is caught here, at ERROR, by name.
 
 Two entities closer than this on screen have no left/right order to flip.
 
-### *exception* an.ir.validate.UnregisteredInSceneError(findings, , where='')
+### *exception* an.ir.validate.UnregisteredInSceneError(findings, `*`, where='')
 
 Bases: [`UnregisteredKindError`](an.genres.registry.html.md#an.genres.registry.UnregisteredKindError)
 
@@ -206,7 +206,7 @@ Result of running one or more validators.
 
 `passed` is True iff there are no error-severity findings.
 
-### an.ir.validate.built_node_paths(shot, stores, , resolution=None)
+### an.ir.validate.built_node_paths(shot, stores, `*`, resolution=None)
 
 `(node paths, None)` — every node path the cutout compiler builds for
 `shot`’s STAGE (its entities; no actions), from the supplied stores — or
@@ -228,7 +228,7 @@ The ids of `shot`’s counter text blocks (an#342): the only targets a
 * **Return type:**
   [`frozenset`](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.ir.validate.post_synthesis_findings(scene, , fps=None, checks=('dialogue_fits', 'dialogue_in_dissolve', 'cutout.hidden_mouth_while_speaking'), \*\*stores)
+### an.ir.validate.post_synthesis_findings(scene, `*`, fps=None, checks=('dialogue_fits', 'dialogue_in_dissolve', 'cutout.hidden_mouth_while_speaking'), \*\*stores)
 
 `(check, finding)` for each finding the synthesized timing gives.
 
@@ -254,7 +254,7 @@ rest of `validate_semantic` (no stores, no rig builds; cheap).
 * **Return type:**
   [`ValidationReport`](#an.ir.validate.ValidationReport)
 
-### an.ir.validate.require_registered_kinds(scene, , where='')
+### an.ir.validate.require_registered_kinds(scene, `*`, where='')
 
 `scene`, or [`UnregisteredInSceneError`](#an.ir.validate.UnregisteredInSceneError) naming every action
 kind, entity kind and renderer it uses that is not registered.
@@ -315,7 +315,7 @@ registry, not a table the core edits (an#246).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.ir.validate.shot_dialogue_overruns(shot, , effects_of=None, synthesized_only=False, tolerance_s=0.016666666666666666)
+### an.ir.validate.shot_dialogue_overruns(shot, `*`, effects_of=None, synthesized_only=False, tolerance_s=0.016666666666666666)
 
 `(k, message)` for each line of `shot` that ends past the shot’s end.
 
@@ -384,7 +384,7 @@ False
 * **Return type:**
   [`ValidationReport`](#an.ir.validate.ValidationReport)
 
-### an.ir.validate.validate_semantic(scene, , available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
+### an.ir.validate.validate_semantic(scene, `*`, available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
 
 Cross-field semantic checks. Pass live stores in for cross-store checks.
 

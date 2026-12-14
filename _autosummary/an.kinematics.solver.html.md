@@ -448,7 +448,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.kinematics.solver.inputs_digest(bodies, joints, , targets=None, forces=(), gravity=None, \*\*options)
+### an.kinematics.solver.inputs_digest(bodies, joints, `*`, targets=None, forces=(), gravity=None, \*\*options)
 
 A hex digest of everything a solve reads, with [`SOLVER_VERSION`](#an.kinematics.solver.SOLVER_VERSION):
 the cache key for a solve (or a run of them: pass the per-frame targets
@@ -464,7 +464,7 @@ are hashed exactly (`float.hex`); mappings by sorted key.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.kinematics.solver.quantize(poses, , position_quantum=1e-06, angle_quantum=1e-07)
+### an.kinematics.solver.quantize(poses, `*`, position_quantum=1e-06, angle_quantum=1e-07)
 
 `poses` (any shape whose last axis is [`POSE_CHANNELS`](#an.kinematics.solver.POSE_CHANNELS)) rounded
 to the quanta a document stores: positions and scale to
@@ -479,7 +479,7 @@ to the quanta a document stores: positions and scale to
 * **Return type:**
   `ndarray`
 
-### an.kinematics.solver.regrip_strength_by_mass(chain_mass, , per_mass)
+### an.kinematics.solver.regrip_strength_by_mass(chain_mass, `*`, per_mass)
 
 The lead’s strength for a led chain of `chain_mass` (an#672): a pull
 of `per_mass` for each unit of mass it drags. Force over mass is what
@@ -497,7 +497,7 @@ its own scale (the stage: `an.stage.solve.REGRIP_STRENGTH_PER_MASS`).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.kinematics.solver.rejoin_blend(joint, gap, since, , frames=4, within=2.0)
+### an.kinematics.solver.rejoin_blend(joint, gap, since, `*`, frames=4, within=2.0)
 
 `joint` as it holds `since` frames after it was rejoined `gap`
 apart (0: the frame it rejoins). A joint that [`blends()`](#an.kinematics.solver.blends), rejoined at
@@ -532,7 +532,7 @@ one pose rather than from each frame’s.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Pin`](an.kinematics.joints.html.md#an.kinematics.joints.Pin) | [`Hinge`](an.kinematics.joints.html.md#an.kinematics.joints.Hinge) | [`Weld`](an.kinematics.joints.html.md#an.kinematics.joints.Weld) | [`Distance`](an.kinematics.joints.html.md#an.kinematics.joints.Distance) | [`Slide`](an.kinematics.joints.html.md#an.kinematics.joints.Slide) | [`Contact`](an.kinematics.joints.html.md#an.kinematics.joints.Contact)]
 
-### an.kinematics.solver.solve(bodies, joints, , targets=None, forces=(), gravity=None, dt=None, iterations=8, substeps=4, damping=0.02, tolerance=0.25, angle_tolerance=0.001, seed_chains=True, retry=4, drop_conflicts=True, seed=0, converge_cap=64)
+### an.kinematics.solver.solve(bodies, joints, `*`, targets=None, forces=(), gravity=None, dt=None, iterations=8, substeps=4, damping=0.02, tolerance=0.25, angle_tolerance=0.001, seed_chains=True, retry=4, drop_conflicts=True, seed=0, converge_cap=64)
 
 One frame: the poses of all `bodies` that satisfy the joined
 `joints` with the `targets` held, forces and `gravity` acting.
@@ -584,7 +584,7 @@ Out of reach, the grip is reported, and the arm stays on its shoulder:
 * **Return type:**
   [`SolveResult`](#an.kinematics.solver.SolveResult)
 
-### an.kinematics.solver.solve_frames(bodies, joints, , frames, dt, targets_at=None, joints_at=None, forces=(), gravity=None, regrip_speed=600.0, regrip_strength=1000000.0, rejoin_blend_frames=4, rejoin_blend_px=2.0, \*\*options)
+### an.kinematics.solver.solve_frames(bodies, joints, `*`, frames, dt, targets_at=None, joints_at=None, forces=(), gravity=None, regrip_speed=600.0, regrip_strength=1000000.0, rejoin_blend_frames=4, rejoin_blend_px=2.0, \*\*options)
 
 `frames` solves in a row, each starting from the last: the caller’s
 time dimension. `targets_at(k)` (or `targets_at[k]`) gives frame
@@ -613,7 +613,7 @@ A part unjoined falls, and is caught where it is when rejoined:
 * **Return type:**
   [`FramesResult`](#an.kinematics.solver.FramesResult)
 
-### an.kinematics.solver.solve_regripping(state, bodies, joints, targets, , solve_with, step, strength=1000000.0, tolerance=0.25)
+### an.kinematics.solver.solve_regripping(state, bodies, joints, targets, `*`, solve_with, step, strength=1000000.0, tolerance=0.25)
 
 One frame of a run (`solve_with(joints, extra_forces)` solves it)
 that leads lost grips back, updating `state` (an#645). A grip lost out

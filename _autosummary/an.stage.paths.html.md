@@ -259,7 +259,7 @@ The wobble’s wavelength, scene px; `None` = a multiple of `width`.
 
 The wobble’s wavelength in scene pixels.
 
-### an.stage.paths.draw_on_through(entity_id, path, arrivals, , start=0.0, easing='ease_in_out')
+### an.stage.paths.draw_on_through(entity_id, path, arrivals, `*`, start=0.0, easing='ease_in_out')
 
 A draw-on whose tip reaches each authored point at its own time (an#161).
 
@@ -286,7 +286,7 @@ Returns a list of top-level actions for `shot.actions.extend(...)`, as
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### an.stage.paths.drawn_polyline(desc, entity_id, , variant=0)
+### an.stage.paths.drawn_polyline(desc, entity_id, `*`, variant=0)
 
 The polyline the compiler puts on the wire for entity `entity_id`
 drawing `desc` — flattened, closed, wobbled (the wobble is seeded by

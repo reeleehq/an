@@ -92,7 +92,7 @@ whose factory takes `api_key=` (an#712). Hand one, with the key, to
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.audio.providers.make_lipsync(name, , language='en')
+### an.audio.providers.make_lipsync(name, `*`, language='en')
 
 Instantiate a LipSync provider by name.
 
@@ -111,7 +111,7 @@ True
 * **Return type:**
   [`LipSyncProvider`](an.audio.lipsync.html.md#an.audio.lipsync.LipSyncProvider)
 
-### an.audio.providers.make_tts(name, , mall=None, api_key=None)
+### an.audio.providers.make_tts(name, `*`, mall=None, api_key=None)
 
 Instantiate a TTS provider by name.
 

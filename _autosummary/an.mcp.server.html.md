@@ -39,7 +39,7 @@ Serve over stdio (`python -m an.mcp`).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.mcp.server.mk_server(, name='an', instructions='Structured animation with \`an\`. Read the vocabulary (\`vocabulary\`) before writing any name into a scene: every action kind, preset, camera move, easing and method is registered and versioned, and a name outside it fails validation. Ask what a character can do (\`describe_character\`, \`applicable_methods\`, \`why_not_method\`) before requesting a method. Edit with \`apply_patch\` (dry-run first); render with \`start_render\` and poll \`job_status\`.')
+### an.mcp.server.mk_server(`*`, name='an', instructions='Structured animation with \`an\`. Read the vocabulary (\`vocabulary\`) before writing any name into a scene: every action kind, preset, camera move, easing and method is registered and versioned, and a name outside it fails validation. Ask what a character can do (\`describe_character\`, \`applicable_methods\`, \`why_not_method\`) before requesting a method. Edit with \`apply_patch\` (dry-run first); render with \`start_render\` and poll \`job_status\`.')
 
 The FastMCP server with one tool per [`an.mcp.TOOL_REFS`](an.mcp.html.md#an.mcp.TOOL_REFS) entry.
 

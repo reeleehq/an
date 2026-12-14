@@ -76,7 +76,7 @@ Bases: [`UserWarning`](https://docs.python.org/3/builtins/exceptions.html#UserWa
 
 The installed `mixing` lacks a part `an` uses (or is absent).
 
-### an.audio.shared_mixing.keywords_too_old(func, keywords, , needed_for)
+### an.audio.shared_mixing.keywords_too_old(func, keywords, `*`, needed_for)
 
 Why `func` (a function of `mixing`) cannot serve `needed_for`: the
 keywords of `keywords` it does not take, worded as a `mixing` too old;
@@ -120,7 +120,7 @@ editable install’s metadata keeps the version it was installed at (an#644).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.shared_mixing.mixing_too_old(, needed_for, error)
+### an.audio.shared_mixing.mixing_too_old(`*`, needed_for, error)
 
 Run an import of a part of `mixing`; an `ImportError` becomes
 `error`, saying the installed `mixing` is too old when it lacks the

@@ -67,7 +67,7 @@ out (`{id: why}`), which stay listed in the shot and placed by hand.
 Why the copies of one thing could not take the depths their scales say
 (an#603), so every member stands at `depth`; `None` when they did.
 
-### an.ir.world_from_shot.seed_members(shot, , extents, focal, depth=None, drawn=None)
+### an.ir.world_from_shot.seed_members(shot, `*`, extents, focal, depth=None, drawn=None)
 
 The world members `shot`’s hand placements are a view of, from a
 camera at the origin with focal length `focal` (pixels): every entity

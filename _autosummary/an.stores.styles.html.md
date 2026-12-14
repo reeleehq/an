@@ -7,7 +7,7 @@ Styles store — visual style presets (color palette, line weight, fonts).
 | [`StylesStore`](#an.stores.styles.StylesStore)(root_dir, \*[, ensure])   | Pure-JSON style descriptors.   |
 |----------------------------------------------------------------------------------------|--------------------------------|
 
-### *class* an.stores.styles.StylesStore(root_dir, , ensure=False)
+### *class* an.stores.styles.StylesStore(root_dir, `*`, ensure=False)
 
 Bases: [`JsonDirStore`](an.stores.html.md#an.stores.JsonDirStore)
 

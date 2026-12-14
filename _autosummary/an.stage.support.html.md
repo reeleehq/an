@@ -249,7 +249,7 @@ Whether the surface is the world’s floor (`World.ground`) as the
 camera projects it under the entity, measured along from a point held
 in the frame the entity stands in (an#519 PR 4), not a stage floor.
 
-### an.stage.support.contacts_of(entity, mall, , rig=None, descriptor=None, doc=None)
+### an.stage.support.contacts_of(entity, mall, `*`, rig=None, descriptor=None, doc=None)
 
 `entity`’s contacts, by the chain: the kind’s hook, `metadata.contacts`,
 the rig’s `origin` (when a root part’s painted bottom rests on it, read
@@ -267,7 +267,7 @@ Contacts(source='origin', points={'origin': ('', None)}, note='')
 * **Return type:**
   [`Contacts`](#an.stage.support.Contacts)
 
-### an.stage.support.contacts_on_parts(entity, desc, , rig)
+### an.stage.support.contacts_on_parts(entity, desc, `*`, rig)
 
 The contacts the chain names on a part of `entity`’s rig (the hook’s,
 else `metadata.contacts`, a root-part fraction put on the first root):
@@ -284,7 +284,7 @@ as it names `paul@hand_l`.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)]]
 
-### an.stage.support.skate_drift_tolerance(height, , tolerance=0.03, floor=2.0)
+### an.stage.support.skate_drift_tolerance(height, `*`, tolerance=0.03, floor=2.0)
 
 How far (px) a held contact of an entity `height` px tall may drift
 along its surface over one stance: `tolerance` of its height, never under
@@ -298,7 +298,7 @@ along its surface over one stance: `tolerance` of its height, never under
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.support.skate_tolerance(height, , tolerance=0.12, floor=12.0)
+### an.stage.support.skate_tolerance(height, `*`, tolerance=0.12, floor=12.0)
 
 How fast (px per second) a held contact of an entity `height` px tall
 may slide along its surface: `tolerance` of its height per second, never
@@ -312,7 +312,7 @@ under `floor`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.support.support_tolerance(height, , tolerance=0.02, floor=2.0)
+### an.stage.support.support_tolerance(height, `*`, tolerance=0.02, floor=2.0)
 
 How far a contact of an entity `height` px tall may be off its surface:
 `tolerance` of its height, never under `floor` px.
@@ -325,7 +325,7 @@ How far a contact of an entity `height` px tall may be off its surface:
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.stage.support.supports_at(doc, shot, mall, , times=None, inferred=True, rest_only=True, tolerance=0.02, floor=2.0, lift=0.25)
+### an.stage.support.supports_at(doc, shot, mall, `*`, times=None, inferred=True, rest_only=True, tolerance=0.02, floor=2.0, lift=0.25)
 
 Every declared support of `shot` in its compiled document `doc` at
 every instant of `times` (default: the solve’s frame grid,

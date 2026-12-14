@@ -100,14 +100,14 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.voices.line_voice_id(line, shot, mall, , default='default')
+### an.audio.voices.line_voice_id(line, shot, mall, `*`, default='default')
 
 The `voices`-store key `line` is spoken with (see the module doc).
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.voices.provider_voice(mall, voice_id, , tts_name=None)
+### an.audio.voices.provider_voice(mall, voice_id, `*`, tts_name=None)
 
 The provider voice `mall["voices"][voice_id]` names, or `None`.
 

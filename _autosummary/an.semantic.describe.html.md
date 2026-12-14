@@ -35,7 +35,7 @@ uses ([`an.semantic.resolve()`](an.semantic.html.md#an.semantic.resolve)).
 | [`describe_profile`](#an.semantic.describe.describe_profile)(profile, \*[, kind, ...])          | Per aspect: the method it resolves to, the applicable ones, and why not the rest.                                                                                                                                        |
 | [`format_description`](#an.semantic.describe.format_description)(d, \*[, name, policy_label])     | The terminal form of [`describe_asset()`](#an.semantic.describe.describe_asset); `policy_label` names the policy an `under_policy` answer was resolved under (a style's name).                                    |
 
-### an.semantic.describe.describe_asset(doc, art=None, , kind='character', aspects=None, policy=None)
+### an.semantic.describe.describe_asset(doc, art=None, `*`, kind='character', aspects=None, policy=None)
 
 [`describe_profile()`](#an.semantic.describe.describe_profile) of an asset’s derived profile, with the analyser and
 overrides; `policy` as [`describe_profile()`](#an.semantic.describe.describe_profile)’s.
@@ -43,7 +43,7 @@ overrides; `policy` as [`describe_profile()`](#an.semantic.describe.describe_pro
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.semantic.describe.describe_profile(profile, , kind=None, aspects=None, declared=None, policy=None)
+### an.semantic.describe.describe_profile(profile, `*`, kind=None, aspects=None, declared=None, policy=None)
 
 Per aspect: the method it resolves to, the applicable ones, and why not the rest.
 
@@ -58,7 +58,7 @@ substitution or skipped policy entries.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.semantic.describe.format_description(d, , name='', policy_label='the policy')
+### an.semantic.describe.format_description(d, `*`, name='', policy_label='the policy')
 
 The terminal form of [`describe_asset()`](#an.semantic.describe.describe_asset); `policy_label` names the
 policy an `under_policy` answer was resolved under (a style’s name).

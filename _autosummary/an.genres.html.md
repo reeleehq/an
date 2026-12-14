@@ -624,7 +624,7 @@ for the kind’s own lowering; `art_exists` answers `rel_path -> art on
 disk` (`None` when the store cannot say); `scale` is the factor from the
 entity’s view box to scene pixels.
 
-### *exception* an.genres.UnregisteredKindError(what, name, , known=(), providers=(), where='')
+### *exception* an.genres.UnregisteredKindError(what, name, `*`, known=(), providers=(), where='')
 
 Bases: [`RegistryError`](an.genres.registry.html.md#an.genres.registry.RegistryError)
 
@@ -641,14 +641,14 @@ The registered kind called `name`, or `None`.
 * **Return type:**
   [`ActionKind`](an.genres.registry.html.md#an.genres.registry.ActionKind) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.genres.action_kind_names(, owner=None)
+### an.genres.action_kind_names(`*`, owner=None)
 
 Registered action-kind names in registration order; `owner`’s only when given.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.available(, entry_points=None, builtin=True)
+### an.genres.available(`*`, entry_points=None, builtin=True)
 
 Every discoverable genre’s declaration, by name — read, never registered.
 
@@ -659,7 +659,7 @@ A genre whose entry point does not import is left out (its error is what
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Genre`](#an.genres.Genre)]
 
-### an.genres.discovered_entry_points(, entry_points=None, builtin=True)
+### an.genres.discovered_entry_points(`*`, entry_points=None, builtin=True)
 
 The in-distribution genres (`builtin`; none since the cut-out genre moved to
 `cutan`, an#225) merged with `entry_points` (default: the installed ones),
@@ -673,7 +673,7 @@ de-duplicated by name — the in-distribution declaration first.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`EntryPoint`](https://docs.python.org/3/library/importlib.metadata.html#importlib.metadata.EntryPoint), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.entity_space_resolver(entities, , default=None)
+### an.genres.entity_space_resolver(entities, `*`, default=None)
 
 `target -> PropertySpace`: the space its ENTITY’s kind declares.
 
@@ -695,14 +695,14 @@ records each entity whose kind declares another space
 ('stage.node', 'stage.node')
 ```
 
-### an.genres.genre_entry_points(, group='an.genres')
+### an.genres.genre_entry_points(`*`, group='an.genres')
 
 The installed `an.genres` entry points (nothing is imported).
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`EntryPoint`](https://docs.python.org/3/library/importlib.metadata.html#importlib.metadata.EntryPoint), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.genre_library(name, , default='an')
+### an.genres.genre_library(name, `*`, default='an')
 
 The package whose data root holds genre `name`’s library and projects.
 
@@ -728,7 +728,7 @@ genre modules but registers nothing.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.hook_modules(, exclude_owner='an')
+### an.genres.hook_modules(`*`, exclude_owner='an')
 
 The modules whose code the genres’ registered hooks run, sorted and unique.
 
@@ -753,7 +753,7 @@ The names of the genres registered in this process, in registration order.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.load(, entry_points=None, builtin=True)
+### an.genres.load(`*`, entry_points=None, builtin=True)
 
 Register every discoverable genre. Idempotent.
 
@@ -768,7 +768,7 @@ that kind’s model.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.providers_of(kind, , registry='action kinds')
+### an.genres.providers_of(kind, `*`, registry='action kinds')
 
 The installed genres (loaded or not) that declare `kind` in `registry`
 (a key of [`Genre.provides()`](#an.genres.Genre.provides)). Used by the unregistered-kind errors.
@@ -776,7 +776,7 @@ The installed genres (loaded or not) that declare `kind` in `registry`
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.register_genre(genre, , replace=False, check_capabilities=True)
+### an.genres.register_genre(genre, `*`, replace=False, check_capabilities=True)
 
 Register everything `genre` declares, owned by `genre.name`.
 
@@ -791,7 +791,7 @@ genres are in, so a genre extending another loads in any order).
 * **Return type:**
   [`Genre`](#an.genres.Genre)
 
-### an.genres.register_service(name, target, , owner='an', replace=False)
+### an.genres.register_service(name, target, `*`, owner='an', replace=False)
 
 Register a named service a genre offers the core (an#225).
 
@@ -805,7 +805,7 @@ their callers in `misc/docs/architecture_as_built.md`.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.genres.require_api_level(level, , package)
+### an.genres.require_api_level(level, `*`, package)
 
 Refuse, with an upgrade hint, when this `an` is older than `package` needs.
 
@@ -823,7 +823,7 @@ True
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.genres.require_service(name, , what='', extra='cutout')
+### an.genres.require_service(name, `*`, what='', extra='cutout')
 
 The registered service `name`; a typed error naming the install when absent.
 

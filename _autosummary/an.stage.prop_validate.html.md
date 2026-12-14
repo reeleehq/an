@@ -55,7 +55,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.stage.prop_validate.validate_prop(prop_dir, , name=None)
+### an.stage.prop_validate.validate_prop(prop_dir, `*`, name=None)
 
 Check a prop folder (`prop.json` + `parts/`) against the rig contract, offline.
 

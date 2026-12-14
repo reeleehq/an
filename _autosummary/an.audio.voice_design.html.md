@@ -142,7 +142,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 One reel to make: an option of one voice, the lines it speaks, and the
 content key the reel is recorded under (so it is never made twice).
 
-### *class* an.audio.voice_design.ElevenLabsVoiceDesigner(, api_key=None, client_factory=None, timeout_s=120)
+### *class* an.audio.voice_design.ElevenLabsVoiceDesigner(`*`, api_key=None, client_factory=None, timeout_s=120)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -159,15 +159,15 @@ Remove a saved voice from the account (a choice the writer replaced).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### design_voice(description, , preview, name)
+#### design_voice(description, `*`, preview, name)
 
 Save `preview` (or its `generated_voice_id`) as an account voice; `.segment` is its id.
 
-#### design_voice_previews(description, , text=None, model_id='eleven_ttv_v3')
+#### design_voice_previews(description, `*`, text=None, model_id='eleven_ttv_v3')
 
 Previews (`generated_voice_id`, `audio` mp3 bytes, `duration_s`) of `description`.
 
-### *class* an.audio.voice_design.ElevenLabsVoiceLibrary(, api_key=None, client_factory=None, fetch=None, timeout_s=120)
+### *class* an.audio.voice_design.ElevenLabsVoiceLibrary(`*`, api_key=None, client_factory=None, fetch=None, timeout_s=120)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -181,7 +181,7 @@ api_key: defaults to `ELEVEN_API_KEY` / `ELEVENLABS_API_KEY`
 client_factory: `api_key -> client`; tests inject a fake so nothing is called
 fetch: `url -> bytes` for a preview (default: a plain HTTP GET)
 
-#### add(voice_id, owner_id, , name)
+#### add(voice_id, owner_id, `*`, name)
 
 Add the shared voice to the account under `name`; returns its id.
 
@@ -199,7 +199,7 @@ The voice’s own preview clip (mp3 bytes), or `None` when it has none.
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### search(, limit=8, \*\*filters)
+#### search(`*`, limit=8, \*\*filters)
 
 The shared voices matching `filters` (`LIBRARY_FILTERS`), at most `limit`.
 
@@ -254,7 +254,7 @@ What making `jobs` will bill, in one sentence (`""` for none).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.voice_design.audition_key(voice_id, lines, , effects=None, gap_s=0.6, tts_name='')
+### an.audio.voice_design.audition_key(voice_id, lines, `*`, effects=None, gap_s=0.6, tts_name='')
 
 The content key of a reel: what it would sound like depends on exactly
 these, so a reel with this key is never made (billed) twice.
@@ -330,7 +330,7 @@ True
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.audio.voice_design.cast_project_voice(project_dir, ref, voice_id=None, , by=None, at=None, provider=None)
+### an.audio.voice_design.cast_project_voice(project_dir, ref, voice_id=None, `*`, by=None, at=None, provider=None)
 
 Record a voice picked by hand (from `an voices list`, or the document’s
 own `voice_id`) as the writer’s choice for `ref`: `voice_id` (default:
@@ -341,7 +341,7 @@ document’s when given. Returns the document.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.audio.voice_design.choose_in_entry(entry, option, , by=None, designer=None, ref='', at=None, doc=None, in_use=(), name_prefix=None)
+### an.audio.voice_design.choose_in_entry(entry, option, `*`, by=None, designer=None, ref='', at=None, doc=None, in_use=(), name_prefix=None)
 
 Make `option` the choice of one voice’s options manifest `entry`
 (an#549): the one choose step an’s `an voices choose` and a connector
@@ -401,7 +401,7 @@ A voice keeps the prefix it was saved under when a fork chooses with its own:
 * **Return type:**
   [`VoiceChoice`](#an.audio.voice_design.VoiceChoice)
 
-### an.audio.voice_design.choose_project_voice(project_dir, ref, option, , designer=None, by=None, at=None)
+### an.audio.voice_design.choose_project_voice(project_dir, ref, option, `*`, designer=None, by=None, at=None)
 
 Write the chosen option’s `voice_id` into `assets/voices/<ref>.json`,
 with who chose it (`by`, default the login name) and when (`at`, default
@@ -411,7 +411,7 @@ return the document.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.audio.voice_design.choose_voice_option(entry, option, , ref='', designer=None, name_prefix=None)
+### an.audio.voice_design.choose_voice_option(entry, option, `*`, ref='', designer=None, name_prefix=None)
 
 The provider `voice_id` of `option` in one voice’s manifest `entry`.
 
@@ -428,21 +428,21 @@ Who a choice is recorded as when nobody is named: the login name.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.voice_design.default_designer(, api_key=None)
+### an.audio.voice_design.default_designer(`*`, api_key=None)
 
 The designer used when none is given: [`ElevenLabsVoiceDesigner`](#an.audio.voice_design.ElevenLabsVoiceDesigner).
 
 * **Return type:**
   [`ElevenLabsVoiceDesigner`](#an.audio.voice_design.ElevenLabsVoiceDesigner)
 
-### an.audio.voice_design.default_library(, api_key=None)
+### an.audio.voice_design.default_library(`*`, api_key=None)
 
 The library used when none is given: [`ElevenLabsVoiceLibrary`](#an.audio.voice_design.ElevenLabsVoiceLibrary).
 
 * **Return type:**
   [`ElevenLabsVoiceLibrary`](#an.audio.voice_design.ElevenLabsVoiceLibrary)
 
-### an.audio.voice_design.design_project_voices(project_dir, refs=None, , designer=None, model_id='eleven_ttv_v3', persist=True, name_prefix=None, library=None, library_query=None, library_limit=8, design=True, scene_file='scene.md')
+### an.audio.voice_design.design_project_voices(project_dir, refs=None, `*`, designer=None, model_id='eleven_ttv_v3', persist=True, name_prefix=None, library=None, library_query=None, library_limit=8, design=True, scene_file='scene.md')
 
 Design options for the project’s voices (and search the library for the
 ones with a query); write manifests and samples; return the manifest.
@@ -455,7 +455,7 @@ without a `library` of its own; `design=False` searches the library only.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### an.audio.voice_design.design_voice_options(voices, , samples, refs=None, designer=None, model_id='eleven_ttv_v3', persist=True, name_prefix='an', lines_of=None, library=None, library_query=None, library_limit=8, design=True, previous=None, in_use=())
+### an.audio.voice_design.design_voice_options(voices, `*`, samples, refs=None, designer=None, model_id='eleven_ttv_v3', persist=True, name_prefix='an', lines_of=None, library=None, library_query=None, library_limit=8, design=True, previous=None, in_use=())
 
 Design options for each voice with notes, and search the library for
 each voice with a query; return the options manifest.
@@ -527,7 +527,7 @@ The document’s own `library` query, else `default`, else `None`.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.voice_design.library_voice_options(query, , samples, ref, library=None, limit=8)
+### an.audio.voice_design.library_voice_options(query, `*`, samples, ref, library=None, limit=8)
 
 The library candidates for `query` as manifest options `L<n>`, each
 with its preview in `samples` (`<ref>_L<n>`) when the library has one
@@ -548,7 +548,7 @@ with its preview in `samples` (`<ref>_L<n>`) when the library has one
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### an.audio.voice_design.merge_redesign(previous, entry, , in_use=())
+### an.audio.voice_design.merge_redesign(previous, entry, `*`, in_use=())
 
 `entry` (a voice’s options, designed again) keeping what the previous
 design’s entry recorded (an#604). Its `chosen` is kept (the voice the
@@ -592,7 +592,7 @@ an.audio.voice_design.VoiceDesignError: library query 'irish': write it as key=v
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.voice_design.plan_auditions(entry, lines, , ref='', options=None, effects=None, gap_s=0.6, tts_name='', redo=False, recorded=None)
+### an.audio.voice_design.plan_auditions(entry, lines, `*`, ref='', options=None, effects=None, gap_s=0.6, tts_name='', redo=False, recorded=None)
 
 The reels to make for one voice’s manifest `entry`, every one checked
 BEFORE anything is billed: the named `options` exist (default: every
@@ -620,7 +620,7 @@ Why `doc` speaks a voice nobody chose (its `provisional`, as text), or
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.voice_design.record_choice(doc, voice_id, , by=None, at=None, provider=None)
+### an.audio.voice_design.record_choice(doc, voice_id, `*`, by=None, at=None, provider=None)
 
 The voice document with `voice_id` chosen by `by` at `at` (default:
 now, UTC): `chosen_by` and `chosen_at` beside the `voice_id`, the
@@ -659,7 +659,7 @@ request.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.voice_design.sample_text_from_lines(lines, , limit=1000)
+### an.audio.voice_design.sample_text_from_lines(lines, `*`, limit=1000)
 
 A sample text from a voice’s own dialogue lines, or `None` when they are
 too short for a provider preview (then the provider writes one).

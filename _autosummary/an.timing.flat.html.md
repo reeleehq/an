@@ -48,7 +48,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A flat action is not a `set` or a `tween` (a genre action not yet lowered).
 
-### an.timing.flat.change_of(action, , default_easing=None)
+### an.timing.flat.change_of(action, `*`, default_easing=None)
 
 The `change` of one leaf action (any object with the IR’s attribute names).
 
@@ -60,7 +60,7 @@ so the flat document says what compiles (an#166).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.timing.flat.flat_timeline_doc(flat_actions, , duration=None, default_easing=None, skip_other=False)
+### an.timing.flat.flat_timeline_doc(flat_actions, `*`, duration=None, default_easing=None, skip_other=False)
 
 A `timeline.schema.json` document from flat actions.
 

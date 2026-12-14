@@ -50,7 +50,7 @@ another scene’s; a cycle is refused ([`ContinuityError`](#an.continuity.Contin
 | [`ContinuityError`](#an.continuity.ContinuityError)(message, \*[, shot])   | A `continue:` that cannot be resolved: an unknown shot or scene file, a cycle, or a source shot that does not compile.   |
 |-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 
-### *exception* an.continuity.ContinuityError(message, , shot=None)
+### *exception* an.continuity.ContinuityError(message, `*`, shot=None)
 
 Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError)
 
@@ -67,7 +67,7 @@ One entity as a shot ends: its channels `{(target, property): value}`
 and what holds it (the hold layer’s last holder; `None` when no hold
 layer ran).
 
-### an.continuity.continue_shots(scene, mall, , fps=None, project_dir=None, read_scene=None, lower_world=None, compile_shot=None)
+### an.continuity.continue_shots(scene, mall, `*`, fps=None, project_dir=None, read_scene=None, lower_world=None, compile_shot=None)
 
 `scene` (already world-lowered) with every `continue:` resolved.
 
@@ -83,7 +83,7 @@ back as it is.
 * **Return type:**
   [`SceneIR`](an.ir.schema.html.md#an.ir.schema.SceneIR)
 
-### an.continuity.end_states(doc, entity_ids, , at)
+### an.continuity.end_states(doc, entity_ids, `*`, at)
 
 `{entity id: EntityEnd}` of a compiled document evaluated at `at`:
 each entity’s own transform (an alias such as `rotation_rad` folded into
@@ -93,7 +93,7 @@ per write group.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`EntityEnd`](#an.continuity.EntityEnd)]
 
-### an.continuity.opened_channels(shot, , fps)
+### an.continuity.opened_channels(shot, `*`, fps)
 
 `(target, write group)` the shot itself gives a value in its first
 frame: a `set`, or a `tween` with a `from`. A tween from where the

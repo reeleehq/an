@@ -412,7 +412,7 @@ for the kind’s own lowering; `art_exists` answers `rel_path -> art on
 disk` (`None` when the store cannot say); `scale` is the factor from the
 entity’s view box to scene pixels.
 
-### *exception* an.genres.registry.UnregisteredKindError(what, name, , known=(), providers=(), where='')
+### *exception* an.genres.registry.UnregisteredKindError(what, name, `*`, known=(), providers=(), where='')
 
 Bases: [`RegistryError`](#an.genres.registry.RegistryError)
 
@@ -429,7 +429,7 @@ The registered kind called `name`, or `None`.
 * **Return type:**
   [`ActionKind`](#an.genres.registry.ActionKind) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.genres.registry.action_kind_names(, owner=None)
+### an.genres.registry.action_kind_names(`*`, owner=None)
 
 Registered action-kind names in registration order; `owner`’s only when given.
 
@@ -478,7 +478,7 @@ The sugar registered for the bracket `opener`, or `None`.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`CompilePass`](#an.genres.registry.CompilePass)]
 
-### an.genres.registry.hook_modules(, exclude_owner='an')
+### an.genres.registry.hook_modules(`*`, exclude_owner='an')
 
 The modules whose code the genres’ registered hooks run, sorted and unique.
 
@@ -503,7 +503,7 @@ Every owner with at least one entry, the core first.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### an.genres.registry.register_action_kind(kind, , owner='an', replace=False)
+### an.genres.registry.register_action_kind(kind, `*`, owner='an', replace=False)
 
 Register an action kind. Its model’s `kind` must default to its name.
 
@@ -520,42 +520,42 @@ an.genres.registry.RegistryError: action kind 'wave': ...
 * **Return type:**
   [`ActionKind`](#an.genres.registry.ActionKind)
 
-### an.genres.registry.register_check(check, , owner='an', replace=False)
+### an.genres.registry.register_check(check, `*`, owner='an', replace=False)
 
 Register a semantic-validation check (run by `an.ir.validate.validate_semantic`).
 
 * **Return type:**
   [`SemanticCheck`](#an.genres.registry.SemanticCheck)
 
-### an.genres.registry.register_compile_pass(compile_pass, , owner='an', replace=False)
+### an.genres.registry.register_compile_pass(compile_pass, `*`, owner='an', replace=False)
 
 Register a compile pass (or an entity builder) under its name.
 
 * **Return type:**
   [`CompilePass`](#an.genres.registry.CompilePass)
 
-### an.genres.registry.register_dialogue_sugar(sugar, , owner='an', replace=False)
+### an.genres.registry.register_dialogue_sugar(sugar, `*`, owner='an', replace=False)
 
 Register `scene.md` dialogue sugar. One sugar per bracket pair.
 
 * **Return type:**
   [`DialogueSugar`](#an.genres.registry.DialogueSugar)
 
-### an.genres.registry.register_entity_kind(kind, , owner='an', replace=False)
+### an.genres.registry.register_entity_kind(kind, `*`, owner='an', replace=False)
 
 Register an entity kind (a value `AssetRef.kind` may take).
 
 * **Return type:**
   [`EntityKind`](#an.genres.registry.EntityKind)
 
-### an.genres.registry.register_runtime_script(script, , owner='an', replace=False)
+### an.genres.registry.register_runtime_script(script, `*`, owner='an', replace=False)
 
 Register runtime code for an engine (a genre’s visual kinds).
 
 * **Return type:**
   [`RuntimeScript`](#an.genres.registry.RuntimeScript)
 
-### an.genres.registry.register_service(name, target, , owner='an', replace=False)
+### an.genres.registry.register_service(name, target, `*`, owner='an', replace=False)
 
 Register a named service a genre offers the core (an#225).
 
@@ -569,7 +569,7 @@ their callers in `misc/docs/architecture_as_built.md`.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.genres.registry.require_service(name, , what='', extra='cutout')
+### an.genres.registry.require_service(name, `*`, what='', extra='cutout')
 
 The registered service `name`; a typed error naming the install when absent.
 

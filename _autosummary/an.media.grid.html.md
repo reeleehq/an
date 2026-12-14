@@ -43,7 +43,7 @@ shortens only the head (an#460), unless not even the tail fits.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.media.grid.tile(images, , cell=256, columns=None, labels=None, gap=4, background=(255, 255, 255))
+### an.media.grid.tile(images, `*`, cell=256, columns=None, labels=None, gap=4, background=(255, 255, 255))
 
 One PNG holding every image of `images` (PNG bytes), each in a `cell` square.
 
@@ -54,7 +54,7 @@ labels: one caption per image, drawn under its cell; a `(head, tail)`
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.media.grid.trim(image, , tolerance=8, margin=0.06)
+### an.media.grid.trim(image, `*`, tolerance=8, margin=0.06)
 
 `image` (PNG bytes) cropped to what differs from its corner colour, plus a margin.
 

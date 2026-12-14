@@ -147,7 +147,7 @@ sitting against black outlines that flat 2D art is made of.
 * **Type:**
   4
 
-### an.bench.imageio.decoded_rgb(mp4, , height, width)
+### an.bench.imageio.decoded_rgb(mp4, `*`, height, width)
 
 `(N, H, W, 3)` uint8 of the delivered mp4.
 
@@ -166,7 +166,7 @@ Decode the delivered mp4 to raw RGB.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.bench.imageio.decoded_yuv(mp4, , height, width)
+### an.bench.imageio.decoded_yuv(mp4, `*`, height, width)
 
 `(N, 3, H, W)` uint8 planar YUV of the delivered mp4. `frames=None` — see [`decoded_rgb()`](#an.bench.imageio.decoded_rgb).
 
@@ -201,7 +201,7 @@ can route around.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.bench.imageio.lossless_encode_command(frames_dir, fps, out, , pix_fmt=None)
+### an.bench.imageio.lossless_encode_command(frames_dir, fps, out, `*`, pix_fmt=None)
 
 `-qp 0` with otherwise identical flags, for `encode_ringing_excess`.
 
@@ -252,7 +252,7 @@ Run an ffmpeg command and return its raw stdout, or raise with the stderr.
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.bench.imageio.source_rgb(frames_dir, , height, width, frames)
+### an.bench.imageio.source_rgb(frames_dir, `*`, height, width, frames)
 
 `(N, H, W, 3)` uint8 of the pre-encode PNGs.
 
@@ -275,7 +275,7 @@ clipping that ruins the edge metrics cannot reach them.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.bench.imageio.source_yuv(frames_dir, , height, width, frames)
+### an.bench.imageio.source_yuv(frames_dir, `*`, height, width, frames)
 
 `(N, 3, H, W)` uint8 planar YUV of the pre-encode PNGs, range-pinned.
 

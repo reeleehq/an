@@ -19,7 +19,7 @@ placeholder fallback draws a *person* where a lamp should be.
 | [`PropsStore`](#an.stores.props.PropsStore)(root_dir, \*[, ensure])   | Per-prop directory store.   |
 |---------------------------------------------------------------------------------------|-----------------------------|
 
-### *class* an.stores.props.PropsStore(root_dir, , ensure=False)
+### *class* an.stores.props.PropsStore(root_dir, `*`, ensure=False)
 
 Bases: `JsonSidecarStore`
 

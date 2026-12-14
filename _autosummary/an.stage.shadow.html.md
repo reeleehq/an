@@ -194,7 +194,7 @@ contacts), keyed every frame of the shot’s grid where it moves. A no-op
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.shadow.contact_shadow_pose(state, , height, light=None, elevation=None, tolerance=None, least=None, width=0.4, margin=0.15, offset=0.15, fade=0.15, shrink=0.5, opacity=0.35)
+### an.stage.shadow.contact_shadow_pose(state, `*`, height, light=None, elevation=None, tolerance=None, least=None, width=0.4, margin=0.15, offset=0.15, fade=0.15, shrink=0.5, opacity=0.35)
 
 The contact shadow of one [`an.stage.support.SupportState`](an.stage.support.html.md#an.stage.support.SupportState), its
 member `height` px tall now; `None` when it measured no contact (off a
@@ -224,7 +224,7 @@ narrowest the ellipse is, px) to `width` of `height`.
 * **Return type:**
   [`ShadowPose`](#an.stage.shadow.ShadowPose) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.shadow.light_lean(light, , elevation=None, along=(1.0, 0.0))
+### an.stage.shadow.light_lean(light, `*`, elevation=None, along=(1.0, 0.0))
 
 How far a shadow falls along a surface of unit direction `along`,
 away from a light that comes FROM `light` on screen (x right, y down;

@@ -116,7 +116,7 @@ it cannot tell; this lip-sync reads that as IPA.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.audio.phones.phone_viseme(phone, , alphabet='arpabet')
+### an.audio.phones.phone_viseme(phone, `*`, alphabet='arpabet')
 
 The Rhubarb shape of one phone in `alphabet`; `REST_VISEME` for a
 silence; `None` for a phone the table does not know.

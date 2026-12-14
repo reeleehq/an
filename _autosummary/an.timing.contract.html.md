@@ -189,14 +189,14 @@ A vector case’s `space`: a registered space’s name, or its JSON form.
 * **Return type:**
   [`PropertySpace`](an.timing.spaces.html.md#an.timing.spaces.PropertySpace)
 
-### an.timing.contract.state_at(doc, t, , space)
+### an.timing.contract.state_at(doc, t, `*`, space)
 
 The sparse state of compiled document `doc` at `t`, keyed by address.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.timing.contract.values_close(expected, actual, , rel_tol=1e-09)
+### an.timing.contract.values_close(expected, actual, `*`, rel_tol=1e-09)
 
 The contract’s comparison (see the module docstring).
 

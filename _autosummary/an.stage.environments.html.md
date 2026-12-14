@@ -222,7 +222,7 @@ a composite stage of a carved plate and a CC0 prop credits both
 (an#211). `None` = the environment’s `source` covers it. Omitted from
 the stored document when unset.
 
-### *class* an.stage.environments.PlaneArt(, kind='fill', color='#888888', src=None, gradient=None, role=None)
+### *class* an.stage.environments.PlaneArt(`*`, kind='fill', color='#888888', src=None, gradient=None, role=None)
 
 Bases: `BaseModel`
 
@@ -308,7 +308,7 @@ exactly as a character attachment’s `path` is — `.svg`, `.png`,
 
 alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.environments.frame_rect(, x, y, zoom, rotation, width, height)
+### an.stage.environments.frame_rect(`*`, x, y, zoom, rotation, width, height)
 
 The scene region a camera pose shows: centred on the camera, the canvas
 divided by the zoom, grown to the axis-aligned box of a rolled frame —
@@ -326,7 +326,7 @@ canvas centre, so a pose shows `camera ± canvas / (2 · zoom)`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.environments.plane_rect(plane, art_size, , camera=(0.0, 0.0), dolly=0.0)
+### an.stage.environments.plane_rect(plane, art_size, `*`, camera=(0.0, 0.0), dolly=0.0)
 
 Where `plane` is drawn, in scene pixels, with the camera at `camera`
 having travelled `dolly` (an#478).

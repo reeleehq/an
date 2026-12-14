@@ -131,7 +131,7 @@ Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#Runti
 
 A Manim shot could not be rendered. Carries the [file:line](file:line) and the fix.
 
-### *class* an.adapters.manim_adapter.ManimRenderer(, render_check=None, source_resolver=None)
+### *class* an.adapters.manim_adapter.ManimRenderer(`*`, render_check=None, source_resolver=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -145,7 +145,7 @@ Implements [`Renderer`](an.adapters.html.md#an.adapters.Renderer) and
 REGISTERED instance’s resolver; a subclass registers its own keyer
 (`register_shot_keyer(name, manim_shot_inputs, renderer_type=Sub)`).
 
-#### measure_duration(shot, ctx, , render=True, force=False)
+#### measure_duration(shot, ctx, `*`, render=True, force=False)
 
 Manim’s length of this shot’s scene, from the `measurements` store,
 or rendered now (and stored) when there is none — or when `force`.
@@ -211,7 +211,7 @@ A scene file and its closure, as a resolver read them.
 loads relatively is in the keys. `display` is how a finding names the
 entry (`assets/sources/chart.py`; never an absolute path).
 
-### an.adapters.manim_adapter.choose_quality(, fps, resolution)
+### an.adapters.manim_adapter.choose_quality(`*`, fps, resolution)
 
 The smallest Manim preset that is at least as tall and as fast as the film.
 

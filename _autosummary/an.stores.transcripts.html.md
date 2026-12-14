@@ -109,7 +109,7 @@ False
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.stores.transcripts.linked_transcript(item, mall, , store_name='transcripts')
+### an.stores.transcripts.linked_transcript(item, mall, `*`, store_name='transcripts')
 
 The transcript `item` names: `artifact:[<store>/]<key>[@<sha256>]`
 (`lacing.ArtifactRef`: the first segment names a store of `mall` that
@@ -133,7 +133,7 @@ an.stores.transcripts.TranscriptLinkError: 'artifact:transcripts/nope': no trans
 * **Return type:**
   [`LinkedTranscript`](#an.stores.transcripts.LinkedTranscript)
 
-### an.stores.transcripts.orphan_transcript_blobs(store, , named=())
+### an.stores.transcripts.orphan_transcript_blobs(store, `*`, named=())
 
 The transcript contents of `store` that no catalog record and nothing
 in `named` (the pins a take’s provenance records, an#607) names: what
@@ -169,7 +169,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stores.transcripts.record_transcript(store, key, text, , fmt=None, generated_by='processor:an.stores.transcripts', attributed_to='an', derived_from=())
+### an.stores.transcripts.record_transcript(store, key, text, `*`, fmt=None, generated_by='processor:an.stores.transcripts', attributed_to='an', derived_from=())
 
 Keep `text` (a transcript, or a `Path` to one; its format detected,
 a file’s suffix first, unless `fmt` says) in `store` under `key`;
@@ -180,7 +180,7 @@ sha256 of what it was made from (a recording).
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.stores.transcripts.transcripts_store(root, , ensure=False)
+### an.stores.transcripts.transcripts_store(root, `*`, ensure=False)
 
 A filesystem transcripts store under `root` (lacing’s layout).
 

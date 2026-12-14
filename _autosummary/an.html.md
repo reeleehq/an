@@ -118,7 +118,7 @@ which for characters is the evenly-spaced row the compiler computes.
 contract hashes the COMPILED document, and an `AssetRef` never reaches
 it. So this field can grow without retiring a single ledger row.
 
-### *class* an.Camera(, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
+### *class* an.Camera(`*`, shake=None, follow=None, move=None, keys=None, \*\*extra_data)
 
 Bases: `_CameraShakes`
 
@@ -160,7 +160,7 @@ A named preset — sugar for `keys`. The cutout renderer’s vocabulary is
 pinned to the same table by test, because a move that validates and then
 raises is the failure `_check_renderable` exists to prevent.
 
-### *class* an.Dialogue(, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
+### *class* an.Dialogue(`*`, speaker, text, voice_ref=None, start=None, duration=None, emotion=None, emotion_intensity=None, viseme_track=None, word_timings=None, audio_ref=None, viseme_ref=None, leveled=None, spoken=None, pause=None, at=None, direction=None, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -378,7 +378,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 A loaded an project: directory + mall + current scene.
 
-### *class* an.Resolution(, width=1920, height=1080, \*\*extra_data)
+### *class* an.Resolution(`*`, width=1920, height=1080, \*\*extra_data)
 
 Bases: `_IRModel`
 
@@ -507,7 +507,7 @@ when unset, like `policy`.
 
 Items held by something for a span (`Weld`); omitted when empty.
 
-### an.build_project_mall(project_dir, , ensure=False, scene_file='scene.md', \*\*overrides)
+### an.build_project_mall(project_dir, `*`, ensure=False, scene_file='scene.md', \*\*overrides)
 
 Build the standard project mall over `project_dir`.
 
@@ -531,7 +531,7 @@ can inspect the dict directly.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### an.crowd(id, , ref, count, kind='prop', store=None, layout='grid', area=(-480.0, -60.0, 480.0, 240.0), scale=1.0, scale_jitter=0.0, jitter=0.0, seed=0)
+### an.crowd(id, `*`, ref, count, kind='prop', store=None, layout='grid', area=(-480.0, -60.0, 480.0, 240.0), scale=1.0, scale_jitter=0.0, jitter=0.0, seed=0)
 
 `count` entities of one asset (`kind`/`store`/`ref`) placed in `area`.
 
@@ -569,7 +569,7 @@ An empty span that consumes time. Useful inside `sequence`.
 * **Return type:**
   [`DelayAction`](an.ir.schema.html.md#an.ir.schema.DelayAction)
 
-### an.fan_out(action, members, , crowd_id=None)
+### an.fan_out(action, members, `*`, crowd_id=None)
 
 A copy of `action` per member, its targets moved from the crowd to the member.
 
@@ -593,7 +593,7 @@ or [`parallel()`](an.ir.compose.html.md#an.ir.compose.parallel) for the crowd mo
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.flatten(action, , start=0.0, play_extent=None)
+### an.flatten(action, `*`, start=0.0, play_extent=None)
 
 Walk a composition tree, emitting leaf actions with absolute times.
 
@@ -614,7 +614,7 @@ loaded is validated by the registered model on the way through.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`FlatAction`](an.ir.compose.html.md#an.ir.compose.FlatAction)]
 
-### an.init(project_dir, , name=None, force=False)
+### an.init(project_dir, `*`, name=None, force=False)
 
 Create a fresh an project at `project_dir`.
 
@@ -648,7 +648,7 @@ did not change.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.load(project_dir, , check_kinds=True, scene_file='scene.md', sync=True)
+### an.load(project_dir, `*`, check_kinds=True, scene_file='scene.md', sync=True)
 
 Load an existing project. Reconciles scene.md / ir/scene.json first
 (unless `sync=False`).
@@ -742,7 +742,7 @@ Run children one after the other. Total duration = sum of child durations.
 * **Return type:**
   [`SequenceAction`](an.ir.schema.html.md#an.ir.schema.SequenceAction)
 
-### an.set_(target, property, value, , at=0.0)
+### an.set_(target, property, value, `*`, at=0.0)
 
 Discrete property set at time `at` (relative to its enclosing scope).
 
@@ -782,7 +782,7 @@ ValueError: stagger lag must be >= 0, got -1.0
 * **Return type:**
   [`ParallelAction`](an.ir.schema.html.md#an.ir.schema.ParallelAction)
 
-### an.tween(target, property, to, duration, , from_=None, easing=INHERIT)
+### an.tween(target, property, to, duration, `*`, from_=None, easing=INHERIT)
 
 Animate a property from `from_` (or its current value) to `to`.
 
@@ -814,7 +814,7 @@ False
 * **Return type:**
   [`ValidationReport`](an.ir.validate.html.md#an.ir.validate.ValidationReport)
 
-### an.validate_semantic(scene, , available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
+### an.validate_semantic(scene, `*`, available_voices=None, available_characters=None, available_props=None, available_environments=None, available_sounds=None, available_library_lock=None, available_styles=None, available_recordings=None, available_scenes=None, only=None, fps=None)
 
 Cross-field semantic checks. Pass live stores in for cross-store checks.
 

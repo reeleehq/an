@@ -82,14 +82,14 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 One measured (or deliberately absent) number.
 
-### an.bench.ledger.build_ledger(, provenance, scenes)
+### an.bench.ledger.build_ledger(`*`, provenance, scenes)
 
 The whole row.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### an.bench.ledger.build_scene_block(, provenance, metrics, tripwires)
+### an.bench.ledger.build_scene_block(`*`, provenance, metrics, tripwires)
 
 Assemble one scene’s three blocks, refusing anything unreadable.
 

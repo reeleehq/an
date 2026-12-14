@@ -30,7 +30,7 @@ that does not ignore it (`an.library.root.check_private_output()`).
 
 Where a sheet is written by default (relative to the current folder).
 
-### an.library.sheets.sheet(refs, , libraries=None, package=None, out=None, cell=256, columns=None, parts=False, allow_private_here=False)
+### an.library.sheets.sheet(refs, `*`, libraries=None, package=None, out=None, cell=256, columns=None, parts=False, allow_private_here=False)
 
 Write a contact sheet of `refs` (`[<library>:]<id>[@<version>]`) to one PNG.
 

@@ -92,7 +92,7 @@ which report broken declarations first, before the hold checks (255).
 
 The support checks, in the order they run.
 
-### an.verify.support.skate_findings(states, , times, shot, step_hz=None, tolerance=None, floor=None, drift=None, drift_floor=None)
+### an.verify.support.skate_findings(states, `*`, times, shot, step_hz=None, tolerance=None, floor=None, drift=None, drift_floor=None)
 
 `(severity, where, message)` for each span over which a limb’s contact
 held on its surface slides along it faster than
@@ -126,7 +126,7 @@ index; `step_hz` says it is a step grid, so a step is reported as one
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
-### an.verify.support.support_findings(states, , times, shot, tolerance=None, floor=None)
+### an.verify.support.support_findings(states, `*`, times, shot, tolerance=None, floor=None)
 
 `(severity, where, message)` for each span of frames a support does not
 hold in `states` ([`an.stage.support.supports_at()`](an.stage.support.html.md#an.stage.support.supports_at)’s), the worst

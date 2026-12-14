@@ -183,7 +183,7 @@ extent, so a limb whose pose point is at its end still swings about it.
 (8.0, 13.333)
 ```
 
-#### posed(, x=None, y=None, rotation=None, vx=None, vy=None, omega=None)
+#### posed(`*`, x=None, y=None, rotation=None, vx=None, vy=None, omega=None)
 
 This body with the given pose channels (and velocities) replaced.
 
@@ -360,7 +360,7 @@ A pin plus a fixed relative angle (`rest`, or the starting one).
 True
 ```
 
-### an.kinematics.arc_chain(root, target, lengths, , bend=1)
+### an.kinematics.arc_chain(root, target, lengths, `*`, bend=1)
 
 Absolute angles of links of `lengths`, end to end from `root`, laid
 on one circular arc whose ends are `root` and `target`: the slack pose
@@ -410,7 +410,7 @@ extent’s centre); `inf` for a fixed body.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.kinematics.inputs_digest(bodies, joints, , targets=None, forces=(), gravity=None, \*\*options)
+### an.kinematics.inputs_digest(bodies, joints, `*`, targets=None, forces=(), gravity=None, \*\*options)
 
 A hex digest of everything a solve reads, with `SOLVER_VERSION`:
 the cache key for a solve (or a run of them: pass the per-frame targets
@@ -454,7 +454,7 @@ a body posed in it); a `WORLD` point is returned as is.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.kinematics.quantize(poses, , position_quantum=1e-06, angle_quantum=1e-07)
+### an.kinematics.quantize(poses, `*`, position_quantum=1e-06, angle_quantum=1e-07)
 
 `poses` (any shape whose last axis is `POSE_CHANNELS`) rounded
 to the quanta a document stores: positions and scale to
@@ -497,7 +497,7 @@ one pose rather than from each frame’s.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Pin`](an.kinematics.joints.html.md#an.kinematics.joints.Pin) | [`Hinge`](an.kinematics.joints.html.md#an.kinematics.joints.Hinge) | [`Weld`](an.kinematics.joints.html.md#an.kinematics.joints.Weld) | [`Distance`](an.kinematics.joints.html.md#an.kinematics.joints.Distance) | [`Slide`](an.kinematics.joints.html.md#an.kinematics.joints.Slide) | [`Contact`](an.kinematics.joints.html.md#an.kinematics.joints.Contact)]
 
-### an.kinematics.solve(bodies, joints, , targets=None, forces=(), gravity=None, dt=None, iterations=8, substeps=4, damping=0.02, tolerance=0.25, angle_tolerance=0.001, seed_chains=True, retry=4, drop_conflicts=True, seed=0, converge_cap=64)
+### an.kinematics.solve(bodies, joints, `*`, targets=None, forces=(), gravity=None, dt=None, iterations=8, substeps=4, damping=0.02, tolerance=0.25, angle_tolerance=0.001, seed_chains=True, retry=4, drop_conflicts=True, seed=0, converge_cap=64)
 
 One frame: the poses of all `bodies` that satisfy the joined
 `joints` with the `targets` held, forces and `gravity` acting.
@@ -549,7 +549,7 @@ Out of reach, the grip is reported, and the arm stays on its shoulder:
 * **Return type:**
   [`SolveResult`](an.kinematics.solver.html.md#an.kinematics.solver.SolveResult)
 
-### an.kinematics.solve_frames(bodies, joints, , frames, dt, targets_at=None, joints_at=None, forces=(), gravity=None, regrip_speed=600.0, regrip_strength=1000000.0, rejoin_blend_frames=4, rejoin_blend_px=2.0, \*\*options)
+### an.kinematics.solve_frames(bodies, joints, `*`, frames, dt, targets_at=None, joints_at=None, forces=(), gravity=None, regrip_speed=600.0, regrip_strength=1000000.0, rejoin_blend_frames=4, rejoin_blend_px=2.0, \*\*options)
 
 `frames` solves in a row, each starting from the last: the caller’s
 time dimension. `targets_at(k)` (or `targets_at[k]`) gives frame
@@ -578,7 +578,7 @@ A part unjoined falls, and is caught where it is when rejoined:
 * **Return type:**
   [`FramesResult`](an.kinematics.solver.html.md#an.kinematics.solver.FramesResult)
 
-### an.kinematics.two_bone(root, target, lengths, , bend=1)
+### an.kinematics.two_bone(root, target, lengths, `*`, bend=1)
 
 Absolute angles `(theta1, theta2)` of two links of `lengths`
 `(l1, l2)` hinged at `root` so that the tip meets `target`; `None`

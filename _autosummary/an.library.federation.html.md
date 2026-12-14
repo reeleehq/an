@@ -126,7 +126,7 @@ it resolved in.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`Library`](#an.library.federation.Library), [`LibraryRef`](an.library.ids.html.md#an.library.ids.LibraryRef), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.library.federation.search_path(package='an', , extra=(), roots=None)
+### an.library.federation.search_path(package='an', `*`, extra=(), roots=None)
 
 The ordered libraries `package` reads: its own, then the core `an`, then `extra`.
 

@@ -90,7 +90,7 @@ from a constant.
 
 The visual kind whose art comes from a file and can therefore be distorted.
 
-### an.stage.fidelity.aspect_findings(scene, , asset_root, severity='error', tolerance=1.000001)
+### an.stage.fidelity.aspect_findings(scene, `*`, asset_root, severity='error', tolerance=1.000001)
 
 Report each non-uniformly scaled sprite as a typed `Finding`.
 
@@ -101,7 +101,7 @@ part that needs it.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Finding`](an.verify.html.md#an.verify.Finding)]
 
-### an.stage.fidelity.part_fidelity(scene, , asset_root, tolerance=1.000001)
+### an.stage.fidelity.part_fidelity(scene, `*`, asset_root, tolerance=1.000001)
 
 Measure every `svg_sprite` in a compiled scene against its source art.
 

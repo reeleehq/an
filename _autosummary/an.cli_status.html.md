@@ -33,7 +33,7 @@ dispatcher (`an.__main__._printing`) exits with the code after printing it.
 | [`CommandReport`](#an.cli_status.CommandReport)(text, \*[, exit_code])   | A command's text with the exit status it asks the CLI to end with.   |
 |-----------------------------------------------------------------------------------------|----------------------------------------------------------------------|
 
-### *class* an.cli_status.CommandReport(text, , exit_code=0)
+### *class* an.cli_status.CommandReport(text, `*`, exit_code=0)
 
 Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
@@ -63,7 +63,7 @@ The status a command’s return value asks for: 0 for anything that is not a
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### an.cli_status.failed(text, , exit_code=1)
+### an.cli_status.failed(text, `*`, exit_code=1)
 
 `text` as the report of a command that failed.
 

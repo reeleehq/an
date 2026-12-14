@@ -113,7 +113,7 @@ writes them (a TextGrid’s `phones` tier, an#491), else `None`.
 
 Whether both `start` and `end` are known.
 
-### an.audio.transcripts.cut_spans(segments, , total, pad_s=0.05)
+### an.audio.transcripts.cut_spans(segments, `*`, total, pad_s=0.05)
 
 Where to cut the recording for each timed segment: its span widened by
 `pad_s` on each side, never past the midpoint to its neighbour or the
@@ -128,7 +128,7 @@ recording’s ends (`total` seconds).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
-### an.audio.transcripts.detect_format(text, , suffix='')
+### an.audio.transcripts.detect_format(text, `*`, suffix='')
 
 Which of [`FORMATS`](#an.audio.transcripts.FORMATS) `text` is, by its file suffix first, then its content.
 
@@ -254,7 +254,7 @@ is one segment.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### an.audio.transcripts.parse_transcript(source, , fmt=None)
+### an.audio.transcripts.parse_transcript(source, `*`, fmt=None)
 
 Read `source` — a path to a transcript file, or the transcript text
 itself — into segments. `fmt` (one of [`FORMATS`](#an.audio.transcripts.FORMATS)) overrides detection.
@@ -267,7 +267,7 @@ TranscriptSegment(text='Hi.', start=None, end=None, speaker='ned', words=None, p
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TranscriptSegment`](#an.audio.transcripts.TranscriptSegment)]
 
-### an.audio.transcripts.parse_transcript_text(text, , fmt=None)
+### an.audio.transcripts.parse_transcript_text(text, `*`, fmt=None)
 
 The transcript `text` (never a path: what a store hands back, an#493)
 into segments; `fmt` (one of [`FORMATS`](#an.audio.transcripts.FORMATS)) overrides detection.
@@ -324,7 +324,7 @@ and the lip-sync decides it per clip. Silences are not labels.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.audio.transcripts.segment_lines(lines, timed, , bounds=None)
+### an.audio.transcripts.segment_lines(lines, timed, `*`, bounds=None)
 
 Time untimed `lines` (a plain transcript) by a transcriber’s `timed`
 words of the whole recording: the lines’ words are aligned as one text
@@ -341,7 +341,7 @@ first word’s start to its last word’s end, with its own `words`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`TranscriptSegment`](#an.audio.transcripts.TranscriptSegment)]
 
-### an.audio.transcripts.textgrid_text(tiers, , xmax)
+### an.audio.transcripts.textgrid_text(tiers, `*`, xmax)
 
 A long-form Praat TextGrid of interval `tiers` (`{name: [(start, end,
 label), ...]}`) spanning `0..xmax`: what [`parse_textgrid()`](#an.audio.transcripts.parse_textgrid) reads

@@ -78,7 +78,7 @@ perimeter is four names wide on purpose.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.bench.masks.edge_mask(luma, , threshold=40)
+### an.bench.masks.edge_mask(luma, `*`, threshold=40)
 
 Pixels straddling a hard luma step, from the reference plane only.
 
@@ -96,7 +96,7 @@ operator string honest.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.bench.masks.flat_mask(rgb, , k=3)
+### an.bench.masks.flat_mask(rgb, `*`, k=3)
 
 The interior of large flat colour fields, from the source frames.
 

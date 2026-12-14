@@ -96,7 +96,7 @@ AngleKind(unit='rad', wrap=True)
 * **Type:**
   The field kind that interpolates this axis
 
-#### *classmethod* from_decl(decl, , rest)
+#### *classmethod* from_decl(decl, `*`, rest)
 
 The view field a property declaration ([`an.timing.spaces.FieldDecl`](an.timing.spaces.html.md#an.timing.spaces.FieldDecl))
 makes: its name, kind, unit and description, at `rest`.
@@ -124,7 +124,7 @@ this view space moves registers (an#788).
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.semantic.views.view_space(name, fields, , description, version='1')
+### an.semantic.views.view_space(name, fields, `*`, description, version='1')
 
 Declare a view space: an entry `view.<name>` and an engine capability `space.<name>`.
 

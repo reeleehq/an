@@ -94,7 +94,7 @@ Two layers live here:
 |--------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | [`RigError`](#an.stage.rig.RigError)          | A rig cannot be built as declared (a cycle, or a chain the stage cannot draw). |
 
-### *class* an.stage.rig.Attachment(, path, anchor=(0.5, 0.5), x=0.0, y=0.0, width=None, height=None, source=None, \*\*extra_data)
+### *class* an.stage.rig.Attachment(`*`, path, anchor=(0.5, 0.5), x=0.0, y=0.0, width=None, height=None, source=None, \*\*extra_data)
 
 Bases: [`RigModel`](#an.stage.rig.RigModel)
 
@@ -150,7 +150,7 @@ parts share one `head` bone and still land in different places — before
 this field they all stacked on the bone, because the descriptor had no
 way to say otherwise and the compiler used hardcoded literals instead.
 
-### *class* an.stage.rig.Bone(, name, parent=None, x=0.0, y=0.0, rotation_deg=0.0, scale_x=1.0, scale_y=1.0, pivot=None, limits=None, \*\*extra_data)
+### *class* an.stage.rig.Bone(`*`, name, parent=None, x=0.0, y=0.0, rotation_deg=0.0, scale_x=1.0, scale_y=1.0, pivot=None, limits=None, \*\*extra_data)
 
 Bases: [`RigModel`](#an.stage.rig.RigModel)
 
@@ -277,7 +277,7 @@ scaled by `scale_x`, `scale_y`: the child’s world transform.
 * **Return type:**
   [`RestWorldTransform`](#an.stage.rig.RestWorldTransform)
 
-### *class* an.stage.rig.RigDocument(, origin=None, rest_rotation=None, nesting=None, \*\*extra_data)
+### *class* an.stage.rig.RigDocument(`*`, origin=None, rest_rotation=None, nesting=None, \*\*extra_data)
 
 Bases: [`RigModel`](#an.stage.rig.RigModel)
 
@@ -403,7 +403,7 @@ A named outfit/variant: maps slot → {attachment_name → Attachment}.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### *class* an.stage.rig.Slot(, name, bone, draw_order=0, attachment=None, \*\*extra_data)
+### *class* an.stage.rig.Slot(`*`, name, bone, draw_order=0, attachment=None, \*\*extra_data)
 
 Bases: [`RigModel`](#an.stage.rig.RigModel)
 
@@ -424,7 +424,7 @@ via animation tracks targeting `slot:<name>.attachment`.
 
 Configuration for the model, should be a dictionary conforming to [`ConfigDict`][pydantic.config.ConfigDict].
 
-### an.stage.rig.art_src(ref, rel_path, , art_prefix='characters/')
+### an.stage.rig.art_src(ref, rel_path, `*`, art_prefix='characters/')
 
 Path used inside the runtime dir, relative to `index.html`.
 
@@ -527,7 +527,7 @@ False
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### an.stage.rig.build_rig_subtree(entity, desc_data, , textures, probe=None, resolutions=None, art_prefix='characters/', descriptor_model, document_kind, texture_srcs=None, digest=None, skip_slots=None)
+### an.stage.rig.build_rig_subtree(entity, desc_data, `*`, textures, probe=None, resolutions=None, art_prefix='characters/', descriptor_model, document_kind, texture_srcs=None, digest=None, skip_slots=None)
 
 Build the scene subtree for a rig (a prop or a character), **from its descriptor**.
 
@@ -613,7 +613,7 @@ True
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.rig.chain_paint_order(desc, , built=None)
+### an.stage.rig.chain_paint_order(desc, `*`, built=None)
 
 How each container of a nested chain must order what it holds (an#403).
 
@@ -688,7 +688,7 @@ The `(name, attachment)` a slot draws by default, or `None`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Attachment`](#an.stage.rig.Attachment)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.rig.global_paint_order(desc, , built=None)
+### an.stage.rig.global_paint_order(desc, `*`, built=None)
 
 The node paths of a rig’s slots, relative to its entity, in DECLARED
 draw order: the paint list the stage uses when a nested chain interleaves
@@ -710,7 +710,7 @@ paints over whom. `built` limits it to the slots the builder drew.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.rig.legacy_rest_pose_unknown(raw, kind, , since)
+### an.stage.rig.legacy_rest_pose_unknown(raw, kind, `*`, since)
 
 The builder guard (an#339): whether `raw` may be a pre-rest-pose
 document that its migration could not see.
@@ -771,7 +771,7 @@ unset `origin` reaches every stored descriptor as `null`.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### an.stage.rig.part_probe(characters_store, , art_prefix='characters/')
+### an.stage.rig.part_probe(characters_store, `*`, art_prefix='characters/')
 
 A probe answering `(art exists, the size it rasterises at)` for a part.
 
@@ -839,7 +839,7 @@ True
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### an.stage.rig.raster_digest(store, , art_prefix='characters/')
+### an.stage.rig.raster_digest(store, `*`, art_prefix='characters/')
 
 `digest(src)`: a short content digest for RASTER art, else `None`.
 
@@ -874,7 +874,7 @@ records `to` as the version the builder applies the rest pose from.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### an.stage.rig.rest_pose_protection(raw, migrated, , kind='rig document')
+### an.stage.rig.rest_pose_protection(raw, migrated, `*`, kind='rig document')
 
 What to say when the MIGRATION, on this read, kept a rig’s pose unapplied (an#407).
 
@@ -915,7 +915,7 @@ ABSOLUTE: `to: 0` straightens a part whose rest is splayed.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### an.stage.rig.rest_world_transforms(desc, , apply_rest_pose=None, document_kind=None)
+### an.stage.rig.rest_world_transforms(desc, `*`, apply_rest_pose=None, document_kind=None)
 
 The rest transform of every slot’s node in the entity’s frame: the
 builder’s own rule ([`build_rig_subtree()`](#an.stage.rig.build_rig_subtree), `flat` or `bones`
@@ -967,7 +967,7 @@ analyser; a genre’s analyser composes it for its own kinds.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-### an.stage.rig.rig_joint_affordances(desc, , built=None)
+### an.stage.rig.rig_joint_affordances(desc, `*`, built=None)
 
 What a rig’s hinges afford (cutan#121), read as the `solve` pass reads
 them ([`rig_structure()`](#an.stage.rig.rig_structure)), in either nesting.
@@ -1091,7 +1091,7 @@ True
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.stage.rig.rig_structure(desc, , built=None)
+### an.stage.rig.rig_structure(desc, `*`, built=None)
 
 The bodies, joints and bone anchors of a rig: the core’s reading of ANY
 rig as a jointed figure (ADR 0008 decision 3), the one the `solve` pass

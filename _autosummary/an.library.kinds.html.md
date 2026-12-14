@@ -82,7 +82,7 @@ The registered kind `name`, or [`UnknownKindError`](#an.library.kinds.UnknownKin
 * **Return type:**
   [`AssetKind`](#an.library.kinds.AssetKind)
 
-### an.library.kinds.register_asset_kind(name, , store=None, descriptor=None, credits_store=None)
+### an.library.kinds.register_asset_kind(name, `*`, store=None, descriptor=None, credits_store=None)
 
 Register (or re-register) an asset kind. Returns it.
 

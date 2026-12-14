@@ -64,7 +64,7 @@ The golden-frame directory (an#38).
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.bench.paths.golden_path(scene, frame_key, chromium_build, , root=None)
+### an.bench.paths.golden_path(scene, frame_key, chromium_build, `*`, root=None)
 
 Where one golden frame lives.
 
@@ -92,7 +92,7 @@ The ledger directory, created if absent.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.bench.paths.ledger_path(, root=None, git=None)
+### an.bench.paths.ledger_path(`*`, root=None, git=None)
 
 `<date>-<sha>[-dirty].json`.
 

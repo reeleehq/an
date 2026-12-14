@@ -63,7 +63,7 @@ The provenance of everything [`synth_tone()`](#an.sounds.synth_tone) / [`synth_h
 [`synth_bed()`](#an.sounds.synth_bed) produce: generated on the user’s machine by `an` from
 numbers, so no third party’s work is in it.
 
-### *class* an.sounds.SoundAsset(, source, sha256, sample_rate, channels, duration, description='', sync=None, \*\*extra_data)
+### *class* an.sounds.SoundAsset(`*`, source, sha256, sample_rate, channels, duration, description='', sync=None, \*\*extra_data)
 
 Bases: `BaseModel`
 
@@ -95,7 +95,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A sound the store cannot hold, or holds wrongly.
 
-### an.sounds.add_sound(store, key, audio, , source, description='')
+### an.sounds.add_sound(store, key, audio, `*`, source, description='')
 
 Put `audio` (WAV bytes) in `store` under `key`, with its provenance.
 
@@ -146,7 +146,7 @@ licence recorded against them, stay as they were.
 * **Return type:**
   [`SoundAsset`](#an.sounds.SoundAsset)
 
-### an.sounds.synth_bed(duration, , chord=(220.0, 277.18, 329.63), pulse_hz=2.0, sample_rate=44100, amplitude=0.3)
+### an.sounds.synth_bed(duration, `*`, chord=(220.0, 277.18, 329.63), pulse_hz=2.0, sample_rate=44100, amplitude=0.3)
 
 A music bed: a sustained chord with a gentle pulse, loopable end to end.
 
@@ -161,7 +161,7 @@ True
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.sounds.synth_hit(duration=0.35, , seed=0, thump_hz=90.0, decay=0.06, sample_rate=44100, amplitude=0.6)
+### an.sounds.synth_hit(duration=0.35, `*`, seed=0, thump_hz=90.0, decay=0.06, sample_rate=44100, amplitude=0.6)
 
 A percussive hit: a seeded noise burst over a low thump, decaying fast.
 
@@ -173,7 +173,7 @@ A percussive hit: a seeded noise burst over a low thump, decaying fast.
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### an.sounds.synth_tone(freq, duration, , sample_rate=44100, amplitude=0.3, attack=0.005, release=0.02)
+### an.sounds.synth_tone(freq, duration, `*`, sample_rate=44100, amplitude=0.3, attack=0.005, release=0.02)
 
 A sine at `freq` Hz, with short linear ramps so it does not click.
 
