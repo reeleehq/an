@@ -338,6 +338,16 @@ _NOTICE_CODES: tuple[str, ...] = (
 #: no notice at all, so it is not ``attribution``; it stays unclassed (``free`` would be
 #: right, but nobody has read it first-hand here).
 _NOTICE_EXCEPTIONS: frozenset[str] = frozenset({"mit-0"})
+#: SPDX exception ids that only loosen a notice licence (matched whole, a version allowed):
+#: any other word after WITH may be a reservation.
+_LOOSENING_EXCEPTIONS: tuple[str, ...] = (
+    "llvm-exception",
+    "classpath-exception",
+    "gcc-exception",
+    "openssl-exception",
+    "autoconf-exception",
+    "swift-exception",
+)
 _NOTICE_FRAME_RE = re.compile(r"^the-|-licen[cs]e(?=-|$)")
 
 
@@ -358,7 +368,7 @@ def _owes_notice(code: str) -> bool:
     if any(_is_whole_code(code, w) for w in _NOTICE_CODES):
         return True
     head, with_, tail = code.partition("-with-")
-    if with_ and "exception" in tail:  # an SPDX exception id: it only loosens the licence
+    if with_ and any(_is_whole_code(tail, e) for e in _LOOSENING_EXCEPTIONS):
         return _owes_notice(head)
     parts = code.split("-or-")
     return len(parts) > 1 and all(_owes_notice(part) for part in parts)
