@@ -47,6 +47,7 @@ what keeps `an` from shipping unattributed work in the meantime.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping, Set
 from typing import Any, Literal
 
@@ -275,7 +276,7 @@ def _code_key(raw: str) -> str:
 
 #: What may follow a licence code and still be that code: a version, as
 #: normalised (``-4-0`` for ``4.0``). Any other word is an added reservation.
-_VERSION_TAIL_RE = re.compile(r"(?:-\d+)*")
+_VERSION_TAIL_RE = re.compile(r"(?:-(?:0|[1-9]\d*))*")
 
 
 def _is_whole_code(code: str, term: str) -> bool:
@@ -331,6 +332,7 @@ _NOTICE_CODES: tuple[str, ...] = (
     "bsd-2-clause-simplified",
     "bsd-2-clause-freebsd",
     "apache",
+    "apache-software",  # the PyPI classifier "Apache Software License"
     "mit-x11",
     "x11",
 )
@@ -348,7 +350,7 @@ _LOOSENING_EXCEPTIONS: tuple[str, ...] = (
     "autoconf-exception",
     "swift-exception",
 )
-_NOTICE_FRAME_RE = re.compile(r"^the-|-licen[cs]e(?=-|$)")
+_NOTICE_FRAME_RE = re.compile(r"^the-|-licen[cs]e(?=-|$)|-version(?=-\d)")
 
 
 def _owes_notice(code: str) -> bool:
@@ -361,6 +363,12 @@ def _owes_notice(code: str) -> bool:
     (True, True)
     >>> _owes_notice("mit-license"), _owes_notice("mit-not-for-commercial-use")
     (True, False)
+
+    The licence's own title often repeats its code, and a version may be spelled out
+    (an#908):
+
+    >>> _owes_notice("the-mit-license-mit"), _owes_notice("apache-license-version-2-0")
+    (True, True)
     """
     code = _NOTICE_FRAME_RE.sub("", code)
     if code in _NOTICE_EXCEPTIONS:
@@ -370,6 +378,10 @@ def _owes_notice(code: str) -> bool:
     head, with_, tail = code.partition("-with-")
     if with_ and any(_is_whole_code(tail, e) for e in _LOOSENING_EXCEPTIONS):
         return _owes_notice(head)
+    words = code.split("-")
+    half, odd = divmod(len(words), 2)
+    if not odd and half and words[:half] == words[half:]:
+        return _owes_notice("-".join(words[:half]))
     parts = code.split("-or-")
     return len(parts) > 1 and all(_owes_notice(part) for part in parts)
 
@@ -515,8 +527,19 @@ def normalise_license(code: str) -> str:
     'all-rights-reserved-private-study-only-never-publish'
     >>> normalise_license(" CC-BY-4.0 ")
     'cc-by-4-0'
+
+    Full-width letters fold to ASCII (NFKC), and a run of letters in another script
+    stays a word, so a reservation written in Russian does not vanish and the code
+    fails closed (an#908):
+
+    >>> normalise_license("ＣＣ０ только некоммерческое")
+    'cc0-только-некоммерческое'
     """
-    return "-".join(re.findall(r"[a-z0-9]+", code.lower()))
+    return "-".join(
+        re.findall(
+            r"[^\W_]+", unicodedata.normalize("NFKC", re.sub("[™℠]", "", code)).lower()
+        )
+    )
 
 
 def license_class(source: AssetSource) -> LicenseClass:
@@ -544,7 +567,11 @@ def license_class(source: AssetSource) -> LicenseClass:
     """
     if not source.license:
         return "unknown"
-    raw = source.license.strip().lower()
+    raw = (
+        unicodedata.normalize("NFKC", re.sub("[™℠]", "", source.license))
+        .strip()
+        .lower()
+    )
     if (
         raw in NONCOMMERCIAL_LICENSES
         or _LICENSE_VERSION_RE.sub("", raw) in NONCOMMERCIAL_LICENSES

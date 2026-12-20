@@ -87,3 +87,44 @@ def test_the_tables_agree():
 def test_the_elevenlabs_plan_codes_still_win_for_their_provider():
     source = AssetSource(provider="elevenlabs", license="elevenlabs-paid-plan")
     assert license_class(source) == "free"
+
+
+@pytest.mark.parametrize(
+    "code, expected",
+    [
+        ("Apache License, Version 2.0", "attribution"),
+        ("Apache Software License", "attribution"),
+        ("The MIT License (MIT)", "attribution"),
+        ("ISC License (ISC)", "attribution"),
+        ("MIT-00", "unknown"),
+        ("mit-0", "unknown"),
+        # a reservation in another script, or in full-width letters, fails closed (an#908)
+        ("MIT только некоммерческое использование", "unknown"),
+        ("ＣＣ０ 商用利用禁止", "unknown"),
+        ("CC0 非商用", "unknown"),
+        ("ＣＣ０", "free"),
+    ],
+)
+def test_common_notice_titles_and_foreign_reservations(code, expected):
+    assert license_class(AssetSource(provider="p", license=code)) == expected
+
+
+def test_provider_terms_and_mit0_and_fullwidth_codes_fail_closed():
+    assert (
+        license_class(
+            AssetSource(provider="elevenlabs", license="elevenlabs-paid-plan 日本のみ")
+        )
+        == "unknown"
+    )
+    assert (
+        license_class(AssetSource(provider="p", license="MIT-0 License (MIT-0)"))
+        == "unknown"
+    )
+    assert (
+        license_class(AssetSource(provider="p", license="ＣＣ-ＢＹ-４.０"))
+        == "attribution"
+    )
+    assert (
+        license_class(AssetSource(provider="p", license="Apache™ License 2.0"))
+        == "attribution"
+    )
