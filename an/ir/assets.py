@@ -207,11 +207,12 @@ def provider_terms_restriction(source: AssetSource) -> str | None:
 #:   sold or distributed "on a Standalone basis" (unchanged), used as a trade
 #:   mark, or used in an immoral or illegal way, above all one showing a
 #:   recognisable person. So ``free``, with those restrictions named. No
-#:   version is needed: the earlier Pixabay terms granted at least as much.
+#:   version is recorded: earlier terms were not read; classed on the 2026-10-20 text.
 #: - ``procedural-free``: the statement, foley's or the user's (it is one of
 #:   foley's assertable codes), that a procedural generator (pyfxr,
 #:   ``foley/sources/pyfxr``) made the sound and attaches no licence: ``free``
-#:   on that word. Unlike legacy ``user-owned``, it is only ever asserted.
+#:   on that word. Unlike legacy ``user-owned``, it is never stamped by default on
+#:   a download (foley#55).
 #: - ``research-only``: material for research only may not ship in a video:
 #:   ``private``.
 NAMED_LICENSES: dict[str, LicenseClass] = {
@@ -242,11 +243,11 @@ UNCLASSED_LICENSES: dict[str, str] = {
     "when it was downloaded, and only version 2.0 (2026-08-27) was read; foley "
     "does not yet record the version (reeleehq/foley#346): record the source "
     "outside foley as sonniss-gdc-2.0 for a bundle downloaded under it",
-    "cc-sampling-plus-1-0": "CC Sampling Plus 1.0 (retired 2011): mere "
-    "synchronisation with a moving image is not a substantial transformation, "
-    "so a film may use a part transformed into something substantially "
-    "different, or a whole sound only as an insubstantial portion: that depends "
-    "on the use, which a class cannot say",
+    "cc-sampling-plus-1-0": "CC Sampling Plus 1.0 (retired 2011): a film may use "
+    "part of a sound, or the whole only as an insubstantial portion or transformed "
+    "into something substantially different (mere synchronisation with a moving "
+    "image does not count), always highly transformative and never in advertising: "
+    "that depends on the use, which a class cannot say",
     "owned-pack": "a purchased pack's own licence (EULA) decides, and packs differ; "
     "record the pack's licence instead",
     "elevenlabs-sfx": "ElevenLabs output is commercial only on a paid plan "
