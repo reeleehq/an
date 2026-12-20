@@ -535,7 +535,11 @@ def normalise_license(code: str) -> str:
     >>> normalise_license("ＣＣ０ только некоммерческое")
     'cc0-только-некоммерческое'
     """
-    return "-".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", code).lower()))
+    return "-".join(
+        re.findall(
+            r"[^\W_]+", unicodedata.normalize("NFKC", re.sub("[™℠]", "", code)).lower()
+        )
+    )
 
 
 def license_class(source: AssetSource) -> LicenseClass:
@@ -563,7 +567,11 @@ def license_class(source: AssetSource) -> LicenseClass:
     """
     if not source.license:
         return "unknown"
-    raw = source.license.strip().lower()
+    raw = (
+        unicodedata.normalize("NFKC", re.sub("[™℠]", "", source.license))
+        .strip()
+        .lower()
+    )
     if (
         raw in NONCOMMERCIAL_LICENSES
         or _LICENSE_VERSION_RE.sub("", raw) in NONCOMMERCIAL_LICENSES
