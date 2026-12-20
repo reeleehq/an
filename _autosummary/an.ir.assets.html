@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=86858ae0"></script>
+    <script src="../_static/documentation_options.js?v=4d0c1a2d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.463" />
+  <meta name="docsearch:version" content="0.1.464" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1007,6 +1007,13 @@ classifier reads through punctuation and spacing:</p>
 <span class="go">'all-rights-reserved-private-study-only-never-publish'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">normalise_license</span><span class="p">(</span><span class="s2">" CC-BY-4.0 "</span><span class="p">)</span>
 <span class="go">'cc-by-4-0'</span>
+</pre></div>
+</div>
+<p>Full-width letters fold to ASCII (NFKC), and a run of letters in another script
+stays a word, so a reservation written in Russian does not vanish and the code
+fails closed (an#908):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">normalise_license</span><span class="p">(</span><span class="s2">"ＣＣ０ только некоммерческое"</span><span class="p">)</span>
+<span class="go">'cc0-только-некоммерческое'</span>
 </pre></div>
 </div>
 <dl class="field-list simple">

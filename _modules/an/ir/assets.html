@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=86858ae0"></script>
+    <script src="../../../_static/documentation_options.js?v=4d0c1a2d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.463" />
+  <meta name="docsearch:version" content="0.1.464" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -761,6 +761,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Set</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
@@ -992,7 +993,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="c1">#: What may follow a licence code and still be that code: a version, as</span>
 <span class="c1">#: normalised (``-4-0`` for ``4.0``). Any other word is an added reservation.</span>
-<span class="n">_VERSION_TAIL_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:-\d+)*"</span><span class="p">)</span>
+<span class="n">_VERSION_TAIL_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:-(?:0|[1-9]\d*))*"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_whole_code</span><span class="p">(</span><span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">term</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -1048,6 +1049,7 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"bsd-2-clause-simplified"</span><span class="p">,</span>
     <span class="s2">"bsd-2-clause-freebsd"</span><span class="p">,</span>
     <span class="s2">"apache"</span><span class="p">,</span>
+    <span class="s2">"apache-software"</span><span class="p">,</span>  <span class="c1"># the PyPI classifier "Apache Software License"</span>
     <span class="s2">"mit-x11"</span><span class="p">,</span>
     <span class="s2">"x11"</span><span class="p">,</span>
 <span class="p">)</span>
@@ -1065,7 +1067,7 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"autoconf-exception"</span><span class="p">,</span>
     <span class="s2">"swift-exception"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">_NOTICE_FRAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^the-|-licen[cs]e(?=-|$)"</span><span class="p">)</span>
+<span class="n">_NOTICE_FRAME_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^the-|-licen[cs]e(?=-|$)|-version(?=-\d)"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_owes_notice</span><span class="p">(</span><span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -1078,6 +1080,12 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    (True, True)</span>
 <span class="sd">    &gt;&gt;&gt; _owes_notice("mit-license"), _owes_notice("mit-not-for-commercial-use")</span>
 <span class="sd">    (True, False)</span>
+
+<span class="sd">    The licence's own title often repeats its code, and a version may be spelled out</span>
+<span class="sd">    (an#908):</span>
+
+<span class="sd">    &gt;&gt;&gt; _owes_notice("the-mit-license-mit"), _owes_notice("apache-license-version-2-0")</span>
+<span class="sd">    (True, True)</span>
 <span class="sd">    """</span>
     <span class="n">code</span> <span class="o">=</span> <span class="n">_NOTICE_FRAME_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">_NOTICE_EXCEPTIONS</span><span class="p">:</span>
@@ -1087,6 +1095,10 @@ window.runMermaid = runMermaid;</script>
     <span class="n">head</span><span class="p">,</span> <span class="n">with_</span><span class="p">,</span> <span class="n">tail</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"-with-"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">with_</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">_is_whole_code</span><span class="p">(</span><span class="n">tail</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">_LOOSENING_EXCEPTIONS</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_owes_notice</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+    <span class="n">half</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">odd</span> <span class="ow">and</span> <span class="n">half</span> <span class="ow">and</span> <span class="n">words</span><span class="p">[:</span><span class="n">half</span><span class="p">]</span> <span class="o">==</span> <span class="n">words</span><span class="p">[</span><span class="n">half</span><span class="p">:]:</span>
+        <span class="k">return</span> <span class="n">_owes_notice</span><span class="p">(</span><span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[:</span><span class="n">half</span><span class="p">]))</span>
     <span class="n">parts</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-or-"</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">_owes_notice</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
 
@@ -1237,8 +1249,19 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    'all-rights-reserved-private-study-only-never-publish'</span>
 <span class="sd">    &gt;&gt;&gt; normalise_license(" CC-BY-4.0 ")</span>
 <span class="sd">    'cc-by-4-0'</span>
+
+<span class="sd">    Full-width letters fold to ASCII (NFKC), and a run of letters in another script</span>
+<span class="sd">    stays a word, so a reservation written in Russian does not vanish and the code</span>
+<span class="sd">    fails closed (an#908):</span>
+
+<span class="sd">    &gt;&gt;&gt; normalise_license("ＣＣ０ только некоммерческое")</span>
+<span class="sd">    'cc0-только-некоммерческое'</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[a-z0-9]+"</span><span class="p">,</span> <span class="n">code</span><span class="o">.</span><span class="n">lower</span><span class="p">()))</span></div>
+    <span class="k">return</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span>
+            <span class="sa">r</span><span class="s2">"[^\W_]+"</span><span class="p">,</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"[™℠]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">code</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
 
 
 
@@ -1269,7 +1292,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">license</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"unknown"</span>
-    <span class="n">raw</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">license</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"[™℠]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">source</span><span class="o">.</span><span class="n">license</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span>
         <span class="n">raw</span> <span class="ow">in</span> <span class="n">NONCOMMERCIAL_LICENSES</span>
         <span class="ow">or</span> <span class="n">_LICENSE_VERSION_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span> <span class="ow">in</span> <span class="n">NONCOMMERCIAL_LICENSES</span>

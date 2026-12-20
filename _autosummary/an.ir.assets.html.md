@@ -286,6 +286,15 @@ classifier reads through punctuation and spacing:
 'cc-by-4-0'
 ```
 
+Full-width letters fold to ASCII (NFKC), and a run of letters in another script
+stays a word, so a reservation written in Russian does not vanish and the code
+fails closed (an#908):
+
+```pycon
+>>> normalise_license("ＣＣ０ только некоммерческое")
+'cc0-только-некоммерческое'
+```
+
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
