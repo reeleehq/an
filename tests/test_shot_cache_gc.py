@@ -325,6 +325,15 @@ def test_entries_written_during_the_collection_are_left_alone(tmp_path, fake_ren
         root, engine=ShotCache(environment=_env()), now=written + CLOCK_SLACK_S / 2
     )
     assert report.deleted == [] and _keys(v1)[0] in report.kept_protected
+    # A dry run never reaches the file-mtime check in `_remove_record`, so it is
+    # protected by the provenance time alone: this pins that layer (an#903).
+    dry = collect_garbage(
+        root,
+        engine=ShotCache(environment=_env()),
+        now=written + CLOCK_SLACK_S / 2,
+        dry_run=True,
+    )
+    assert dry.deleted == [] and _keys(v1)[0] in dry.kept_protected
 
 
 def _two_generations(tmp_path, fake):
@@ -416,8 +425,11 @@ def test_an_orphan_blob_is_collected_only_once_it_predates_the_horizon(tmp_path,
     _render(root, fake_render)
     store = load(root).mall["shot_cache"]
     orphan = store.put_blob(b"a render crashed between blob and record")
+    # `now` is read from the blob's own write time, not the wall clock: a slow
+    # runner must not push it past the slack (an#903, as an#897).
+    wrote = os.path.getmtime(store.blob_path(orphan))
     assert collect_garbage(
-        root, engine=ShotCache(environment=_env()), now=time.time()
+        root, engine=ShotCache(environment=_env()), now=wrote
     ).deleted_blobs == {}
     assert store.has_blob(orphan)
     assert orphan in _gc(root).deleted_blobs and not store.has_blob(orphan)
