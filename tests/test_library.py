@@ -339,7 +339,18 @@ def test_a_complete_rig_affords_everything_the_first_analyser_knows(alice_dir):
     from cutan.characters.schema import VIEWS
     from cutan.library import CHARACTER_CAPABILITIES
 
-    assert sorted(a) == sorted(c.name for c in CHARACTER_CAPABILITIES)
+    # The genre's own capabilities, plus the stage's rig capabilities it
+    # composes from `an.stage.rig` (rig.hierarchy, rig.joints, rig.limits:
+    # core-registered, so not in the genre's declaration; cutan#246).
+    from an.stage.rig import RIG_HIERARCHY, RIG_JOINTS, RIG_LIMITS
+
+    rig = {RIG_HIERARCHY, RIG_JOINTS, RIG_LIMITS}
+    assert sorted(set(a) - rig) == sorted(c.name for c in CHARACTER_CAPABILITIES)
+    # A drawn rig hinges its arms and head (cutan#246); an older cutan composes none.
+    from cutan.library import CHARACTER_ANALYSER_VERSION as _version
+
+    if _version >= "0.5.0":
+        assert {"arm_l", "arm_r", "head"} <= set(a[RIG_JOINTS]["keys"])
     assert a["limbs.legs"]["slots"] == ["leg_l", "leg_r"]
     assert a["swap.view"]["keys"] == list(VIEWS)
     assert a["face.mouth"]["keys"] == ["rhubarb9"]
