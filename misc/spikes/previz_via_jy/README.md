@@ -75,7 +75,7 @@ The frame cost is the demo engine's software rasteriser, the same in Node and in
 
 ## Next issues (recommended, not filed)
 
-1. **A page-side previz engine for the frame stage**: an `Engine` that loads a previz engine module into the frame stage's Playwright page, with time-driven and state-driven (`render_states`) sessions, and the Node host as its browserless variant. Decide where it lives (`an` core vs a plugin package).
+1. **A page-side previz engine for the frame stage**: an `Engine` that loads a previz engine module into the frame stage's Playwright page, with time-driven and state-driven (`render_states`) sessions, and the Node host as its browserless variant. Decide where it lives (`an` core vs a plugin package). *Since an#785 (first slice) `an.adapters.previz_adapter.PrevizEngine` is this engine, state-driven only.*
 2. **`frame_stage_renderer` forwards its engine's `view_spaces`**, so an engine's `space.<name>` survives the wrapper and reaches `engine_affordances`.
 3. **Lower a previz sequence to an `an.timing` timeline, and back**: per-field timings and `switchAt`, cuts, loops, non-straight routes; add previz's sliced easing (`{of, slice}`) to the shared timing contract, or have previz stop emitting it.
 4. **One declaration for view spaces and property spaces**: give `ViewField` a field kind (orbit, color, vector, discrete), or derive a `view_space` from a `PropertySpace`, and make `ORBIT_3D` match `OrbitKind`'s value shape and unit, plus the lowering of `view.orbit3d` onto an orbit field.

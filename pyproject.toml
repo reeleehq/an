@@ -205,6 +205,12 @@ manim = [
     "manimkit",
 ]
 remotion = []
+# previz shots (an#785): `an.adapters.previz_adapter` draws a previz sequence in
+# a browser page, so it needs the stage's browser stack. previz itself is a
+# JavaScript package, never bundled: `AN_PREVIZ_DIR` (or `previz_dir=`) names it.
+previz = [
+    "an[stage]",
+]
 # The curated MCP surface (ADR 0003 decision 6): `python -m an.mcp`. py2mcp
 # (MIT, a sibling package) brings fastmcp; imported only when a server is
 # built, never by `import an` (tests/test_mcp_surface.py holds both).
