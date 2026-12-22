@@ -51,6 +51,7 @@ import json
 import mimetypes
 import os
 from collections.abc import Iterator, Mapping, Sequence
+import warnings
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -353,7 +354,8 @@ def _answer(route: Any, root: Path, served: dict[str, str]) -> None:
         try:
             file = _servable(root, unquote(url.path))
             body = None if file is None else file.read_bytes()
-        except (OSError, RuntimeError):  # a name too long, unreadable, a symlink loop
+        except (OSError, RuntimeError) as e:  # a name too long, unreadable, a symlink loop
+            warnings.warn(f"previz asked for {url.path!r}, answered 404: {e}")
             body = None
         if body is None:
             route.fulfill(status=404, body="")

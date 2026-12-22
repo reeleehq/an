@@ -32,5 +32,6 @@ def test_a_filesystem_error_answers_404(tmp_path, monkeypatch, path):
 
     monkeypatch.setattr(Path, "read_bytes", refuse)
     served: dict = {}
-    assert _ask(root, path, served) == [{"status": 404, "body": ""}]
+    with pytest.warns(UserWarning, match="answered 404"):
+        assert _ask(root, path, served) == [{"status": 404, "body": ""}]
     assert served == {}
