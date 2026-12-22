@@ -44,3 +44,41 @@ def test_it_agrees_with_the_builder(nesting, missing, skip):
     )
     expected = built_slots(desc, has_art=lambda a: a.path not in gone, skip_slots=skip)
     assert _built(node) == expected
+
+
+def _rig(**over):
+    doc = {
+        "bones": [{"name": "arm"}, {"name": "head"}, {"name": "mouth", "parent": "head"}],
+        "slots": [
+            {"name": n, "bone": "head" if n == "mouth" else n, "attachment": "x"}
+            for n in ("arm", "head", "mouth")
+        ],
+        "skins": {
+            "default": {"slots": {n: {"x": {"path": f"{n}.svg"}} for n in ("arm", "head", "mouth")}}
+        },
+    }
+    doc.update(over)
+    return PropDescriptor.model_validate(json.loads(DOC.read_text()) | doc)
+
+
+def test_art_only_in_another_skin_or_on_a_swap_key_does_not_draw_the_part():
+    rig = _rig()
+    arm = rig.skins["default"].slots["arm"]
+    arm["swap"] = arm["x"].model_copy(update={"path": "swap.svg"})
+    rig.skins["other"] = rig.skins["default"].model_copy(deep=True)
+    rig.skins["other"].slots["arm"]["x"].path = "other.svg"
+    assert built_slots(rig, has_art=lambda a: a.path != "arm.svg") == {"head", "mouth"}
+
+
+def test_an_absent_attachment_name_falls_back_to_the_first_and_no_probe_means_all():
+    rig = _rig()
+    rig.slots[0].attachment = "nope"
+    assert built_slots(rig) == {"arm", "head", "mouth"}
+    assert built_slots(rig, has_art=lambda a: a.path != "arm.svg") == {"head", "mouth"}
+
+
+def test_the_legacy_baked_face_rule_applies_when_no_skip_list_is_given():
+    rig = _rig()
+    rig = rig.model_copy(update={"face_overlay": False})
+    assert built_slots(rig) == {"arm", "head"}
+    assert built_slots(rig, skip_slots=()) == {"arm", "head", "mouth"}

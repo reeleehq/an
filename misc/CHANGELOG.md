@@ -3,6 +3,9 @@
 AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
+## 2026-12-22
+- **The builder's drawn-slot rule is a function** (an#913): `an.stage.rig.built_slots(desc, *, has_art=None, skip_slots=None, skin=None)`, genre API level 23. The core `prop` analyser stays art-blind (`rig.joints` is a fact of the rig).
+
 ## 2026-12-11
 - **Shot-cache GC test no longer flaky on a slow runner** (an#897): `test_entries_written_during_the_collection_are_left_alone` collects at a time read from the first entry's own record, within the protection slack, instead of the wall clock.
 - **`rig.joints` and `rig.limits` capabilities** (cutan#121): `an.stage.rig.rig_joint_affordances(desc, *, built=None)` reports the hinges of any rig, flat or nested (the parts that turn about a hinge, and those with a range, with each range), read from `rig_structure` as the `solve` pass reads them; the `prop` analyser composes it (version 0.2.0, so stored library snapshots are re-analysed); `rig_affordances` and the character analyser are unchanged until cutan opts in.
