@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=d5b2d0ce"></script>
+    <script src="../../../_static/documentation_options.js?v=71ca54d7"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.470" />
+  <meta name="docsearch:version" content="0.1.471" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -753,12 +753,13 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fnmatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">fnmatchcase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
@@ -828,6 +829,67 @@ window.runMermaid = runMermaid;</script>
 <span class="c1"># -----------------------------------------------------------------------------</span>
 
 
+<span class="c1">#: ```yaml shot keys that go to the `Shot` field of the same name, as written.</span>
+<span class="n">_SHOT_COPIED_KEYS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"options"</span><span class="p">,</span>
+    <span class="s2">"step_hz"</span><span class="p">,</span>
+    <span class="s2">"transition"</span><span class="p">,</span>
+    <span class="s2">"sounds"</span><span class="p">,</span>
+    <span class="s2">"policy"</span><span class="p">,</span>
+    <span class="s2">"viewpoint"</span><span class="p">,</span>
+    <span class="s2">"joints"</span><span class="p">,</span>
+    <span class="s2">"solve"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1">#: Every key the ```yaml shot block is read for (`continue` is `continue_from`).</span>
+<span class="n">SHOT_YAML_KEYS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"duration"</span><span class="p">,</span>
+    <span class="s2">"camera"</span><span class="p">,</span>
+    <span class="s2">"continue"</span><span class="p">,</span>
+    <span class="o">*</span><span class="n">_SHOT_COPIED_KEYS</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownShotKeyWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A key of a ```yaml shot block that is not read."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unknown_shot_key_messages</span><span class="p">(</span><span class="n">shot_yaml</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">shot_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""One message per key that is not read, naming the nearest one that is."""</span>
+    <span class="n">messages</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">shot_yaml</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">SHOT_YAML_KEYS</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">near</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="n">SHOT_YAML_KEYS</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">hint</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"did you mean `</span><span class="si">{</span><span class="n">near</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">`?"</span>
+            <span class="k">if</span> <span class="n">near</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">"the keys are </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SHOT_YAML_KEYS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"shot </span><span class="si">{</span><span class="n">shot_id</span><span class="si">!r}</span><span class="s2">: `</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">` in its ```yaml shot block is not read "</span>
+            <span class="sa">f</span><span class="s2">"and has no effect (</span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">messages</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unknown_shot_keys</span><span class="p">(</span><span class="n">md_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""What a ``scene.md`` writes in its shot blocks that nothing reads.</span>
+
+<span class="sd">    Asked of the text itself: once the JSON twin is in step, a load takes the</span>
+<span class="sd">    scene from it and never parses the block again.</span>
+
+<span class="sd">    &gt;&gt;&gt; unknown_shot_keys("## Shot s1\\n\\n```yaml shot\\ncamra: 1\\n```\\n")[0][:18]</span>
+<span class="sd">    "shot 's1': `camra`"</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">message</span>
+        <span class="k">for</span> <span class="n">shot_id</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">body</span> <span class="ow">in</span> <span class="n">_split_by_shots</span><span class="p">(</span><span class="n">md_text</span><span class="p">)[</span><span class="s2">"__shots__"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">_unknown_shot_key_messages</span><span class="p">(</span>
+            <span class="n">_extract_yaml_block</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="s2">"shot"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{},</span> <span class="n">shot_id</span><span class="o">=</span><span class="n">shot_id</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+
+
 <div class="viewcode-block" id="markdown_to_ir">
 <a class="viewcode-back" href="../../../_autosummary/an.ir.html#an.markdown_to_ir">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">markdown_to_ir</span><span class="p">(</span><span class="n">md_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SceneIR</span><span class="p">:</span>
@@ -893,6 +955,8 @@ window.runMermaid = runMermaid;</script>
                 <span class="s2">"scene's, written once before the first shot heading (ADR 0009)."</span>
             <span class="p">)</span>
         <span class="n">shot_yaml</span> <span class="o">=</span> <span class="n">_extract_yaml_block</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="s2">"shot"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">_unknown_shot_key_messages</span><span class="p">(</span><span class="n">shot_yaml</span><span class="p">,</span> <span class="n">shot_id</span><span class="o">=</span><span class="n">shot_id</span><span class="p">):</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">UnknownShotKeyWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="n">dialogue_block</span> <span class="o">=</span> <span class="n">_extract_dialogue_block</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">shot_id</span><span class="o">=</span><span class="n">shot_id</span><span class="p">)</span>
         <span class="n">entities_block</span> <span class="o">=</span> <span class="n">_extract_entities_block</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
         <span class="n">actions_block</span> <span class="o">=</span> <span class="n">_extract_actions_block</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
@@ -909,17 +973,9 @@ window.runMermaid = runMermaid;</script>
             <span class="n">shot_kwargs</span><span class="p">[</span><span class="s2">"camera"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_strip_retired_camera_fields</span><span class="p">(</span>
                 <span class="n">shot_yaml</span><span class="p">[</span><span class="s2">"camera"</span><span class="p">],</span> <span class="n">shot_id</span><span class="o">=</span><span class="n">shot_id</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="s2">"options"</span> <span class="ow">in</span> <span class="n">shot_yaml</span><span class="p">:</span>
-            <span class="n">shot_kwargs</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shot_yaml</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span>
-        <span class="c1"># Whitelisted, like `camera`: this reader enumerates shot keys, so a</span>
-        <span class="c1"># field added to `Shot` that is not named here silently drops on read</span>
-        <span class="c1"># (and the writer above enumerates too, so on write) — an#89.</span>
-        <span class="k">if</span> <span class="s2">"step_hz"</span> <span class="ow">in</span> <span class="n">shot_yaml</span><span class="p">:</span>
-            <span class="n">shot_kwargs</span><span class="p">[</span><span class="s2">"step_hz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shot_yaml</span><span class="p">[</span><span class="s2">"step_hz"</span><span class="p">]</span>
-        <span class="c1"># The assembly fields (transitions, the sound layer) and the shot's</span>
-        <span class="c1"># method policy (an#348): same whitelist.</span>
-        <span class="c1"># ADR 0008: the shot's joints and how it is solved, same whitelist.</span>
-        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"transition"</span><span class="p">,</span> <span class="s2">"sounds"</span><span class="p">,</span> <span class="s2">"policy"</span><span class="p">,</span> <span class="s2">"viewpoint"</span><span class="p">,</span> <span class="s2">"joints"</span><span class="p">,</span> <span class="s2">"solve"</span><span class="p">):</span>
+        <span class="c1"># This reader enumerates shot keys, so a field added to `Shot` that is</span>
+        <span class="c1"># not in SHOT_YAML_KEYS silently drops on read (an#89).</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">_SHOT_COPIED_KEYS</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">shot_yaml</span><span class="p">:</span>
                 <span class="n">shot_kwargs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">shot_yaml</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
         <span class="c1"># an#542: `continue:` (a Python keyword, so `continue_from` in the IR).</span>
