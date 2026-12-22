@@ -135,24 +135,45 @@ SHOT_YAML_KEYS: tuple[str, ...] = (
 )
 
 
-def _warn_unknown_shot_keys(shot_yaml: Mapping, *, shot_id: str) -> None:
-    """Name the keys of a shot block that are not read, and the nearest that is.
+class UnknownShotKeyWarning(UserWarning):
+    """A key of a ```yaml shot block that is not read."""
 
-    `an validate` turns what reading warned about into a finding (an#454).
-    """
+
+def _unknown_shot_key_messages(shot_yaml: Mapping, *, shot_id: str) -> list[str]:
+    """One message per key that is not read, naming the nearest one that is."""
+    messages = []
     for key in shot_yaml:
         if key in SHOT_YAML_KEYS:
             continue
         near = difflib.get_close_matches(str(key), SHOT_YAML_KEYS, n=1)
-        hint = f"did you mean `{near[0]}`?" if near else (
-            f"the keys are {', '.join(SHOT_YAML_KEYS)}"
+        hint = (
+            f"did you mean `{near[0]}`?"
+            if near
+            else f"the keys are {', '.join(SHOT_YAML_KEYS)}"
         )
-        warnings.warn(
+        messages.append(
             f"shot {shot_id!r}: `{key}` in its ```yaml shot block is not read "
-            f"and has no effect ({hint})",
-            UserWarning,
-            stacklevel=3,
+            f"and has no effect ({hint})"
         )
+    return messages
+
+
+def unknown_shot_keys(md_text: str) -> list[str]:
+    """What a ``scene.md`` writes in its shot blocks that nothing reads.
+
+    Asked of the text itself: once the JSON twin is in step, a load takes the
+    scene from it and never parses the block again.
+
+    >>> unknown_shot_keys("## Shot s1\\n\\n```yaml shot\\ncamra: 1\\n```\\n")[0][:18]
+    "shot 's1': `camra`"
+    """
+    return [
+        message
+        for shot_id, _, body in _split_by_shots(md_text)["__shots__"]
+        for message in _unknown_shot_key_messages(
+            _extract_yaml_block(body, "shot") or {}, shot_id=shot_id
+        )
+    ]
 
 
 def markdown_to_ir(md_text: str) -> SceneIR:
@@ -218,7 +239,8 @@ def markdown_to_ir(md_text: str) -> SceneIR:
                 "scene's, written once before the first shot heading (ADR 0009)."
             )
         shot_yaml = _extract_yaml_block(body, "shot") or {}
-        _warn_unknown_shot_keys(shot_yaml, shot_id=shot_id)
+        for message in _unknown_shot_key_messages(shot_yaml, shot_id=shot_id):
+            warnings.warn(message, UnknownShotKeyWarning, stacklevel=2)
         dialogue_block = _extract_dialogue_block(body, shot_id=shot_id)
         entities_block = _extract_entities_block(body)
         actions_block = _extract_actions_block(body)

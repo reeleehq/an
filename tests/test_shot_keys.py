@@ -62,13 +62,14 @@ def test_every_shot_key_the_writer_writes_is_on_the_readers_list():
 
 def test_an_validate_reports_the_unknown_key(tmp_path):
     from an.orchestrate import validate_project
-    from an.project import init
+    from an.project import init, load
 
     project = tmp_path / "p"
     init(project)
     md = project / "scene.md"
     md.write_text(md.read_text() + "\n## Shot sx (cutout)\n\n```yaml shot\ncamra: 1\n```\n")
-    found = [
-        f for f in validate_project(project).findings if "`camra`" in f.description
-    ]
-    assert [f.severity for f in found] == ["warning"]
+    load(project)  # any earlier command: the JSON twin is in step from here on
+    for _ in range(2):
+        report = validate_project(project)
+        found = [f for f in report.findings if "`camra`" in f.description]
+        assert [f.severity for f in found] == ["warning"]

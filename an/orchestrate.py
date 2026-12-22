@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
+import yaml
+
 from an.ir.schema import SceneIR
 from an.ir.validate import (
     ValidationReport,
@@ -26,6 +28,8 @@ from an.ir.validate import (
 )
 from an.ir.migrate import DocumentMigrationError
 from an.ir.sync import (
+    UnknownShotKeyWarning,
+    unknown_shot_keys,
     DEFAULT_SCENE_FILE,
     SceneFile,
     SceneFileError,
@@ -80,6 +84,14 @@ class OrchestratorReport:
             yield from self.validation.findings
         for v in self.verifications:
             yield from v.findings
+
+
+def _unknown_keys_of(md_path) -> list[str]:
+    """:func:`an.ir.sync.unknown_shot_keys` of a file; nothing when it cannot be read."""
+    try:
+        return unknown_shot_keys(md_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, yaml.YAMLError):  # the load reports these
+        return []
 
 
 def validate_project(
@@ -137,8 +149,12 @@ def validate_project(
         return report
     schema_report = validate_schema(project.scene)
     for w in load_warnings:
+        if issubclass(w.category, UnknownShotKeyWarning):
+            continue  # asked of the text below, whichever side the load took
         if issubclass(w.category, (UserWarning, DeprecationWarning)):
             schema_report.add("warning", md_name, f"reading the scene: {w.message}")
+    for message in _unknown_keys_of(resolved.md_path):
+        schema_report.add("warning", md_name, message)
     # Clock-owned shots (Manim) are judged at their MEASURED length, from the
     # derived store only — validate never renders (an#279).
     from an.measurements import render_context_for, settle_durations
