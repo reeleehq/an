@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=7af49047"></script>
+    <script src="../../../_static/documentation_options.js?v=92ee3385"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.467" />
+  <meta name="docsearch:version" content="0.1.468" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1996,6 +1996,91 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_built_attachment</span><span class="p">(</span>
+    <span class="n">desc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">skin</span><span class="p">:</span> <span class="n">Skin</span><span class="p">,</span>
+    <span class="n">slot</span><span class="p">:</span> <span class="n">Slot</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">skip</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">has_art</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Attachment</span><span class="p">],</span> <span class="nb">bool</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Attachment</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The ``(name, attachment)`` the builder makes a node of for one slot, or</span>
+<span class="sd">    ``None``: not skipped, and its default attachment has art."""</span>
+    <span class="k">if</span> <span class="n">slot</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">skip</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">drawn</span> <span class="o">=</span> <span class="n">drawn_attachment</span><span class="p">(</span><span class="n">desc</span><span class="p">,</span> <span class="n">skin</span><span class="p">,</span> <span class="n">slot</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">has_art</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">drawn</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">drawn</span>
+
+
+<div class="viewcode-block" id="built_slots">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.rig.html#an.stage.rig.built_slots">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">built_slots</span><span class="p">(</span>
+    <span class="n">desc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">has_art</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Attachment</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">skip_slots</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">skin</span><span class="p">:</span> <span class="n">Skin</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The slots :func:`build_rig_subtree` draws: THE rule, shared with the</span>
+<span class="sd">    analysers that say what a rig can do (an#913).</span>
+
+<span class="sd">    A slot is drawn when it is not skipped, its default attachment in the drawn</span>
+<span class="sd">    skin (:func:`drawn_attachment`) has art, and every slot it nests under</span>
+<span class="sd">    (:func:`slot_parent_chain`, either nesting) is drawn too. Art that only</span>
+<span class="sd">    another skin or a swap key carries does not draw the part.</span>
+
+<span class="sd">    ``has_art(attachment) -&gt; bool`` says whether a part's file exists (``None``:</span>
+<span class="sd">    every one does). ``skip_slots`` is the genre's list, as for the builder;</span>
+<span class="sd">    ``None`` is its legacy baked-face rule. ``skin`` defaults to the drawn one:</span>
+<span class="sd">    ``default``, else the first declared.</span>
+
+<span class="sd">    ``desc`` is a validated, migrated rig model (not a raw mapping). It answers</span>
+<span class="sd">    which slots get drawn, not whether the rig can be built: a rig the builder</span>
+<span class="sd">    refuses (:func:`rig_problems`, a bone cycle) is for the caller to check.</span>
+
+<span class="sd">    &gt;&gt;&gt; from types import SimpleNamespace as NS</span>
+<span class="sd">    &gt;&gt;&gt; a = lambda p: {"x": Attachment(path=p)}</span>
+<span class="sd">    &gt;&gt;&gt; rig = NS(nesting="bones", face_overlay=True,</span>
+<span class="sd">    ...          bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],</span>
+<span class="sd">    ...          slots=[NS(name=n, bone=n, attachment="x") for n in ("arm", "hand")],</span>
+<span class="sd">    ...          skins={"default": Skin(slots={"arm": a("arm.svg"), "hand": a("hand.svg")})})</span>
+<span class="sd">    &gt;&gt;&gt; sorted(built_slots(rig))</span>
+<span class="sd">    ['arm', 'hand']</span>
+<span class="sd">    &gt;&gt;&gt; built_slots(rig, has_art=lambda att: att.path != "arm.svg")</span>
+<span class="sd">    set()</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">skin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">skin</span> <span class="o">=</span> <span class="n">desc</span><span class="o">.</span><span class="n">skins</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">desc</span><span class="o">.</span><span class="n">skins</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">Skin</span><span class="p">())</span>
+    <span class="n">parents</span> <span class="o">=</span> <span class="n">slot_parent_chain</span><span class="p">(</span><span class="n">desc</span><span class="p">)</span>
+    <span class="n">skip</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">set</span><span class="p">(</span><span class="n">skip_slots</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">skip_slots</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="n">_legacy_baked_face_slots</span><span class="p">(</span><span class="n">desc</span><span class="p">,</span> <span class="n">parents</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">children</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">desc</span><span class="o">.</span><span class="n">slots</span><span class="p">:</span>
+        <span class="n">drawn</span> <span class="o">=</span> <span class="n">_built_attachment</span><span class="p">(</span>
+            <span class="n">desc</span><span class="p">,</span>
+            <span class="n">skin</span><span class="p">,</span>
+            <span class="n">slot</span><span class="p">,</span>
+            <span class="n">skip</span><span class="o">=</span><span class="n">skip</span><span class="p">,</span>
+            <span class="n">has_art</span><span class="o">=</span><span class="k">lambda</span> <span class="n">_slot</span><span class="p">,</span> <span class="n">_name</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">has_art</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">has_art</span><span class="p">(</span><span class="n">a</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">children</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">parents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="c1"># Reachable from the entity: a slot in a cycle, or under an unbuilt one, is not.</span>
+    <span class="n">built</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">pending</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">children</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="k">while</span> <span class="n">pending</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">built</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">pending</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">children</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="k">return</span> <span class="n">built</span></div>
+
+
+
 <span class="c1"># -----------------------------------------------------------------------------</span>
 <span class="c1"># The rig builder: a rig document -&gt; a scene subtree (props and characters alike)</span>
 <span class="c1"># -----------------------------------------------------------------------------</span>
@@ -2851,11 +2936,14 @@ window.runMermaid = runMermaid;</script>
     <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">desc</span><span class="o">.</span><span class="n">slots</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">draw_order</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)):</span>
         <span class="n">parent</span> <span class="o">=</span> <span class="n">parents</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="n">nested</span> <span class="o">=</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">slot</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">skip</span><span class="p">:</span>
-            <span class="k">continue</span>
-
-        <span class="n">resolved</span> <span class="o">=</span> <span class="n">drawn_attachment</span><span class="p">(</span><span class="n">desc</span><span class="p">,</span> <span class="n">skin</span><span class="p">,</span> <span class="n">slot</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">resolved</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">slot</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">{}):</span>
+        <span class="n">resolved</span> <span class="o">=</span> <span class="n">_built_attachment</span><span class="p">(</span>
+            <span class="n">desc</span><span class="p">,</span>
+            <span class="n">skin</span><span class="p">,</span>
+            <span class="n">slot</span><span class="p">,</span>
+            <span class="n">skip</span><span class="o">=</span><span class="n">skip</span><span class="p">,</span>
+            <span class="n">has_art</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">_</span><span class="p">:</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">aliases</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="p">{}),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">resolved</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="n">attachment_name</span><span class="p">,</span> <span class="n">attachment</span> <span class="o">=</span> <span class="n">resolved</span>
 

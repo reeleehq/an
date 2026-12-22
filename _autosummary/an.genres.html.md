@@ -106,7 +106,7 @@ genre defined in the same process).
 | [`RegistryError`](#an.genres.RegistryError)                                | A registration is malformed or collides with one already made.         |
 | [`UnregisteredKindError`](#an.genres.UnregisteredKindError)(what, name, \*[, ...]) | A document names a kind no loaded genre registered.                    |
 
-### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 22*
+### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 23*
 
 every hook, registry
 field a genre package may rely on. Bumped by each change a
@@ -220,6 +220,21 @@ an.stage.rig.rig_joint_affordances(desc,
   <br/>
   , built=None)\`\` and the `rig.joints` / `rig.limits` capabilities
   (`RIG_JOINTS`, `RIG_LIMITS`), for a genre’s analyser to compose.
+
+23 = the builder’s drawn-slot rule (an#913): 
+
+```
+``
+```
+
+an.stage.rig.built_slots(desc, 
+
+```
+*
+```
+
+,
+: has_art=None, skip_slots=None, skin=None)\`\`.
 
 * **Type:**
   The level of the genre-facing API this `an` provides

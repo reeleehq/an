@@ -46,6 +46,7 @@ Two layers live here:
 | [`bone_positions`](#an.stage.rig.bone_positions)(desc)                               | Absolute `(x, y)` per bone, in view_box units.                                                                                                                                                                                                                                                                                                     |
 | [`bones_carry_a_rest_pose`](#an.stage.rig.bones_carry_a_rest_pose)(doc)                       | Whether any bone of a (raw or model) rig document has a non-zero `rotation_deg` or a non-unit `scale_x`/`scale_y`.                                                                                                                                                                                                                                 |
 | [`build_rig_subtree`](#an.stage.rig.build_rig_subtree)(entity, desc_data, \*, textures) | Build the scene subtree for a rig (a prop or a character), **from its descriptor**.                                                                                                                                                                                                                                                                |
+| [`built_slots`](#an.stage.rig.built_slots)(desc, \*[, has_art, skip_slots, skin]) | The slots [`build_rig_subtree()`](#an.stage.rig.build_rig_subtree) draws: THE rule, shared with the analysers that say what a rig can do (an#913).                                                                                                                                                                                     |
 | [`chain_draw_order_problems`](#an.stage.rig.chain_draw_order_problems)(desc)                    | Where a nested chain asks the STAGE for a draw order it cannot give (an#340, an#403).                                                                                                                                                                                                                                                              |
 | [`chain_paint_order`](#an.stage.rig.chain_paint_order)(desc, \*[, built])               | How each container of a nested chain must order what it holds (an#403).                                                                                                                                                                                                                                                                            |
 | [`chain_pose_problems`](#an.stage.rig.chain_pose_problems)(desc)                          | A rest pose the stage cannot apply in a nested chain (an#340).                                                                                                                                                                                                                                                                                     |
@@ -587,6 +588,41 @@ fit draws the art at its natural shape — never stretched to a fabricated box.
 
 * **Return type:**
   [`NodeJSON`](an.stage.serialize.html.md#an.stage.serialize.NodeJSON)
+
+### an.stage.rig.built_slots(desc, `*`, has_art=None, skip_slots=None, skin=None)
+
+The slots [`build_rig_subtree()`](#an.stage.rig.build_rig_subtree) draws: THE rule, shared with the
+analysers that say what a rig can do (an#913).
+
+A slot is drawn when it is not skipped, its default attachment in the drawn
+skin ([`drawn_attachment()`](#an.stage.rig.drawn_attachment)) has art, and every slot it nests under
+([`slot_parent_chain()`](#an.stage.rig.slot_parent_chain), either nesting) is drawn too. Art that only
+another skin or a swap key carries does not draw the part.
+
+`has_art(attachment) -> bool` says whether a part’s file exists (`None`:
+every one does). `skip_slots` is the genre’s list, as for the builder;
+`None` is its legacy baked-face rule. `skin` defaults to the drawn one:
+`default`, else the first declared.
+
+`desc` is a validated, migrated rig model (not a raw mapping). It answers
+which slots get drawn, not whether the rig can be built: a rig the builder
+refuses ([`rig_problems()`](#an.stage.rig.rig_problems), a bone cycle) is for the caller to check.
+
+```pycon
+>>> from types import SimpleNamespace as NS
+>>> a = lambda p: {"x": Attachment(path=p)}
+>>> rig = NS(nesting="bones", face_overlay=True,
+...          bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
+...          slots=[NS(name=n, bone=n, attachment="x") for n in ("arm", "hand")],
+...          skins={"default": Skin(slots={"arm": a("arm.svg"), "hand": a("hand.svg")})})
+>>> sorted(built_slots(rig))
+['arm', 'hand']
+>>> built_slots(rig, has_art=lambda att: att.path != "arm.svg")
+set()
+```
+
+* **Return type:**
+  [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 ### an.stage.rig.chain_draw_order_problems(desc)
 

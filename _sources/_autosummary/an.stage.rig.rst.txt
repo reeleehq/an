@@ -30,6 +30,7 @@ an.stage.rig
       bone_positions
       bones_carry_a_rest_pose
       build_rig_subtree
+      built_slots
       chain_draw_order_problems
       chain_paint_order
       chain_pose_problems

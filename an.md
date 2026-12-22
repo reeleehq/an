@@ -1,4 +1,4 @@
-> built 2026-12-21 14:32 UTC from cfbce8a (main) · an 0.1.467. Details: build_info.json
+> built 2026-12-22 01:19 UTC from 68c6e4f (main) · an 0.1.468. Details: build_info.json
 
 # index.html.md
 
@@ -18737,7 +18737,7 @@ genre defined in the same process).
 | [`RegistryError`](_autosummary/an.genres.html.md#an.genres.RegistryError)                                | A registration is malformed or collides with one already made.         |
 | [`UnregisteredKindError`](_autosummary/an.genres.html.md#an.genres.UnregisteredKindError)(what, name, \*[, ...]) | A document names a kind no loaded genre registered.                    |
 
-### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 22*
+### an.genres.API_LEVEL *: [int](https://docs.python.org/3/builtins/functions.html#int)* *= 23*
 
 every hook, registry
 field a genre package may rely on. Bumped by each change a
@@ -18851,6 +18851,21 @@ an.stage.rig.rig_joint_affordances(desc,
   <br/>
   , built=None)\`\` and the `rig.joints` / `rig.limits` capabilities
   (`RIG_JOINTS`, `RIG_LIMITS`), for a genre’s analyser to compose.
+
+23 = the builder’s drawn-slot rule (an#913): 
+
+```
+``
+```
+
+an.stage.rig.built_slots(desc, 
+
+```
+*
+```
+
+,
+: has_art=None, skip_slots=None, skin=None)\`\`.
 
 * **Type:**
   The level of the genre-facing API this `an` provides
@@ -42221,6 +42236,7 @@ Two layers live here:
 | [`bone_positions`](_autosummary/an.stage.rig.html.md#an.stage.rig.bone_positions)(desc)                               | Absolute `(x, y)` per bone, in view_box units.                                                                                                                                                                                                                                                                                                     |
 | [`bones_carry_a_rest_pose`](_autosummary/an.stage.rig.html.md#an.stage.rig.bones_carry_a_rest_pose)(doc)                       | Whether any bone of a (raw or model) rig document has a non-zero `rotation_deg` or a non-unit `scale_x`/`scale_y`.                                                                                                                                                                                                                                 |
 | [`build_rig_subtree`](_autosummary/an.stage.rig.html.md#an.stage.rig.build_rig_subtree)(entity, desc_data, \*, textures) | Build the scene subtree for a rig (a prop or a character), **from its descriptor**.                                                                                                                                                                                                                                                                |
+| [`built_slots`](_autosummary/an.stage.rig.html.md#an.stage.rig.built_slots)(desc, \*[, has_art, skip_slots, skin]) | The slots [`build_rig_subtree()`](_autosummary/an.stage.rig.html.md#an.stage.rig.build_rig_subtree) draws: THE rule, shared with the analysers that say what a rig can do (an#913).                                                                                                                                                                                     |
 | [`chain_draw_order_problems`](_autosummary/an.stage.rig.html.md#an.stage.rig.chain_draw_order_problems)(desc)                    | Where a nested chain asks the STAGE for a draw order it cannot give (an#340, an#403).                                                                                                                                                                                                                                                              |
 | [`chain_paint_order`](_autosummary/an.stage.rig.html.md#an.stage.rig.chain_paint_order)(desc, \*[, built])               | How each container of a nested chain must order what it holds (an#403).                                                                                                                                                                                                                                                                            |
 | [`chain_pose_problems`](_autosummary/an.stage.rig.html.md#an.stage.rig.chain_pose_problems)(desc)                          | A rest pose the stage cannot apply in a nested chain (an#340).                                                                                                                                                                                                                                                                                     |
@@ -42762,6 +42778,41 @@ fit draws the art at its natural shape — never stretched to a fabricated box.
 
 * **Return type:**
   [`NodeJSON`](_autosummary/an.stage.serialize.html.md#an.stage.serialize.NodeJSON)
+
+### an.stage.rig.built_slots(desc, `*`, has_art=None, skip_slots=None, skin=None)
+
+The slots [`build_rig_subtree()`](_autosummary/an.stage.rig.html.md#an.stage.rig.build_rig_subtree) draws: THE rule, shared with the
+analysers that say what a rig can do (an#913).
+
+A slot is drawn when it is not skipped, its default attachment in the drawn
+skin ([`drawn_attachment()`](_autosummary/an.stage.rig.html.md#an.stage.rig.drawn_attachment)) has art, and every slot it nests under
+([`slot_parent_chain()`](_autosummary/an.stage.rig.html.md#an.stage.rig.slot_parent_chain), either nesting) is drawn too. Art that only
+another skin or a swap key carries does not draw the part.
+
+`has_art(attachment) -> bool` says whether a part’s file exists (`None`:
+every one does). `skip_slots` is the genre’s list, as for the builder;
+`None` is its legacy baked-face rule. `skin` defaults to the drawn one:
+`default`, else the first declared.
+
+`desc` is a validated, migrated rig model (not a raw mapping). It answers
+which slots get drawn, not whether the rig can be built: a rig the builder
+refuses ([`rig_problems()`](_autosummary/an.stage.rig.html.md#an.stage.rig.rig_problems), a bone cycle) is for the caller to check.
+
+```pycon
+>>> from types import SimpleNamespace as NS
+>>> a = lambda p: {"x": Attachment(path=p)}
+>>> rig = NS(nesting="bones", face_overlay=True,
+...          bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
+...          slots=[NS(name=n, bone=n, attachment="x") for n in ("arm", "hand")],
+...          skins={"default": Skin(slots={"arm": a("arm.svg"), "hand": a("hand.svg")})})
+>>> sorted(built_slots(rig))
+['arm', 'hand']
+>>> built_slots(rig, has_art=lambda att: att.path != "arm.svg")
+set()
+```
+
+* **Return type:**
+  [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 ### an.stage.rig.chain_draw_order_problems(desc)
 
@@ -54309,20 +54360,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-21 14:32 UTC** from commit cfbce8a on branch main, for **an 0.1.467** (from pyproject.toml).
+This documentation was built on **2026-12-22 01:19 UTC** from commit 68c6e4f on branch main, for **an 0.1.468** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.467) is ahead of the latest release on PyPI (0.1.466): these docs describe unreleased code.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | cfbce8a1174da076ffaa30f7667ad8b5a8940693 |
+| Commit              | 68c6e4f09386963da949785ddbce012736042413 |
 | Branch              | main                                     |
-| Tags at this commit | 0.1.467                                  |
+| Tags at this commit | 0.1.468                                  |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/reeleehq/an           |
 
@@ -54331,9 +54380,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | reeleehq/an                                                                   |
-| Run          | 50821167043                                                                   |
+| Run          | 50941763346                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 6f85c83fd9b8be7b43f79d76cb762ebb391d2c07 (in the history of the built commit) |
+| Event commit | 6251fc032b1430322ecaabb0562ff0703c537cfe (in the history of the built commit) |
 
 ## Tools
 
@@ -54358,13 +54407,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.466, older than the documented version (0.1.467).
+Latest release: 0.1.468, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout cfbce8a1174da076ffaa30f7667ad8b5a8940693
+git checkout 68c6e4f09386963da949785ddbce012736042413
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
