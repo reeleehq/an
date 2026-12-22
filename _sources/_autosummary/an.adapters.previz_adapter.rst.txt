@@ -1,0 +1,32 @@
+an.adapters.previz\_adapter
+===========================
+
+.. automodule:: an.adapters.previz_adapter
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      PREVIZ_DIR_ENV_VAR
+      DEMO_MODULE
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      find_previz
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PrevizEngine
+      PrevizSession
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      PrevizNotFoundError
+   

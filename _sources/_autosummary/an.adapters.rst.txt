@@ -33,5 +33,6 @@ an.adapters
 
    cutout
    manim_adapter
+   previz_adapter
    remotion_adapter
    whiteboard

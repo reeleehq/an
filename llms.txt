@@ -27,6 +27,7 @@
 - [an.adapters.cutout.text](_autosummary/an.adapters.cutout.text.html.md): Moved to an.stage.text_layout (an#247); this path is a LIVE alias of it.
 - [an.adapters.cutout.timeline](_autosummary/an.adapters.cutout.timeline.html.md): Moved to an.stage.timeline (an#247); this path is a LIVE alias of it.
 - [an.adapters.manim_adapter](_autosummary/an.adapters.manim_adapter.html.md): ManimRenderer — a whole-shot renderer for opaque Manim scene files (an#279).
+- [an.adapters.previz_adapter](_autosummary/an.adapters.previz_adapter.html.md): PrevizEngine: a previz sequence as an an shot, drawn in a browser page (an#785).
 - [an.adapters.remotion_adapter](_autosummary/an.adapters.remotion_adapter.html.md): RemotionRenderer — invoke npx remotion render against a generated TSX project.
 - [an.adapters.whiteboard](_autosummary/an.adapters.whiteboard.html.md): WhiteboardRenderer — stub for hand-drawn / chalkboard-style animation.
 - [an.assemble](_autosummary/an.assemble.html.md): Film assembly: rendered shots → one film, with transitions and a sound layer.
@@ -252,7 +253,7 @@
 - [an.verify.vision](_autosummary/an.verify.vision.html.md): VisionLMVerifier — Claude vision looks at sampled frames and reports issues.
 - [an.world_cli](_autosummary/an.world_cli.html.md): an world …: the scene’s world from the shell (ADR 0009).
 - [For AI agents](ai-agents.html.md): an ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-22 02:18 UTC from commit a15eb01 on branch main, for an 0.1....
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-22 03:10 UTC from commit fcc3eca on branch main, for an 0.1....
 
 ## Optional
 
