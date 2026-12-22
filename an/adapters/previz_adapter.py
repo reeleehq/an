@@ -26,7 +26,9 @@ stage's browser stack); previz itself is a JavaScript package, so ``previz_dir``
 ``{width, height, ...engine_options}`` and returns previz's ``Engine``, which must have
 ``render(state, {width, height})`` (its seekable tier). previz's ``dist/`` is not needed
 for this drive mode: only ``module`` is loaded, unbundled, so its imports must be
-relative.
+relative. The page is offline: it can read the files of ``previz_dir`` (no dotfile, no
+directory listing) and nothing else. Provenance records the digest of the sequence and of
+every file the page was given.
 
 Not registered as a renderer: a scene cannot name a previz shot yet.
 
@@ -46,14 +48,16 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import mimetypes
 import os
 from collections.abc import Iterator, Mapping, Sequence
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
+from an.build.keys import bytes_digest, canonical_digest
 from an.engines.capture import FrameStageError
 from an.timing.previz import previz_state, timeline_from_previz
 
@@ -82,7 +86,12 @@ DEMO_FACTORY: str = "demoEngine"
 #: never settles would otherwise hang the render (``page.evaluate`` has no timeout).
 DEFAULT_DEADLINE_MS: int = 60_000
 
-#: The page the engine lives in: blank, at the module server's own origin.
+#: The page's origin. Nothing listens there: every request is answered in
+#: :func:`_answer`, so the page reads files of ``previz_dir`` and no network.
+_ORIGIN: str = "http://127.0.0.1"
+#: Served as JavaScript whatever the platform's own table says (a module needs it).
+_SCRIPT_SUFFIXES: frozenset[str] = frozenset({".js", ".mjs"})
+#: The page the engine lives in: blank.
 _PAGE_PATH: str = "/__an_previz__.html"
 _PAGE_HTML: str = (
     '<!doctype html><meta charset="utf-8"><style>body{margin:0}</style><body></body>'
@@ -177,6 +186,9 @@ class PrevizSession:
     #: The size drawn, in pixels: the declared size times the supersample.
     size: tuple[int, int]
     facts: Mapping[str, Any] = field(default_factory=dict)
+    #: The sha256 of every file the page has been given, by path: it grows as the
+    #: engine imports or fetches more.
+    served: Mapping[str, str] = field(default_factory=dict)
 
     def render(self, state: Mapping[Any, Any]) -> bytes:
         return self.render_states([state])[0]
@@ -192,7 +204,10 @@ class PrevizSession:
             [views, *self.size],
             doing=f"drawing {len(views)} state(s)",
         )
-        return [decode_data_url(url, frame=i) for i, url in enumerate(urls)]
+        try:
+            return [decode_data_url(url, frame=i) for i, url in enumerate(urls)]
+        except ValueError as e:  # a CanvasCaptureError, or base64 that is none
+            raise FrameStageError(f"previz drew no picture: {e}") from e
 
     def resolve(self, samples: Sequence[bytes], **kwargs: Any) -> bytes:
         """The canvas path's resolve: RGB, and a transparent pixel is refused."""
@@ -204,7 +219,7 @@ class PrevizSession:
             raise FrameStageError(str(e)) from e
 
     def provenance(self) -> dict[str, Any]:
-        return dict(self.facts)
+        return {**self.facts, "previz_files_sha256": canonical_digest(self.served)}
 
 
 @dataclass
@@ -225,9 +240,18 @@ class PrevizEngine:
     name: str = field(default="previz", kw_only=True)
     #: The sequence as the core evaluates it.
     timeline: "Timeline" = field(init=False, repr=False)
+    #: The sha256 of the sequence's canonical JSON, taken with the timeline.
+    sequence_sha256: str = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         self.timeline = timeline_from_previz(self.sequence)
+        self.sequence_sha256 = canonical_digest(self.sequence)
+        try:
+            json.dumps(self.engine_options, allow_nan=False)
+        except (TypeError, ValueError) as e:
+            raise ValueError(
+                f"engine_options go to the page as JSON, and these cannot: {e}"
+            ) from e
 
     @property
     def duration(self) -> float:
@@ -246,54 +270,110 @@ class PrevizEngine:
     @contextmanager
     def open(self, job: "FrameJob") -> Iterator[PrevizSession]:
         self.check(job.ctx)
-        from playwright.sync_api import sync_playwright
-
-        from an.stage.render import DETERMINISTIC_CHROMIUM_ARGS, _serve_dir
+        from an.stage.render import DETERMINISTIC_CHROMIUM_ARGS
 
         root = find_previz(self.previz_dir, module=self.module)
-        width, height = (side * job.supersample for side in job.size)
-        with _serve_dir(root) as base_url, sync_playwright() as p:
-            browser = p.chromium.launch(
-                args=list(DETERMINISTIC_CHROMIUM_ARGS), headless=True
+        width, height = size = tuple(side * job.supersample for side in job.size)
+        served: dict[str, str] = {}
+        args = list(DETERMINISTIC_CHROMIUM_ARGS)
+        with _blank_page(root, size=size, args=args, served=served) as page:
+            _evaluate(
+                page,
+                _LOAD_JS,
+                {
+                    "url": f"{_ORIGIN}/{quote(self.module)}",
+                    "factory": self.factory,
+                    "options": {
+                        **self.engine_options,
+                        "width": width,
+                        "height": height,
+                    },
+                    "deadlineMs": DEFAULT_DEADLINE_MS,
+                },
+                doing=f"loading {self.factory!r} from {self.module}",
             )
-            try:
-                page = browser.new_page(viewport={"width": width, "height": height})
-                page.route(
-                    base_url + _PAGE_PATH,
-                    lambda route: route.fulfill(
-                        content_type="text/html", body=_PAGE_HTML
-                    ),
-                )
-                page.goto(base_url + _PAGE_PATH)
-                _evaluate(
-                    page,
-                    _LOAD_JS,
-                    {
-                        "url": f"{base_url}/{quote(self.module)}",
-                        "factory": self.factory,
-                        "options": {
-                            **self.engine_options,
-                            "width": width,
-                            "height": height,
-                        },
-                        "deadlineMs": DEFAULT_DEADLINE_MS,
-                    },
-                    doing=f"loading {self.factory!r} from {self.module}",
-                )
-                yield PrevizSession(
-                    self.timeline,
-                    page,
-                    (width, height),
-                    facts={
-                        "previz_version": _package_version(root),
-                        "previz_module": self.module,
-                        "previz_factory": self.factory,
-                        "previz_options": dict(self.engine_options),
-                        "chromium_args": list(DETERMINISTIC_CHROMIUM_ARGS),
-                    },
-                )
-            finally:
-                browser.close()
+            yield PrevizSession(
+                self.timeline,
+                page,
+                size,
+                facts={
+                    "previz_version": _package_version(root),
+                    "previz_module": self.module,
+                    "previz_factory": self.factory,
+                    "previz_options": dict(self.engine_options),
+                    "previz_sequence_sha256": self.sequence_sha256,
+                    "chromium_args": args,
+                },
+                served=served,
+            )
+
+
+@contextmanager
+def _blank_page(
+    root: Path, *, size: tuple[int, int], args: list[str], served: dict[str, str]
+) -> Iterator[Any]:
+    """A blank Chromium page whose every request is answered from ``root``.
+
+    Only the SETUP's failures are translated: what the caller's block raises passes.
+    """
+    from playwright.sync_api import Error, sync_playwright
+
+    with ExitStack() as cleanup:
+        try:
+            # Refuses, as an `Error`, to run inside an asyncio loop.
+            playwright = sync_playwright().start()
+            cleanup.callback(playwright.stop)
+            browser = playwright.chromium.launch(args=args, headless=True)
+            cleanup.callback(browser.close)
+            page = browser.new_page(
+                viewport={"width": size[0], "height": size[1]},
+                service_workers="block",  # their requests would escape the route
+            )
+            page.route("**/*", lambda route: _answer(route, root, served))
+            page.route_web_socket(lambda url: True, lambda socket: socket.close())
+            page.goto(_ORIGIN + _PAGE_PATH)
+        except Error as e:
+            if "executable doesn't exist" in str(e).lower():
+                raise PrevizNotFoundError(
+                    "Playwright has no Chromium to draw previz in: "
+                    f"playwright install chromium\n{e}"
+                ) from e
+            raise FrameStageError(f"no browser page for previz: {e}") from e
+        yield page
+
+
+def _answer(route: Any, root: Path, served: dict[str, str]) -> None:
+    """Answer one request of the page: a file of ``root``, a 404, or no network."""
+    url = urlsplit(route.request.url)
+    if f"{url.scheme}://{url.netloc}" != _ORIGIN:
+        route.abort("blockedbyclient")
+    elif url.path == _PAGE_PATH:
+        route.fulfill(content_type="text/html", body=_PAGE_HTML)
+    elif (file := _servable(root, unquote(url.path))) is None:
+        route.fulfill(status=404, body="")
+    else:
+        body = file.read_bytes()
+        served[file.relative_to(root).as_posix()] = bytes_digest(body)
+        guessed = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        kind = "text/javascript" if file.suffix in _SCRIPT_SUFFIXES else guessed
+        route.fulfill(content_type=kind, body=body)
+
+
+def _servable(root: Path, path: str) -> Path | None:
+    """The file of ``root`` at the URL ``path``; ``None`` for a directory, a dotfile (or
+    anything under a dot directory), a path that leaves ``root``, and no file at all.
+
+    >>> _servable(Path("/r"), "/../etc/passwd") is _servable(Path("/r"), "/.env") is None
+    True
+    """
+    if "\0" in path:
+        return None
+    asked = root / path.lstrip("/")
+    file = asked.resolve()
+    if not file.is_relative_to(root) or not file.is_file():
+        return None
+    parts = (*asked.relative_to(root).parts, *file.relative_to(root).parts)
+    return None if any(part.startswith(".") for part in parts) else file
 
 
 def _package_version(root: Path) -> str | None:

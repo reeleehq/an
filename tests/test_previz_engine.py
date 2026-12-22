@@ -8,8 +8,10 @@ say what the orbit example must look like.
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
+import os
 import shutil
 import subprocess
 
@@ -64,6 +66,16 @@ export const glass = () => ({render: async (state, size) => draw(state, size, 12
 export const tiny = () => ({render: async (state) => draw(state, {width: 2, height: 2})});
 export const broken = () => ({render: async () => { throw new Error('the lamp broke'); }});
 export const stuck = () => ({render: () => new Promise(() => {})});
+export const prying = () => ({
+  render: async (state, size) => {
+    const asked = ['./.secret', './.git/config', './', './sub', '../outside.txt', '/%2e%2e/outside.txt',
+                   'http://127.0.0.1:9/x', 'https://example.com/x'];
+    const got = await Promise.all(asked.map((path) =>
+      fetch(new URL(path, import.meta.url), {mode: 'no-cors'}).then((r) => r.ok || r.type === 'opaque', () => false)));
+    const own = await fetch(new URL('./engine.js', import.meta.url)).then((r) => r.ok);
+    return draw({lamp: {level: own ? got.filter(Boolean).length : 99}}, size);
+  },
+});
 export const live = () => ({apply: async () => {}});
 export const echo = (options) => ({
   render: async (state, size) => draw({lamp: {level: options.level + (options.width === size.width ? 0 : 1)}}, size),
@@ -141,6 +153,38 @@ def test_an_evaluates_the_states_and_the_page_only_draws_them():
     assert page.calls == [[states, *SIZE]]  # one round trip
 
 
+def test_a_reply_that_is_no_picture_is_the_frame_stages_error():
+    class Page:
+        def evaluate(self, script, arg):
+            return ["data:,"]
+
+    session = PrevizSession(PrevizEngine(SEQUENCE).timeline, Page(), SIZE)
+    with pytest.raises(FrameStageError, match="no picture"):
+        session.render({})
+
+
+@pytest.mark.parametrize("value", [object(), float("nan"), {1, 2}])
+def test_engine_options_that_are_not_json_are_refused_when_the_engine_is_built(value):
+    with pytest.raises(ValueError, match="engine_options"):
+        PrevizEngine(SEQUENCE, engine_options={"x": value})
+
+
+def test_only_plain_files_inside_the_directory_are_served(tmp_path):
+    root = (tmp_path / "root").resolve()
+    (root / ".git").mkdir(parents=True)
+    for name in ("a.js", ".env", ".git/config", "../out.js"):
+        (root / name).touch()
+    assert previz_adapter._servable(root, "/a.js") == root / "a.js"
+    refused = ["/", "/.env", "/.git/config", "/../out.js", "/../root/a.js", "/none.js"]
+    assert [previz_adapter._servable(root, path) for path in refused] == [None] * 6
+
+
+def test_the_sequence_digest_ignores_key_order_and_sees_a_change():
+    digest = PrevizEngine(SEQUENCE).sequence_sha256
+    assert PrevizEngine(dict(reversed(SEQUENCE.items()))).sequence_sha256 == digest
+    assert PrevizEngine({**SEQUENCE, "meta": {"a": 1}}).sequence_sha256 != digest
+
+
 def test_a_scene_cannot_name_it_yet():
     assert "previz" not in list_renderers()
 
@@ -190,6 +234,61 @@ def test_the_factory_gets_the_drawn_size_and_the_engine_options(engine_dir, tmp_
 
 @pytest.mark.browser
 @pytest.mark.ffmpeg
+def test_the_page_reads_its_own_files_and_nothing_else(engine_dir, tmp_path):
+    (engine_dir / ".secret").write_text("s", encoding="utf-8")
+    (engine_dir / ".git").mkdir()
+    (engine_dir / ".git" / "config").write_text("s", encoding="utf-8")
+    (engine_dir / "sub").mkdir()
+    (tmp_path / "outside.txt").write_text("s", encoding="utf-8")
+    result = render(invented(engine_dir, "prying"), tmp_path / "work")
+    assert pixels(result.frame_manifest[0])[0, 0, 0] == 0
+
+
+@pytest.mark.browser
+@pytest.mark.ffmpeg
+def test_provenance_sees_an_edit_to_a_file_the_module_imports(engine_dir, tmp_path):
+    entry = "export {lamp} from './engine.js';"
+    (engine_dir / "entry.js").write_text(entry, encoding="utf-8")
+    engine = PrevizEngine(SEQUENCE, engine_dir, module="entry.js", factory="lamp")
+
+    def facts():
+        return render(engine, tmp_path / "work").provenance
+
+    first, again = facts(), facts()
+    assert first["previz_files_sha256"] == again["previz_files_sha256"]
+    assert first["previz_sequence_sha256"] == engine.sequence_sha256
+    with (engine_dir / "engine.js").open("a", encoding="utf-8") as f:
+        f.write("// edited")
+    assert facts()["previz_files_sha256"] != first["previz_files_sha256"]
+
+
+@pytest.mark.browser
+@pytest.mark.ffmpeg
+def test_a_missing_chromium_says_how_to_get_one(engine_dir, tmp_path, monkeypatch):
+    from playwright.sync_api import BrowserType
+
+    launch = BrowserType.launch
+
+    def elsewhere(self, **kwargs):
+        return launch(self, executable_path=str(tmp_path / "no-chromium"), **kwargs)
+
+    monkeypatch.setattr(BrowserType, "launch", elsewhere)
+    with pytest.raises(PrevizNotFoundError, match="playwright install chromium"):
+        render(invented(engine_dir, "lamp"), tmp_path)
+
+
+@pytest.mark.browser
+@pytest.mark.ffmpeg
+def test_inside_an_asyncio_loop_it_is_the_frame_stages_error(engine_dir, tmp_path):
+    async def inside():
+        render(invented(engine_dir, "lamp"), tmp_path)
+
+    with pytest.raises(FrameStageError, match="no browser page"):
+        asyncio.run(inside())
+
+
+@pytest.mark.browser
+@pytest.mark.ffmpeg
 @pytest.mark.parametrize(
     "factory, message",
     [
@@ -232,12 +331,11 @@ console.log(JSON.stringify(frames));
 
 @pytest.fixture
 def previz_dir():
-    try:
-        root = find_previz()
-    except PrevizNotFoundError as e:
-        pytest.skip(str(e))
-    if not (root / "examples" / "orbit.json").is_file():
-        pytest.skip(f"the previz at {PREVIZ_DIR_ENV_VAR} ships no orbit example")
+    """The previz to test against. Unset is a skip; set and unusable is a failure."""
+    if not os.environ.get(PREVIZ_DIR_ENV_VAR):
+        pytest.skip(f"{PREVIZ_DIR_ENV_VAR} names no built previz")
+    root = find_previz()
+    assert (root / "examples" / "orbit.json").is_file(), f"no orbit example in {root}"
     return root
 
 
