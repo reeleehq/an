@@ -67,7 +67,7 @@ def test_an_validate_reports_the_unknown_key(tmp_path):
     project = tmp_path / "p"
     init(project)
     md = project / "scene.md"
-    md.write_text(md.read_text() + "\n## Shot sx (cutout)\n\n```yaml shot\ncamra: 1\n```\n")
+    md.write_text(md.read_text(encoding="utf-8") + "\n## Shot sx (cutout)\n\n```yaml shot\ncamra: 1\n```\n", encoding="utf-8")
     load(project)  # any earlier command: the JSON twin is in step from here on
     for _ in range(2):
         report = validate_project(project)
