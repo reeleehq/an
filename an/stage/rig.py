@@ -1183,6 +1183,63 @@ def drawn_attachment(
     return name, available[name]
 
 
+def built_slots(
+    desc: Any,
+    *,
+    has_art: Callable[[Attachment], bool] | None = None,
+    skip_slots: Collection[str] | None = None,
+    skin: Skin | None = None,
+) -> set[str]:
+    """The slots :func:`build_rig_subtree` draws: THE rule, shared with the
+    analysers that say what a rig can do (an#913).
+
+    A slot is drawn when it is not skipped, its default attachment in the drawn
+    skin (:func:`drawn_attachment`) has art, and every slot it nests under
+    (:func:`slot_parent_chain`, either nesting) is drawn too. Art that only
+    another skin or a swap key carries does not draw the part.
+
+    ``has_art(attachment) -> bool`` says whether a part's file exists (``None``:
+    every one does). ``skip_slots`` is the genre's list, as for the builder;
+    ``None`` is its legacy baked-face rule. ``skin`` defaults to the drawn one:
+    ``default``, else the first declared.
+
+    >>> from types import SimpleNamespace as NS
+    >>> a = lambda p: {"x": Attachment(path=p)}
+    >>> rig = NS(nesting="bones", face_overlay=True,
+    ...          bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
+    ...          slots=[NS(name=n, bone=n, attachment="x") for n in ("arm", "hand")],
+    ...          skins={"default": Skin(slots={"arm": a("arm.svg"), "hand": a("hand.svg")})})
+    >>> sorted(built_slots(rig))
+    ['arm', 'hand']
+    >>> built_slots(rig, has_art=lambda att: att.path != "arm.svg")
+    set()
+    """
+    if skin is None:
+        skin = desc.skins.get("default") or next(iter(desc.skins.values()), Skin())
+    parents = slot_parent_chain(desc)
+    skip = (
+        set(skip_slots)
+        if skip_slots is not None
+        else _legacy_baked_face_slots(desc, parents)
+    )
+    children: dict[str | None, list[str]] = {}
+    for slot in desc.slots:
+        if slot.name in skip:
+            continue
+        drawn = drawn_attachment(desc, skin, slot)
+        if drawn is None or (has_art is not None and not has_art(drawn[1])):
+            continue
+        children.setdefault(parents.get(slot.name), []).append(slot.name)
+    # Reachable from the entity: a slot in a cycle, or under an unbuilt one, is not.
+    built: set[str] = set()
+    pending = list(children.get(None, []))
+    while pending:
+        name = pending.pop()
+        built.add(name)
+        pending.extend(children.get(name, []))
+    return built
+
+
 # -----------------------------------------------------------------------------
 # The rig builder: a rig document -> a scene subtree (props and characters alike)
 # -----------------------------------------------------------------------------
@@ -2064,12 +2121,15 @@ def build_rig_subtree(
     # A part is drawn only if its whole chain was built: one whose parent was
     # not (its art missing) is an orphan, a hole in the picture like the parent
     # (an#340). One whose parent the genre skipped is meant to go with it.
-    attached: set[str] = set()
-    pending = list(children_of.get("", []))
-    while pending:
-        node = pending.pop()
-        attached.add(node.name)
-        pending.extend(node.children)
+    present = {
+        att.path
+        for slot_name, attachments in skin.slots.items()
+        for name, att in attachments.items()
+        if name in aliases[slot_name]
+    }
+    attached = built_slots(
+        desc, has_art=lambda a: a.path in present, skip_slots=skip, skin=skin
+    )
     _record_missing_parts(entity, missing_art, drawn=attached, into=resolutions)
 
     def _skipped_above(name: str) -> bool:
