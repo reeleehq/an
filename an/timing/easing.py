@@ -772,7 +772,7 @@ def _parse_call(spec: str) -> Curve | None:
                 f"easing {spec!r}: steps takes at most 2 arguments"
             )
         (number,) = _parse_numbers(parts[0], spec)
-        if number != int(number):
+        if not math.isfinite(number) or number != int(number):
             raise UnknownEasingError(
                 f"easing {spec!r}: {parts[0]!r} is not a whole number"
             )

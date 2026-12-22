@@ -203,6 +203,8 @@ class AngleKind(FieldKind):
             raise FieldKindError(
                 f"angle unit must be one of {ANGLE_UNITS}, got {self.unit!r}"
             )
+        if not isinstance(self.wrap, bool):
+            raise FieldKindError(f"angle wrap is true or false, got {self.wrap!r}")
 
     @property
     def period(self) -> float:
@@ -393,7 +395,7 @@ class OrbitKind(FieldKind):
                 out[k] = min(pole, max(-pole, _lerp(p, q, u)))
             elif k == "distance":
                 out[k] = p * (q / p) ** u
-            elif k == "target" and isinstance(p, list) and isinstance(q, list):
+            elif k == "target" and all(isinstance(v, (list, tuple)) for v in (p, q)):
                 out[k] = _vector_lerp(p, q, u)
             else:
                 out[k] = q if switched else p
