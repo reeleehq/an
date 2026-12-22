@@ -35,8 +35,17 @@ itself ignores (a ``timing`` on a discrete field, say) is ignored here too, with
 annotations with no place on a timeline; reading back numbers the keyframes afresh.
 
 **Times.** previz sums durations, a timeline states instants. A duration read back
-is the shortest decimal whose sum lands on the instant exactly; where no float does
-(0.3 to 0.9), the keyframe is off by a rounding error, and so is a switch there.
+is the shortest decimal whose sum lands on the instant exactly. Where no float does
+(0.3 to 0.9), a dwell is written as two, and a move arrives one rounding error early
+and waits, so the clock is exact again and a swap keyed there shows at its instant. A
+``switchAt`` inside a move that no float puts on its instant is one rounding error
+early, with a :class:`PrevizWarning`.
+A value held by ``step-end`` is read back as a dwell and a cut, which changes at its key
+exactly; the curve itself can round up and change one float sooner, on both sides.
+
+**Round trips.** The states come back, not the wording: where nothing moves, a change
+is written as a dwell and a cut, whatever transition it came from. A sequence written
+by :func:`previz_from_timeline` comes back from its own timeline unchanged.
 
 >>> sequence = {
 ...     "format": "previz.sequence", "version": 1,
@@ -63,7 +72,7 @@ import math
 import warnings
 from bisect import bisect_right
 from collections import Counter
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
@@ -147,6 +156,8 @@ _HOLDS: frozenset[str] = frozenset({_HOLD, "step"})
 _MAX_NUDGES: int = 4
 #: Significant digits past which rounding a float says nothing new.
 _MAX_DECIMALS: int = 15
+#: Where a dwell no single float gives is split: anywhere past half its end time.
+_SPLIT_AT: float = 0.75
 
 
 class PrevizError(ValueError):
@@ -154,7 +165,7 @@ class PrevizError(ValueError):
 
 
 class PrevizWarning(UserWarning):
-    """A sequence sets something previz itself never reads."""
+    """A setting previz never reads, or a switch that is a rounding error early."""
 
 
 # -----------------------------------------------------------------------------
@@ -171,6 +182,42 @@ def _same(a: Any, b: Any) -> bool:
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
         return len(a) == len(b) and all(map(_same, a, b))
     return a == b
+
+
+def _is_finite(value: Any) -> bool:
+    """Whether ``value`` is a number a float can hold (``10**400`` is not)."""
+    try:
+        return not isinstance(value, bool) and math.isfinite(value)
+    except (TypeError, OverflowError):
+        return False
+
+
+def _check_json(where: str, value: Any) -> None:
+    """Refuse what JSON, read by JavaScript, would lose or change."""
+    if isinstance(value, Mapping):
+        for key, member in value.items():
+            if not isinstance(key, str):
+                raise PrevizError(f"{where} is not JSON: its key {key!r} is no string")
+            _check_json(f"{where}, {key!r}", member)
+    elif isinstance(value, (list, tuple)):
+        for i, item in enumerate(value):
+            _check_json(f"{where}, item {i}", item)
+    elif not (
+        value is None or isinstance(value, (bool, str)) or _is_finite(value)
+    ) or not isinstance(value, (type(None), str, int, float)):
+        shown = "a number too large" if isinstance(value, int) else repr(value)
+        raise PrevizError(f"{where} is not JSON: {shown}")
+
+
+def _nested(paths: Iterable[str]) -> tuple[str, str] | None:
+    """A path that lies inside another, and that other."""
+    known = set(paths)
+    for path in sorted(known):
+        parts = path.split(FIELD_SEP)
+        for n in range(1, len(parts)):
+            if (outer := FIELD_SEP.join(parts[:n])) in known:
+                return path, outer
+    return None
 
 
 def _check_values(where: str, kind: FieldKind, values: Sequence[Any]) -> None:
@@ -213,6 +260,8 @@ def previz_state(pose: Pose) -> dict[str, Any]:
     targets = {target for target, _ in pose}
     if len(targets) > 1:
         raise PrevizError(f"a view state has one target, got {sorted(targets)}")
+    if nested := _nested(path for _, path in pose):
+        raise PrevizError("{!r} lies inside {!r}, also in the pose".format(*nested))
     state: dict[str, Any] = {}
     for (_, path), value in pose.items():
         _set_path(state, path, value)
@@ -244,12 +293,19 @@ def _members(doc: Any, part: str, where: str) -> Mapping[str, Any]:
 
 
 def _seconds(value: Any, what: str) -> float:
-    ok = isinstance(value, (int, float)) and not isinstance(value, bool)
-    if not (ok and math.isfinite(value) and value >= 0):
+    if not (_is_finite(value) and value >= 0):
         raise PrevizError(
             f"{what} must be a finite number of seconds >= 0, got {value!r}"
         )
     return value
+
+
+def _check_easing(easing: Any, where: str) -> None:
+    """Refuse an easing the kernel cannot evaluate."""
+    try:
+        resolve_easing(easing)
+    except (TypeError, ValueError, OverflowError) as e:
+        raise PrevizError(f"{where}: {e}") from e
 
 
 def _easing_from_timing(timing: Any, where: str) -> str:
@@ -269,10 +325,7 @@ def _easing_from_timing(timing: Any, where: str) -> str:
             f"easing here; known: {sorted(_SHARED_TIMINGS | {_CSS_EASE})}, "
             "cubic-bezier(x1, y1, x2, y2), steps(n[, position]), projective(k)"
         )
-    try:
-        resolve_easing(name)
-    except ValueError as e:
-        raise PrevizError(f"{where}: {e}") from e
+    _check_easing(name, where)
     return name
 
 
@@ -308,13 +361,12 @@ def _kinds_of(space: Any) -> dict[str, FieldKind]:
             raise PrevizError(
                 f"space field {path!r}: a property space reads *, ? and [ as a pattern"
             )
-        parts = path.split(FIELD_SEP)
-        for n in range(1, len(parts)):
-            outer = FIELD_SEP.join(parts[:n])
-            if outer in kinds:
-                raise PrevizError(
-                    f"the space declares {path!r} inside {outer!r}; declare one or the other"
-                )
+    if nested := _nested(kinds):
+        raise PrevizError(
+            "the space declares {!r} inside {!r}; declare one or the other".format(
+                *nested
+            )
+        )
     return kinds
 
 
@@ -496,8 +548,9 @@ def timeline_from_previz(
     an.timing.previz.PrevizError: the sequence loops, which is not converted yet (an#787)
     """
     _members(sequence, "sequence", "the document")
+    _check_json("the document", sequence)
     declared = (sequence.get("format"), sequence.get("version"))
-    if declared != (SEQUENCE_FORMAT, SEQUENCE_VERSION):
+    if not _same(declared, (SEQUENCE_FORMAT, SEQUENCE_VERSION)):
         raise PrevizError(
             f"expected a {SEQUENCE_FORMAT!r} document, version {SEQUENCE_VERSION}; "
             f"got format {declared[0]!r}, version {declared[1]!r}"
@@ -542,6 +595,8 @@ def timeline_from_previz(
             if clock > arrival:
                 _add_key(channel_keys, Keyframe(arrival, value, hold))
             _add_key(channel_keys, Keyframe(clock, value))
+    if not math.isfinite(clock):
+        raise PrevizError("the durations add up to more seconds than a float holds")
     if clock <= 0:
         raise PrevizError(
             "the sequence lasts 0 seconds; give a keyframe a dwell or a transition"
@@ -633,8 +688,6 @@ class _Switch:
 
     time: float
     value: Any
-    #: The key times whose kind-given switch point this is; ``None`` for a jump.
-    segment: tuple[float, float] | None
 
 
 class _Moving:
@@ -654,14 +707,17 @@ class _Moving:
             value = self.keys[max(i, 0)].value
             return self._held(value)
         a, b = self.keys[i], self.keys[i + 1]
-        holds = isinstance(a.easing, str) and a.easing in _HOLDS
-        unmoved = _same(a.value, b.value)
-        if unmoved and (holds or self._is_fixed(a.value)):
-            return self._held(a.value)
+        # At progress 0 all is held but an orbit's own discrete members, which switch.
+        at_the_end = Segment(b.time, a.time, b.time)
+        holds = (
+            isinstance(a.easing, str)
+            and a.easing in _HOLDS
+            and _same(self.kind.interpolate(a.value, b.value, 0, at_the_end), a.value)
+        )
+        if holds or (_same(a.value, b.value) and self._is_fixed(a.value)):
+            return self._held(a.value)  # a held value may be split anywhere
         if (a.time, b.time) == (start, end):
             return _Piece(a.value, b.value, a.easing, still=False)
-        if holds:
-            return self._held(a.value)
         raise PrevizError(
             f"{self.path!r} moves from {a.time} to {b.time} while another property has a "
             f"key at {start if start > a.time else end}: splitting the move needs previz's "
@@ -690,11 +746,11 @@ class _Switching:
             if _same(a.value, b.value):
                 continue
             if a.time == b.time:
-                switch = _Switch(b.time, b.value, None)
+                switch = _Switch(b.time, b.value)
             else:
                 k = kind.switch_at
                 at = b.time if k >= 1 else a.time + k * (b.time - a.time)
-                switch = _Switch(at, b.value, (a.time, b.time))
+                switch = _Switch(at, b.value)
             if self.switches and self.switches[-1].time == switch.time:
                 self.switches.pop()  # two changes at one time: the later one shows
             if not _same(self._last(), switch.value):
@@ -722,6 +778,7 @@ class _Switching:
 def _timing_from_easing(easing: Any, where: str) -> str:
     if easing is None:
         return _LINEAR
+    _check_easing(easing, where)
     if isinstance(easing, str):
         name = easing.strip()
         if name in _HOLDS:
@@ -755,7 +812,7 @@ def _spec_to_previz(kind: FieldKind, where: str) -> dict[str, Any]:
 
 def _view_channels(timeline: Timeline) -> list[Channel]:
     """The channels of a timeline whose clips each play once, whole, from 0."""
-    if not timeline.duration > 0:
+    if not (_is_finite(timeline.duration) and timeline.duration > 0):
         raise PrevizError(f"the timeline lasts {timeline.duration} seconds")
     channels: list[Channel] = []
     for placed in (p for track in timeline.tracks for p in track.clips):
@@ -779,10 +836,14 @@ def _view_channels(timeline: Timeline) -> list[Channel]:
             raise PrevizError(f"clip {clip.name!r} {problem} (an#787)")
         end = min(clip.duration, timeline.duration)
         for ch in clip.channels:
+            where = f"{ch.target}:{ch.property}"
+            for a, b in zip(ch.keyframes, ch.keyframes[1:]):
+                if a.time < b.time:  # evaluation refuses it on any kind of channel
+                    _check_easing(a.easing, f"{where}, the key at {a.time}")
+            if not all(_is_finite(k.time) for k in ch.keyframes):
+                raise PrevizError(f"{where} has a key at no finite time")
             if ch.keyframes[0].time < 0 or ch.keyframes[-1].time > end:
-                raise PrevizError(
-                    f"{ch.target}:{ch.property} has a key outside what plays, [0, {end}]"
-                )
+                raise PrevizError(f"{where} has a key outside what plays, [0, {end}]")
         channels += clip.channels
     targets = sorted({ch.target for ch in channels})
     if len(targets) != 1:
@@ -803,17 +864,13 @@ def _check_writers(channels: Sequence[Channel], space: PropertySpace) -> None:
                 "has no priority between writers"
             )
         writers[group] = ch.property
-    paths = {ch.property for ch in channels}
-    for path in paths:
-        parts = path.split(FIELD_SEP)
-        outer = {FIELD_SEP.join(parts[:n]) for n in range(1, len(parts))} & paths
-        if outer:
-            raise PrevizError(f"{path!r} lies inside {outer.pop()!r}, also written")
+    if nested := _nested(ch.property for ch in channels):
+        raise PrevizError("{!r} lies inside {!r}, also written".format(*nested))
 
 
-def _landing(plain: float, reaches: Callable[[float], bool]) -> float:
+def _landing(plain: float, reaches: Callable[[float], bool]) -> float | None:
     """The shortest decimal near ``plain`` that ``reaches`` accepts, else a neighbouring
-    float it accepts, else ``plain``."""
+    float it accepts, else ``None``."""
     for digits in range(_MAX_DECIMALS + 1):
         if reaches(rounded := round(plain, digits)):
             return rounded
@@ -823,6 +880,35 @@ def _landing(plain: float, reaches: Callable[[float], bool]) -> float:
             if reaches(candidate):
                 return candidate
         up, down = math.nextafter(up, math.inf), math.nextafter(down, 0)
+    return None
+
+
+def _duration(start: float, end: float) -> float | None:
+    """The seconds that, added to ``start``, give ``end`` exactly, if any do."""
+    return _landing(end - start, lambda d: start + d == end)
+
+
+def _dwells(start: float, end: float) -> list[float]:
+    """One dwell from ``start`` to ``end`` exactly, or two where no one float does it.
+
+    >>> _dwells(0.5, 2.0)
+    [1.5]
+    >>> first, second = _dwells(0.3, 0.9)
+    >>> 0.3 + (0.9 - 0.3), (0.3 + first) + second
+    (0.9000000000000001, 0.9)
+    """
+    whole = _duration(start, end)
+    if whole is not None:
+        return [whole]
+    # Past half of ``end``, the rest is a difference floats hold exactly (Sterbenz).
+    first = (end - start) * _SPLIT_AT
+    return [first, end - (start + first)]
+
+
+def _early(plain: float, reached: Callable[[float], float], at: float) -> float:
+    """The largest float near ``plain`` for which ``reached`` falls short of ``at``."""
+    while reached(plain) >= at:
+        plain = math.nextafter(plain, 0)
     return plain
 
 
@@ -858,6 +944,8 @@ def previz_from_timeline(
         path, kind = ch.property, declared.kind_of(ch.property)
         values = [k.value for k in ch.keyframes]
         spec = _spec_to_previz(kind, repr(path))
+        for value in values:
+            _check_json(repr(path), value)
         _check_values(repr(path), kind, values)
         # An undeclared object would merge key by key: declared, it is one value.
         if declared.declaration(path) or kind != DiscreteKind():
@@ -869,9 +957,12 @@ def previz_from_timeline(
         else:
             moving[path] = _Moving(ch, kind)
 
-    keyframes = _keyframes(
-        moving, switching, timeline.duration, order=[ch.property for ch in channels]
-    )
+    # The order a state nests them in, so that writing the result again changes nothing.
+    nested: dict[str, Any] = {}
+    for ch in channels:
+        _set_path(nested, ch.property, None)
+    order = [path for path, _ in _fields(nested, {})]
+    keyframes = _keyframes(moving, switching, timeline.duration, order=order)
     document = {
         "format": SEQUENCE_FORMAT,
         "version": SEQUENCE_VERSION,
@@ -895,7 +986,10 @@ def _space_of(
         raise PrevizError(
             "previz interpolates by declared field kinds: pass the property space"
         )
-    return space_resolver(space)(target)
+    try:
+        return space_resolver(space)(target)
+    except _spaces.SpaceError as e:
+        raise PrevizError(f"the property space of {target!r}: {e}") from e
 
 
 def _break_times(
@@ -903,14 +997,14 @@ def _break_times(
     switching: Mapping[str, _Switching],
     duration: float,
 ) -> list[float]:
-    """The times that delimit the segments: every key of a moving kind, and the keys of
-    a discrete one that fall where nothing moves."""
+    """The times that delimit the segments: every key of a moving kind, and the changes
+    of a discrete one that fall where nothing moves."""
     times = sorted({0, duration, *(t for ch in moving.values() for t in ch.times)})
     out = set(times)
-    discrete = {k.time for ch in switching.values() for k in ch.keys}
+    changes = {s.time for ch in switching.values() for s in ch.switches}
     for start, end in zip(times, times[1:]):
         if all(ch.piece(start, end).still for ch in moving.values()):
-            out |= {t for t in discrete if start < t < end}
+            out |= {t for t in changes if start < t < end}
     return sorted(out)
 
 
@@ -933,32 +1027,41 @@ def _keyframes(
         kf = {"id": f"k{len(out) + 1}", "state": state}
         return {**kf, "enter": enter} if enter else kf
 
+    def rest(until: float) -> None:
+        """Dwell on the last keyframe, reached at ``arrival``, up to ``until``."""
+        nonlocal arrival
+        if until > arrival:
+            first, *more = _dwells(arrival, until)
+            out[-1]["dwell"] = first
+            for dwell in more:
+                arrival += first
+                out.append({**keyframe(shown, duration=0), "dwell": dwell})
+
     out: list[dict[str, Any]] = []
     shown = shown_from(0)
     out.append(keyframe(shown))
-    # Where previz's sum of durations stands, and stood on arriving at the last keyframe.
-    clock = arrival = 0.0
+    arrival: float = 0  # when previz's sum of durations reaches the last keyframe
     times = _break_times(moving, switching, duration)
     for start, end in zip(times, times[1:]):
-        pieces = {path: ch.piece(start, end) for path, ch in moving.items()}
-        inside = {path: ch.inside(start, end) for path, ch in switching.items()}
+        pieces = {
+            path: moving[path].piece(start, end) for path in order if path in moving
+        }
         after = shown_from(end)
-        if all(p.still for p in pieces.values()) and not any(inside.values()):
-            dwell = _landing(end - arrival, lambda d: arrival + d == end)
-            out[-1]["dwell"] = dwell
-            clock = arrival + dwell
-        else:
-            left = clock
-            span = _landing(end - left, lambda d: left + d == end)
-            clock = arrival = left + span
+        if not all(p.still for p in pieces.values()):
+            rest(start)
+            inside = {p: ch.inside(start, end) for p, ch in switching.items()}
+            span = _duration(start, end)
+            if span is None:  # arrive just before, and wait: the clock is exact again
+                span = _early(end - start, lambda d: start + d, end)
+            arrival = start + span
             shown = {
                 **shown,
                 **{path: piece.end for path, piece in pieces.items()},
                 **{path: s.value for path, s in inside.items() if s},
             }
-            fields = _switch_fields(switching, inside, (start, end), (left, clock))
+            fields = _switch_fields(switching, inside, start, arrival)
             late = [path for path in order if not _same(shown[path], after[path])]
-            if all(path in switching and not inside[path] for path in late):
+            if arrival == end and all(p in switching and not inside[p] for p in late):
                 # Only values that switch on arriving: no cut is needed for them.
                 for path in late:
                     shown[path] = after[path]
@@ -972,32 +1075,43 @@ def _keyframes(
                 enter["fields"] = fields
             out.append(keyframe(shown, **enter))
         if not _same(shown, after):  # a jump: a cut
-            shown, arrival = after, clock
+            rest(end)
+            shown, arrival = after, end
             out.append(keyframe(shown, duration=0))
+    rest(duration)
     return out
 
 
 def _switch_fields(
     switching: Mapping[str, _Switching],
     inside: Mapping[str, _Switch | None],
-    segment: tuple[float, float],
-    laid_out: tuple[float, float],
+    start: float,
+    end: float,
 ) -> dict[str, dict[str, Any]]:
-    """The ``switchAt`` of each change inside ``segment``, which previz lays out at
-    ``laid_out``; none where the field's kind already switches there."""
-    left, right = laid_out
+    """The ``switchAt`` of each change inside the transition previz plays from ``start``
+    to ``end``; none where the field's kind already switches there."""
+
+    def reached(switch_at: float) -> float:
+        return start + switch_at * (end - start)
+
     out = {}
     for path, switch in inside.items():
-        if switch is None or switch.segment == segment:
+        if switch is None:
             continue
-        at = switch.time
-        plain = (at - left) / (right - left)
-        plain = min(max(plain, math.nextafter(0, 1)), math.nextafter(1, 0))
-        switch_at = _landing(
-            plain, lambda s: 0 < s < 1 and left + s * (right - left) == at
-        )
-        if switch_at != switching[path].kind.switch_at:
-            out[path] = {"switchAt": switch_at}
+        at, own = switch.time, switching[path].kind.switch_at
+        if own < 1 and reached(own) == at:
+            continue
+        plain = min((at - start) / (end - start), math.nextafter(1, 0))
+        switch_at = _landing(plain, lambda s: 0 < s < 1 and reached(s) == at)
+        if switch_at is None:
+            switch_at = _early(plain, reached, at)
+            warnings.warn(
+                f"{path!r} changes at {at}, which no switchAt of the move from {start} to "
+                f"{end} gives exactly: it changes at {reached(switch_at)}",
+                PrevizWarning,
+                stacklevel=4,
+            )
+        out[path] = {"switchAt": switch_at}
     return out
 
 

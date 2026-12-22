@@ -209,6 +209,35 @@ TIMELINES = {
             "card": [K(0.0, "A"), K(2.8, "B")],
         },
     ),
+    # Instants no sum of floats reaches (0.3 to 0.9), resting and then moving to a swap.
+    "unreachable_instants": _timeline(
+        2.5,
+        {"x": "number", "face": {"kind": "discrete", "switch_at": 1}},
+        {
+            "x": [K(1.3, 0.0, "linear"), K(1.9, 6.0), K(2.5, 6.0)],
+            "face": [K(0.0, "a"), K(0.3, "b"), K(0.9, "c"), K(1.9, "d")],
+        },
+    ),
+    # A value held by a step, while a sprite swaps twice under it.
+    "swaps_under_a_hold": _timeline(
+        3.0,
+        {"x": "number", "face": {"kind": "discrete", "switch_at": 1}},
+        {
+            "x": [K(0.0, 1.0, "step"), K(2.0, 4.0, "ease-in"), K(3.0, 5.0)],
+            "face": [K(0.0, "a"), K(0.5, "b"), K(1.0, "c")],
+        },
+    ),
+    # A camera whose target is a tuple, which moves like a list.
+    "tuple_target": _timeline(
+        1.0,
+        {"eye": "orbit"},
+        {
+            "eye": [
+                K(0.0, {"azimuth": 0, "elevation": 0, "distance": 1, "target": (0, 0)}),
+                K(1.0, {"azimuth": 9, "elevation": 5, "distance": 2, "target": (4, 8)}),
+            ]
+        },
+    ),
     # A stage timeline, in the kernel's default space: a sprite's swaps and slide.
     "stage_node": Timeline(
         1.5,
