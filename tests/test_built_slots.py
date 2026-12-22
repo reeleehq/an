@@ -58,7 +58,7 @@ def _rig(**over):
         },
     }
     doc.update(over)
-    return PropDescriptor.model_validate(json.loads(DOC.read_text()) | doc)
+    return PropDescriptor.model_validate(json.loads(DOC.read_text(encoding="utf-8")) | doc)
 
 
 def test_art_only_in_another_skin_or_on_a_swap_key_does_not_draw_the_part():
