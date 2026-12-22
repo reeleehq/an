@@ -850,5 +850,6 @@ Apply the loop mode to `t`, returning a time within `[0, duration]`.
 | [`flat`](an.timing.flat.html.md#module-an.timing.flat)         | The authored flat timeline: `(start, end, address, change)` rows.                             |
 | [`grid`](an.timing.grid.html.md#module-an.timing.grid)         | The step grid: the instants a stepped tween updates its pose, as a pure rule (an#89, an#784). |
 | [`kinds`](an.timing.kinds.html.md#module-an.timing.kinds)       | Field kinds: the declared interpolator of each animatable property.                           |
+| [`previz`](an.timing.previz.html.md#module-an.timing.previz)     | previz sequences to and from the timing kernel's timelines (an#787).                          |
 | [`spaces`](an.timing.spaces.html.md#module-an.timing.spaces)     | Property spaces: what an entity kind's properties ARE, declared once.                         |
 | [`timeline`](an.timing.timeline.html.md#module-an.timing.timeline) | Timeline: tracks of placed clips with absolute times — the compiled evaluation form.          |

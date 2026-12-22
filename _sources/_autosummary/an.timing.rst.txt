@@ -80,5 +80,6 @@ an.timing
    flat
    grid
    kinds
+   previz
    spaces
    timeline

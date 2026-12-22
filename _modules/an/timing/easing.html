@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=92ee3385"></script>
+    <script src="../../../_static/documentation_options.js?v=3696b79c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.468" />
+  <meta name="docsearch:version" content="0.1.469" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1525,7 +1525,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="sa">f</span><span class="s2">"easing </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">: steps takes at most 2 arguments"</span>
             <span class="p">)</span>
         <span class="p">(</span><span class="n">number</span><span class="p">,)</span> <span class="o">=</span> <span class="n">_parse_numbers</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">spec</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">number</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">number</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">number</span><span class="p">)</span> <span class="ow">or</span> <span class="n">number</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">number</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">UnknownEasingError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"easing </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> is not a whole number"</span>
             <span class="p">)</span>
