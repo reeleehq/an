@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-22
+- **previz sequences to and from `an.timing`** (an#787, first slice): `an.timing.previz.timeline_from_previz(sequence)` and `previz_from_timeline(timeline, *, space=None)` convert per-field timings, `switchAt`, dwells and cuts in both directions, and `previz_state(pose)` nests an evaluated pose as a previz view state. Held to states previz itself computed (`tests/fixtures/previz_vectors.json`, written by `tests/_previz_cases.py`). A sliced timing, a loop, a route other than `straight`, overlays and clip windows, speeds or blends raise `PrevizError`. In the kernel, an orbit's `target` given as a tuple now moves as a list does, `angle` refuses a non-boolean `wrap`, and `steps(1e999)` raises `UnknownEasingError`.
 - **The builder's drawn-slot rule is a function** (an#913): `an.stage.rig.built_slots(desc, *, has_art=None, skip_slots=None, skin=None)`, genre API level 23. The core `prop` analyser stays art-blind (`rig.joints` is a fact of the rig).
 
 ## 2026-12-11
