@@ -51,6 +51,7 @@ import json
 import mimetypes
 import os
 from collections.abc import Iterator, Mapping, Sequence
+import warnings
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -349,10 +350,16 @@ def _answer(route: Any, root: Path, served: dict[str, str]) -> None:
         route.abort("blockedbyclient")
     elif url.path == _PAGE_PATH:
         route.fulfill(content_type="text/html", body=_PAGE_HTML)
-    elif (file := _servable(root, unquote(url.path))) is None:
-        route.fulfill(status=404, body="")
     else:
-        body = file.read_bytes()
+        try:
+            file = _servable(root, unquote(url.path))
+            body = None if file is None else file.read_bytes()
+        except (OSError, RuntimeError) as e:  # a name too long, unreadable, a symlink loop
+            warnings.warn(f"previz asked for {url.path!r}, answered 404: {e}")
+            body = None
+        if body is None:
+            route.fulfill(status=404, body="")
+            return
         served[file.relative_to(root).as_posix()] = bytes_digest(body)
         guessed = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         kind = "text/javascript" if file.suffix in _SCRIPT_SUFFIXES else guessed
