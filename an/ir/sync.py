@@ -39,12 +39,13 @@ agent extensions don't get clobbered on round-trip.
 
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
+import warnings
 from fnmatch import fnmatchcase
 from dataclasses import dataclass
-import warnings
 from pathlib import Path
 from collections.abc import Mapping
 from typing import Any, Literal
@@ -114,6 +115,67 @@ class SyncResult:
 # -----------------------------------------------------------------------------
 
 
+#: ```yaml shot keys that go to the `Shot` field of the same name, as written.
+_SHOT_COPIED_KEYS: tuple[str, ...] = (
+    "options",
+    "step_hz",
+    "transition",
+    "sounds",
+    "policy",
+    "viewpoint",
+    "joints",
+    "solve",
+)
+#: Every key the ```yaml shot block is read for (`continue` is `continue_from`).
+SHOT_YAML_KEYS: tuple[str, ...] = (
+    "duration",
+    "camera",
+    "continue",
+    *_SHOT_COPIED_KEYS,
+)
+
+
+class UnknownShotKeyWarning(UserWarning):
+    """A key of a ```yaml shot block that is not read."""
+
+
+def _unknown_shot_key_messages(shot_yaml: Mapping, *, shot_id: str) -> list[str]:
+    """One message per key that is not read, naming the nearest one that is."""
+    messages = []
+    for key in shot_yaml:
+        if key in SHOT_YAML_KEYS:
+            continue
+        near = difflib.get_close_matches(str(key), SHOT_YAML_KEYS, n=1)
+        hint = (
+            f"did you mean `{near[0]}`?"
+            if near
+            else f"the keys are {', '.join(SHOT_YAML_KEYS)}"
+        )
+        messages.append(
+            f"shot {shot_id!r}: `{key}` in its ```yaml shot block is not read "
+            f"and has no effect ({hint})"
+        )
+    return messages
+
+
+def unknown_shot_keys(md_text: str) -> list[str]:
+    """What a ``scene.md`` writes in its shot blocks that nothing reads.
+
+    Asked of the text itself: once the JSON twin is in step, a load takes the
+    scene from it and never parses the block again.
+
+    >>> unknown_shot_keys("## Shot s1\\n\\n```yaml shot\\ncamra: 1\\n```\\n")[0][:18]
+    "shot 's1': `camra`"
+    """
+    return [
+        message
+        for shot_id, _, body in _split_by_shots(md_text)["__shots__"]
+        for message in _unknown_shot_key_messages(
+            _extract_yaml_block(body, "shot") or {}, shot_id=shot_id
+        )
+    ]
+
+
 def markdown_to_ir(md_text: str) -> SceneIR:
     """Parse the structured Markdown form of a scene into a SceneIR.
 
@@ -177,6 +239,8 @@ def markdown_to_ir(md_text: str) -> SceneIR:
                 "scene's, written once before the first shot heading (ADR 0009)."
             )
         shot_yaml = _extract_yaml_block(body, "shot") or {}
+        for message in _unknown_shot_key_messages(shot_yaml, shot_id=shot_id):
+            warnings.warn(message, UnknownShotKeyWarning, stacklevel=2)
         dialogue_block = _extract_dialogue_block(body, shot_id=shot_id)
         entities_block = _extract_entities_block(body)
         actions_block = _extract_actions_block(body)
@@ -193,17 +257,9 @@ def markdown_to_ir(md_text: str) -> SceneIR:
             shot_kwargs["camera"] = _strip_retired_camera_fields(
                 shot_yaml["camera"], shot_id=shot_id
             )
-        if "options" in shot_yaml:
-            shot_kwargs["options"] = shot_yaml["options"]
-        # Whitelisted, like `camera`: this reader enumerates shot keys, so a
-        # field added to `Shot` that is not named here silently drops on read
-        # (and the writer above enumerates too, so on write) — an#89.
-        if "step_hz" in shot_yaml:
-            shot_kwargs["step_hz"] = shot_yaml["step_hz"]
-        # The assembly fields (transitions, the sound layer) and the shot's
-        # method policy (an#348): same whitelist.
-        # ADR 0008: the shot's joints and how it is solved, same whitelist.
-        for key in ("transition", "sounds", "policy", "viewpoint", "joints", "solve"):
+        # This reader enumerates shot keys, so a field added to `Shot` that is
+        # not in SHOT_YAML_KEYS silently drops on read (an#89).
+        for key in _SHOT_COPIED_KEYS:
             if key in shot_yaml:
                 shot_kwargs[key] = shot_yaml[key]
         # an#542: `continue:` (a Python keyword, so `continue_from` in the IR).
