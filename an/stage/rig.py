@@ -1183,6 +1183,88 @@ def drawn_attachment(
     return name, available[name]
 
 
+def _built_attachment(
+    desc: Any,
+    skin: Skin,
+    slot: Slot,
+    *,
+    skip: Collection[str],
+    has_art: Callable[[str, str, Attachment], bool],
+) -> tuple[str, Attachment] | None:
+    """The ``(name, attachment)`` the builder makes a node of for one slot, or
+    ``None``: not skipped, and its default attachment has art."""
+    if slot.name in skip:
+        return None
+    drawn = drawn_attachment(desc, skin, slot)
+    if drawn is None or not has_art(slot.name, *drawn):
+        return None
+    return drawn
+
+
+def built_slots(
+    desc: Any,
+    *,
+    has_art: Callable[[Attachment], bool] | None = None,
+    skip_slots: Collection[str] | None = None,
+    skin: Skin | None = None,
+) -> set[str]:
+    """The slots :func:`build_rig_subtree` draws: THE rule, shared with the
+    analysers that say what a rig can do (an#913).
+
+    A slot is drawn when it is not skipped, its default attachment in the drawn
+    skin (:func:`drawn_attachment`) has art, and every slot it nests under
+    (:func:`slot_parent_chain`, either nesting) is drawn too. Art that only
+    another skin or a swap key carries does not draw the part.
+
+    ``has_art(attachment) -> bool`` says whether a part's file exists (``None``:
+    every one does). ``skip_slots`` is the genre's list, as for the builder;
+    ``None`` is its legacy baked-face rule. ``skin`` defaults to the drawn one:
+    ``default``, else the first declared.
+
+    ``desc`` is a validated, migrated rig model (not a raw mapping). It answers
+    which slots get drawn, not whether the rig can be built: a rig the builder
+    refuses (:func:`rig_problems`, a bone cycle) is for the caller to check.
+
+    >>> from types import SimpleNamespace as NS
+    >>> a = lambda p: {"x": Attachment(path=p)}
+    >>> rig = NS(nesting="bones", face_overlay=True,
+    ...          bones=[NS(name="arm", parent=None), NS(name="hand", parent="arm")],
+    ...          slots=[NS(name=n, bone=n, attachment="x") for n in ("arm", "hand")],
+    ...          skins={"default": Skin(slots={"arm": a("arm.svg"), "hand": a("hand.svg")})})
+    >>> sorted(built_slots(rig))
+    ['arm', 'hand']
+    >>> built_slots(rig, has_art=lambda att: att.path != "arm.svg")
+    set()
+    """
+    if skin is None:
+        skin = desc.skins.get("default") or next(iter(desc.skins.values()), Skin())
+    parents = slot_parent_chain(desc)
+    skip = (
+        set(skip_slots)
+        if skip_slots is not None
+        else _legacy_baked_face_slots(desc, parents)
+    )
+    children: dict[str | None, list[str]] = {}
+    for slot in desc.slots:
+        drawn = _built_attachment(
+            desc,
+            skin,
+            slot,
+            skip=skip,
+            has_art=lambda _slot, _name, a: has_art is None or has_art(a),
+        )
+        if drawn is not None:
+            children.setdefault(parents.get(slot.name), []).append(slot.name)
+    # Reachable from the entity: a slot in a cycle, or under an unbuilt one, is not.
+    built: set[str] = set()
+    pending = list(children.get(None, []))
+    while pending:
+        name = pending.pop()
+        built.add(name)
+        pending.extend(children.get(name, []))
+    return built
+
+
 # -----------------------------------------------------------------------------
 # The rig builder: a rig document -> a scene subtree (props and characters alike)
 # -----------------------------------------------------------------------------
@@ -1991,11 +2073,14 @@ def build_rig_subtree(
     for slot in sorted(desc.slots, key=lambda s: (s.draw_order, s.name)):
         parent = parents.get(slot.name)
         nested = parent is not None
-        if slot.name in skip:
-            continue
-
-        resolved = drawn_attachment(desc, skin, slot)
-        if resolved is None or resolved[0] not in aliases.get(slot.name, {}):
+        resolved = _built_attachment(
+            desc,
+            skin,
+            slot,
+            skip=skip,
+            has_art=lambda s, n, _: n in aliases.get(s, {}),
+        )
+        if resolved is None:
             continue
         attachment_name, attachment = resolved
 

@@ -174,7 +174,9 @@ class GenreError(RegistryError):
 #: 22 = a rig's hinges as capabilities (cutan#121): ``an.stage.rig.rig_joint_affordances(desc,
 #:     *, built=None)`` and the ``rig.joints`` / ``rig.limits`` capabilities
 #:     (``RIG_JOINTS``, ``RIG_LIMITS``), for a genre's analyser to compose.
-API_LEVEL: int = 22
+#: 23 = the builder's drawn-slot rule (an#913): ``an.stage.rig.built_slots(desc, *,
+#:     has_art=None, skip_slots=None, skin=None)``.
+API_LEVEL: int = 23
 
 
 class GenreAPILevelError(GenreError, ImportError):
