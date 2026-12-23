@@ -1017,9 +1017,9 @@ True
 ```
 
 This writes the WHOLE document in the writer’s own formatting, and keeps no
-prose but `meta.notes`. Updating an existing `scene.md` goes through
-`merge_markdown()`, which keeps the author’s text wherever the content
-did not change.
+prose (`meta.notes` is a key of the meta block). Updating an existing
+`scene.md` goes through `merge_markdown()`, which keeps the author’s
+text wherever the content did not change.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=e24a5aa4"></script>
+    <script src="../../../_static/documentation_options.js?v=29c3ca69"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.473" />
+  <meta name="docsearch:version" content="0.1.474" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -721,7 +721,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    # &lt;title&gt;</span>
 
-<span class="sd">    Optional prose intro (saved to meta.notes).</span>
+<span class="sd">    Optional prose intro (stays in the file; the IR does not hold it).</span>
 
 <span class="sd">    ```yaml meta</span>
 <span class="sd">    title: Park Bench</span>
@@ -1016,6 +1016,24 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">scene</span>
 
 
+<span class="c1">#: Meta fields the writer left out of ``scene.md`` until 2026-12-23: a pair it</span>
+<span class="c1">#: saved before holds them in the JSON only.</span>
+<span class="n">_ONCE_UNWRITTEN_META</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"notes"</span><span class="p">,</span> <span class="s2">"voice_loudness"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_without_unwritten_meta</span><span class="p">(</span><span class="n">scene</span><span class="p">:</span> <span class="n">SceneIR</span><span class="p">,</span> <span class="n">md_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SceneIR</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``scene`` as an older writer spelled it: with each</span>
+<span class="sd">    :data:`_ONCE_UNWRITTEN_META` field unset that ``md_text``, its ``scene.md``,</span>
+<span class="sd">    does not write. A copy; ``scene`` is not touched."""</span>
+    <span class="n">written</span> <span class="o">=</span> <span class="n">_extract_yaml_block</span><span class="p">(</span><span class="n">_split_by_shots</span><span class="p">(</span><span class="n">md_text</span><span class="p">)[</span><span class="s2">"__global__"</span><span class="p">],</span> <span class="s2">"meta"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">unset</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">Meta</span><span class="o">.</span><span class="n">model_fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">default</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_ONCE_UNWRITTEN_META</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">written</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">scene</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"meta"</span><span class="p">:</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">unset</span><span class="p">)})</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_extract_title</span><span class="p">(</span><span class="n">md_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">md_text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
@@ -1272,7 +1290,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">ref</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">voice_ref</span>
         <span class="k">if</span> <span class="p">(</span>
             <span class="ow">not</span> <span class="n">_DIALOGUE_VOICE_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">f</span><span class="s2">"voice </span><span class="si">{</span><span class="n">ref</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">ref</span>
+            <span class="ow">or</span> <span class="n">ref</span> <span class="o">!=</span> <span class="n">_one_line</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
             <span class="ow">or</span> <span class="n">ref</span> <span class="o">!=</span> <span class="n">ref</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="p">):</span>
             <span class="c1"># Writing it would make scene.md unreadable (the first hand edit</span>
@@ -1283,7 +1301,20 @@ window.runMermaid = runMermaid;</script>
                 <span class="s2">"no leading or trailing space)"</span>
             <span class="p">)</span>
         <span class="n">head</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" (voice </span><span class="si">{</span><span class="n">ref</span><span class="si">}</span><span class="s2">)"</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+    <span class="c1"># One line of dialogue is one line of the file, so a line break in the text</span>
+    <span class="c1"># (every kind the reader splits on) is written as a space. The JSON keeps</span>
+    <span class="c1"># the text as it was given.</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">_one_line</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_one_line</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``text`` with each line break, of every kind the reader splits on, a space.</span>
+
+<span class="sd">    &gt;&gt;&gt; _one_line("Hello.\\n\\n  And you?"), _one_line(" as it is ")</span>
+<span class="sd">    ('Hello. And you?', ' as it is ')</span>
+<span class="sd">    """</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="n">lines</span> <span class="o">==</span> <span class="p">[</span><span class="n">text</span><span class="p">]</span> <span class="k">else</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="o">.</span><span class="n">strip</span><span class="p">,</span> <span class="n">lines</span><span class="p">)))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_format_seconds</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1647,18 +1678,15 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    True</span>
 
 <span class="sd">    This writes the WHOLE document in the writer's own formatting, and keeps no</span>
-<span class="sd">    prose but ``meta.notes``. Updating an existing ``scene.md`` goes through</span>
-<span class="sd">    :func:`merge_markdown`, which keeps the author's text wherever the content</span>
-<span class="sd">    did not change.</span>
+<span class="sd">    prose (``meta.notes`` is a key of the meta block). Updating an existing</span>
+<span class="sd">    ``scene.md`` goes through :func:`merge_markdown`, which keeps the author's</span>
+<span class="sd">    text wherever the content did not change.</span>
 <span class="sd">    """</span>
     <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_md_title_line</span><span class="p">(</span><span class="n">scene</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">]</span>
     <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_md_fence</span><span class="p">(</span><span class="n">_META_FENCE</span><span class="p">,</span> <span class="n">_md_meta_body</span><span class="p">(</span><span class="n">scene</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">world_body</span> <span class="o">=</span> <span class="n">_md_world_body</span><span class="p">(</span><span class="n">scene</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">world_body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_md_fence</span><span class="p">(</span><span class="n">_WORLD_FENCE</span><span class="p">,</span> <span class="n">world_body</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">notes</span><span class="p">:</span>
-        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">notes</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">shot</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">timeline</span><span class="p">:</span>
         <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_md_shot_text</span><span class="p">(</span><span class="n">shot</span><span class="p">))</span>
@@ -1692,7 +1720,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_md_title_line</span><span class="p">(</span><span class="n">scene</span><span class="p">:</span> <span class="n">SceneIR</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"# </span><span class="si">{</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">title</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'Untitled'</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"# </span><span class="si">{</span><span class="n">_one_line</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'Untitled'</span><span class="si">}</span><span class="s2">"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_md_shot_heading</span><span class="p">(</span><span class="n">shot</span><span class="p">:</span> <span class="n">Shot</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1718,33 +1746,17 @@ window.runMermaid = runMermaid;</script>
         <span class="p">},</span>
         <span class="s2">"default_renderer"</span><span class="p">:</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">default_renderer</span><span class="p">,</span>
     <span class="p">}</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">step_hz</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"step_hz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">step_hz</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">px_per_metre</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># an#805, same rule</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"px_per_metre"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">px_per_metre</span>
-    <span class="c1"># Written only when set, like `step_hz`: this writer ENUMERATES the meta</span>
-    <span class="c1"># keys, so a field added to `Meta` and not named here silently drops on</span>
-    <span class="c1"># write — which is the an#89 trap, and the reason a round-trip test is the</span>
-    <span class="c1"># thing that catches it (an#112).</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">style_pack</span><span class="p">:</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"style_pack"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">style_pack</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">default_easing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># an#166, same rule</span>
-        <span class="n">easing</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">default_easing</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"default_easing"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="nb">list</span><span class="p">(</span><span class="n">easing</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">easing</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="n">easing</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">sounds</span><span class="p">:</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"sounds"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">c</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">sounds</span>
-        <span class="p">]</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">captions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># an#175, same rule</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"captions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">captions</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">closing_transition</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># an#389, same rule</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"closing_transition"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">closing_transition</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span>
-            <span class="n">exclude_defaults</span><span class="o">=</span><span class="kc">True</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">light</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># catalogue D1, same rule</span>
-        <span class="n">meta_dict</span><span class="p">[</span><span class="s2">"light"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">light</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">exclude_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Every other field, by `Meta`'s own list and only when set: a field added to</span>
+    <span class="c1"># `Meta` is written without being named here (an#89 and an#112 are the fields</span>
+    <span class="c1"># an enumeration forgot).</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">name</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta_dict</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"duration"</span>
+    <span class="p">]</span>
+    <span class="n">meta_dict</span> <span class="o">|=</span> <span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span>
+        <span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">include</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="n">exclude_defaults</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
     <span class="k">return</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_dump</span><span class="p">(</span><span class="n">meta_dict</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
 
 
@@ -1983,7 +1995,7 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="n">_md_title_line</span><span class="p">(</span><span class="n">old</span><span class="p">)</span> <span class="o">!=</span> <span class="n">_md_title_line</span><span class="p">(</span><span class="n">new</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">_H1_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">head</span><span class="p">):</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">_md_title_line</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
         <span class="n">head</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">_H1_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">_H1_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="k">lambda</span> <span class="n">_</span><span class="p">:</span> <span class="n">line</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># a title is not a template</span>
             <span class="k">if</span> <span class="n">_H1_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
             <span class="k">else</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">head</span>
         <span class="p">)</span>
@@ -2528,7 +2540,8 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># reverted the author's edit in scene.md (an#411).</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">json_scene</span> <span class="o">=</span> <span class="n">_json_scene</span><span class="p">(</span><span class="n">json_path</span><span class="p">,</span> <span class="n">md_text</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">_md_canonical</span><span class="p">(</span><span class="n">md_text</span><span class="p">)</span> <span class="o">==</span> <span class="n">_md_canonical</span><span class="p">(</span><span class="n">ir_to_markdown</span><span class="p">(</span><span class="n">json_scene</span><span class="p">)):</span>
+        <span class="n">said</span> <span class="o">=</span> <span class="n">_without_unwritten_meta</span><span class="p">(</span><span class="n">json_scene</span><span class="p">,</span> <span class="n">md_text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_md_canonical</span><span class="p">(</span><span class="n">md_text</span><span class="p">)</span> <span class="o">==</span> <span class="n">_md_canonical</span><span class="p">(</span><span class="n">ir_to_markdown</span><span class="p">(</span><span class="n">said</span><span class="p">)):</span>
             <span class="k">return</span> <span class="n">_Side</span><span class="p">(</span><span class="s2">"tie_agrees"</span><span class="p">,</span> <span class="n">json_scene</span><span class="p">,</span> <span class="n">md_text</span><span class="p">,</span> <span class="n">md_mtime</span><span class="p">,</span> <span class="n">json_mtime</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">_Side</span><span class="p">(</span><span class="s2">"tie_md"</span><span class="p">,</span> <span class="n">markdown_to_ir</span><span class="p">(</span><span class="n">md_text</span><span class="p">),</span> <span class="n">md_text</span><span class="p">,</span> <span class="n">md_mtime</span><span class="p">,</span> <span class="n">json_mtime</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 - an unreadable side: the JSON read says why</span>
