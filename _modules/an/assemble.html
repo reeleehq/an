@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4632debd"></script>
+    <script src="../../_static/documentation_options.js?v=e24a5aa4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.472" />
+  <meta name="docsearch:version" content="0.1.473" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1474,6 +1474,20 @@ window.runMermaid = runMermaid;</script>
     <span class="p">)</span>  <span class="c1"># fmt: skip</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">concat_list_entry</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``path`` as one ``file`` line of ffmpeg's concat list, absolute and quoted.</span>
+
+<span class="sd">    Inside the single quotes every character stands for itself but the quote,</span>
+<span class="sd">    which closes them: it is written closed, escaped and reopened. (The list is</span>
+<span class="sd">    read line by line, so a line break in a path cannot be written at all.)</span>
+
+<span class="sd">    &gt;&gt;&gt; concat_list_entry("Maya's.mp4").endswith("Maya'\\\\''s.mp4'")</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">quoted</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\\</span><span class="s2">''"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"file '</span><span class="si">{</span><span class="n">quoted</span><span class="si">}</span><span class="s2">'"</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_concat_video</span><span class="p">(</span>
     <span class="n">inputs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">durations</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">out</span><span class="p">:</span> <span class="n">Path</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1490,8 +1504,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">listing</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".concat.txt"</span><span class="p">)</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">durations</span><span class="p">):</span>
-        <span class="n">quoted</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"'</span><span class="se">\\</span><span class="s2">''"</span><span class="p">)</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file '</span><span class="si">{</span><span class="n">quoted</span><span class="si">}</span><span class="s2">'</span><span class="se">\n</span><span class="s2">duration </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">.9f</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">concat_list_entry</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">duration </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">.9f</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">listing</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
     <span class="n">_run</span><span class="p">(</span>
         <span class="p">[</span><span class="s2">"ffmpeg"</span><span class="p">,</span> <span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"-loglevel"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"concat"</span><span class="p">,</span> <span class="s2">"-safe"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span>

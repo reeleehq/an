@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=4632debd"></script>
+    <script src="../../_static/documentation_options.js?v=e24a5aa4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.472" />
+  <meta name="docsearch:version" content="0.1.473" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -741,6 +741,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.assemble</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ShotParts</span><span class="p">,</span>
     <span class="n">assemble_film</span><span class="p">,</span>
+    <span class="n">concat_list_entry</span><span class="p">,</span>
     <span class="n">film_timeline</span><span class="p">,</span>
     <span class="n">needs_assembly</span><span class="p">,</span>
     <span class="n">shot_parts</span><span class="p">,</span>
@@ -2418,7 +2419,7 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># Build a concat list file: ffmpeg's concat demuxer wants a `file '&lt;path&gt;'\n` list.</span>
     <span class="n">list_path</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".concat.txt"</span><span class="p">)</span>
     <span class="n">list_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
-        <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file '</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s2">'"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">concat_list_entry</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
