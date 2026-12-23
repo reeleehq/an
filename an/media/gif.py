@@ -25,7 +25,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from an.media.frames import DEFAULT_FRAME_PNG_PATTERN
+from an.media.frames import ffmpeg_frame_pattern
 
 __all__ = [
     "GIF_FPS",
@@ -86,7 +86,7 @@ def to_gif(
             "-framerate",
             str(source_fps),
             "-i",
-            str(source / DEFAULT_FRAME_PNG_PATTERN),
+            ffmpeg_frame_pattern(source),
         ]
     else:
         inputs = ["-i", str(source)]

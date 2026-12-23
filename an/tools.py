@@ -93,6 +93,7 @@ def validate(
     fps: float = 0.0,
     strict_assets: bool = False,
     scene: str = DEFAULT_SCENE_FILE,
+    fonts_inside: bool = False,
 ) -> str:
     """Validate the scene at ``project_dir``. Prints findings; exits 1 when it reports FAILED, 0 otherwise.
 
@@ -100,12 +101,14 @@ def validate(
     fps: the frame rate `an render --fps` will use, when not the scene's (0: the scene's)
     strict_assets: judge the scene as `an render --strict-assets` will: a stand-in for a missing asset is an error (a voice written in words that nobody chose is an info line here: casting comes after the check, and the render is what refuses it)
     scene: the scene file to read, inside the project (default scene.md; for example scene.studio.md, whose JSON twin is ir/scene.studio.json)
+    fonts_inside: a font file outside the project folder is an error (for a project someone else wrote)
     """
     report = validate_project(
         project_dir,
         fps=fps or None,
         strict_assets=strict_assets,
         scene_file=scene,
+        fonts_inside=fonts_inside,
     )
     if report.passed and not report.findings:
         return "validation: passed, no findings"

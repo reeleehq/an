@@ -530,6 +530,10 @@ class _PropsWithCaptions(Mapping):
 def _caption_font(captions: Captions, base_dir: Path | str | None) -> str | None:
     if captions.font is None:
         return None
+    from an.stage.text import font_outside_problem
+
+    if problem := font_outside_problem(captions.font, base_dir):
+        raise CaptionError(f"captions: {problem}")
     path = Path(captions.font).expanduser()
     if not path.is_absolute():
         if base_dir is None:

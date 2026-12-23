@@ -14,11 +14,10 @@ True
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
-
-import yaml
 
 from an.ir.schema import SceneIR
 from an.ir.validate import (
@@ -28,6 +27,7 @@ from an.ir.validate import (
 )
 from an.ir.migrate import DocumentMigrationError
 from an.ir.sync import (
+    SceneMarkdownError,
     UnknownShotKeyWarning,
     unknown_shot_keys,
     DEFAULT_SCENE_FILE,
@@ -86,12 +86,18 @@ class OrchestratorReport:
             yield from v.findings
 
 
-def _unknown_keys_of(md_path) -> list[str]:
-    """:func:`an.ir.sync.unknown_shot_keys` of a file; nothing when it cannot be read."""
+def _shot_block_findings(md_path) -> list[tuple[str, str]]:
+    """``(severity, message)`` for what the shot blocks of a scene file say that is
+    not read: a key (:func:`an.ir.sync.unknown_shot_keys`), or a block that does not
+    parse, which a load does not see once the JSON twin is in step (an#919)."""
     try:
-        return unknown_shot_keys(md_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError, yaml.YAMLError):  # the load reports these
+        text = md_path.read_text(encoding="utf-8")
+    except (OSError, ValueError):  # no such file, not UTF-8: the load reports these
         return []
+    try:
+        return [("warning", message) for message in unknown_shot_keys(text)]
+    except SceneMarkdownError as e:
+        return [("error", f"{md_path.name} does not parse: {e}")]
 
 
 def validate_project(
@@ -100,6 +106,7 @@ def validate_project(
     fps: float | None = None,
     strict_assets: bool = False,
     scene_file: str | Path | SceneFile = DEFAULT_SCENE_FILE,
+    fonts_inside: bool = False,
 ) -> ValidationReport:
     """Schema + semantic validation of the scene at ``project_dir`` (``scene.md``,
     or the project's other ``scene_file``, an#539).
@@ -121,7 +128,27 @@ def validate_project(
     --strict-assets`` will: each stage shot is compiled the way the render
     compiles it, refusing stand-ins, and what it refuses is an error on that
     shot; the library pins are checked strictly too.
+
+    ``fonts_inside`` (an#921) is for a project someone else wrote: a font file
+    outside the project folder is an error, whichever document or scene file
+    names it. A font no shot uses is not read, and not judged.
     """
+    from an.stage.text import fonts_kept_inside
+
+    with fonts_kept_inside(project_dir) if fonts_inside else nullcontext():
+        return _validated(
+            project_dir, fps=fps, strict_assets=strict_assets, scene_file=scene_file
+        )
+
+
+def _validated(
+    project_dir: str | Path,
+    *,
+    fps: float | None,
+    strict_assets: bool,
+    scene_file: str | Path | SceneFile,
+) -> ValidationReport:
+    """:func:`validate_project`, in the context that its options ask for."""
     import warnings
 
     try:
@@ -153,8 +180,9 @@ def validate_project(
             continue  # asked of the text below, whichever side the load took
         if issubclass(w.category, (UserWarning, DeprecationWarning)):
             schema_report.add("warning", md_name, f"reading the scene: {w.message}")
-    for message in _unknown_keys_of(resolved.md_path):
-        schema_report.add("warning", md_name, message)
+    for severity, message in _shot_block_findings(resolved.md_path):
+        schema_report.add(severity, md_name, message)
+    _caption_font_findings(project, schema_report)
     # Clock-owned shots (Manim) are judged at their MEASURED length, from the
     # derived store only — validate never renders (an#279).
     from an.measurements import render_context_for, settle_durations
@@ -189,6 +217,19 @@ def validate_project(
     if strict_assets:
         _strict_asset_findings(project, scene, report, fps=fps)
     return report
+
+
+def _caption_font_findings(project: Project, report: ValidationReport) -> None:
+    """What the render would refuse of the captions' font before it is opened."""
+    from an.captions import CaptionError, _caption_font
+
+    captions = project.scene.meta.captions
+    if captions is None:
+        return
+    try:
+        _caption_font(captions, project.root)
+    except CaptionError as e:
+        report.add("error", "meta/captions", str(e))
 
 
 #: What `an validate` adds to an uncast voice's message: the refusal is the

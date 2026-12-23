@@ -1006,7 +1006,7 @@ def _conform(
     resampler's rounding) the last frame is HELD; past it, the extra frames
     are dropped — so the shot has exactly the frames the film's timeline gives it.
     """
-    from an.media.frames import DEFAULT_FRAME_PNG_PATTERN, frame_path
+    from an.media.frames import ffmpeg_frame_pattern, frame_path
 
     width, height = resolution
     vf = (
@@ -1020,7 +1020,7 @@ def _conform(
     frames_dir.mkdir(parents=True)
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", vf,
-        "-start_number", "0", str(frames_dir / DEFAULT_FRAME_PNG_PATTERN),
+        "-start_number", "0", ffmpeg_frame_pattern(frames_dir),
     ]  # fmt: skip
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, check=False)

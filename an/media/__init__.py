@@ -21,7 +21,12 @@ these sinks' output and stays where it is.
 '.mp4'
 """
 
-from an.media.frames import DEFAULT_FRAME_PNG_PATTERN, frame_path, missing_frames
+from an.media.frames import (
+    DEFAULT_FRAME_PNG_PATTERN,
+    ffmpeg_frame_pattern,
+    frame_path,
+    missing_frames,
+)
 from an.media.mp4 import MediaError
 from an.media.sinks import (
     FrameSink,
@@ -37,6 +42,7 @@ from an.media.shutter import check_frame_samples, mean_png_bytes, temporal_mean
 
 __all__ = [
     "DEFAULT_FRAME_PNG_PATTERN",
+    "ffmpeg_frame_pattern",
     "FrameSink",
     "GifSink",
     "MediaError",

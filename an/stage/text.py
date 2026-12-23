@@ -54,9 +54,11 @@ from __future__ import annotations
 
 import math
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Literal, Mapping, Sequence
+from typing import Any, Callable, Iterator, Literal, Mapping, Sequence
 
 from pydantic import (
     BaseModel,
@@ -77,6 +79,8 @@ __all__ = [
     "TextDescriptor",
     "Counter",
     "TextFontError",
+    "fonts_kept_inside",
+    "font_outside_problem",
     "TextLayoutError",
     "TextOutlineWarning",
     "TextHaloWarning",
@@ -709,11 +713,57 @@ class TextLayout:
     bounds: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
 
 
+#: The folder that holds every font file while :func:`fonts_kept_inside` is entered.
+_FONTS_INSIDE: ContextVar[Path | None] = ContextVar("fonts_inside", default=None)
+
+
+@contextmanager
+def fonts_kept_inside(folder: str | Path) -> Iterator[None]:
+    """While entered, a font outside ``folder`` is refused, wherever it is named
+    (an#921): a text document, an entity's override, the captions, another scene.
+
+    A context and not an argument, because the rule belongs to the two places
+    that turn a ``font`` into a file, and a new way to name one gets there by
+    itself; an argument would have to be handed on by each step in between.
+
+    >>> with fonts_kept_inside("project"):
+    ...     font_outside_problem("../a.ttf", "project/assets") is None
+    ...     font_outside_problem("../../a.ttf", "project/assets")
+    True
+    "font '../../a.ttf' is outside the project folder, where every font has to be"
+    """
+    token = _FONTS_INSIDE.set(Path(folder).resolve())
+    try:
+        yield
+    finally:
+        _FONTS_INSIDE.reset(token)
+
+
+def font_outside_problem(font: str, base_dir: Path | str | None) -> str | None:
+    """Why ``font`` is refused under :func:`fonts_kept_inside`, else ``None``.
+
+    Asked before the file is looked for, so that the answer never says whether
+    there is one. Links are followed; ``~`` is refused without being looked up.
+    """
+    folder = _FONTS_INSIDE.get()
+    if folder is None:
+        return None
+    if not font.startswith("~"):
+        try:
+            if Path(base_dir or folder, font).resolve().is_relative_to(folder):
+                return None
+        except (OSError, RuntimeError, ValueError):  # a loop of links, a null byte
+            pass
+    return f"font {font!r} is outside the project folder, where every font has to be"
+
+
 def _font_request(desc: TextDescriptor, base_dir: Path | None) -> tuple[str, ...]:
     from tituli import EMBEDDED
 
     if desc.font is None:
         return (EMBEDDED,)
+    if problem := font_outside_problem(desc.font, base_dir):
+        raise TextFontError(f"text {desc.name!r}: {problem}")
     path = Path(desc.font).expanduser()
     if not path.is_absolute():
         if base_dir is None:

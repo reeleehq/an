@@ -60,6 +60,36 @@ def test_every_shot_key_the_writer_writes_is_on_the_readers_list():
     assert set(written) == set(SHOT_YAML_KEYS)
 
 
+@pytest.mark.parametrize("in_step", [True, False], ids=["json in step", "md newer"])
+@pytest.mark.parametrize(
+    "block, body", [("shot", "duration: [2"), ("actions", "- {type: set")]
+)
+def test_a_block_that_is_not_yaml_is_a_finding(tmp_path, in_step, block, body):
+    """an#919: nothing was said of it, or it ended in a traceback."""
+    import os
+
+    from an.ir.sync import SceneMarkdownError, markdown_to_ir
+    from an.orchestrate import validate_project
+    from an.project import init, load
+
+    project = tmp_path / "p"
+    init(project)
+    load(project)
+    md = project / "scene.md"
+    text = f"{md.read_text(encoding='utf-8')}\n## Shot sx (cutout)\n\n```yaml {block}\n{body}\n```\n"
+    md.write_text(text, encoding="utf-8")
+    with pytest.raises(SceneMarkdownError, match=f"'{block}' is not valid YAML"):
+        markdown_to_ir(text)
+    at = (project / "ir" / "scene.json").stat().st_mtime + (0 if in_step else 10)
+    os.utime(md, (at, at))
+    report = validate_project(project)
+    found = [f for f in report.findings if "is not valid YAML" in f.description]
+    if block == "actions" and in_step:
+        assert not found  # the shot blocks alone are read again: the JSON is in step
+    else:
+        assert [(f.severity, f.ir_path) for f in found] == [("error", "scene.md")]
+
+
 def test_an_validate_reports_the_unknown_key(tmp_path):
     from an.orchestrate import validate_project
     from an.project import init, load
