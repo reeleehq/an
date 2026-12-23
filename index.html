@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8dbb4e70"></script>
+    <script src="_static/documentation_options.js?v=ba43c41a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.475" />
+  <meta name="docsearch:version" content="0.1.476" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -338,7 +338,8 @@
 <section id="an">
 <h1>an<a class="headerlink" href="#an" title="Link to this heading">#</a></h1>
 <p>AI-driven structured animation in Python. The user is the <strong>director</strong>; an AI agent (Claude Opus 4.7) is the <strong>assistant orchestrator</strong>; existing animation libraries (a custom 2D-cutout runtime, Manim, Remotion) are the <strong>executors</strong>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>an
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>an<span class="w">               </span><span class="c1"># the engine, the CLI and the MCP server</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"an[cutout]"</span><span class="w">     </span><span class="c1"># adds the cut-out genre (the cutan package): characters, faces, lip-sync, impact clips</span>
 </pre></div>
 </div>
 <p>Renamed from <code class="docutils literal notranslate"><span class="pre">anima</span></code> (PyPI conflict). Repo: <a class="github reference external" href="https://github.com/reeleehq/an">reeleehq/an</a>.</p>
@@ -357,7 +358,7 @@ an<span class="w"> </span>preview<span class="w"> </span>my-scene<span class="w"
 an<span class="w"> </span>iterate<span class="w"> </span>my-scene<span class="w"> </span><span class="s2">"make Maya laugh longer and warmer"</span><span class="w">   </span><span class="c1"># free-text → IR patch → invalidate caches</span>
 an<span class="w"> </span>render<span class="w"> </span>my-scene<span class="w">                                        </span><span class="c1"># re-renders only the affected shot</span>
 
-<span class="c1"># Character authoring (Phase 11a)</span>
+<span class="c1"># Character authoring: needs the cutout extra</span>
 an<span class="w"> </span>character<span class="w"> </span>new<span class="w"> </span>maya<span class="w"> </span>--seed<span class="w"> </span>maya-warm<span class="w">                    </span><span class="c1"># generate a DiceBear-backed character</span>
 an<span class="w"> </span>character<span class="w"> </span>new<span class="w"> </span>bob<span class="w"> </span>--offline<span class="w">                            </span><span class="c1"># offline-only: deterministic geometric fallback</span>
 an<span class="w"> </span>character<span class="w"> </span>mouths<span class="w"> </span>maya<span class="w">                                  </span><span class="c1"># regenerate the 9-shape mouth set + its viseme@happy / viseme@sad variants</span>
@@ -366,7 +367,7 @@ an<span class="w"> </span>character<span class="w"> </span>validate<span class="
 an<span class="w"> </span>character<span class="w"> </span>silhouette<span class="w"> </span>maya<span class="w"> </span>--other<span class="w"> </span>bob<span class="w">                  </span><span class="c1"># silhouette test (IoU score)</span>
 an<span class="w"> </span>character<span class="w"> </span>preview<span class="w"> </span>maya<span class="w"> </span>--open-browser<span class="w">                  </span><span class="c1"># HTML viewer cycling all 9 visemes</span>
 
-<span class="c1"># Synthetic impact clips with exact ground truth (for scoring sub-frame timing)</span>
+<span class="c1"># Synthetic impact clips with exact ground truth, for scoring sub-frame timing: needs the cutout extra</span>
 an<span class="w"> </span>impacts<span class="w"> </span>clip<span class="w"> </span>out/<span class="w"> </span>--kind<span class="w"> </span>air<span class="w"> </span>--fps<span class="w"> </span><span class="m">30</span><span class="w"> </span>--exposure<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--jitter-sd<span class="w"> </span><span class="m">0</span>.012
 an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"> </span>out/set<span class="w"> </span>--fps<span class="w"> </span><span class="m">24</span>,30,60<span class="w">                </span><span class="c1"># objects x kinds x fps x shutter, + index.json</span>
 </pre></div>
@@ -386,17 +387,20 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 └── .an/                # decisions log + agent memory
 </pre></div>
 </div>
-<p>Authoring happens in <code class="docutils literal notranslate"><span class="pre">scene.md</span></code>:</p>
+<p>Authoring happens in <code class="docutils literal notranslate"><span class="pre">scene.md</span></code> (this one has characters, so it needs the cutout extra):</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Park Bench</span>
 
 <span class="sb">```yaml</span><span class="w"> </span>meta
-<span class="nt">title: Park Bench duration: 12 fps: 24 resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> width</span><span class="p">:</span><span class="w"> </span><span class="nv">640</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">360</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Park Bench</span>
+<span class="nt">fps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
+<span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> width</span><span class="p">:</span><span class="w"> </span><span class="nv">640</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">360</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="sb">```</span>
 
 <span class="gu">## Shot s1 (cutout)</span>
 
 <span class="sb">```yaml</span><span class="w"> </span>shot
-<span class="nt">duration: 6 camera</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> move</span><span class="p">:</span><span class="w"> </span><span class="nv">push_in</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="nt">camera</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> move</span><span class="p">:</span><span class="w"> </span><span class="nv">push_in</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="sb">```</span>
 
 <span class="sb">```yaml</span><span class="w"> </span>entities
@@ -406,7 +410,8 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 <span class="sb">```</span>
 
 <span class="sb">```dialogue</span>
-<span class="s">charlie [thinking]: Did you ever wonder why we always meet here? maya [amused]: Because the pigeons trust us.</span>
+<span class="s">charlie [thinking]: Did you ever wonder why we always meet here?</span>
+<span class="s">maya [amused]: Because the pigeons trust us.</span>
 <span class="sb">```</span>
 </pre></div>
 </div>
@@ -522,11 +527,11 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 <p>For a deeper as-built reference (module-by-module map, control flows, key invariants, content-hash caching strategy), see <a class="reference external" href="https://github.com/reeleehq/an/blob/HEAD/misc/docs/architecture_as_built.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">misc/docs/architecture_as_built.md</span></code></span></a>. The research reports next to it cover the design space the system was built against — they are not current state, and <code class="docutils literal notranslate"><span class="pre">wave1_verification.md</span></code> is (verified fact, with the URLs each licence was read at).</p>
 <section id="injecting-word-timings-no-whisper-redundancy">
 <h3>Injecting word timings (no whisper redundancy)<a class="headerlink" href="#injecting-word-timings-no-whisper-redundancy" title="Link to this heading">#</a></h3>
-<p>When the caller already has authoritative word-level alignment data (e.g. from a separate lyric-alignment pipeline), <code class="docutils literal notranslate"><span class="pre">an</span></code> can skip its own transcription pass entirely:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">an.audio</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticWordTimings</span><span class="p">,</span> <span class="n">WordTimingsLipSync</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">an.orchestrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">orchestrate</span>
+<p>When the caller already has authoritative word-level alignment data (e.g. from a separate lyric-alignment pipeline), <code class="docutils literal notranslate"><span class="pre">an</span></code> can skip its own transcription pass entirely (the lip-sync providers are <code class="docutils literal notranslate"><span class="pre">cutan</span></code>’s, so this needs the cutout extra):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">an.orchestrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">orchestrate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cutan.audio</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticWordTimings</span><span class="p">,</span> <span class="n">WordTimingsLipSync</span>
 
-<span class="n">timings</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"hello"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"world"</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
+<span class="n">timings</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"hello"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"world"</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">)]</span>  <span class="c1"># and so on</span>
 <span class="n">lipsync</span> <span class="o">=</span> <span class="n">WordTimingsLipSync</span><span class="p">(</span><span class="n">StaticWordTimings</span><span class="p">(</span><span class="n">timings</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"my-aligner"</span><span class="p">))</span>
 
 <span class="n">orchestrate</span><span class="p">(</span><span class="s2">"my-scene"</span><span class="p">,</span> <span class="n">lipsync</span><span class="o">=</span><span class="n">lipsync</span><span class="p">)</span>
@@ -590,7 +595,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 10:26 UTC from <a href="https://github.com/reeleehq/an/commit/fcc782d09be4f9d104159a8f1bb32fd29a326198">fcc782d</a> (main) · an 0.1.475 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 10:42 UTC from <a href="https://github.com/reeleehq/an/commit/b0134ec731a227709fd3bd4797909c815a49ca30">b0134ec</a> (main) · an 0.1.476 · <a href="about-this-build.html">about this build</a></p>
 
                 </article>
               
