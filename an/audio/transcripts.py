@@ -355,11 +355,24 @@ def _word_from(item: Any) -> WordTiming | None:
     return (str(text), float(start), float(end))
 
 
+def _is_bare_word(item: Any, *, among_segments: bool) -> bool:
+    """Whether ``item`` is a word on its own, not a segment: a timed segment has
+    a word's keys too, so its own ``words``, or a ``text`` in a list named
+    ``segments``, says which it is."""
+    if isinstance(item, Mapping) and (
+        "words" in item or (among_segments and "text" in item)
+    ):
+        return False
+    return _word_from(item) is not None
+
+
 def parse_json(obj: Any) -> list[TranscriptSegment]:
     """A word-timed JSON → segments. Accepted: ``{"segments": [...]}`` or a list
     of segments, each ``{"text", "start", "end", "speaker", "words": [{"text"|"word",
     "start", "end"}, ...]}`` (``start_ms``/``end_ms`` are read too, and a word may
     be a ``[text, start, end]`` list); or a bare list of words, read as one segment.
+    A top-level list of ``{"text", "start", "end"}`` with no ``words`` could be
+    either and is read as words: name it ``segments`` to keep its lines apart.
     A word's ``phones`` as Gentle writes them (durations from its start) become
     the segment's phones, and MFA's JSON (``tiers``) is read by
     :func:`parse_mfa_json` (an#715). In Gentle's JSON (``transcript`` and
@@ -384,11 +397,18 @@ def parse_json(obj: Any) -> list[TranscriptSegment]:
             items = [{"words": items}]
     else:
         items = list(obj)
-    if items and all(_word_from(it) is not None for it in items):
+    given_as_segments = isinstance(obj, Mapping)
+    if items and all(
+        _is_bare_word(it, among_segments=given_as_segments) for it in items
+    ):
         items = [{"words": items}]  # a bare list of words: one line
     gentle = _is_gentle_json(obj)
     out = []
     for item in items:
+        if _word_from(item) is not None and not (
+            isinstance(item, Mapping) and (item.get("text") or item.get("words"))
+        ):
+            item = {"words": [item]}  # a word among segments: a line of its own
         if not isinstance(item, Mapping):
             raise ValueError(f"a transcript segment must be an object, got {item!r}")
         said = [x for x in item.get("words") or () if not gentle or _in_transcript(x)]

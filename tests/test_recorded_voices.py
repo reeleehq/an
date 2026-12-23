@@ -1837,3 +1837,88 @@ def test_overlapping_lines_a_transcriber_timed_say_what_can_be_done(tmp_path):
     assert "the transcriber timed them" in message
     assert "--overlap-tolerance" in message
     assert "fix the transcript" not in message
+
+
+#: The shape Whisper and most transcribers write: each segment timed, no words.
+TIMED_SEGMENTS = [
+    {"speaker": "carl", "text": "Hello there.", "start": 0.0, "end": 1.0},
+    {"speaker": "ned", "text": "Fine.", "start": 1.5, "end": 2.0},
+]
+
+
+def test_timed_segments_stay_separate_lines():
+    """A segment with `text`, `start` and `end` looks like a word; given as
+    `segments`, it is a line, with its own speaker and times."""
+    from an.audio.transcripts import parse_json
+
+    segs = parse_json({"segments": TIMED_SEGMENTS})
+    assert [(s.speaker, s.text, s.start, s.end) for s in segs] == [
+        ("carl", "Hello there.", 0.0, 1.0),
+        ("ned", "Fine.", 1.5, 2.0),
+    ]
+    assert [s.words for s in segs] == [None, None]
+
+
+@pytest.mark.parametrize("words", [[], None])
+def test_a_segment_with_no_words_is_a_line_all_the_same(words):
+    from an.audio.transcripts import parse_json
+
+    lines = [
+        {"text": s["text"], "start_ms": 1000 * s["start"], "end_ms": 1000 * s["end"], "words": words}
+        for s in TIMED_SEGMENTS
+    ]
+    for given in (lines, {"segments": lines}):
+        assert [(s.text, s.start) for s in parse_json(given)] == [
+            ("Hello there.", 0.0),
+            ("Fine.", 1.5),
+        ]
+
+
+@pytest.mark.parametrize(
+    "word", [{"word": "Oh", "start": 0.0, "end": 0.2}, ["Oh", 0.0, 0.2]]
+)
+def test_a_word_among_segments_is_not_dropped(word):
+    from an.audio.transcripts import parse_json
+
+    segs = parse_json({"segments": [word, TIMED_SEGMENTS[1]]})
+    assert [s.text for s in segs] == ["Oh", "Fine."]
+
+
+def test_a_list_whose_entries_carry_words_is_a_list_of_segments():
+    from an.audio.transcripts import parse_json
+
+    lines = [
+        {**seg, "words": [{"word": seg["text"], "start": seg["start"], "end": seg["end"]}]}
+        for seg in TIMED_SEGMENTS
+    ]
+    assert [s.speaker for s in parse_json(lines)] == ["carl", "ned"]
+
+
+@pytest.mark.parametrize("wrap", [lambda w: w, lambda w: {"segments": w}])
+@pytest.mark.parametrize(
+    "words",
+    [
+        [["Hello", 0.0, 0.4], ["there", 0.4, 0.9]],
+        [{"word": "Hello", "start": 0.0, "end": 0.4}, {"word": "there", "start": 0.4, "end": 0.9}],
+    ],
+)
+def test_bare_words_are_still_one_line(words, wrap):
+    from an.audio.transcripts import parse_json
+
+    (seg,) = parse_json(wrap(words))
+    assert (seg.text, seg.start, seg.end, len(seg.words)) == ("Hello there", 0.0, 0.9, 2)
+
+
+def test_a_take_with_a_segment_json_is_cut_line_by_line(tmp_path):
+    root = _project(tmp_path)
+    transcript = tmp_path / "take.json"
+    segments = [
+        {"text": HELLO, "start": 0.5, "end": 1.5, "speaker": "carl"},
+        {"text": FINE, "start": 2.5, "end": 3.3, "speaker": "carl"},
+    ]
+    transcript.write_text(json.dumps({"segments": segments}), encoding="utf-8")
+    report = import_recordings(
+        root, _take(tmp_path), transcript=transcript, license=LICENSE
+    )
+    assert [t.line for t in report.takes] == ["s1/0", "s1/1"]
+    assert not any(t.added for t in report.takes)
