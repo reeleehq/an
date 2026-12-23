@@ -219,3 +219,51 @@ def test_the_encoding_guard_sees_a_call_over_several_lines(tmp_path):
         if isinstance(n, _ast.Call) and not any(k.arg == "encoding" for k in n.keywords)
     ]
     assert [c.func.attr for c in calls] == ["write_text", "read_text"]
+
+
+def _readme_blocks(lang: str) -> list[str]:
+    """The README's ``lang`` code blocks, outermost fences only."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    fences = re.finditer(r"^(`{3,})(\w*)[^\n]*\n(.*?)^\1$", text, re.M | re.S)
+    return [m.group(3) for m in fences if m.group(2) == lang]
+
+
+@pytest.mark.genre("cutout_animation")
+def test_the_readme_s_first_scene_reads_as_it_says():
+    """The scene a newcomer copies. Joining its lines (a prose reflow did) made
+    the meta block unreadable and two speakers one."""
+    import an.genres
+    from an.ir.sync import markdown_to_ir
+
+    an.genres.load()  # `[thinking]` is the genre's sugar; the CLI loads it too
+    (md,) = _readme_blocks("markdown")
+    scene = markdown_to_ir(md)
+    (shot,) = scene.timeline
+    assert (scene.meta.title, scene.meta.fps) == ("Park Bench", 24)
+    assert (scene.meta.resolution.width, scene.meta.resolution.height) == (640, 360)
+    assert shot.duration == 6 and shot.camera is not None
+    assert [e.id for e in shot.entities] == ["park_bg", "charlie", "maya"]
+    assert [d.speaker for d in shot.dialogue] == ["charlie", "maya"]
+
+
+@pytest.mark.genre("cutout_animation")
+def test_the_readme_s_python_imports_what_exists():
+    """Every ``from x import y`` in the README's Python blocks resolves. Parsed,
+    not run: the examples render."""
+    import ast
+    import importlib
+
+    imports = [
+        (node.module, alias.name)
+        for block in _readme_blocks("python")
+        for node in ast.walk(ast.parse(block))
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+    ]
+    assert ("cutan.audio", "WordTimingsLipSync") in imports
+    missing = [
+        f"{module}.{name}"
+        for module, name in imports
+        if not hasattr(importlib.import_module(module), name)
+    ]
+    assert not missing
