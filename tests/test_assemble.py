@@ -24,6 +24,7 @@ from an.adapters._base import RenderResult
 from an.assemble import (
     AssemblyError,
     _cue_placement,
+    _probe_stream,
     film_duration,
     MixPlan,
     Placement,
@@ -766,3 +767,22 @@ def test_a_wipe_sweeps_the_incoming_shot_across_and_shortens_the_film(tmp_path, 
         edge = (_SIZE[0] * (j + 1)) // 5  # overlap frame j of k=4: (j+1)/(k+1)
         assert (row[:edge] == (0, 0, 255)).all() and (row[edge:] == (255, 0, 0)).all(), j
     assert len(_decode_rgb(out)) == 16  # a wipe overlaps like a dissolve
+
+
+def test_a_film_joins_in_a_folder_with_an_apostrophe(tmp_path):
+    """The cut-only join reads its list back when a folder is named "Maya's film":
+    ffmpeg ends a quoted path at the first bare apostrophe."""
+    folder = tmp_path / "Maya's film's"
+    folder.mkdir()
+    shots = []
+    for name in ("a", "b"):
+        shot = folder / f"{name}.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+             "color=c=red:s=64x48:r=10:d=0.5", "-pix_fmt", "yuv420p", str(shot)],
+            check=True,
+        )  # fmt: skip
+        shots.append(shot)
+    out = folder / "film.mp4"
+    render_mod._ffmpeg_concat(shots, out)
+    assert int(_probe_stream(out)["nb_frames"]) == 10
