@@ -376,7 +376,7 @@ def orchestrate(
 
     ``tts`` and ``lipsync`` accept either a provider name string or a
     provider instance — useful for callers (e.g. ``muvid``) that want
-    to inject a :class:`an.audio.WordTimingsLipSync` driven by their
+    to inject a :class:`cutan.audio.WordTimingsLipSync` driven by their
     own alignment store, instead of letting ``an`` re-transcribe. ``tts``
     defaults to each voice's own provider (an#305), as ``an render`` does.
 

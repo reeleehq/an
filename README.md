@@ -3,7 +3,8 @@
 AI-driven structured animation in Python. The user is the **director**; an AI agent (Claude Opus 4.7) is the **assistant orchestrator**; existing animation libraries (a custom 2D-cutout runtime, Manim, Remotion) are the **executors**.
 
 ```bash
-pip install an
+pip install an               # the engine, the CLI and the MCP server
+pip install "an[cutout]"     # adds the cut-out genre (the cutan package): characters, faces, lip-sync, impact clips
 ```
 
 Renamed from `anima` (PyPI conflict). Repo: <https://github.com/reeleehq/an>.
@@ -25,7 +26,7 @@ an preview my-scene                                       # live in-browser prev
 an iterate my-scene "make Maya laugh longer and warmer"   # free-text → IR patch → invalidate caches
 an render my-scene                                        # re-renders only the affected shot
 
-# Character authoring (Phase 11a)
+# Character authoring: needs the cutout extra
 an character new maya --seed maya-warm                    # generate a DiceBear-backed character
 an character new bob --offline                            # offline-only: deterministic geometric fallback
 an character mouths maya                                  # regenerate the 9-shape mouth set + its viseme@happy / viseme@sad variants
@@ -34,7 +35,7 @@ an character validate maya                                # check parts, mouth s
 an character silhouette maya --other bob                  # silhouette test (IoU score)
 an character preview maya --open-browser                  # HTML viewer cycling all 9 visemes
 
-# Synthetic impact clips with exact ground truth (for scoring sub-frame timing)
+# Synthetic impact clips with exact ground truth, for scoring sub-frame timing: needs the cutout extra
 an impacts clip out/ --kind air --fps 30 --exposure 0.5 --jitter-sd 0.012
 an impacts clip-set out/set --fps 24,30,60                # objects x kinds x fps x shutter, + index.json
 ```
@@ -57,19 +58,22 @@ my-scene/
 └── .an/                # decisions log + agent memory
 ```
 
-Authoring happens in `scene.md`:
+Authoring happens in `scene.md` (this one has characters, so it needs the cutout extra):
 
 ````markdown
 # Park Bench
 
 ```yaml meta
-title: Park Bench duration: 12 fps: 24 resolution: { width: 640, height: 360 }
+title: Park Bench
+fps: 24
+resolution: { width: 640, height: 360 }
 ```
 
 ## Shot s1 (cutout)
 
 ```yaml shot
-duration: 6 camera: { move: push_in }
+duration: 6
+camera: { move: push_in }
 ```
 
 ```yaml entities
@@ -79,7 +83,8 @@ duration: 6 camera: { move: push_in }
 ```
 
 ```dialogue
-charlie [thinking]: Did you ever wonder why we always meet here? maya [amused]: Because the pigeons trust us.
+charlie [thinking]: Did you ever wonder why we always meet here?
+maya [amused]: Because the pigeons trust us.
 ```
 ````
 
@@ -178,13 +183,13 @@ For a deeper as-built reference (module-by-module map, control flows, key invari
 
 ### Injecting word timings (no whisper redundancy)
 
-When the caller already has authoritative word-level alignment data (e.g. from a separate lyric-alignment pipeline), `an` can skip its own transcription pass entirely:
+When the caller already has authoritative word-level alignment data (e.g. from a separate lyric-alignment pipeline), `an` can skip its own transcription pass entirely (the lip-sync providers are `cutan`'s, so this needs the cutout extra):
 
 ```python
-from an.audio import StaticWordTimings, WordTimingsLipSync
 from an.orchestrate import orchestrate
+from cutan.audio import StaticWordTimings, WordTimingsLipSync
 
-timings = [("hello", 0.5, 1.0), ("world", 1.2, 1.8), ...]
+timings = [("hello", 0.5, 1.0), ("world", 1.2, 1.8)]  # and so on
 lipsync = WordTimingsLipSync(StaticWordTimings(timings, label="my-aligner"))
 
 orchestrate("my-scene", lipsync=lipsync)
