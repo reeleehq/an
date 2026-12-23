@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-23
+- **`scene.md` keeps every field of `Meta` and stays readable**: rewriting the meta block dropped `voice_loudness` and `notes`; the writer now takes its keys from `Meta`'s own fields, and `notes` is a key of the block instead of loose prose nothing read back. A pair saved before keeps the value its JSON holds. A line break inside a dialogue text or a title is written as a space: it used to make a file the next merge could not parse, which lost the author's prose.
 - **A film joins in a folder with an apostrophe in its name**: the cut-only join wrote its ffmpeg list unescaped, so a project under `Maya's film/` with two or more shots rendered every shot and then failed. Both joins now write their list through `an.assemble.concat_list_entry`.
 
 ## 2026-12-22
