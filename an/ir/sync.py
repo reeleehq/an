@@ -7,7 +7,7 @@ Markdown convention (v0.1, kept simple — extended in P5):
 
     # <title>
 
-    Optional prose intro (saved to meta.notes).
+    Optional prose intro (stays in the file; the IR does not hold it).
 
     ```yaml meta
     title: Park Bench
@@ -299,6 +299,24 @@ def unset_unwritten_duration(scene: SceneIR, md_text: str) -> SceneIR:
     return scene
 
 
+#: Meta fields the writer left out of ``scene.md`` until 2026-12-23: a pair it
+#: saved before holds them in the JSON only.
+_ONCE_UNWRITTEN_META: tuple[str, ...] = ("notes", "voice_loudness")
+
+
+def _without_unwritten_meta(scene: SceneIR, md_text: str) -> SceneIR:
+    """``scene`` as an older writer spelled it: with each
+    :data:`_ONCE_UNWRITTEN_META` field unset that ``md_text``, its ``scene.md``,
+    does not write. A copy; ``scene`` is not touched."""
+    written = _extract_yaml_block(_split_by_shots(md_text)["__global__"], "meta") or {}
+    unset = {
+        name: Meta.model_fields[name].default
+        for name in _ONCE_UNWRITTEN_META
+        if name not in written
+    }
+    return scene.model_copy(update={"meta": scene.meta.model_copy(update=unset)})
+
+
 def _extract_title(md_text: str) -> str:
     for line in md_text.splitlines():
         line = line.strip()
@@ -555,7 +573,7 @@ def _format_dialogue_line(line: Dialogue) -> str:
         ref = line.voice_ref
         if (
             not _DIALOGUE_VOICE_RE.match(f"voice {ref}")
-            or "\n" in ref
+            or ref != _one_line(ref)
             or ref != ref.strip()
         ):
             # Writing it would make scene.md unreadable (the first hand edit
@@ -569,8 +587,17 @@ def _format_dialogue_line(line: Dialogue) -> str:
     # One line of dialogue is one line of the file, so a line break in the text
     # (every kind the reader splits on) is written as a space. The JSON keeps
     # the text as it was given.
-    text = " ".join(filter(None, map(str.strip, line.text.splitlines())))
-    return f"{head}: {text}"
+    return f"{head}: {_one_line(line.text)}"
+
+
+def _one_line(text: str) -> str:
+    """``text`` with each line break, of every kind the reader splits on, a space.
+
+    >>> _one_line("Hello.\\n\\n  And you?"), _one_line(" as it is ")
+    ('Hello. And you?', ' as it is ')
+    """
+    lines = text.splitlines()
+    return text if lines == [text] else " ".join(filter(None, map(str.strip, lines)))
 
 
 def _format_seconds(value: float) -> str:
@@ -973,7 +1000,7 @@ def _md_fence(key: FenceKey, body: str) -> str:
 
 
 def _md_title_line(scene: SceneIR) -> str:
-    return f"# {scene.meta.title or 'Untitled'}"
+    return f"# {_one_line(scene.meta.title) or 'Untitled'}"
 
 
 def _md_shot_heading(shot: Shot) -> str:
@@ -1248,7 +1275,7 @@ def _patch_markdown(existing: str, old: SceneIR, new: SceneIR) -> str:
     if _md_title_line(old) != _md_title_line(new) or not _H1_RE.search(head):
         line = _md_title_line(new)
         head = (
-            _H1_RE.sub(line, head, count=1)
+            _H1_RE.sub(lambda _: line, head, count=1)  # a title is not a template
             if _H1_RE.search(head)
             else line + "\n\n" + head
         )
@@ -1793,7 +1820,8 @@ def _scene_side(md_path: Path, json_path: Path) -> _Side:
     # reverted the author's edit in scene.md (an#411).
     try:
         json_scene = _json_scene(json_path, md_text)
-        if _md_canonical(md_text) == _md_canonical(ir_to_markdown(json_scene)):
+        said = _without_unwritten_meta(json_scene, md_text)
+        if _md_canonical(md_text) == _md_canonical(ir_to_markdown(said)):
             return _Side("tie_agrees", json_scene, md_text, md_mtime, json_mtime)
         return _Side("tie_md", markdown_to_ir(md_text), md_text, md_mtime, json_mtime)
     except Exception:  # noqa: BLE001 - an unreadable side: the JSON read says why

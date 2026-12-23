@@ -358,3 +358,36 @@ def test_a_line_break_in_dialogue_is_written_as_a_space(brk):
     assert len(back) == len(scene.timeline[0].dialogue)
     assert back[0].text == "Hello there. bob: and you?"
     assert "This paragraph is not in the IR." in out
+
+
+@pytest.mark.parametrize("name", ["notes", "voice_loudness"])
+def test_a_pair_saved_before_the_writer_wrote_a_key_keeps_it(tmp_path, name):
+    """`scene.md` without the key beside a JSON of the same age that has it is
+    what the older writer left, not an edit: the JSON's scene stands, stamps
+    and all, and the next write puts the key in `scene.md`."""
+    (tmp_path / "scene.md").write_text(AUTHORED, encoding="utf-8")
+    sync(tmp_path)
+    store = ScenesStore(tmp_path)
+    scene = store["main"]
+    setattr(scene.meta, name, getattr(Meta(**{name: SET_META[name]}), name))
+    scene.timeline[0].dialogue[0].audio_ref = "sha256:" + "3" * 64
+    store["main"] = scene
+    (tmp_path / "scene.md").write_text(AUTHORED, encoding="utf-8")
+    _tie(tmp_path)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert not sync(tmp_path).wrote_json
+    kept = store["main"]
+    assert getattr(kept.meta, name) == getattr(scene.meta, name)
+    assert kept.timeline[0].dialogue[0].audio_ref
+    store["main"] = kept
+    assert f"{name}:" in (tmp_path / "scene.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("title", ["A\n## Shot q (cutout)", "Back\\slash \\1"])
+def test_any_title_is_one_heading(title):
+    scene = markdown_to_ir(AUTHORED)
+    scene.meta.title = title
+    back = markdown_to_ir(merge_markdown(AUTHORED, scene))
+    assert back.meta.title == title
+    assert [s.id for s in back.timeline] == [s.id for s in scene.timeline]
