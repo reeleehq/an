@@ -9,6 +9,7 @@ import shutil
 
 import pytest
 
+from an.cli_status import exit_code_of
 from an.ir.schema import AssetRef, Captions, Shot
 from an.ir.sync import ir_to_markdown
 from an.orchestrate import validate_project
@@ -58,6 +59,11 @@ def _project(folder, *, doc_font=None, override=None, captions=None, sibling=Non
     return folder
 
 
+def _errors(project, **options):
+    findings = validate_project(project, **options).findings
+    return [f.description for f in findings if f.severity == "error"]
+
+
 PLACES = ["doc_font", "override", "captions", "sibling"]
 
 
@@ -67,8 +73,7 @@ def test_a_font_outside_the_project_is_an_error_wherever_it_is_named(
 ):
     project = _project(tmp_path / "p", **{place: str(font)})
     assert validate_project(project).passed
-    report = validate_project(project, fonts_inside=True)
-    errors = [f.description for f in report.findings if f.severity == "error"]
+    errors = _errors(project, fonts_inside=True)
     assert errors and all("outside the project folder" in e for e in errors)
 
 
@@ -86,10 +91,8 @@ def test_the_answer_does_not_say_whether_the_file_exists(tmp_path, font, there):
     if not there:
         font.unlink()
     project = _project(tmp_path / "p", doc_font="../../../../outside.ttf")
-    [found] = validate_project(project, fonts_inside=True).findings
-    assert (
-        "'../../../../outside.ttf' is outside the project folder" in found.description
-    )
+    [found] = _errors(project, fonts_inside=True)
+    assert "'../../../../outside.ttf' is outside the project folder" in found
 
 
 def test_a_link_out_of_the_folder_and_a_home_folder_are_outside(tmp_path, font):
@@ -109,5 +112,5 @@ def test_a_link_out_of_the_folder_and_a_home_folder_are_outside(tmp_path, font):
 def test_the_command_line_has_the_option(tmp_path, font):
     project = str(_project(tmp_path / "p", override=str(font)))
     assert "passed" in validate(project)
-    with pytest.raises(SystemExit):
-        validate(project, fonts_inside=True)
+    refused = validate(project, fonts_inside=True)
+    assert "outside the project folder" in refused and exit_code_of(refused) == 1
