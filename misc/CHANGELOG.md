@@ -3,6 +3,9 @@
 AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
+## 2026-12-23
+- **A film joins in a folder with an apostrophe in its name**: the cut-only join wrote its ffmpeg list unescaped, so a project under `Maya's film/` with two or more shots rendered every shot and then failed. Both joins now write their list through `an.assemble.concat_list_entry`.
+
 ## 2026-12-22
 - previz: a file the page asks for that the filesystem cannot give (name too long, unreadable, symlink loop) answers 404 instead of raising in the route handler (an#785).
 - scene.md: an unknown key in a ```yaml shot block is reported by `an validate`, with the nearest known key (an#917).

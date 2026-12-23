@@ -1,1 +1,0 @@
-- **A film joins in a folder with an apostrophe in its name**: the cut-only join wrote its ffmpeg list unescaped, so a project under `Maya's film/` with two or more shots rendered every shot and then failed. Both joins now write their list through `an.assemble.concat_list_entry`.
