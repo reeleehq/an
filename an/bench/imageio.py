@@ -122,7 +122,10 @@ RGB_PIX_FMT: str = "rgb24"
 
 #: The frame filename pattern the renderer writes. Imported rather than
 #: restated so a rename cannot desynchronise the two.
-from an.media.frames import DEFAULT_FRAME_PNG_PATTERN  # noqa: E402
+from an.media.frames import (  # noqa: E402, F401
+    DEFAULT_FRAME_PNG_PATTERN,
+    ffmpeg_frame_pattern,
+)
 
 
 class BenchDecodeError(RuntimeError):
@@ -144,7 +147,7 @@ def source_rgb_command(frames_dir: Path) -> list[str]:
         "-start_number",
         "0",
         "-i",
-        str(frames_dir / DEFAULT_FRAME_PNG_PATTERN),
+        ffmpeg_frame_pattern(frames_dir),
         "-pix_fmt",
         RGB_PIX_FMT,
         "-f",
@@ -162,7 +165,7 @@ def source_yuv_command(frames_dir: Path) -> list[str]:
         "-start_number",
         "0",
         "-i",
-        str(frames_dir / DEFAULT_FRAME_PNG_PATTERN),
+        ffmpeg_frame_pattern(frames_dir),
         "-vf",
         SOURCE_SCALE_FILTER,
         "-pix_fmt",
@@ -329,7 +332,7 @@ def lossless_encode_command(
         "-framerate",
         str(fps),
         "-i",
-        str(frames_dir / DEFAULT_FRAME_PNG_PATTERN),
+        ffmpeg_frame_pattern(frames_dir),
         # The same explicit conversion the delivered mux performs (an#148).
         # NOT optional and not cosmetic: this leg's whole contract is "the qp0
         # decode's luma plane IS the plane libx264 received". On a build where

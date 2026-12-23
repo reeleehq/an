@@ -395,11 +395,26 @@ def _split_by_shots(md_text: str) -> dict[str, Any]:
     return {"__global__": global_text, "__shots__": shots}
 
 
+def _yaml_of(body: str, label: str) -> Any:
+    """What a ```yaml ``label`` block holds; a refusal when it is not valid YAML.
+
+    >>> _yaml_of("duration: [2", "shot")  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    an.ir.sync.SceneMarkdownError: YAML block 'shot' is not valid YAML: ...
+    """
+    try:
+        return yaml.safe_load(body)
+    except (yaml.YAMLError, ValueError) as e:  # (a date that is none is a ValueError)
+        raise SceneMarkdownError(
+            f"YAML block {label!r} is not valid YAML: {' '.join(str(e).split())}"
+        ) from e
+
+
 def _extract_yaml_block(text: str, label: str) -> dict[str, Any] | None:
     for m in _FENCE_RE.finditer(text):
         lang, lbl, body = m.group(1), m.group(2), m.group(3)
         if lang == "yaml" and lbl == label:
-            data = yaml.safe_load(body) or {}
+            data = _yaml_of(body, label) or {}
             if not isinstance(data, dict):
                 raise SceneMarkdownError(f"YAML block {label!r} must be a mapping")
             return data
@@ -932,7 +947,7 @@ def _extract_yaml_list_block(text: str, label: str) -> list[Any] | None:
     for m in _FENCE_RE.finditer(text):
         lang, lbl, body = m.group(1), m.group(2), m.group(3)
         if lang == "yaml" and lbl == label:
-            data = yaml.safe_load(body)
+            data = _yaml_of(body, label)
             if data is None:
                 return []
             if not isinstance(data, list):

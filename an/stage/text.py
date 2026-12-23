@@ -54,9 +54,11 @@ from __future__ import annotations
 
 import math
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Literal, Mapping, Sequence
+from typing import Any, Callable, Iterator, Literal, Mapping, Sequence
 
 from pydantic import (
     BaseModel,
@@ -77,6 +79,8 @@ __all__ = [
     "TextDescriptor",
     "Counter",
     "TextFontError",
+    "fonts_kept_inside",
+    "font_path",
     "TextLayoutError",
     "TextOutlineWarning",
     "TextHaloWarning",
@@ -709,21 +713,83 @@ class TextLayout:
     bounds: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
 
 
+#: The folder that holds every font file while :func:`fonts_kept_inside` is entered.
+_FONTS_INSIDE: ContextVar[Path | None] = ContextVar("fonts_inside", default=None)
+
+
+@contextmanager
+def fonts_kept_inside(folder: str | Path) -> Iterator[None]:
+    """While entered, a font outside ``folder`` is refused, wherever it is named
+    (an#921): a text document, an entity's override, the captions, another scene.
+
+    A context and not an argument, because the rule belongs to the two places
+    that turn a ``font`` into a file, and a new way to name one gets there by
+    itself; an argument would have to be handed on by each step in between.
+
+    >>> with fonts_kept_inside("project"):
+    ...     font_path("../a.ttf", "project/assets").name
+    ...     font_path("../../a.ttf", "project/assets")
+    Traceback (most recent call last):
+    ValueError: font '../../a.ttf' is outside the project folder, where every font has to be
+    """
+    token = _FONTS_INSIDE.set(Path(folder).expanduser().resolve())
+    try:
+        yield
+    finally:
+        _FONTS_INSIDE.reset(token)
+
+
+def font_path(font: str, base_dir: Path | str | None) -> Path | None:
+    """The file that ``font`` names, or ``None`` for a relative one without a
+    ``base_dir``. A ``ValueError`` when it names none that may be opened.
+
+    Under :func:`fonts_kept_inside` the path given back is the one that was judged,
+    with its links followed: it is what has to be opened. A refusal comes before the
+    file is looked for, so it never says whether there is one.
+
+    >>> font_path("a.ttf", "assets").as_posix(), font_path("a.ttf", None)
+    ('assets/a.ttf', None)
+    """
+    folder = _FONTS_INSIDE.get()
+    named = Path(font)  # (to a Path, "./~/a.ttf" is "~/a.ttf")
+    if folder is None:
+        try:
+            named = named.expanduser()
+        except RuntimeError as e:  # "~nobody/a.ttf"
+            raise ValueError(f"font {font!r}: {e}") from e
+    if base_dir is None and not named.is_absolute():
+        return None
+    path = named if base_dir is None else Path(base_dir, named)
+    if folder is None:
+        return path
+    if not str(named).startswith("~"):
+        try:
+            path = path.resolve()
+            if path.is_relative_to(folder):
+                return path
+        except (OSError, RuntimeError, ValueError):  # a loop of links, a null byte
+            pass
+    raise ValueError(
+        f"font {font!r} is outside the project folder, where every font has to be"
+    )
+
+
 def _font_request(desc: TextDescriptor, base_dir: Path | None) -> tuple[str, ...]:
     from tituli import EMBEDDED
 
     if desc.font is None:
         return (EMBEDDED,)
-    path = Path(desc.font).expanduser()
-    if not path.is_absolute():
-        if base_dir is None:
-            raise TextFontError(
-                f"text {desc.name!r}: font {desc.font!r} is a relative path, and "
-                "there is no directory to resolve it against (the props store "
-                "has no filesystem root). Give an absolute path, or keep the "
-                "font beside the text document in an on-disk props store."
-            )
-        path = Path(base_dir) / path
+    try:
+        path = font_path(desc.font, base_dir)
+    except ValueError as e:
+        raise TextFontError(f"text {desc.name!r}: {e}") from e
+    if path is None:
+        raise TextFontError(
+            f"text {desc.name!r}: font {desc.font!r} is a relative path, and "
+            "there is no directory to resolve it against (the props store "
+            "has no filesystem root). Give an absolute path, or keep the "
+            "font beside the text document in an on-disk props store."
+        )
     if not path.is_file():
         raise TextFontError(
             f"text {desc.name!r}: font {desc.font!r} is not a file (looked at "

@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from an.base import BT709_SCALE_FILTER, MP4_FASTSTART_ARGS
-from an.media.frames import DEFAULT_FRAME_PNG_PATTERN
+from an.media.frames import ffmpeg_frame_pattern
 
 if TYPE_CHECKING:  # pragma: no cover - types only
     from an.adapters._base import RenderContext
@@ -207,7 +207,7 @@ def mux_frames(
     # the frame stage performs — and so there is one place that turns
     # `None` into the module default, which is the seam the lever pulls.
     resolved = check_pix_fmt(pix_fmt)
-    pattern = str(frames_dir / DEFAULT_FRAME_PNG_PATTERN)
+    pattern = ffmpeg_frame_pattern(frames_dir)
     cmd = [
         "ffmpeg",
         "-y",

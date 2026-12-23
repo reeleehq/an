@@ -216,6 +216,8 @@ def extract_frames(
     """Extract frames from ``media_path`` at ``fps`` to ``out_dir``."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    from an.media.frames import ffmpeg_frame_pattern
+
     cmd = [
         "ffmpeg",
         "-y",
@@ -225,7 +227,7 @@ def extract_frames(
         str(media_path),
         "-vf",
         f"fps={fps}",
-        str(out_dir / pattern),
+        ffmpeg_frame_pattern(out_dir, pattern),
     ]
     subprocess.run(cmd, check=True, capture_output=True)
     return sorted(out_dir.glob("frame_*.png"))

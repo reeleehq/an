@@ -530,14 +530,17 @@ class _PropsWithCaptions(Mapping):
 def _caption_font(captions: Captions, base_dir: Path | str | None) -> str | None:
     if captions.font is None:
         return None
-    path = Path(captions.font).expanduser()
-    if not path.is_absolute():
-        if base_dir is None:
-            raise CaptionError(
-                f"captions font {captions.font!r} is relative and there is no "
-                "project directory to resolve it against; give an absolute path"
-            )
-        path = Path(base_dir) / path
+    from an.stage.text import font_path
+
+    try:
+        path = font_path(captions.font, base_dir)
+    except ValueError as e:
+        raise CaptionError(f"captions: {e}") from e
+    if path is None:
+        raise CaptionError(
+            f"captions font {captions.font!r} is relative and there is no "
+            "project directory to resolve it against; give an absolute path"
+        )
     return str(path)
 
 
