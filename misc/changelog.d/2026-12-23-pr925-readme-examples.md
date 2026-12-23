@@ -1,1 +1,0 @@
-- **The README's examples work as written**: the first `scene.md` has its lines back, the word-timings example imports from `cutan.audio`, and the commands that need the `cutout` extra say so. Two tests read the README.
