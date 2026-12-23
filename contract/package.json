@@ -7,7 +7,7 @@
   "homepage": "https://github.com/thorwhalen/an/tree/main/contract",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thorwhalen/an.git",
+    "url": "git+https://github.com/reeleehq/an.git",
     "directory": "contract"
   },
   "bugs": "https://github.com/thorwhalen/an/issues",
