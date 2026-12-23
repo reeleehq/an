@@ -14,7 +14,7 @@ from an.ir.schema import AssetRef, Captions, Shot
 from an.ir.sync import ir_to_markdown
 from an.orchestrate import validate_project
 from an.project import init, load
-from an.stage.text import font_outside_problem, fonts_kept_inside
+from an.stage.text import font_path, fonts_kept_inside
 from an.tools import validate
 
 
@@ -102,11 +102,21 @@ def test_a_link_out_of_the_folder_and_a_home_folder_are_outside(tmp_path, font):
         os.symlink(font, link)
     except OSError:
         pytest.skip("no symbolic links here")
+    outside = ("a.ttf", str(link), "~/a.ttf", "./~/a.ttf", ".//~/a.ttf", "a\0.ttf")
     with fonts_kept_inside(tmp_path / "p"):
-        for name in ("a.ttf", str(link), "~/a.ttf", "~nobody-here/a.ttf", "a\0.ttf"):
-            assert font_outside_problem(name, tmp_path / "p"), name
-        assert font_outside_problem("b.ttf", tmp_path / "p") is None
-    assert font_outside_problem(str(font), None) is None  # the rule ends with the block
+        for name in (*outside, "~nobody-here/a.ttf", "./~nobody-here/a.ttf"):
+            with pytest.raises(ValueError, match="outside the project folder"):
+                font_path(name, tmp_path / "p")
+        judged = (tmp_path / "p" / "b.ttf").resolve()
+        assert font_path("../p/b.ttf", tmp_path / "p") == judged
+    assert font_path(str(font), None) == font  # the rule ends with the block
+
+
+@pytest.mark.parametrize("place", PLACES)
+@pytest.mark.parametrize("inside", [True, False])
+def test_the_home_of_nobody_is_an_error_and_no_traceback(tmp_path, place, inside):
+    project = _project(tmp_path / "p", **{place: "~nobody-here/a.ttf"})
+    assert any("~nobody-here" in e for e in _errors(project, fonts_inside=inside))
 
 
 def test_the_command_line_has_the_option(tmp_path, font):

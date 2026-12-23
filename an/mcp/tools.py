@@ -110,12 +110,14 @@ def scene_schema(document: str = "scene") -> dict[str, Any]:
     return model.model_json_schema()
 
 
-def validate_scene(project_dir: str) -> dict[str, Any]:
-    """Validate the project's scene (schema and semantics): ``{passed, findings}``."""
+def validate_scene(project_dir: str, fonts_inside: bool = False) -> dict[str, Any]:
+    """Validate the project's scene (schema and semantics): ``{passed, findings}``.
+    With ``fonts_inside``, a font file outside the project folder is an error: ask for
+    it when somebody else wrote the project."""
     from an.orchestrate import validate_project
 
     _loaded()
-    report = validate_project(project_dir)
+    report = validate_project(project_dir, fonts_inside=fonts_inside)
     return {
         "passed": report.passed,
         "findings": [

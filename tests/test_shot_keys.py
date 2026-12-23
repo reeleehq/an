@@ -62,7 +62,12 @@ def test_every_shot_key_the_writer_writes_is_on_the_readers_list():
 
 @pytest.mark.parametrize("in_step", [True, False], ids=["json in step", "md newer"])
 @pytest.mark.parametrize(
-    "block, body", [("shot", "duration: [2"), ("actions", "- {type: set")]
+    "block, body",
+    [
+        ("shot", "duration: [2"),
+        ("shot", "duration: 2026-13-45"),
+        ("actions", "- {type: set"),
+    ],
 )
 def test_a_block_that_is_not_yaml_is_a_finding(tmp_path, in_step, block, body):
     """an#919: nothing was said of it, or it ended in a traceback."""

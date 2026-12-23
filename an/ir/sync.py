@@ -404,7 +404,7 @@ def _yaml_of(body: str, label: str) -> Any:
     """
     try:
         return yaml.safe_load(body)
-    except yaml.YAMLError as e:
+    except (yaml.YAMLError, ValueError) as e:  # (a date that is none is a ValueError)
         raise SceneMarkdownError(
             f"YAML block {label!r} is not valid YAML: {' '.join(str(e).split())}"
         ) from e
