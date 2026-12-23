@@ -1,1 +1,0 @@
-- **A transcript JSON of timed segments keeps its lines**: `{"segments": [{"text", "start", "end"}, ...]}`, the shape Whisper writes, was read as a list of words and folded into one line, losing its speakers and cuts.
