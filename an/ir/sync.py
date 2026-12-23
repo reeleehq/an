@@ -566,7 +566,11 @@ def _format_dialogue_line(line: Dialogue) -> str:
                 "no leading or trailing space)"
             )
         head += f" (voice {ref})"
-    return f"{head}: {line.text}"
+    # One line of dialogue is one line of the file, so a line break in the text
+    # (every kind the reader splits on) is written as a space. The JSON keeps
+    # the text as it was given.
+    text = " ".join(filter(None, map(str.strip, line.text.splitlines())))
+    return f"{head}: {text}"
 
 
 def _format_seconds(value: float) -> str:
@@ -928,18 +932,15 @@ def ir_to_markdown(scene: SceneIR) -> str:
     True
 
     This writes the WHOLE document in the writer's own formatting, and keeps no
-    prose but ``meta.notes``. Updating an existing ``scene.md`` goes through
-    :func:`merge_markdown`, which keeps the author's text wherever the content
-    did not change.
+    prose (``meta.notes`` is a key of the meta block). Updating an existing
+    ``scene.md`` goes through :func:`merge_markdown`, which keeps the author's
+    text wherever the content did not change.
     """
     parts: list[str] = [_md_title_line(scene) + "\n"]
     parts.append(_md_fence(_META_FENCE, _md_meta_body(scene)) + "\n")
     world_body = _md_world_body(scene)
     if world_body is not None:
         parts.append(_md_fence(_WORLD_FENCE, world_body) + "\n")
-
-    if scene.meta.notes:
-        parts.append(scene.meta.notes.rstrip() + "\n")
 
     for shot in scene.timeline:
         parts.append(_md_shot_text(shot))
@@ -998,33 +999,17 @@ def _md_meta_body(scene: SceneIR) -> str:
         },
         "default_renderer": scene.meta.default_renderer,
     }
-    if scene.meta.step_hz is not None:
-        meta_dict["step_hz"] = scene.meta.step_hz
-    if scene.meta.px_per_metre is not None:  # an#805, same rule
-        meta_dict["px_per_metre"] = scene.meta.px_per_metre
-    # Written only when set, like `step_hz`: this writer ENUMERATES the meta
-    # keys, so a field added to `Meta` and not named here silently drops on
-    # write — which is the an#89 trap, and the reason a round-trip test is the
-    # thing that catches it (an#112).
-    if scene.meta.style_pack:
-        meta_dict["style_pack"] = scene.meta.style_pack
-    if scene.meta.default_easing is not None:  # an#166, same rule
-        easing = scene.meta.default_easing
-        meta_dict["default_easing"] = (
-            list(easing) if isinstance(easing, tuple) else easing
-        )
-    if scene.meta.sounds:
-        meta_dict["sounds"] = [
-            c.model_dump(exclude_defaults=True) for c in scene.meta.sounds
-        ]
-    if scene.meta.captions is not None:  # an#175, same rule
-        meta_dict["captions"] = scene.meta.captions.model_dump(exclude_defaults=True)
-    if scene.meta.closing_transition is not None:  # an#389, same rule
-        meta_dict["closing_transition"] = scene.meta.closing_transition.model_dump(
-            exclude_defaults=True
-        )
-    if scene.meta.light is not None:  # catalogue D1, same rule
-        meta_dict["light"] = scene.meta.light.model_dump(mode="json", exclude_none=True)
+    # Every other field, by `Meta`'s own list and only when set: a field added to
+    # `Meta` is written without being named here (an#89 and an#112 are the fields
+    # an enumeration forgot).
+    rest = [
+        name
+        for name in type(scene.meta).model_fields
+        if name not in meta_dict and name != "duration"
+    ]
+    meta_dict |= scene.meta.model_dump(
+        mode="json", include=set(rest), exclude_defaults=True
+    )
     return yaml.safe_dump(meta_dict, sort_keys=False).rstrip()
 
 

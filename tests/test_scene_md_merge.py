@@ -15,6 +15,7 @@ import warnings
 
 import pytest
 
+from an.ir.schema import Meta, SceneIR
 from an.ir.sync import (
     MarkdownMergeWarning,
     ir_to_markdown,
@@ -293,3 +294,67 @@ def test_a_render_s_write_back_no_longer_reverts_the_edit(tmp_path):
     scene.timeline[0].dialogue[0].audio_ref = "sha256:" + "2" * 64  # a render's stamp
     store["main"] = scene
     assert (tmp_path / "scene.md").read_text(encoding="utf-8") == edited
+
+
+# --- what the writer must not lose --------------------------------------------
+
+#: A value that is not the default, for every field of `Meta`. A field added to
+#: `Meta` without a value here fails the test below, by name.
+SET_META = {
+    "title": "Alice & Bob",
+    "author": "A. Author",
+    "duration": 4.0,
+    "fps": 24,
+    "resolution": {"width": 640, "height": 360},
+    "default_renderer": "manim",
+    "notes": "Shot on glass.",
+    "step_hz": 12.0,
+    "style_pack": "paper",
+    "default_easing": "linear",
+    "sounds": [{"sound": "rain", "at": 1.0}],
+    "captions": {"max_lines": 1},
+    "closing_transition": {"kind": "fade", "duration": 0.5},
+    "voice_loudness": {"target_lufs": -20.0},
+    "light": {"key": "upper_left"},
+    "px_per_metre": 235.0,
+}
+
+
+@pytest.mark.parametrize("name", sorted(Meta.model_fields))
+def test_every_meta_field_is_written_and_read_back(name):
+    assert name in SET_META, f"give Meta.{name} a value in SET_META"
+    meta = Meta(**{"title": "T", name: SET_META[name]})
+    assert getattr(meta, name) != getattr(Meta(), name), "not a set value"
+    back = markdown_to_ir(ir_to_markdown(SceneIR(meta=meta))).meta
+    assert getattr(back, name) == getattr(meta, name)
+
+
+def test_a_rewritten_meta_block_keeps_the_voice_loudness():
+    """A change of title rewrites the meta block; the author's levelling stays."""
+    md = AUTHORED.replace("fps: 24\n", "fps: 24\nvoice_loudness: -20\n")
+    scene = markdown_to_ir(md)
+    scene.meta.title = "Alice and Bob"
+    out = merge_markdown(md, scene)
+    assert markdown_to_ir(out).meta.voice_loudness.target_lufs == -20.0
+
+
+def test_an_unset_meta_field_is_not_written():
+    body = ir_to_markdown(SceneIR(meta=Meta(title="T")))
+    unset = set(SET_META) - {"title", "author", "fps", "resolution", "default_renderer"}
+    assert not [name for name in unset if f"{name}:" in body]
+
+
+@pytest.mark.parametrize("brk", ["\n", "\r\n", "\n\n  ", "\u2028", "\x0b"])
+def test_a_line_break_in_dialogue_is_written_as_a_space(brk):
+    """One dialogue line is one line of `scene.md`. A text with a line break made
+    a file the next merge could not parse, and the author's prose went with it."""
+    scene = markdown_to_ir(AUTHORED)
+    scene.timeline[0].dialogue[0].text = f"Hello there.{brk}bob: and you?"
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        out = merge_markdown(AUTHORED, scene)
+        assert merge_markdown(out, scene) == out  # the next write changes nothing
+    back = markdown_to_ir(out).timeline[0].dialogue
+    assert len(back) == len(scene.timeline[0].dialogue)
+    assert back[0].text == "Hello there. bob: and you?"
+    assert "This paragraph is not in the IR." in out
