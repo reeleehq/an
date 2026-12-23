@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -836,7 +836,10 @@ window.runMermaid = runMermaid;</script>
 
 <span class="c1">#: The frame filename pattern the renderer writes. Imported rather than</span>
 <span class="c1">#: restated so a rename cannot desynchronise the two.</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">an.media.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">an.media.frames</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: E402, F401</span>
+    <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">,</span>
+    <span class="n">ffmpeg_frame_pattern</span><span class="p">,</span>
+<span class="p">)</span>
 
 
 <div class="viewcode-block" id="BenchDecodeError">
@@ -863,7 +866,7 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"-start_number"</span><span class="p">,</span>
         <span class="s2">"0"</span><span class="p">,</span>
         <span class="s2">"-i"</span><span class="p">,</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">frames_dir</span> <span class="o">/</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">),</span>
+        <span class="n">ffmpeg_frame_pattern</span><span class="p">(</span><span class="n">frames_dir</span><span class="p">),</span>
         <span class="s2">"-pix_fmt"</span><span class="p">,</span>
         <span class="n">RGB_PIX_FMT</span><span class="p">,</span>
         <span class="s2">"-f"</span><span class="p">,</span>
@@ -884,7 +887,7 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"-start_number"</span><span class="p">,</span>
         <span class="s2">"0"</span><span class="p">,</span>
         <span class="s2">"-i"</span><span class="p">,</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">frames_dir</span> <span class="o">/</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">),</span>
+        <span class="n">ffmpeg_frame_pattern</span><span class="p">(</span><span class="n">frames_dir</span><span class="p">),</span>
         <span class="s2">"-vf"</span><span class="p">,</span>
         <span class="n">SOURCE_SCALE_FILTER</span><span class="p">,</span>
         <span class="s2">"-pix_fmt"</span><span class="p">,</span>
@@ -1063,7 +1066,7 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"-framerate"</span><span class="p">,</span>
         <span class="nb">str</span><span class="p">(</span><span class="n">fps</span><span class="p">),</span>
         <span class="s2">"-i"</span><span class="p">,</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">frames_dir</span> <span class="o">/</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">),</span>
+        <span class="n">ffmpeg_frame_pattern</span><span class="p">(</span><span class="n">frames_dir</span><span class="p">),</span>
         <span class="c1"># The same explicit conversion the delivered mux performs (an#148).</span>
         <span class="c1"># NOT optional and not cosmetic: this leg's whole contract is "the qp0</span>
         <span class="c1"># decode's luma plane IS the plane libx264 received". On a build where</span>

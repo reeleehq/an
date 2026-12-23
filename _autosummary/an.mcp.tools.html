@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -710,7 +710,7 @@ decision 3): their presets, methods and analysers are part of the answer.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.mcp.tools.start_render" title="an.mcp.tools.start_render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start_render</span></code></a>(project_dir[, strict_assets, ...])</p></td>
 <td><p>Start rendering the project to an mp4; returns <code class="docutils literal notranslate"><span class="pre">{job}</span></code> at once — poll <a class="reference internal" href="#an.mcp.tools.job_status" title="an.mcp.tools.job_status"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_status()</span></code></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.mcp.tools.validate_scene" title="an.mcp.tools.validate_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_scene</span></code></a>(project_dir)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.mcp.tools.validate_scene" title="an.mcp.tools.validate_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_scene</span></code></a>(project_dir[, fonts_inside])</p></td>
 <td><p>Validate the project's scene (schema and semantics): <code class="docutils literal notranslate"><span class="pre">{passed,</span> <span class="pre">findings}</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#an.mcp.tools.vocabulary" title="an.mcp.tools.vocabulary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vocabulary</span></code></a>([kind, owner])</p></td>
@@ -805,8 +805,10 @@ ones, and the missing capabilities (with remedies) of the rest.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="an.mcp.tools.validate_scene">
-<span class="sig-prename descclassname"><span class="pre">an.mcp.tools.</span></span><span class="sig-name descname"><span class="pre">validate_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/mcp/tools.html#validate_scene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.mcp.tools.validate_scene" title="Link to this definition">#</a></dt>
-<dd><p>Validate the project’s scene (schema and semantics): <code class="docutils literal notranslate"><span class="pre">{passed,</span> <span class="pre">findings}</span></code>.</p>
+<span class="sig-prename descclassname"><span class="pre">an.mcp.tools.</span></span><span class="sig-name descname"><span class="pre">validate_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fonts_inside</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/mcp/tools.html#validate_scene"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.mcp.tools.validate_scene" title="Link to this definition">#</a></dt>
+<dd><p>Validate the project’s scene (schema and semantics): <code class="docutils literal notranslate"><span class="pre">{passed,</span> <span class="pre">findings}</span></code>.
+With <code class="docutils literal notranslate"><span class="pre">fonts_inside</span></code>, a font file outside the project folder is an error: ask for
+it when somebody else wrote the project.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span></p>

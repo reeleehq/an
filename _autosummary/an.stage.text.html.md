@@ -68,8 +68,10 @@ recorded in the compiled document.
 
 ### Functions
 
-| [`halo_paint`](#an.stage.text.halo_paint)(halo, \*, em, ink)                     | `halo` (a `tituli.Halo`) at a type size of `em` pixels, under glyphs drawn in `ink`: its em sizes in pixels, its colour (unset = the opposite of the ink, `tituli.color.ink_for`) and its final alpha.                                                                                    |
+| [`fonts_kept_inside`](#an.stage.text.fonts_kept_inside)(folder)                         | While entered, a font outside `folder` is refused, wherever it is named (an#921): a text document, an entity's override, the captions, another scene.                                                                                                                                     |
 |----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`font_path`](#an.stage.text.font_path)(font, base_dir)                         | The file that `font` names, or `None` for a relative one without a `base_dir`.                                                                                                                                                                                                            |
+| [`halo_paint`](#an.stage.text.halo_paint)(halo, \*, em, ink)                     | `halo` (a `tituli.Halo`) at a type size of `em` pixels, under glyphs drawn in `ink`: its em sizes in pixels, its colour (unset = the opposite of the ink, `tituli.color.ink_for`) and its final alpha.                                                                                    |
 | [`halo_engine_problem`](#an.stage.text.halo_engine_problem)(units, renderer)              | What stops `renderer` drawing these units' halos, or `None`.                                                                                                                                                                                                                              |
 | [`resolve_text`](#an.stage.text.resolve_text)(document[, overrides])               | The text block an entity draws: its stored document with `overrides` on top.                                                                                                                                                                                                              |
 | [`font_base_dir`](#an.stage.text.font_base_dir)(props_store, ref)                   | What a relative `font` path resolves against: the text document's own directory in an on-disk props store — `None` for an in-memory one, where a relative path then RAISES rather than resolving against the working directory (which would make the picture depend on where you ran it). |
@@ -453,6 +455,43 @@ directory (which would make the picture depend on where you ran it).
 
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.text.font_path(font, base_dir)
+
+The file that `font` names, or `None` for a relative one without a
+`base_dir`. A `ValueError` when it names none that may be opened.
+
+Under [`fonts_kept_inside()`](#an.stage.text.fonts_kept_inside) the path given back is the one that was judged,
+with its links followed: it is what has to be opened. A refusal comes before the
+file is looked for, so it never says whether there is one.
+
+```pycon
+>>> font_path("a.ttf", "assets").as_posix(), font_path("a.ttf", None)
+('assets/a.ttf', None)
+```
+
+* **Return type:**
+  [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.text.fonts_kept_inside(folder)
+
+While entered, a font outside `folder` is refused, wherever it is named
+(an#921): a text document, an entity’s override, the captions, another scene.
+
+A context and not an argument, because the rule belongs to the two places
+that turn a `font` into a file, and a new way to name one gets there by
+itself; an argument would have to be handed on by each step in between.
+
+```pycon
+>>> with fonts_kept_inside("project"):
+...     font_path("../a.ttf", "project/assets").name
+...     font_path("../../a.ttf", "project/assets")
+Traceback (most recent call last):
+ValueError: font '../../a.ttf' is outside the project folder, where every font has to be
+```
+
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
 ### an.stage.text.halo_engine_problem(units, renderer)
 

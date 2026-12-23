@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1741,7 +1741,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    resampler's rounding) the last frame is HELD; past it, the extra frames</span>
 <span class="sd">    are dropped — so the shot has exactly the frames the film's timeline gives it.</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">an.media.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">,</span> <span class="n">frame_path</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.media.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">ffmpeg_frame_pattern</span><span class="p">,</span> <span class="n">frame_path</span>
 
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">resolution</span>
     <span class="n">vf</span> <span class="o">=</span> <span class="p">(</span>
@@ -1755,7 +1755,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">frames_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
         <span class="s2">"ffmpeg"</span><span class="p">,</span> <span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"-loglevel"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"-i"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">video</span><span class="p">),</span> <span class="s2">"-vf"</span><span class="p">,</span> <span class="n">vf</span><span class="p">,</span>
-        <span class="s2">"-start_number"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">frames_dir</span> <span class="o">/</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">),</span>
+        <span class="s2">"-start_number"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="n">ffmpeg_frame_pattern</span><span class="p">(</span><span class="n">frames_dir</span><span class="p">),</span>
     <span class="p">]</span>  <span class="c1"># fmt: skip</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>

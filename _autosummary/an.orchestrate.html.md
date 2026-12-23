@@ -121,7 +121,7 @@ rather than the leaf (an#98 review). A pass-through cannot drift.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.orchestrate.validate_project(project_dir, `*`, fps=None, strict_assets=False, scene_file='scene.md')
+### an.orchestrate.validate_project(project_dir, `*`, fps=None, strict_assets=False, scene_file='scene.md', fonts_inside=False)
 
 Schema + semantic validation of the scene at `project_dir` (`scene.md`,
 or the project’s other `scene_file`, an#539).
@@ -143,6 +143,10 @@ warning is invisible to an agent reading `an validate`’s findings.
 --strict-assets` will: each stage shot is compiled the way the render
 compiles it, refusing stand-ins, and what it refuses is an error on that
 shot; the library pins are checked strictly too.
+
+`fonts_inside` (an#921) is for a project someone else wrote: a font file
+outside the project folder is an error, whichever document or scene file
+names it. A font no shot uses is not read, and not judged.
 
 * **Return type:**
   [`ValidationReport`](an.ir.validate.html.md#an.ir.validate.ValidationReport)

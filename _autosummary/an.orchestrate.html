@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -814,7 +814,7 @@ rather than the leaf (an#98 review). A pass-through cannot drift.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="an.orchestrate.validate_project">
-<span class="sig-prename descclassname"><span class="pre">an.orchestrate.</span></span><span class="sig-name descname"><span class="pre">validate_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_dir</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict_assets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scene.md'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/orchestrate.html#validate_project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.orchestrate.validate_project" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">an.orchestrate.</span></span><span class="sig-name descname"><span class="pre">validate_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_dir</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict_assets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scene.md'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fonts_inside</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/orchestrate.html#validate_project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.orchestrate.validate_project" title="Link to this definition">#</a></dt>
 <dd><p>Schema + semantic validation of the scene at <code class="docutils literal notranslate"><span class="pre">project_dir</span></code> (<code class="docutils literal notranslate"><span class="pre">scene.md</span></code>,
 or the project’s other <code class="docutils literal notranslate"><span class="pre">scene_file</span></code>, an#539).</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">scene.md</span></code> that does not PARSE — a dialogue line in no accepted shape
@@ -831,6 +831,9 @@ warning is invisible to an agent reading <code class="code docutils literal notr
 <span class="pre">--strict-assets</span></code> will: each stage shot is compiled the way the render
 compiles it, refusing stand-ins, and what it refuses is an error on that
 shot; the library pins are checked strictly too.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fonts_inside</span></code> (an#921) is for a project someone else wrote: a font file
+outside the project folder is an error, whichever document or scene file
+names it. A font no shot uses is not read, and not judged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="an.ir.validate.html#an.ir.validate.ValidationReport" title="an.ir.validate.ValidationReport"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidationReport</span></code></a></span></p>

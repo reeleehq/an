@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -771,9 +771,11 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BaseModel</span><span class="p">,</span>
@@ -794,6 +796,8 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"TextDescriptor"</span><span class="p">,</span>
     <span class="s2">"Counter"</span><span class="p">,</span>
     <span class="s2">"TextFontError"</span><span class="p">,</span>
+    <span class="s2">"fonts_kept_inside"</span><span class="p">,</span>
+    <span class="s2">"font_path"</span><span class="p">,</span>
     <span class="s2">"TextLayoutError"</span><span class="p">,</span>
     <span class="s2">"TextOutlineWarning"</span><span class="p">,</span>
     <span class="s2">"TextHaloWarning"</span><span class="p">,</span>
@@ -1465,21 +1469,89 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<span class="c1">#: The folder that holds every font file while :func:`fonts_kept_inside` is entered.</span>
+<span class="n">_FONTS_INSIDE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"fonts_inside"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="fonts_kept_inside">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.text.html#an.stage.text.fonts_kept_inside">[docs]</a>
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fonts_kept_inside</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""While entered, a font outside ``folder`` is refused, wherever it is named</span>
+<span class="sd">    (an#921): a text document, an entity's override, the captions, another scene.</span>
+
+<span class="sd">    A context and not an argument, because the rule belongs to the two places</span>
+<span class="sd">    that turn a ``font`` into a file, and a new way to name one gets there by</span>
+<span class="sd">    itself; an argument would have to be handed on by each step in between.</span>
+
+<span class="sd">    &gt;&gt;&gt; with fonts_kept_inside("project"):</span>
+<span class="sd">    ...     font_path("../a.ttf", "project/assets").name</span>
+<span class="sd">    ...     font_path("../../a.ttf", "project/assets")</span>
+<span class="sd">    Traceback (most recent call last):</span>
+<span class="sd">    ValueError: font '../../a.ttf' is outside the project folder, where every font has to be</span>
+<span class="sd">    """</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">_FONTS_INSIDE</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">_FONTS_INSIDE</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="font_path">
+<a class="viewcode-back" href="../../../_autosummary/an.stage.text.html#an.stage.text.font_path">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">font_path</span><span class="p">(</span><span class="n">font</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The file that ``font`` names, or ``None`` for a relative one without a</span>
+<span class="sd">    ``base_dir``. A ``ValueError`` when it names none that may be opened.</span>
+
+<span class="sd">    Under :func:`fonts_kept_inside` the path given back is the one that was judged,</span>
+<span class="sd">    with its links followed: it is what has to be opened. A refusal comes before the</span>
+<span class="sd">    file is looked for, so it never says whether there is one.</span>
+
+<span class="sd">    &gt;&gt;&gt; font_path("a.ttf", "assets").as_posix(), font_path("a.ttf", None)</span>
+<span class="sd">    ('assets/a.ttf', None)</span>
+<span class="sd">    """</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">_FONTS_INSIDE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">named</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">font</span><span class="p">)</span>  <span class="c1"># (to a Path, "./~/a.ttf" is "~/a.ttf")</span>
+    <span class="k">if</span> <span class="n">folder</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">named</span> <span class="o">=</span> <span class="n">named</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  <span class="c1"># "~nobody/a.ttf"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"font </span><span class="si">{</span><span class="n">font</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">if</span> <span class="n">base_dir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">named</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">named</span> <span class="k">if</span> <span class="n">base_dir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Path</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="n">named</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">folder</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">path</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"~"</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">path</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>  <span class="c1"># a loop of links, a null byte</span>
+            <span class="k">pass</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"font </span><span class="si">{</span><span class="n">font</span><span class="si">!r}</span><span class="s2"> is outside the project folder, where every font has to be"</span>
+    <span class="p">)</span></div>
+
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_font_request</span><span class="p">(</span><span class="n">desc</span><span class="p">:</span> <span class="n">TextDescriptor</span><span class="p">,</span> <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">tituli</span><span class="w"> </span><span class="kn">import</span> <span class="n">EMBEDDED</span>
 
     <span class="k">if</span> <span class="n">desc</span><span class="o">.</span><span class="n">font</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">EMBEDDED</span><span class="p">,)</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">desc</span><span class="o">.</span><span class="n">font</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">base_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">TextFontError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"text </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: font </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">font</span><span class="si">!r}</span><span class="s2"> is a relative path, and "</span>
-                <span class="s2">"there is no directory to resolve it against (the props store "</span>
-                <span class="s2">"has no filesystem root). Give an absolute path, or keep the "</span>
-                <span class="s2">"font beside the text document in an on-disk props store."</span>
-            <span class="p">)</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">base_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">path</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">font_path</span><span class="p">(</span><span class="n">desc</span><span class="o">.</span><span class="n">font</span><span class="p">,</span> <span class="n">base_dir</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TextFontError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"text </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TextFontError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"text </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: font </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">font</span><span class="si">!r}</span><span class="s2"> is a relative path, and "</span>
+            <span class="s2">"there is no directory to resolve it against (the props store "</span>
+            <span class="s2">"has no filesystem root). Give an absolute path, or keep the "</span>
+            <span class="s2">"font beside the text document in an on-disk props store."</span>
+        <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
         <span class="k">raise</span> <span class="n">TextFontError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"text </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: font </span><span class="si">{</span><span class="n">desc</span><span class="o">.</span><span class="n">font</span><span class="si">!r}</span><span class="s2"> is not a file (looked at "</span>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -734,6 +734,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"DEFAULT_FRAME_PNG_PATTERN"</span><span class="p">,</span>
+    <span class="s2">"ffmpeg_frame_pattern"</span><span class="p">,</span>
     <span class="s2">"frame_path"</span><span class="p">,</span>
     <span class="s2">"missing_frames"</span><span class="p">,</span>
 <span class="p">]</span>
@@ -741,6 +742,23 @@ window.runMermaid = runMermaid;</script>
 <span class="c1">#: The printf pattern of a frame file. ffmpeg reads the same pattern, so a</span>
 <span class="c1">#: rename here is a rename of every mux's input argument too.</span>
 <span class="n">DEFAULT_FRAME_PNG_PATTERN</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"frame_</span><span class="si">%06d</span><span class="s2">.png"</span>
+
+
+<div class="viewcode-block" id="ffmpeg_frame_pattern">
+<a class="viewcode-back" href="../../../_autosummary/an.media.frames.html#an.media.ffmpeg_frame_pattern">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ffmpeg_frame_pattern</span><span class="p">(</span>
+    <span class="n">frames_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_FRAME_PNG_PATTERN</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``pattern`` in ``frames_dir`` as ffmpeg must be given it, to read or to write.</span>
+
+<span class="sd">    ffmpeg takes the whole path for the pattern, folder included, so a ``%`` in</span>
+<span class="sd">    the folder's name is written ``%%`` (an#926).</span>
+
+<span class="sd">    &gt;&gt;&gt; Path(ffmpeg_frame_pattern("50% off")).as_posix()</span>
+<span class="sd">    '50%% off/frame_%06d.png'</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">frames_dir</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"%"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%%</span><span class="s2">"</span><span class="p">))</span> <span class="o">/</span> <span class="n">pattern</span><span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="frame_path">

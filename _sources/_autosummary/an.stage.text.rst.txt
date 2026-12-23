@@ -20,6 +20,8 @@ an.stage.text
 
    .. autosummary::
    
+      fonts_kept_inside
+      font_path
       halo_paint
       halo_engine_problem
       resolve_text

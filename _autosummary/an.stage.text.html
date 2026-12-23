@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -732,6 +732,12 @@ recorded in the compiled document.</p>
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.text.fonts_kept_inside" title="an.stage.text.fonts_kept_inside"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fonts_kept_inside</span></code></a>(folder)</p></td>
+<td><p>While entered, a font outside <code class="docutils literal notranslate"><span class="pre">folder</span></code> is refused, wherever it is named (an#921): a text document, an entity's override, the captions, another scene.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.stage.text.font_path" title="an.stage.text.font_path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">font_path</span></code></a>(font, base_dir)</p></td>
+<td><p>The file that <code class="docutils literal notranslate"><span class="pre">font</span></code> names, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a relative one without a <code class="docutils literal notranslate"><span class="pre">base_dir</span></code>.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#an.stage.text.halo_paint" title="an.stage.text.halo_paint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">halo_paint</span></code></a>(halo, *, em, ink)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">halo</span></code> (a <code class="docutils literal notranslate"><span class="pre">tituli.Halo</span></code>) at a type size of <code class="docutils literal notranslate"><span class="pre">em</span></code> pixels, under glyphs drawn in <code class="docutils literal notranslate"><span class="pre">ink</span></code>: its em sizes in pixels, its colour (unset = the opposite of the ink, <code class="docutils literal notranslate"><span class="pre">tituli.color.ink_for</span></code>) and its final alpha.</p></td>
 </tr>
@@ -1289,6 +1295,47 @@ directory (which would make the picture depend on where you ran it).</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="an.stage.text.font_path">
+<span class="sig-prename descclassname"><span class="pre">an.stage.text.</span></span><span class="sig-name descname"><span class="pre">font_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/text.html#font_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.text.font_path" title="Link to this definition">#</a></dt>
+<dd><p>The file that <code class="docutils literal notranslate"><span class="pre">font</span></code> names, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a relative one without a
+<code class="docutils literal notranslate"><span class="pre">base_dir</span></code>. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when it names none that may be opened.</p>
+<p>Under <a class="reference internal" href="#an.stage.text.fonts_kept_inside" title="an.stage.text.fonts_kept_inside"><code class="xref py py-func docutils literal notranslate"><span class="pre">fonts_kept_inside()</span></code></a> the path given back is the one that was judged,
+with its links followed: it is what has to be opened. A refusal comes before the
+file is looked for, so it never says whether there is one.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">font_path</span><span class="p">(</span><span class="s2">"a.ttf"</span><span class="p">,</span> <span class="s2">"assets"</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">(),</span> <span class="n">font_path</span><span class="p">(</span><span class="s2">"a.ttf"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="go">('assets/a.ttf', None)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.stage.text.fonts_kept_inside">
+<span class="sig-prename descclassname"><span class="pre">an.stage.text.</span></span><span class="sig-name descname"><span class="pre">fonts_kept_inside</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/text.html#fonts_kept_inside"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.text.fonts_kept_inside" title="Link to this definition">#</a></dt>
+<dd><p>While entered, a font outside <code class="docutils literal notranslate"><span class="pre">folder</span></code> is refused, wherever it is named
+(an#921): a text document, an entity’s override, the captions, another scene.</p>
+<p>A context and not an argument, because the rule belongs to the two places
+that turn a <code class="docutils literal notranslate"><span class="pre">font</span></code> into a file, and a new way to name one gets there by
+itself; an argument would have to be handed on by each step in between.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">fonts_kept_inside</span><span class="p">(</span><span class="s2">"project"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">font_path</span><span class="p">(</span><span class="s2">"../a.ttf"</span><span class="p">,</span> <span class="s2">"project/assets"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+<span class="gp">... </span>    <span class="n">font_path</span><span class="p">(</span><span class="s2">"../../a.ttf"</span><span class="p">,</span> <span class="s2">"project/assets"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="gr">ValueError</span>: <span class="n">font '../../a.ttf' is outside the project folder, where every font has to be</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterator" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>[<span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="an.stage.text.halo_engine_problem">
 <span class="sig-prename descclassname"><span class="pre">an.stage.text.</span></span><span class="sig-name descname"><span class="pre">halo_engine_problem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">units</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/stage/text.html#halo_engine_problem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.stage.text.halo_engine_problem" title="Link to this definition">#</a></dt>
 <dd><p>What stops <code class="docutils literal notranslate"><span class="pre">renderer</span></code> drawing these units’ halos, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
@@ -1574,6 +1621,8 @@ swap declaration states it (<code class="docutils literal notranslate"><span cla
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.font_base_dir"><code class="docutils literal notranslate"><span class="pre">font_base_dir()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.font_path"><code class="docutils literal notranslate"><span class="pre">font_path()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.fonts_kept_inside"><code class="docutils literal notranslate"><span class="pre">fonts_kept_inside()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.halo_engine_problem"><code class="docutils literal notranslate"><span class="pre">halo_engine_problem()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.halo_paint"><code class="docutils literal notranslate"><span class="pre">halo_paint()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.stage.text.layout_text"><code class="docutils literal notranslate"><span class="pre">layout_text()</span></code></a></li>

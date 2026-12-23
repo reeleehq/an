@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -676,34 +676,37 @@ these sinks’ output and stays where it is.</p>
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.block_mean_resolve" title="an.media.block_mean_resolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">block_mean_resolve</span></code></a>(frame, factor)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.ffmpeg_frame_pattern" title="an.media.ffmpeg_frame_pattern"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ffmpeg_frame_pattern</span></code></a>(frames_dir[, pattern])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code> in <code class="docutils literal notranslate"><span class="pre">frames_dir</span></code> as ffmpeg must be given it, to read or to write.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.media.block_mean_resolve" title="an.media.block_mean_resolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">block_mean_resolve</span></code></a>(frame, factor)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">(H*k,</span> <span class="pre">W*k,</span> <span class="pre">C)</span></code> uint8 -&gt; <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> uint8, by an exact <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">x</span> <span class="pre">k</span></code> mean.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.media.check_factor" title="an.media.check_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_factor</span></code></a>(factor)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.check_factor" title="an.media.check_factor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_factor</span></code></a>(factor)</p></td>
 <td><p>Validate a supersample factor, or refuse with the reason.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.check_frame_samples" title="an.media.check_frame_samples"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_frame_samples</span></code></a>(frame_samples, *, ...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.media.check_frame_samples" title="an.media.check_frame_samples"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_frame_samples</span></code></a>(frame_samples, *, ...)</p></td>
 <td><p>Validate <code class="docutils literal notranslate"><span class="pre">frame_samples</span></code> against the render it is for; normalise to tuples.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.media.frame_path" title="an.media.frame_path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_path</span></code></a>(frames_dir, index)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.frame_path" title="an.media.frame_path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_path</span></code></a>(frames_dir, index)</p></td>
 <td><p>Where frame <code class="docutils literal notranslate"><span class="pre">index</span></code> lives in <code class="docutils literal notranslate"><span class="pre">frames_dir</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.get_sink" title="an.media.get_sink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sink</span></code></a>(name, **knobs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.media.get_sink" title="an.media.get_sink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sink</span></code></a>(name, **knobs)</p></td>
 <td><p>A sink by name, built with <code class="docutils literal notranslate"><span class="pre">knobs</span></code>; the error lists what exists.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.media.mean_png_bytes" title="an.media.mean_png_bytes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mean_png_bytes</span></code></a>(shots, *, factor)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.mean_png_bytes" title="an.media.mean_png_bytes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mean_png_bytes</span></code></a>(shots, *, factor)</p></td>
 <td><p>Spatially resolve each screenshot by <code class="docutils literal notranslate"><span class="pre">factor</span></code>, then average them in time.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.missing_frames" title="an.media.missing_frames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">missing_frames</span></code></a>(frames_dir, total_frames)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.media.missing_frames" title="an.media.missing_frames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">missing_frames</span></code></a>(frames_dir, total_frames)</p></td>
 <td><p>The frame indices in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">total_frames)</span></code> that have no file on disk.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.media.register_sink" title="an.media.register_sink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_sink</span></code></a>(name, factory, *[, replace])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.register_sink" title="an.media.register_sink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_sink</span></code></a>(name, factory, *[, replace])</p></td>
 <td><p>Register a sink factory under <code class="docutils literal notranslate"><span class="pre">name</span></code>; refuse a silent replacement.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.sink_names" title="an.media.sink_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sink_names</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#an.media.sink_names" title="an.media.sink_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sink_names</span></code></a>()</p></td>
 <td><p>The registered sink names.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#an.media.temporal_mean" title="an.media.temporal_mean"><code class="xref py py-obj docutils literal notranslate"><span class="pre">temporal_mean</span></code></a>(frames)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#an.media.temporal_mean" title="an.media.temporal_mean"><code class="xref py py-obj docutils literal notranslate"><span class="pre">temporal_mean</span></code></a>(frames)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">k</span></code> equal-shape uint8 frames -&gt; their exact per-pixel mean, uint8.</p></td>
 </tr>
 </tbody>
@@ -878,6 +881,23 @@ costs minutes and this costs microseconds.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#Ellipsis" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code></a>], <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#Ellipsis" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="an.media.ffmpeg_frame_pattern">
+<span class="sig-prename descclassname"><span class="pre">an.media.</span></span><span class="sig-name descname"><span class="pre">ffmpeg_frame_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'frame_%06d.png'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/an/media/frames.html#ffmpeg_frame_pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#an.media.ffmpeg_frame_pattern" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code> in <code class="docutils literal notranslate"><span class="pre">frames_dir</span></code> as ffmpeg must be given it, to read or to write.</p>
+<p>ffmpeg takes the whole path for the pattern, folder included, so a <code class="docutils literal notranslate"><span class="pre">%</span></code> in
+the folder’s name is written <code class="docutils literal notranslate"><span class="pre">%%</span></code> (an#926).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="n">ffmpeg_frame_pattern</span><span class="p">(</span><span class="s2">"50</span><span class="si">% o</span><span class="s2">ff"</span><span class="p">))</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
+<span class="go">'50%% off/frame_%06d.png'</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1075,6 +1095,7 @@ property the impact ground truth relies on.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.block_mean_resolve"><code class="docutils literal notranslate"><span class="pre">block_mean_resolve()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.check_factor"><code class="docutils literal notranslate"><span class="pre">check_factor()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.check_frame_samples"><code class="docutils literal notranslate"><span class="pre">check_frame_samples()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.ffmpeg_frame_pattern"><code class="docutils literal notranslate"><span class="pre">ffmpeg_frame_pattern()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.frame_path"><code class="docutils literal notranslate"><span class="pre">frame_path()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.get_sink"><code class="docutils literal notranslate"><span class="pre">get_sink()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an.media.mean_png_bytes"><code class="docutils literal notranslate"><span class="pre">mean_png_bytes()</span></code></a></li>

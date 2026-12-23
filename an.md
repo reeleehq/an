@@ -1,4 +1,4 @@
-> built 2026-12-23 10:42 UTC from b0134ec (main) · an 0.1.476. Details: build_info.json
+> built 2026-12-23 15:21 UTC from a8c1f74 (main) · an 0.1.477. Details: build_info.json
 
 # index.html.md
 
@@ -183,7 +183,7 @@ The patches are validated against the schema and persisted; affected shots’ ca
 | **CLI**               | `typer` dispatch over `an.tools._dispatch_funcs` (init / validate / sync / check / render / iterate / bench) plus the `an character ...` and `an impacts ...` namespaces                                                                                                                                                                                                                                                                                                                                                            |
 | **Iterate loop**      | `an.iterate` — Anthropic Opus 4.7 + adaptive thinking + structured JSON patches + path-based mutation + cache invalidation                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-For a deeper as-built reference (module-by-module map, control flows, key invariants, content-hash caching strategy), see [`misc/docs/architecture_as_built.md`](misc/docs/architecture_as_built.md). The research reports next to it cover the design space the system was built against — they are not current state, and `wave1_verification.md` is (verified fact, with the URLs each licence was read at).
+For a deeper as-built reference (module-by-module map, control flows, key invariants, content-hash caching strategy), see [`misc/docs/architecture_as_built.md`](). The research reports next to it cover the design space the system was built against — they are not current state, and `wave1_verification.md` is (verified fact, with the URLs each licence was read at).
 
 ### Injecting word timings (no whisper redundancy)
 
@@ -246,11 +246,11 @@ SVG character art *has* shipped — descriptors drive real sprites through `svg_
 
 ## Reference
 
-- [`misc/docs/architecture_as_built.md`](misc/docs/architecture_as_built.md) — module map, control flows, invariants, caching strategy.
-- [`misc/docs/`](misc/docs/) — the design-space research reports, plus [`wave1_verification.md`](misc/docs/wave1_verification.md), which is *verified current fact* rather than design space: licences with the URLs they were read at, and the silent-discard inventory.
-- [`misc/CHANGELOG.md`](misc/CHANGELOG.md) — phase-by-phase what shipped when.
-- [`.claude/skills/`](.claude/skills/) — the skills the agent uses to drive the package (`an` to use it, `an-spec` to interview a director, `an-dev` to work on it, plus `an-dev-licensing` and `an-dev-runtime-assets` for the things that fail silently).
-- [`examples/`](examples/) — the canonical demo scenes. `single_character/` is the smallest thing that renders; `character_gallery/build.py` goes end to end from character creation.
+- [`misc/docs/architecture_as_built.md`]() — module map, control flows, invariants, caching strategy.
+- [`misc/docs/`]() — the design-space research reports, plus [`wave1_verification.md`](), which is *verified current fact* rather than design space: licences with the URLs they were read at, and the silent-discard inventory.
+- [`misc/CHANGELOG.md`]() — phase-by-phase what shipped when.
+- [`.claude/skills/`]() — the skills the agent uses to drive the package (`an` to use it, `an-spec` to interview a director, `an-dev` to work on it, plus `an-dev-licensing` and `an-dev-runtime-assets` for the things that fail silently).
+- [`examples/`]() — the canonical demo scenes. `single_character/` is the smallest thing that renders; `character_gallery/build.py` goes end to end from character creation.
 
 
 # api.html.md
@@ -32871,7 +32871,7 @@ True
 | [`job_status`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.job_status)(job)                                 | A job's state: `running`, `done` (with its `result`) or `failed` (with its `error`).                                                        |
 | [`scene_schema`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.scene_schema)([document])                        | The JSON Schema of a document: `scene` (the scene IR) or `character` (a descriptor).                                                        |
 | [`start_render`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.start_render)(project_dir[, strict_assets, ...]) | Start rendering the project to an mp4; returns `{job}` at once — poll [`job_status()`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.job_status).        |
-| [`validate_scene`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.validate_scene)(project_dir)                     | Validate the project's scene (schema and semantics): `{passed, findings}`.                                                                  |
+| [`validate_scene`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.validate_scene)(project_dir[, fonts_inside])     | Validate the project's scene (schema and semantics): `{passed, findings}`.                                                                  |
 | [`vocabulary`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.vocabulary)([kind, owner])                       | Every registered vocabulary entry (presets, kinds, easings, camera moves, methods, IR fields).                                              |
 | [`vocabulary_entry`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.vocabulary_entry)(entry_id)                      | One vocabulary entry by id (`motion.walk`, `loco.legged_cycle`).                                                                            |
 | [`why_not_method`](_autosummary/an.mcp.tools.html.md#an.mcp.tools.why_not_method)(method, project_dir, name)       | What the character lacks for `method` to apply, each with its remedy (empty: it applies).                                                   |
@@ -32929,9 +32929,11 @@ Start rendering the project to an mp4; returns `{job}` at once — poll [`job_st
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.mcp.tools.validate_scene(project_dir)
+### an.mcp.tools.validate_scene(project_dir, fonts_inside=False)
 
 Validate the project’s scene (schema and semantics): `{passed, findings}`.
+With `fonts_inside`, a font file outside the project folder is an error: ask for
+it when somebody else wrote the project.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
@@ -33141,17 +33143,18 @@ these sinks’ output and stays where it is.
 
 ### Functions
 
-| [`block_mean_resolve`](_autosummary/an.media.html.md#an.media.block_mean_resolve)(frame, factor)           | `(H*k, W*k, C)` uint8 -> `(H, W, C)` uint8, by an exact `k x k` mean.       |
-|----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| [`check_factor`](_autosummary/an.media.html.md#an.media.check_factor)(factor)                        | Validate a supersample factor, or refuse with the reason.                   |
-| [`check_frame_samples`](_autosummary/an.media.html.md#an.media.check_frame_samples)(frame_samples, \*, ...) | Validate `frame_samples` against the render it is for; normalise to tuples. |
-| [`frame_path`](_autosummary/an.media.html.md#an.media.frame_path)(frames_dir, index)               | Where frame `index` lives in `frames_dir`.                                  |
-| [`get_sink`](_autosummary/an.media.html.md#an.media.get_sink)(name, \*\*knobs)                   | A sink by name, built with `knobs`; the error lists what exists.            |
-| [`mean_png_bytes`](_autosummary/an.media.html.md#an.media.mean_png_bytes)(shots, \*, factor)           | Spatially resolve each screenshot by `factor`, then average them in time.   |
-| [`missing_frames`](_autosummary/an.media.html.md#an.media.missing_frames)(frames_dir, total_frames)    | The frame indices in `[0, total_frames)` that have no file on disk.         |
-| [`register_sink`](_autosummary/an.media.html.md#an.media.register_sink)(name, factory, \*[, replace]) | Register a sink factory under `name`; refuse a silent replacement.          |
-| [`sink_names`](_autosummary/an.media.html.md#an.media.sink_names)()                                | The registered sink names.                                                  |
-| [`temporal_mean`](_autosummary/an.media.html.md#an.media.temporal_mean)(frames)                       | `k` equal-shape uint8 frames -> their exact per-pixel mean, uint8.          |
+| [`ffmpeg_frame_pattern`](_autosummary/an.media.html.md#an.media.ffmpeg_frame_pattern)(frames_dir[, pattern])   | `pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.   |
+|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`block_mean_resolve`](_autosummary/an.media.html.md#an.media.block_mean_resolve)(frame, factor)             | `(H*k, W*k, C)` uint8 -> `(H, W, C)` uint8, by an exact `k x k` mean.        |
+| [`check_factor`](_autosummary/an.media.html.md#an.media.check_factor)(factor)                          | Validate a supersample factor, or refuse with the reason.                    |
+| [`check_frame_samples`](_autosummary/an.media.html.md#an.media.check_frame_samples)(frame_samples, \*, ...)   | Validate `frame_samples` against the render it is for; normalise to tuples.  |
+| [`frame_path`](_autosummary/an.media.html.md#an.media.frame_path)(frames_dir, index)                 | Where frame `index` lives in `frames_dir`.                                   |
+| [`get_sink`](_autosummary/an.media.html.md#an.media.get_sink)(name, \*\*knobs)                     | A sink by name, built with `knobs`; the error lists what exists.             |
+| [`mean_png_bytes`](_autosummary/an.media.html.md#an.media.mean_png_bytes)(shots, \*, factor)             | Spatially resolve each screenshot by `factor`, then average them in time.    |
+| [`missing_frames`](_autosummary/an.media.html.md#an.media.missing_frames)(frames_dir, total_frames)      | The frame indices in `[0, total_frames)` that have no file on disk.          |
+| [`register_sink`](_autosummary/an.media.html.md#an.media.register_sink)(name, factory, \*[, replace])   | Register a sink factory under `name`; refuse a silent replacement.           |
+| [`sink_names`](_autosummary/an.media.html.md#an.media.sink_names)()                                  | The registered sink names.                                                   |
+| [`temporal_mean`](_autosummary/an.media.html.md#an.media.temporal_mean)(frames)                         | `k` equal-shape uint8 frames -> their exact per-pixel mean, uint8.           |
 
 ### Classes
 
@@ -33290,6 +33293,21 @@ an.media.shutter.ShutterError: frame_samples has 1 frame(s) but this render has 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
+### an.media.ffmpeg_frame_pattern(frames_dir, pattern='frame_%06d.png')
+
+`pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.
+
+ffmpeg takes the whole path for the pattern, folder included, so a `%` in
+the folder’s name is written `%%` (an#926).
+
+```pycon
+>>> Path(ffmpeg_frame_pattern("50% off")).as_posix()
+'50%% off/frame_%06d.png'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
 ### an.media.frame_path(frames_dir, index)
 
 Where frame `index` lives in `frames_dir`.
@@ -33411,14 +33429,30 @@ from here.
 
 ### Functions
 
-| [`frame_path`](_autosummary/an.media.frames.html.md#an.media.frames.frame_path)(frames_dir, index)            | Where frame `index` lives in `frames_dir`.                          |
-|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-| [`missing_frames`](_autosummary/an.media.frames.html.md#an.media.frames.missing_frames)(frames_dir, total_frames) | The frame indices in `[0, total_frames)` that have no file on disk. |
+| [`ffmpeg_frame_pattern`](_autosummary/an.media.frames.html.md#an.media.frames.ffmpeg_frame_pattern)(frames_dir[, pattern])   | `pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.   |
+|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`frame_path`](_autosummary/an.media.frames.html.md#an.media.frames.frame_path)(frames_dir, index)                 | Where frame `index` lives in `frames_dir`.                                   |
+| [`missing_frames`](_autosummary/an.media.frames.html.md#an.media.frames.missing_frames)(frames_dir, total_frames)      | The frame indices in `[0, total_frames)` that have no file on disk.          |
 
 ### an.media.frames.DEFAULT_FRAME_PNG_PATTERN *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'frame_%06d.png'*
 
 The printf pattern of a frame file. ffmpeg reads the same pattern, so a
 rename here is a rename of every mux’s input argument too.
+
+### an.media.frames.ffmpeg_frame_pattern(frames_dir, pattern='frame_%06d.png')
+
+`pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.
+
+ffmpeg takes the whole path for the pattern, folder included, so a `%` in
+the folder’s name is written `%%` (an#926).
+
+```pycon
+>>> Path(ffmpeg_frame_pattern("50% off")).as_posix()
+'50%% off/frame_%06d.png'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### an.media.frames.frame_path(frames_dir, index)
 
@@ -35234,7 +35268,7 @@ rather than the leaf (an#98 review). A pass-through cannot drift.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### an.orchestrate.validate_project(project_dir, `*`, fps=None, strict_assets=False, scene_file='scene.md')
+### an.orchestrate.validate_project(project_dir, `*`, fps=None, strict_assets=False, scene_file='scene.md', fonts_inside=False)
 
 Schema + semantic validation of the scene at `project_dir` (`scene.md`,
 or the project’s other `scene_file`, an#539).
@@ -35256,6 +35290,10 @@ warning is invisible to an agent reading `an validate`’s findings.
 --strict-assets` will: each stage shot is compiled the way the render
 compiles it, refusing stand-ins, and what it refuses is an error on that
 shot; the library pins are checked strictly too.
+
+`fonts_inside` (an#921) is for a project someone else wrote: a font file
+outside the project folder is an error, whichever document or scene file
+names it. A font no shot uses is not read, and not judged.
 
 * **Return type:**
   [`ValidationReport`](_autosummary/an.ir.validate.html.md#an.ir.validate.ValidationReport)
@@ -45996,8 +46034,10 @@ recorded in the compiled document.
 
 ### Functions
 
-| [`halo_paint`](_autosummary/an.stage.text.html.md#an.stage.text.halo_paint)(halo, \*, em, ink)                     | `halo` (a `tituli.Halo`) at a type size of `em` pixels, under glyphs drawn in `ink`: its em sizes in pixels, its colour (unset = the opposite of the ink, `tituli.color.ink_for`) and its final alpha.                                                                                    |
+| [`fonts_kept_inside`](_autosummary/an.stage.text.html.md#an.stage.text.fonts_kept_inside)(folder)                         | While entered, a font outside `folder` is refused, wherever it is named (an#921): a text document, an entity's override, the captions, another scene.                                                                                                                                     |
 |----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`font_path`](_autosummary/an.stage.text.html.md#an.stage.text.font_path)(font, base_dir)                         | The file that `font` names, or `None` for a relative one without a `base_dir`.                                                                                                                                                                                                            |
+| [`halo_paint`](_autosummary/an.stage.text.html.md#an.stage.text.halo_paint)(halo, \*, em, ink)                     | `halo` (a `tituli.Halo`) at a type size of `em` pixels, under glyphs drawn in `ink`: its em sizes in pixels, its colour (unset = the opposite of the ink, `tituli.color.ink_for`) and its final alpha.                                                                                    |
 | [`halo_engine_problem`](_autosummary/an.stage.text.html.md#an.stage.text.halo_engine_problem)(units, renderer)              | What stops `renderer` drawing these units' halos, or `None`.                                                                                                                                                                                                                              |
 | [`resolve_text`](_autosummary/an.stage.text.html.md#an.stage.text.resolve_text)(document[, overrides])               | The text block an entity draws: its stored document with `overrides` on top.                                                                                                                                                                                                              |
 | [`font_base_dir`](_autosummary/an.stage.text.html.md#an.stage.text.font_base_dir)(props_store, ref)                   | What a relative `font` path resolves against: the text document's own directory in an on-disk props store — `None` for an in-memory one, where a relative path then RAISES rather than resolving against the working directory (which would make the picture depend on where you ran it). |
@@ -46381,6 +46421,43 @@ directory (which would make the picture depend on where you ran it).
 
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.text.font_path(font, base_dir)
+
+The file that `font` names, or `None` for a relative one without a
+`base_dir`. A `ValueError` when it names none that may be opened.
+
+Under [`fonts_kept_inside()`](_autosummary/an.stage.text.html.md#an.stage.text.fonts_kept_inside) the path given back is the one that was judged,
+with its links followed: it is what has to be opened. A refusal comes before the
+file is looked for, so it never says whether there is one.
+
+```pycon
+>>> font_path("a.ttf", "assets").as_posix(), font_path("a.ttf", None)
+('assets/a.ttf', None)
+```
+
+* **Return type:**
+  [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.stage.text.fonts_kept_inside(folder)
+
+While entered, a font outside `folder` is refused, wherever it is named
+(an#921): a text document, an entity’s override, the captions, another scene.
+
+A context and not an argument, because the rule belongs to the two places
+that turn a `font` into a file, and a new way to name one gets there by
+itself; an argument would have to be handed on by each step in between.
+
+```pycon
+>>> with fonts_kept_inside("project"):
+...     font_path("../a.ttf", "project/assets").name
+...     font_path("../../a.ttf", "project/assets")
+Traceback (most recent call last):
+ValueError: font '../../a.ttf' is outside the project folder, where every font has to be
+```
+
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
 ### an.stage.text.halo_engine_problem(units, renderer)
 
@@ -52601,7 +52678,7 @@ scene: the scene file to reconcile (default scene.md; for example scene.studio.m
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.tools.validate(project_dir, fps=0.0, strict_assets=False, scene='scene.md')
+### an.tools.validate(project_dir, fps=0.0, strict_assets=False, scene='scene.md', fonts_inside=False)
 
 Validate the scene at `project_dir`. Prints findings; exits 1 when it reports FAILED, 0 otherwise.
 
@@ -52609,6 +52686,7 @@ project_dir: the an project
 fps: the frame rate `an render --fps` will use, when not the scene’s (0: the scene’s)
 strict_assets: judge the scene as `an render --strict-assets` will: a stand-in for a missing asset is an error (a voice written in words that nobody chose is an info line here: casting comes after the check, and the render is what refuses it)
 scene: the scene file to read, inside the project (default scene.md; for example scene.studio.md, whose JSON twin is ir/scene.studio.json)
+fonts_inside: a font file outside the project folder is an error (for a project someone else wrote)
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
@@ -54694,20 +54772,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 10:42 UTC** from commit b0134ec on branch main, for **an 0.1.476** (from pyproject.toml).
+This documentation was built on **2026-12-23 15:21 UTC** from commit a8c1f74 on branch main, for **an 0.1.477** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.476) is ahead of the latest release on PyPI (0.1.475): these docs describe unreleased code.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | b0134ec731a227709fd3bd4797909c815a49ca30 |
+| Commit              | a8c1f74c1d821ffbafa012da57b1d8619afe5e9c |
 | Branch              | main                                     |
-| Tags at this commit | 0.1.476                                  |
+| Tags at this commit | 0.1.477                                  |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/reeleehq/an           |
 
@@ -54716,15 +54792,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | reeleehq/an                                                                   |
-| Run          | 51309693472                                                                   |
+| Run          | 51365194518                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | bfde885354cbd6f38a714af5431e942b76a93cc5 (in the history of the built commit) |
+| Event commit | f5135d37d0302373ce6d480aafceba306006c475 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.28  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -54743,14 +54819,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.475, older than the documented version (0.1.476).
+Latest release: 0.1.477, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout b0134ec731a227709fd3bd4797909c815a49ca30
-pip install "epythet==0.2.26"
+git checkout a8c1f74c1d821ffbafa012da57b1d8619afe5e9c
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

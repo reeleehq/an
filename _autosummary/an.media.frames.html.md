@@ -24,14 +24,30 @@ from here.
 
 ### Functions
 
-| [`frame_path`](#an.media.frames.frame_path)(frames_dir, index)            | Where frame `index` lives in `frames_dir`.                          |
-|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-| [`missing_frames`](#an.media.frames.missing_frames)(frames_dir, total_frames) | The frame indices in `[0, total_frames)` that have no file on disk. |
+| [`ffmpeg_frame_pattern`](#an.media.frames.ffmpeg_frame_pattern)(frames_dir[, pattern])   | `pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.   |
+|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`frame_path`](#an.media.frames.frame_path)(frames_dir, index)                 | Where frame `index` lives in `frames_dir`.                                   |
+| [`missing_frames`](#an.media.frames.missing_frames)(frames_dir, total_frames)      | The frame indices in `[0, total_frames)` that have no file on disk.          |
 
 ### an.media.frames.DEFAULT_FRAME_PNG_PATTERN *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'frame_%06d.png'*
 
 The printf pattern of a frame file. ffmpeg reads the same pattern, so a
 rename here is a rename of every mux’s input argument too.
+
+### an.media.frames.ffmpeg_frame_pattern(frames_dir, pattern='frame_%06d.png')
+
+`pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.
+
+ffmpeg takes the whole path for the pattern, folder included, so a `%` in
+the folder’s name is written `%%` (an#926).
+
+```pycon
+>>> Path(ffmpeg_frame_pattern("50% off")).as_posix()
+'50%% off/frame_%06d.png'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### an.media.frames.frame_path(frames_dir, index)
 

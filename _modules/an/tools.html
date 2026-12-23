@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -812,6 +812,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
     <span class="n">strict_assets</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">scene</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_SCENE_FILE</span><span class="p">,</span>
+    <span class="n">fonts_inside</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Validate the scene at ``project_dir``. Prints findings; exits 1 when it reports FAILED, 0 otherwise.</span>
 
@@ -819,12 +820,14 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    fps: the frame rate `an render --fps` will use, when not the scene's (0: the scene's)</span>
 <span class="sd">    strict_assets: judge the scene as `an render --strict-assets` will: a stand-in for a missing asset is an error (a voice written in words that nobody chose is an info line here: casting comes after the check, and the render is what refuses it)</span>
 <span class="sd">    scene: the scene file to read, inside the project (default scene.md; for example scene.studio.md, whose JSON twin is ir/scene.studio.json)</span>
+<span class="sd">    fonts_inside: a font file outside the project folder is an error (for a project someone else wrote)</span>
 <span class="sd">    """</span>
     <span class="n">report</span> <span class="o">=</span> <span class="n">validate_project</span><span class="p">(</span>
         <span class="n">project_dir</span><span class="p">,</span>
         <span class="n">fps</span><span class="o">=</span><span class="n">fps</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">strict_assets</span><span class="o">=</span><span class="n">strict_assets</span><span class="p">,</span>
         <span class="n">scene_file</span><span class="o">=</span><span class="n">scene</span><span class="p">,</span>
+        <span class="n">fonts_inside</span><span class="o">=</span><span class="n">fonts_inside</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">passed</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">report</span><span class="o">.</span><span class="n">findings</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"validation: passed, no findings"</span>

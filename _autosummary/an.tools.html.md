@@ -323,7 +323,7 @@ scene: the scene file to reconcile (default scene.md; for example scene.studio.m
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### an.tools.validate(project_dir, fps=0.0, strict_assets=False, scene='scene.md')
+### an.tools.validate(project_dir, fps=0.0, strict_assets=False, scene='scene.md', fonts_inside=False)
 
 Validate the scene at `project_dir`. Prints findings; exits 1 when it reports FAILED, 0 otherwise.
 
@@ -331,6 +331,7 @@ project_dir: the an project
 fps: the frame rate `an render --fps` will use, when not the scene’s (0: the scene’s)
 strict_assets: judge the scene as `an render --strict-assets` will: a stand-in for a missing asset is an error (a voice written in words that nobody chose is an info line here: casting comes after the check, and the render is what refuses it)
 scene: the scene file to read, inside the project (default scene.md; for example scene.studio.md, whose JSON twin is ir/scene.studio.json)
+fonts_inside: a font file outside the project folder is an error (for a project someone else wrote)
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)

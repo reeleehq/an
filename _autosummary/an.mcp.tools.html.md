@@ -39,7 +39,7 @@ True
 | [`job_status`](#an.mcp.tools.job_status)(job)                                 | A job's state: `running`, `done` (with its `result`) or `failed` (with its `error`).                                                        |
 | [`scene_schema`](#an.mcp.tools.scene_schema)([document])                        | The JSON Schema of a document: `scene` (the scene IR) or `character` (a descriptor).                                                        |
 | [`start_render`](#an.mcp.tools.start_render)(project_dir[, strict_assets, ...]) | Start rendering the project to an mp4; returns `{job}` at once — poll [`job_status()`](#an.mcp.tools.job_status).        |
-| [`validate_scene`](#an.mcp.tools.validate_scene)(project_dir)                     | Validate the project's scene (schema and semantics): `{passed, findings}`.                                                                  |
+| [`validate_scene`](#an.mcp.tools.validate_scene)(project_dir[, fonts_inside])     | Validate the project's scene (schema and semantics): `{passed, findings}`.                                                                  |
 | [`vocabulary`](#an.mcp.tools.vocabulary)([kind, owner])                       | Every registered vocabulary entry (presets, kinds, easings, camera moves, methods, IR fields).                                              |
 | [`vocabulary_entry`](#an.mcp.tools.vocabulary_entry)(entry_id)                      | One vocabulary entry by id (`motion.walk`, `loco.legged_cycle`).                                                                            |
 | [`why_not_method`](#an.mcp.tools.why_not_method)(method, project_dir, name)       | What the character lacks for `method` to apply, each with its remedy (empty: it applies).                                                   |
@@ -97,9 +97,11 @@ Start rendering the project to an mp4; returns `{job}` at once — poll [`job_st
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### an.mcp.tools.validate_scene(project_dir)
+### an.mcp.tools.validate_scene(project_dir, fonts_inside=False)
 
 Validate the project’s scene (schema and semantics): `{passed, findings}`.
+With `fonts_inside`, a font file outside the project folder is an error: ask for
+it when somebody else wrote the project.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]

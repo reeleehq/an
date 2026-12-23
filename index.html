@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="_static/documentation_options.js?v=1e3b4003"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -447,7 +447,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 </div>
 </section>
 <section id="persistence-the-project-mall">
-<span id="persistence--the-project-mall"></span><h3>Persistence — the project mall<a class="headerlink" href="#persistence-the-project-mall" title="Link to this heading">#</a></h3>
+<h3>Persistence — the project mall<a class="headerlink" href="#persistence-the-project-mall" title="Link to this heading">#</a></h3>
 <p>Everything long-lived (assets, artifacts, decisions, scene state) goes through a <code class="docutils literal notranslate"><span class="pre">dol</span></code>-backed <code class="docutils literal notranslate"><span class="pre">MutableMapping</span></code> mall:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">an</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_project_mall</span>
 
@@ -471,7 +471,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 <p>The default verifier chain runs <code class="docutils literal notranslate"><span class="pre">LayoutLintVerifier</span></code> (pre + post) and <code class="docutils literal notranslate"><span class="pre">MediaQualityVerifier</span></code> (post). Pass your own list to swap in <code class="docutils literal notranslate"><span class="pre">VisionLMVerifier</span></code> (Claude vision QA) or <code class="docutils literal notranslate"><span class="pre">HumanInTheLoopVerifier</span></code> (interactive approval).</p>
 </section>
 <section id="free-text-iteration-the-spec-s-signature-loop">
-<span id="free-text-iteration-the-specs-signature-loop"></span><h3>Free-text iteration (the spec’s signature loop)<a class="headerlink" href="#free-text-iteration-the-spec-s-signature-loop" title="Link to this heading">#</a></h3>
+<h3>Free-text iteration (the spec’s signature loop)<a class="headerlink" href="#free-text-iteration-the-spec-s-signature-loop" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">an.orchestrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">iterate</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">iterate</span><span class="p">(</span><span class="s2">"my-scene"</span><span class="p">,</span> <span class="s2">"Make Maya's response a bit longer and more affectionate"</span><span class="p">)</span>
@@ -540,7 +540,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 <p><code class="docutils literal notranslate"><span class="pre">orchestrate(...,</span> <span class="pre">tts=,</span> <span class="pre">lipsync=,</span> <span class="pre">parallel=)</span></code> accepts either provider name strings or instances. Plug in any <code class="docutils literal notranslate"><span class="pre">WordTimingProvider</span></code> (structural protocol with <code class="docutils literal notranslate"><span class="pre">name:</span> <span class="pre">str</span></code> and <code class="docutils literal notranslate"><span class="pre">words_for(audio,</span> <span class="pre">transcript=)</span></code> returning <code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> tuples). <code class="docutils literal notranslate"><span class="pre">muvid</span></code> uses this hook to feed <code class="docutils literal notranslate"><span class="pre">lacing</span></code> alignment-store timings straight into the cutout pipeline.</p>
 </section>
 <section id="synthetic-impact-clips-cutan-impacts">
-<span id="synthetic-impact-clips-cutanimpacts"></span><h3>Synthetic impact clips (<code class="docutils literal notranslate"><span class="pre">cutan.impacts</span></code>)<a class="headerlink" href="#synthetic-impact-clips-cutan-impacts" title="Link to this heading">#</a></h3>
+<h3>Synthetic impact clips (<code class="docutils literal notranslate"><span class="pre">cutan.impacts</span></code>)<a class="headerlink" href="#synthetic-impact-clips-cutan-impacts" title="Link to this heading">#</a></h3>
 <p>Structured animations of a stick or a ball striking a surface — or striking <em>the air</em>, a stroke that turns with nothing to hit — on a known tempo grid, filmed by a camera whose frame rate, shutter and capture jitter you choose. Each clip ships a sidecar that keeps three times apart, which is what makes it useful for scoring estimators that try to recover an impact <em>between</em> two frames: the <strong>intended</strong> grid time, the <strong>executed</strong> impact time (grid plus humanisation, in continuous seconds — never snapped to a frame), and <strong>what the frames show</strong> (each frame’s exposure interval and sample instants, per-frame keypoints, and which frames bracket each impact).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cutan.impacts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImpactClipSpec</span><span class="p">,</span> <span class="n">write_impact_clip</span><span class="p">,</span> <span class="n">write_impact_set</span>
 
@@ -570,7 +570,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 </section>
 <hr class="docutils" />
 <section id="what-s-not-in-v0-1">
-<span id="whats-not-in-v01"></span><h2>What’s not in v0.1<a class="headerlink" href="#what-s-not-in-v0-1" title="Link to this heading">#</a></h2>
+<h2>What’s not in v0.1<a class="headerlink" href="#what-s-not-in-v0-1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>3D animation, generative video, interactive output, SaaS hosting, music/sound-effect generation, in-house GUI, or editing of pre-existing video footage. <code class="docutils literal notranslate"><span class="pre">an</span></code> synthesizes; it does not cut.</p></li>
 <li><p>The Manim backend works for placeholder title cards but isn’t doing real shot-to-Manim translation; Remotion + whiteboard are skeleton implementations that respond correctly to <code class="docutils literal notranslate"><span class="pre">can_render</span></code> but can’t produce video yet.</p></li>
@@ -587,7 +587,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 <li><p><a class="reference external" href="https://github.com/reeleehq/an/tree/HEAD/misc/docs"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">misc/docs/</span></code></span></a> — the design-space research reports, plus <a class="reference external" href="https://github.com/reeleehq/an/blob/HEAD/misc/docs/wave1_verification.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">wave1_verification.md</span></code></span></a>, which is <em>verified current fact</em> rather than design space: licences with the URLs they were read at, and the silent-discard inventory.</p></li>
 <li><p><a class="reference external" href="https://github.com/reeleehq/an/blob/HEAD/misc/CHANGELOG.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">misc/CHANGELOG.md</span></code></span></a> — phase-by-phase what shipped when.</p></li>
 <li><p><a class="reference external" href="https://github.com/reeleehq/an/tree/HEAD/.claude/skills"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">.claude/skills/</span></code></span></a> — the skills the agent uses to drive the package (<code class="docutils literal notranslate"><span class="pre">an</span></code> to use it, <code class="docutils literal notranslate"><span class="pre">an-spec</span></code> to interview a director, <code class="docutils literal notranslate"><span class="pre">an-dev</span></code> to work on it, plus <code class="docutils literal notranslate"><span class="pre">an-dev-licensing</span></code> and <code class="docutils literal notranslate"><span class="pre">an-dev-runtime-assets</span></code> for the things that fail silently).</p></li>
-<li><p><a class="reference external" href="examples/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/</span></code></span></a> — the canonical demo scenes. <code class="docutils literal notranslate"><span class="pre">single_character/</span></code> is the smallest thing that renders; <code class="docutils literal notranslate"><span class="pre">character_gallery/build.py</span></code> goes end to end from character creation.</p></li>
+<li><p><a class="reference internal" href="#examples/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/</span></code></span></a> — the canonical demo scenes. <code class="docutils literal notranslate"><span class="pre">single_character/</span></code> is the smallest thing that renders; <code class="docutils literal notranslate"><span class="pre">character_gallery/build.py</span></code> goes end to end from character creation.</p></li>
 </ul>
 <p class="epythet-aggregates">This documentation as a single file: <a href="an.md">an.md</a> (Markdown, for agents).</p>
 <div class="toctree-wrapper compound">
@@ -595,7 +595,7 @@ an<span class="w"> </span>impacts<span class="w"> </span>clip-set<span class="w"
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 10:42 UTC from <a href="https://github.com/reeleehq/an/commit/b0134ec731a227709fd3bd4797909c815a49ca30">b0134ec</a> (main) · an 0.1.476 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 15:21 UTC from <a href="https://github.com/reeleehq/an/commit/a8c1f74c1d821ffbafa012da57b1d8619afe5e9c">a8c1f74</a> (main) · an 0.1.477 · <a href="about-this-build.html">about this build</a></p>
 
                 </article>
               

@@ -8,6 +8,7 @@ an.media
 
    .. autosummary::
    
+      ffmpeg_frame_pattern
       block_mean_resolve
       check_factor
       check_frame_samples

@@ -5,21 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 10:42 UTC** from commit <a href="https://github.com/reeleehq/an/commit/b0134ec731a227709fd3bd4797909c815a49ca30"><code>b0134ec</code></a> on branch <code>main</code>, for **an 0.1.476** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 15:21 UTC** from commit <a href="https://github.com/reeleehq/an/commit/a8c1f74c1d821ffbafa012da57b1d8619afe5e9c"><code>a8c1f74</code></a> on branch <code>main</code>, for **an 0.1.477** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.476) is ahead of the latest release on PyPI (0.1.475): these docs describe unreleased code.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/reeleehq/an/commit/b0134ec731a227709fd3bd4797909c815a49ca30"><code>b0134ec731a227709fd3bd4797909c815a49ca30</code></a> |
+| Commit | <a href="https://github.com/reeleehq/an/commit/a8c1f74c1d821ffbafa012da57b1d8619afe5e9c"><code>a8c1f74c1d821ffbafa012da57b1d8619afe5e9c</code></a> |
 | Branch | <code>main</code> |
-| Tags at this commit | <code>0.1.476</code> |
+| Tags at this commit | <code>0.1.477</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/reeleehq/an</code> |
 
@@ -28,15 +26,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>reeleehq/an</code> |
-| Run | <a href="https://github.com/reeleehq/an/actions/runs/51309693472">51309693472</a> |
+| Run | <a href="https://github.com/reeleehq/an/actions/runs/51365194518">51365194518</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>bfde885354cbd6f38a714af5431e942b76a93cc5</code> (in the history of the built commit) |
+| Event commit | <code>f5135d37d0302373ce6d480aafceba306006c475</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.26 |
+| epythet | 0.2.28 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +53,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/an/0.1.475/">0.1.475</a>, older than the documented version (0.1.476).
+Latest release: <a href="https://pypi.org/project/an/0.1.477/">0.1.477</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout b0134ec731a227709fd3bd4797909c815a49ca30
-pip install "epythet==0.2.26"
+git checkout a8c1f74c1d821ffbafa012da57b1d8619afe5e9c
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

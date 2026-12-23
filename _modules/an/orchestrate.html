@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=ba43c41a"></script>
+    <script src="../../_static/documentation_options.js?v=1e3b4003"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.476" />
+  <meta name="docsearch:version" content="0.1.477" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -728,11 +728,10 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">nullcontext</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">SceneIR</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.validate</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -742,6 +741,7 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.migrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">DocumentMigrationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">an.ir.sync</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SceneMarkdownError</span><span class="p">,</span>
     <span class="n">UnknownShotKeyWarning</span><span class="p">,</span>
     <span class="n">unknown_shot_keys</span><span class="p">,</span>
     <span class="n">DEFAULT_SCENE_FILE</span><span class="p">,</span>
@@ -806,12 +806,18 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_unknown_keys_of</span><span class="p">(</span><span class="n">md_path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">""":func:`an.ir.sync.unknown_shot_keys` of a file; nothing when it cannot be read."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_shot_block_findings</span><span class="p">(</span><span class="n">md_path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""``(severity, message)`` for what the shot blocks of a scene file say that is</span>
+<span class="sd">    not read: a key (:func:`an.ir.sync.unknown_shot_keys`), or a block that does not</span>
+<span class="sd">    parse, which a load does not see once the JSON twin is in step (an#919)."""</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">unknown_shot_keys</span><span class="p">(</span><span class="n">md_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="n">yaml</span><span class="o">.</span><span class="n">YAMLError</span><span class="p">):</span>  <span class="c1"># the load reports these</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">md_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>  <span class="c1"># no such file, not UTF-8: the load reports these</span>
         <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="s2">"warning"</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span> <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">unknown_shot_keys</span><span class="p">(</span><span class="n">text</span><span class="p">)]</span>
+    <span class="k">except</span> <span class="n">SceneMarkdownError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="s2">"error"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">md_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> does not parse: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)]</span>
 
 
 <div class="viewcode-block" id="validate_project">
@@ -822,6 +828,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">strict_assets</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">scene_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">SceneFile</span> <span class="o">=</span> <span class="n">DEFAULT_SCENE_FILE</span><span class="p">,</span>
+    <span class="n">fonts_inside</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidationReport</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Schema + semantic validation of the scene at ``project_dir`` (``scene.md``,</span>
 <span class="sd">    or the project's other ``scene_file``, an#539).</span>
@@ -843,7 +850,28 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    --strict-assets`` will: each stage shot is compiled the way the render</span>
 <span class="sd">    compiles it, refusing stand-ins, and what it refuses is an error on that</span>
 <span class="sd">    shot; the library pins are checked strictly too.</span>
+
+<span class="sd">    ``fonts_inside`` (an#921) is for a project someone else wrote: a font file</span>
+<span class="sd">    outside the project folder is an error, whichever document or scene file</span>
+<span class="sd">    names it. A font no shot uses is not read, and not judged.</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.stage.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">fonts_kept_inside</span>
+
+    <span class="k">with</span> <span class="n">fonts_kept_inside</span><span class="p">(</span><span class="n">project_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">fonts_inside</span> <span class="k">else</span> <span class="n">nullcontext</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">_validated</span><span class="p">(</span>
+            <span class="n">project_dir</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span> <span class="n">strict_assets</span><span class="o">=</span><span class="n">strict_assets</span><span class="p">,</span> <span class="n">scene_file</span><span class="o">=</span><span class="n">scene_file</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validated</span><span class="p">(</span>
+    <span class="n">project_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">strict_assets</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">scene_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">SceneFile</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidationReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`validate_project`, in the context that its options ask for."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -875,8 +903,9 @@ window.runMermaid = runMermaid;</script>
             <span class="k">continue</span>  <span class="c1"># asked of the text below, whichever side the load took</span>
         <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="p">(</span><span class="ne">UserWarning</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)):</span>
             <span class="n">schema_report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"warning"</span><span class="p">,</span> <span class="n">md_name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"reading the scene: </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">_unknown_keys_of</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">md_path</span><span class="p">):</span>
-        <span class="n">schema_report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"warning"</span><span class="p">,</span> <span class="n">md_name</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">severity</span><span class="p">,</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">_shot_block_findings</span><span class="p">(</span><span class="n">resolved</span><span class="o">.</span><span class="n">md_path</span><span class="p">):</span>
+        <span class="n">schema_report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">severity</span><span class="p">,</span> <span class="n">md_name</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+    <span class="n">_caption_font_findings</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">schema_report</span><span class="p">)</span>
     <span class="c1"># Clock-owned shots (Manim) are judged at their MEASURED length, from the</span>
     <span class="c1"># derived store only — validate never renders (an#279).</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">an.measurements</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_context_for</span><span class="p">,</span> <span class="n">settle_durations</span>
@@ -910,8 +939,20 @@ window.runMermaid = runMermaid;</script>
     <span class="n">_voice_casting_findings</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">mall</span><span class="p">,</span> <span class="n">report</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">strict_assets</span><span class="p">:</span>
         <span class="n">_strict_asset_findings</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">scene</span><span class="p">,</span> <span class="n">report</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">report</span></div>
+    <span class="k">return</span> <span class="n">report</span>
 
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_caption_font_findings</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">report</span><span class="p">:</span> <span class="n">ValidationReport</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What the render would refuse of the captions' font before it is opened."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">an.captions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaptionError</span><span class="p">,</span> <span class="n">_caption_font</span>
+
+    <span class="n">captions</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">captions</span>
+    <span class="k">if</span> <span class="n">captions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_caption_font</span><span class="p">(</span><span class="n">captions</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">CaptionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="s2">"meta/captions"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
 
 
 <span class="c1">#: What `an validate` adds to an uncast voice's message: the refusal is the</span>

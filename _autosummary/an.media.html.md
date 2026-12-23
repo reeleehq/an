@@ -26,17 +26,18 @@ these sinks’ output and stays where it is.
 
 ### Functions
 
-| [`block_mean_resolve`](#an.media.block_mean_resolve)(frame, factor)           | `(H*k, W*k, C)` uint8 -> `(H, W, C)` uint8, by an exact `k x k` mean.       |
-|----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| [`check_factor`](#an.media.check_factor)(factor)                        | Validate a supersample factor, or refuse with the reason.                   |
-| [`check_frame_samples`](#an.media.check_frame_samples)(frame_samples, \*, ...) | Validate `frame_samples` against the render it is for; normalise to tuples. |
-| [`frame_path`](#an.media.frame_path)(frames_dir, index)               | Where frame `index` lives in `frames_dir`.                                  |
-| [`get_sink`](#an.media.get_sink)(name, \*\*knobs)                   | A sink by name, built with `knobs`; the error lists what exists.            |
-| [`mean_png_bytes`](#an.media.mean_png_bytes)(shots, \*, factor)           | Spatially resolve each screenshot by `factor`, then average them in time.   |
-| [`missing_frames`](#an.media.missing_frames)(frames_dir, total_frames)    | The frame indices in `[0, total_frames)` that have no file on disk.         |
-| [`register_sink`](#an.media.register_sink)(name, factory, \*[, replace]) | Register a sink factory under `name`; refuse a silent replacement.          |
-| [`sink_names`](#an.media.sink_names)()                                | The registered sink names.                                                  |
-| [`temporal_mean`](#an.media.temporal_mean)(frames)                       | `k` equal-shape uint8 frames -> their exact per-pixel mean, uint8.          |
+| [`ffmpeg_frame_pattern`](#an.media.ffmpeg_frame_pattern)(frames_dir[, pattern])   | `pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.   |
+|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [`block_mean_resolve`](#an.media.block_mean_resolve)(frame, factor)             | `(H*k, W*k, C)` uint8 -> `(H, W, C)` uint8, by an exact `k x k` mean.        |
+| [`check_factor`](#an.media.check_factor)(factor)                          | Validate a supersample factor, or refuse with the reason.                    |
+| [`check_frame_samples`](#an.media.check_frame_samples)(frame_samples, \*, ...)   | Validate `frame_samples` against the render it is for; normalise to tuples.  |
+| [`frame_path`](#an.media.frame_path)(frames_dir, index)                 | Where frame `index` lives in `frames_dir`.                                   |
+| [`get_sink`](#an.media.get_sink)(name, \*\*knobs)                     | A sink by name, built with `knobs`; the error lists what exists.             |
+| [`mean_png_bytes`](#an.media.mean_png_bytes)(shots, \*, factor)             | Spatially resolve each screenshot by `factor`, then average them in time.    |
+| [`missing_frames`](#an.media.missing_frames)(frames_dir, total_frames)      | The frame indices in `[0, total_frames)` that have no file on disk.          |
+| [`register_sink`](#an.media.register_sink)(name, factory, \*[, replace])   | Register a sink factory under `name`; refuse a silent replacement.           |
+| [`sink_names`](#an.media.sink_names)()                                  | The registered sink names.                                                   |
+| [`temporal_mean`](#an.media.temporal_mean)(frames)                         | `k` equal-shape uint8 frames -> their exact per-pixel mean, uint8.           |
 
 ### Classes
 
@@ -174,6 +175,21 @@ an.media.shutter.ShutterError: frame_samples has 1 frame(s) but this render has 
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)], [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+### an.media.ffmpeg_frame_pattern(frames_dir, pattern='frame_%06d.png')
+
+`pattern` in `frames_dir` as ffmpeg must be given it, to read or to write.
+
+ffmpeg takes the whole path for the pattern, folder included, so a `%` in
+the folder’s name is written `%%` (an#926).
+
+```pycon
+>>> Path(ffmpeg_frame_pattern("50% off")).as_posix()
+'50%% off/frame_%06d.png'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### an.media.frame_path(frames_dir, index)
 
