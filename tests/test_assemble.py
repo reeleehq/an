@@ -769,6 +769,7 @@ def test_a_wipe_sweeps_the_incoming_shot_across_and_shortens_the_film(tmp_path, 
     assert len(_decode_rgb(out)) == 16  # a wipe overlaps like a dissolve
 
 
+@pytest.mark.ffmpeg
 def test_a_film_joins_in_a_folder_with_an_apostrophe(tmp_path):
     """The cut-only join reads its list back when a folder is named "Maya's film":
     ffmpeg ends a quoted path at the first bare apostrophe."""
