@@ -116,7 +116,9 @@ def test_a_link_out_of_the_folder_and_a_home_folder_are_outside(tmp_path, font):
 @pytest.mark.parametrize("inside", [True, False])
 def test_the_home_of_nobody_is_an_error_and_no_traceback(tmp_path, place, inside):
     project = _project(tmp_path / "p", **{place: "~nobody-here/a.ttf"})
-    assert any("~nobody-here" in e for e in _errors(project, fonts_inside=inside))
+    errors = _errors(project, fonts_inside=inside)
+    if inside or os.name != "nt":  # (Windows has a home for any name)
+        assert any("~nobody-here" in e for e in errors)
 
 
 def test_the_command_line_has_the_option(tmp_path, font):

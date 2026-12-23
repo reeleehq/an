@@ -38,7 +38,7 @@ def ffmpeg_frame_pattern(
     ffmpeg takes the whole path for the pattern, folder included, so a ``%`` in
     the folder's name is written ``%%`` (an#926).
 
-    >>> ffmpeg_frame_pattern("50% off")
+    >>> Path(ffmpeg_frame_pattern("50% off")).as_posix()
     '50%% off/frame_%06d.png'
     """
     return str(Path(str(frames_dir).replace("%", "%%")) / pattern)
