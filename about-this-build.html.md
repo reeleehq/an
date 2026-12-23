@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-23 10:13 UTC** from commit a871873 on branch main, for **an 0.1.474** (from pyproject.toml).
+This documentation was built on **2026-12-23 10:26 UTC** from commit fcc782d on branch main, for **an 0.1.475** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,9 +9,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | a8718730217c7d23d2fb7f61047a64b126012830 |
+| Commit              | fcc782d09be4f9d104159a8f1bb32fd29a326198 |
 | Branch              | main                                     |
-| Tags at this commit | 0.1.474                                  |
+| Tags at this commit | 0.1.475                                  |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/reeleehq/an           |
 
@@ -20,9 +20,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | reeleehq/an                                                                   |
-| Run          | 51304204103                                                                   |
+| Run          | 51307179954                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 6e81f4502a6697c91bca3ed79dffa5e9fee6d885 (in the history of the built commit) |
+| Event commit | a43acfa3bd6439b658372baed5d305d2f8547b36 (in the history of the built commit) |
 
 ## Tools
 
@@ -47,13 +47,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.474, the same as the documented version.
+Latest release: 0.1.475, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/reeleehq/an && cd an
-git checkout a8718730217c7d23d2fb7f61047a64b126012830
+git checkout fcc782d09be4f9d104159a8f1bb32fd29a326198
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

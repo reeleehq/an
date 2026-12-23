@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=29c3ca69"></script>
+    <script src="../../../_static/documentation_options.js?v=8dbb4e70"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.474" />
+  <meta name="docsearch:version" content="0.1.475" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -1093,6 +1093,17 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">end</span><span class="p">))</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_bare_word</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">among_segments</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether ``item`` is a word on its own, not a segment: a timed segment has</span>
+<span class="sd">    a word's keys too, so its own ``words``, or a ``text`` in a list named</span>
+<span class="sd">    ``segments``, says which it is."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="s2">"words"</span> <span class="ow">in</span> <span class="n">item</span> <span class="ow">or</span> <span class="p">(</span><span class="n">among_segments</span> <span class="ow">and</span> <span class="s2">"text"</span> <span class="ow">in</span> <span class="n">item</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">_word_from</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+
 <div class="viewcode-block" id="parse_json">
 <a class="viewcode-back" href="../../../_autosummary/an.audio.transcripts.html#an.audio.transcripts.parse_json">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_json</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TranscriptSegment</span><span class="p">]:</span>
@@ -1100,6 +1111,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    of segments, each ``{"text", "start", "end", "speaker", "words": [{"text"|"word",</span>
 <span class="sd">    "start", "end"}, ...]}`` (``start_ms``/``end_ms`` are read too, and a word may</span>
 <span class="sd">    be a ``[text, start, end]`` list); or a bare list of words, read as one segment.</span>
+<span class="sd">    A top-level list of ``{"text", "start", "end"}`` with no ``words`` could be</span>
+<span class="sd">    either and is read as words: name it ``segments`` to keep its lines apart.</span>
 <span class="sd">    A word's ``phones`` as Gentle writes them (durations from its start) become</span>
 <span class="sd">    the segment's phones, and MFA's JSON (``tiers``) is read by</span>
 <span class="sd">    :func:`parse_mfa_json` (an#715). In Gentle's JSON (``transcript`` and</span>
@@ -1124,11 +1137,18 @@ window.runMermaid = runMermaid;</script>
             <span class="n">items</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"words"</span><span class="p">:</span> <span class="n">items</span><span class="p">}]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">items</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">_word_from</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span><span class="p">):</span>
+    <span class="n">given_as_segments</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">items</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="n">_is_bare_word</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">among_segments</span><span class="o">=</span><span class="n">given_as_segments</span><span class="p">)</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span>
+    <span class="p">):</span>
         <span class="n">items</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"words"</span><span class="p">:</span> <span class="n">items</span><span class="p">}]</span>  <span class="c1"># a bare list of words: one line</span>
     <span class="n">gentle</span> <span class="o">=</span> <span class="n">_is_gentle_json</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
     <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">_word_from</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"words"</span><span class="p">))</span>
+        <span class="p">):</span>
+            <span class="n">item</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"words"</span><span class="p">:</span> <span class="p">[</span><span class="n">item</span><span class="p">]}</span>  <span class="c1"># a word among segments: a line of its own</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a transcript segment must be an object, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">said</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"words"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">gentle</span> <span class="ow">or</span> <span class="n">_in_transcript</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
