@@ -405,6 +405,10 @@ def parse_json(obj: Any) -> list[TranscriptSegment]:
     gentle = _is_gentle_json(obj)
     out = []
     for item in items:
+        if _word_from(item) is not None and not (
+            isinstance(item, Mapping) and (item.get("text") or item.get("words"))
+        ):
+            item = {"words": [item]}  # a word among segments: a line of its own
         if not isinstance(item, Mapping):
             raise ValueError(f"a transcript segment must be an object, got {item!r}")
         said = [x for x in item.get("words") or () if not gentle or _in_transcript(x)]

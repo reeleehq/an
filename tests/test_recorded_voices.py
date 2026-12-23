@@ -1859,6 +1859,31 @@ def test_timed_segments_stay_separate_lines():
     assert [s.words for s in segs] == [None, None]
 
 
+@pytest.mark.parametrize("words", [[], None])
+def test_a_segment_with_no_words_is_a_line_all_the_same(words):
+    from an.audio.transcripts import parse_json
+
+    lines = [
+        {"text": s["text"], "start_ms": 1000 * s["start"], "end_ms": 1000 * s["end"], "words": words}
+        for s in TIMED_SEGMENTS
+    ]
+    for given in (lines, {"segments": lines}):
+        assert [(s.text, s.start) for s in parse_json(given)] == [
+            ("Hello there.", 0.0),
+            ("Fine.", 1.5),
+        ]
+
+
+@pytest.mark.parametrize(
+    "word", [{"word": "Oh", "start": 0.0, "end": 0.2}, ["Oh", 0.0, 0.2]]
+)
+def test_a_word_among_segments_is_not_dropped(word):
+    from an.audio.transcripts import parse_json
+
+    segs = parse_json({"segments": [word, TIMED_SEGMENTS[1]]})
+    assert [s.text for s in segs] == ["Oh", "Fine."]
+
+
 def test_a_list_whose_entries_carry_words_is_a_list_of_segments():
     from an.audio.transcripts import parse_json
 
