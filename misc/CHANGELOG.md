@@ -4,6 +4,7 @@ AI-maintained record of substantive changes to the an codebase. One entry per
 day per chunk of work; keep entries terse.
 
 ## 2026-12-23
+- **`an validate --fonts-inside`** (an#921): a font file outside the project folder is an error, whichever document, override, caption setting or scene file names it (`an.stage.text.fonts_kept_inside`). Also: a project folder whose name holds a `%` no longer breaks the encode (`ffmpeg_frame_pattern`, an#926), and a `yaml` block of `scene.md` that is not valid YAML is a finding, not a traceback or nothing (an#919).
 - **The README's examples work as written**: the first `scene.md` has its lines back, the word-timings example imports from `cutan.audio`, and the commands that need the `cutout` extra say so. Two tests read the README.
 - **A transcript JSON of timed segments keeps its lines**: `{"segments": [{"text", "start", "end"}, ...]}`, the shape Whisper writes, was read as a list of words and folded into one line, losing its speakers and cuts.
 - **`scene.md` keeps every field of `Meta` and stays readable**: rewriting the meta block dropped `voice_loudness` and `notes`; the writer now takes its keys from `Meta`'s own fields, and `notes` is a key of the block instead of loose prose nothing read back. A pair saved before keeps the value its JSON holds. A line break inside a dialogue text or a title is written as a space: it used to make a file the next merge could not parse, which lost the author's prose.
