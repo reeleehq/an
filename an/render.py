@@ -27,6 +27,7 @@ from an.adapters._base import RenderContext, RenderResult
 from an.assemble import (
     ShotParts,
     assemble_film,
+    concat_list_entry,
     film_timeline,
     needs_assembly,
     shot_parts,
@@ -1665,7 +1666,7 @@ def _ffmpeg_concat(inputs: Iterable[Path], output: Path) -> None:
     # Build a concat list file: ffmpeg's concat demuxer wants a `file '<path>'\n` list.
     list_path = output.with_suffix(".concat.txt")
     list_path.write_text(
-        "\n".join(f"file '{p.resolve()}'" for p in inputs) + "\n",
+        "\n".join(concat_list_entry(p) for p in inputs) + "\n",
         encoding="utf-8",
     )
     cmd = [

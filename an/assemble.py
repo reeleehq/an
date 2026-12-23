@@ -715,6 +715,20 @@ def _video_only(mp4: Path, out: Path) -> None:
     )  # fmt: skip
 
 
+def concat_list_entry(path: str | Path) -> str:
+    """``path`` as one ``file`` line of ffmpeg's concat list, absolute and quoted.
+
+    Inside the single quotes every character stands for itself but the quote,
+    which closes them: it is written closed, escaped and reopened. (The list is
+    read line by line, so a line break in a path cannot be written at all.)
+
+    >>> concat_list_entry("Maya's.mp4").endswith("Maya'\\\\''s.mp4'")
+    True
+    """
+    quoted = str(Path(path).resolve()).replace("'", "'\\''")
+    return f"file '{quoted}'"
+
+
 def _concat_video(
     inputs: Sequence[Path], durations: Sequence[float], out: Path
 ) -> None:
@@ -731,8 +745,7 @@ def _concat_video(
     listing = out.with_suffix(".concat.txt")
     lines = []
     for p, d in zip(inputs, durations):
-        quoted = str(Path(p).resolve()).replace("'", "'\\''")
-        lines.append(f"file '{quoted}'\nduration {d:.9f}\n")
+        lines.append(f"{concat_list_entry(p)}\nduration {d:.9f}\n")
     listing.write_text("".join(lines), encoding="utf-8")
     _run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
